@@ -17,8 +17,10 @@
              the page's own button classes it wears, and whether its word shows
      buttonClass                the page's own class for plain buttons
      note    { after }          the "learn mode is on/off" line
-     checkpoints [{ id, in, q, a }]   `in` is a section; the checkpoint goes
-             at the end of its .wrap. `after` (any selector) works instead.
+     checkpoints [{ id, in, q, a, deep }]   `in` is a section; the checkpoint
+             goes at the end of its .wrap. `after` (any selector) works instead.
+             `deep: true` labels it "A deeper question" and leaves it out of
+             the count.
      close   { after, wrapClass, keyIdeas: [], mixed: [{ id, q, a }] }
      apostrophe  "'" on a page set with straight apostrophes (default ’)
 
@@ -64,7 +66,10 @@
   var CAP = '<svg class="lm-cap" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5v4.6c0 1.5 2.7 2.9 6 2.9s6-1.4 6-2.9v-4.6"/><path d="M22 9.5v5.5"/></svg>';
   var btnClass = D.buttonClass || "";
   var A = D.apostrophe || "\u2019";
-  var total = (D.checkpoints || []).length;
+  /* A checkpoint marked "deep" sits inside folded detail (a page's Go deeper).
+     It is labeled on its own and left out of the count, so a reader who never
+     opens the detail still sees "1 of N" through N with no gaps. */
+  var total = (D.checkpoints || []).filter(function (c) { return !c.deep; }).length;
 
   /* ---- checkpoints -------------------------------------------------------- */
   function checkpoint(c, label) {
@@ -78,8 +83,9 @@
       '</aside>'
     );
   }
-  (D.checkpoints || []).forEach(function (c, i) {
-    var node = checkpoint(c, t("Checkpoint ", "Вопрос ") + (i + 1) + t(" of ", " из ") + total);
+  var k = 0;
+  (D.checkpoints || []).forEach(function (c) {
+    var node = checkpoint(c, c.deep ? t("A deeper question", "Вопрос поглубже") : t("Checkpoint ", "Вопрос ") + (++k) + t(" of ", " из ") + total);
     if (!placeIn(node, c["in"])) placeAfter(node, c.after);
   });
 

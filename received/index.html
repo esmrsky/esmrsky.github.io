@@ -34,7 +34,7 @@ try{if(localStorage.getItem("esmrsky-learn")==="off")document.documentElement.se
 @property --bg{syntax:"<color>";inherits:true;initial-value:#F2F2F7}
 @property --ink{syntax:"<color>";inherits:true;initial-value:#1C1C1E}
 :root{
-  --bg:#F2F2F7;--card:#FFFFFF;--card-2:#E9E9EF;--face:#000;
+  --bg:#F2F2F7;--card:#FFFFFF;--card-2:#E9E9EF;--face:#000;--c1:#FFFFFF;--c1h:#E9E9EF;--c2:#F2F2F7;--c2h:#E5E5EA;
   --ink:#1C1C1E;--ink-2:#3A3A3C;--ink-3:#5F5F64;
   --hair:rgba(60,60,67,.2);--hair-2:rgba(60,60,67,.1);
   --green:#34C759;--pink:#FF2D55;--cyan:#32ADE6;--yellow:#FFCC00;--orange:#FF9500;--red:#FF3B30;--blue:#007AFF;--purple:#AF52DE;--indigo:#5856D6;--mint:#00C7BE;
@@ -52,7 +52,7 @@ try{if(localStorage.getItem("esmrsky-learn")==="off")document.documentElement.se
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#000;--card:#1C1C1E;--card-2:#2C2C2E;--face:#0E0E10;
+    --bg:#000;--card:#1C1C1E;--card-2:#2C2C2E;--face:#0E0E10;--c1:#1C1C1E;--c1h:#2C2C2E;--c2:#2C2C2E;--c2h:#3A3A3C;
     --ink:#F5F5F7;--ink-2:#D1D1D6;--ink-3:#98989D;
     --hair:rgba(255,255,255,.16);--hair-2:rgba(255,255,255,.08);
     --green:#30D158;--pink:#FF375F;--cyan:#64D2FF;--yellow:#FFD60A;--orange:#FF9F0A;--red:#FF453A;--blue:#0A84FF;--purple:#BF5AF2;--indigo:#5E5CE6;--mint:#63E6E2;
@@ -62,7 +62,7 @@ try{if(localStorage.getItem("esmrsky-learn")==="off")document.documentElement.se
   }
 }
 :root[data-theme="dark"]{
-  --bg:#000;--card:#1C1C1E;--card-2:#2C2C2E;--face:#0E0E10;
+  --bg:#000;--card:#1C1C1E;--card-2:#2C2C2E;--face:#0E0E10;--c1:#1C1C1E;--c1h:#2C2C2E;--c2:#2C2C2E;--c2h:#3A3A3C;
   --ink:#F5F5F7;--ink-2:#D1D1D6;--ink-3:#98989D;
   --hair:rgba(255,255,255,.16);--hair-2:rgba(255,255,255,.08);
   --green:#30D158;--pink:#FF375F;--cyan:#64D2FF;--yellow:#FFD60A;--orange:#FF9F0A;--red:#FF453A;--blue:#0A84FF;--purple:#BF5AF2;--indigo:#5E5CE6;--mint:#63E6E2;
@@ -70,9 +70,10 @@ try{if(localStorage.getItem("esmrsky-learn")==="off")document.documentElement.se
   --acc:var(--blue);--acc-ink:var(--blue-ink);
   --shadow:rgba(0,0,0,.6);color-scheme:dark;
 }
-/* the faces: always black, whatever the theme */
-.hero,.night,.art-fig,.summary{
-  --bg:#000;--card:#1C1C1E;--card-2:#2C2C2E;--face:#0E0E10;
+/* the faces: always black, whatever the theme. The hero itself follows the
+   theme now (November 29, 2026); only its art keeps the black face. */
+.hero-face,.night,.art-fig,.summary{
+  --bg:#000;--card:#1C1C1E;--card-2:#2C2C2E;--face:#0E0E10;--c1:#1C1C1E;--c1h:#2C2C2E;--c2:#2C2C2E;--c2h:#3A3A3C;
   --ink:#F5F5F7;--ink-2:#D1D1D6;--ink-3:#98989D;
   --hair:rgba(255,255,255,.16);--hair-2:rgba(255,255,255,.08);
   --green:#30D158;--pink:#FF375F;--cyan:#64D2FF;--yellow:#FFD60A;--orange:#FF9F0A;--red:#FF453A;--blue:#0A84FF;--purple:#BF5AF2;--indigo:#5E5CE6;--mint:#63E6E2;
@@ -114,59 +115,6 @@ b,strong{font-weight:650}
 /* the small uppercase label every widget wears */
 .num,.tile .tl,.tile .tu,.k,.face dt,.men-sum b,.story .tag,.finds .step,.vb .vmeta,.voices .who,.tm-l{font-family:var(--sans);text-transform:uppercase;letter-spacing:.075em;font-variant-numeric:tabular-nums}
 
-/* ---------- the short version (November 28, 2026) ----------
-   The page now opens as five steps that tell the whole thing in a few
-   minutes. Each step's full sections sit behind its Go deeper row, so
-   nothing was cut, it just waits until you ask for it. */
-.t-s1{--c:var(--pink);--c-ink:var(--pink-ink)}
-.t-s2{--c:var(--cyan);--c-ink:var(--cyan-ink)}
-.t-s3{--c:var(--green);--c-ink:var(--green-ink)}
-.t-s4{--c:var(--yellow);--c-ink:var(--yellow-ink)}
-.t-s5{--c:var(--blue);--c-ink:var(--blue-ink)}
-#step-1{--acc:var(--pink);--acc-ink:var(--pink-ink)}
-#step-2{--acc:var(--cyan);--acc-ink:var(--cyan-ink)}
-#step-3{--acc:var(--green);--acc-ink:var(--green-ink)}
-#step-4{--acc:var(--yellow);--acc-ink:var(--yellow-ink)}
-#step-5{--acc:var(--blue);--acc-ink:var(--blue-ink)}
-.dash.steps{grid-template-columns:repeat(5,minmax(0,1fr))}
-.dash.steps .tile{min-height:150px}
-.dash.steps .tile .tv{font-size:clamp(1.8rem,1.1rem + 1.3vw,2.5rem);color:var(--c-ink)}
-.dash.steps .tile .seg i{background:var(--c)}
-.dash.steps .tile .seg i.off{background:var(--hair)}
-@media (max-width:720px){.dash.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dash.steps .tile:last-child{grid-column:1/-1}.dash.steps .tile{min-height:128px}}
-.step{padding:clamp(72px,11vw,132px) 0 0}
-.step-in{padding-top:22px;border-top:1px solid var(--hair)}
-.step-k{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 1rem;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--acc-ink)}
-.step-k .seg{flex:none;width:5.6rem}
-.step-k .seg i{background:var(--acc)}
-.step-k .seg i.off{background:var(--hair)}
-.step h2{margin-bottom:.45em}
-.step .pull{margin:1.3em 0 1.1em}
-.said-by{display:block;margin-top:.55rem;font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
-.step .ending{margin:1.6em 0 0;padding:22px 24px;border-radius:var(--r);background:var(--card);font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,1.25rem + 1.4vw,2.2rem);line-height:1.08;letter-spacing:-.008em;color:var(--ink)}
-.step .ending em{font-style:normal;color:var(--acc-ink)}
-details.deeper{margin-top:clamp(26px,4vw,40px)}
-details.deeper > summary{display:block;list-style:none;cursor:pointer}
-details.deeper > summary::-webkit-details-marker{display:none}
-details.deeper > summary:focus-visible{outline:none}
-.deeper-in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;min-height:84px;padding:18px 18px 18px 22px;border-radius:var(--r);background:var(--card);transition:background-color .18s var(--ease)}
-details.deeper > summary:hover .deeper-in{background:var(--card-2)}
-details.deeper > summary:focus-visible .deeper-in{outline:2px solid var(--acc);outline-offset:2px}
-.deeper-in::after{content:"+";grid-column:2;grid-row:1/span 2;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#000;font-weight:500;font-size:1.4rem;line-height:1;transition:transform .2s var(--ease)}
-details.deeper[open] > summary .deeper-in::after{transform:rotate(45deg)}
-details.deeper.is-closing > summary .deeper-in::after{transform:none}
-.deeper-k{font-family:var(--display);font-weight:700;font-size:1.55rem;line-height:1.05;color:var(--ink)}
-.deeper-t{grid-column:1;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.86rem;font-weight:500;line-height:1.45;color:var(--ink-3)}
-.deeper-t .di{white-space:nowrap}
-.deeper-t b{margin-right:.45em;font-weight:700;color:var(--acc-ink);font-variant-numeric:tabular-nums}
-.deeper-b > .s:last-of-type{padding-bottom:0}
-.deeper-end{display:flex;justify-content:center;padding:clamp(44px,7vw,72px) 0 0}
-.deeper-close{display:inline-flex;align-items:center;gap:.6em;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:650 .88rem/1 var(--sans);cursor:pointer;transition:background-color .18s var(--ease)}
-.deeper-close:hover{background:var(--card-2)}
-.deeper-close::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc)}
-@media (max-width:520px){.deeper-in{padding:16px 14px 16px 18px;gap:6px 12px}.deeper-k{font-size:1.35rem}.step .ending{padding:18px}}
-@media print{details.deeper::details-content{content-visibility:visible;display:block}details.deeper > summary,.deeper-end{display:none}}
-
 /* ---------- parts and folds (November 28, 2026) ----------
    The page reads in three parts. Each section keeps its story in view;
    research and podcast detail fold away behind a card row. */
@@ -203,6 +151,166 @@ details.fold.is-closing > summary::after{transform:none}
 .voices .who a.read{padding:0 .7em}
 @media (max-width:520px){details.fold > summary{padding:14px 14px 14px 16px;gap:4px 12px}.dash-part{font-size:.8rem}}
 
+/* ---------- the steps, as cards (November 29, 2026) ----------
+   Each step is a tinted band in its own color. Its Go deeper is one card:
+   closed it lists what is inside, open it holds the full sections, and its
+   header sticks under the bar so you always know which step you are in.
+   Folds are cards the same way. Anything nested in a card takes the other
+   card shade (c1 and c2), so a card inside a card always reads as inside. */
+.tile.t-s1,#step-1,.ep-c-pink{--c:var(--pink);--c-ink:var(--pink-ink);--acc:var(--pink);--acc-ink:var(--pink-ink)}
+.tile.t-s2,#step-2,.ep-c-cyan{--c:var(--cyan);--c-ink:var(--cyan-ink);--acc:var(--cyan);--acc-ink:var(--cyan-ink)}
+.tile.t-s3,#step-3,.ep-c-green{--c:var(--green);--c-ink:var(--green-ink);--acc:var(--green);--acc-ink:var(--green-ink)}
+.tile.t-s4,#step-4,.ep-c-yellow{--c:var(--yellow);--c-ink:var(--yellow-ink);--acc:var(--yellow);--acc-ink:var(--yellow-ink)}
+.tile.t-s5,#step-5,.ep-c-blue{--c:var(--blue);--c-ink:var(--blue-ink);--acc:var(--blue);--acc-ink:var(--blue-ink)}
+.ep-c-purple{--c:var(--purple);--c-ink:var(--purple-ink);--acc:var(--purple);--acc-ink:var(--purple-ink)}
+:root{--tint:9%}
+:root[data-theme="dark"]{--tint:15%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tint:15%}}
+
+/* hero tiles: tinted, with the step's icon */
+.dash.steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dash.steps .tile{min-height:156px;background:color-mix(in oklab,var(--c) var(--tint),var(--card))}
+.dash.steps .tile:hover{background:color-mix(in oklab,var(--c) calc(var(--tint) + 7%),var(--card))}
+.dash.steps .tile .tv{font-size:clamp(1.8rem,1.1rem + 1.3vw,2.5rem);color:var(--c-ink)}
+.dash.steps .tile .seg i{background:var(--c)}
+.dash.steps .tile .seg i.off{background:var(--hair)}
+.tile .ti{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--c);color:#000}
+.tile .ti .ic{width:18px;height:18px}
+@media (max-width:720px){.dash.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dash.steps .tile:last-child{grid-column:1/-1}.dash.steps .tile{min-height:132px}}
+.hero-face{border-radius:34px;background:var(--bg);padding:clamp(6px,1.4vw,16px)}
+
+/* the hero's listen row */
+.hero-listen{position:relative;display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px 12px 12px 12px;border-radius:var(--r);background:color-mix(in oklab,var(--c) var(--tint),var(--card));overflow:hidden}
+.hero-listen .ep-play{width:48px;height:48px}
+.hl-t{flex:1;min-width:0;margin:0;display:flex;flex-direction:column;gap:2px;line-height:1.25}
+.hl-t b{font-family:var(--display);font-size:1.25rem;font-weight:700;color:var(--ink)}
+.hl-t > span{font-size:.8rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.hl-all{display:inline-flex;align-items:center;gap:.4em;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);color:var(--ink);font-size:.84rem;font-weight:650;text-decoration:none;white-space:nowrap;transition:background-color .18s var(--ease)}
+.hl-all:hover{background:var(--card-2)}
+.hl-all .ic{width:16px;height:16px;color:var(--c-ink)}
+.hl-bar{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,0) * 100%);background:var(--c)}
+@media (max-width:520px){.hl-all{padding:0 10px}.hl-all span{display:none}.hl-t b{font-size:1.1rem}}
+
+/* a step: a tinted band with its icon and a big numeral */
+.chap{position:relative;padding:clamp(56px,8vw,100px) 0 clamp(28px,4.5vw,52px);background:color-mix(in oklab,var(--acc) var(--tint),var(--bg));overflow:clip}
+#step-1{margin-top:clamp(64px,10vw,120px)}
+.chap::before{content:attr(data-n);position:absolute;top:clamp(20px,3vw,40px);right:max(20px,calc(50% - 34rem));font:800 clamp(9rem,16vw,15rem)/.8 var(--display);color:color-mix(in srgb,var(--acc) 30%,transparent);pointer-events:none}
+@media (max-width:1040px){.chap::before{display:none}}
+.chap > .wrap{position:relative}
+.step-k{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:0 0 1.1rem;font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--acc-ink)}
+.step-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:var(--acc);color:#000}
+.step-ic .ic{width:23px;height:23px}
+.step-k .seg{flex:none;width:5.6rem}
+.step-k .seg i{background:var(--acc)}
+.step-k .seg i.off{background:var(--hair)}
+.chap h2{margin-bottom:.45em}
+.chap .pull{margin:1.3em 0 1.1em}
+.chap .vb{background:var(--card)}
+.said-by{display:block;margin-top:.55rem;font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.chap .ending{margin:1.6em 0 0;padding:22px 24px;border-radius:var(--r);background:var(--card);font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,1.25rem + 1.4vw,2.2rem);line-height:1.08;letter-spacing:-.008em;color:var(--ink)}
+.chap .ending em{font-style:normal;color:var(--acc-ink)}
+
+/* Go deeper: one card, closed or open */
+details.deeper{position:relative;width:min(62rem,100% - 20px);margin:clamp(28px,4vw,44px) auto 0;border-radius:28px;background:var(--c1);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 28%,transparent),0 18px 40px -28px var(--shadow)}
+details.deeper > summary{display:block;list-style:none;cursor:pointer;border-radius:28px;transition:background-color .18s var(--ease)}
+details.deeper > summary::-webkit-details-marker{display:none}
+details.deeper > summary:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}
+details.deeper > summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+details.deeper[open] > summary{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:30;border-radius:28px 28px 0 0;background:color-mix(in srgb,var(--c1) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+details.deeper.is-stuck > summary{border-radius:0 0 18px 18px;box-shadow:0 1px 0 var(--hair),0 10px 24px -18px var(--shadow)}
+.deeper-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:16px 16px 16px 16px}
+.deeper-ic{grid-row:1/span 2;align-self:start;display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc-ink)}
+.deeper-ic .ic{width:23px;height:23px}
+.deeper-k{grid-column:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.1;color:var(--ink)}
+.deeper-m{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--acc-ink)}
+.deeper-t{grid-column:2;display:flex;flex-wrap:wrap;gap:3px 16px;font-size:.86rem;font-weight:500;line-height:1.45;color:var(--ink-3)}
+.deeper-t .di{white-space:nowrap}
+.deeper-t b{margin-right:.45em;font-weight:700;color:var(--acc-ink);font-variant-numeric:tabular-nums}
+.deeper-now{grid-column:2;display:none;font-size:.86rem;font-weight:650;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.deeper[open]:not(.is-closing) .deeper-t{display:none}
+details.deeper[open]:not(.is-closing) .deeper-now{display:block}
+.deeper-x{grid-column:3;grid-row:1/span 2;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#000;font-size:1.45rem;font-weight:500;line-height:1;transition:transform .2s var(--ease)}
+.deeper-x::after{content:"+"}
+details.deeper[open] .deeper-x{transform:rotate(45deg)}
+details.deeper.is-closing .deeper-x{transform:none}
+.deeper-b{--card:var(--c2);--card-2:var(--c2h);padding-bottom:clamp(28px,4vw,44px)}
+.deeper-b .s{scroll-margin-top:84px}
+.deeper-toc{display:flex;flex-wrap:wrap;gap:6px;width:min(var(--col),100% - 32px);margin:6px auto 0;padding:0;list-style:none}
+.deeper-toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:12px;background:var(--card);color:var(--ink);font-size:.84rem;font-weight:600;text-decoration:none;transition:background-color .18s var(--ease)}
+.deeper-toc a:hover{background:var(--card-2)}
+.deeper-toc b{margin-right:.45em;color:var(--acc-ink);font-variant-numeric:tabular-nums}
+.deeper-b > .s{padding-top:clamp(36px,5vw,56px)}
+.deeper-b > .s:not(.night) > .wrap:first-child{padding-top:clamp(36px,5vw,56px);border-top:1px solid var(--hair-2)}
+.deeper-b > .s.night{margin:clamp(36px,5vw,56px) 10px 0;padding:clamp(44px,7vw,80px) 0;border-radius:24px}
+.deeper-b > .s:last-of-type{padding-bottom:0}
+.deeper-b > .s.night:last-of-type{padding-bottom:clamp(44px,7vw,80px)}
+.deeper-end{display:flex;justify-content:center;padding:clamp(40px,6vw,60px) 0 0}
+.deeper-close{display:inline-flex;align-items:center;gap:.6em;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:650 .88rem/1 var(--sans);cursor:pointer;transition:background-color .18s var(--ease)}
+.deeper-close:hover{background:var(--card-2)}
+.deeper-close::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc)}
+@media (max-width:520px){details.deeper{width:calc(100% - 12px);border-radius:24px}.deeper-in{gap:6px 12px;padding:14px 12px 14px 14px}.deeper-ic{width:42px;height:42px;border-radius:13px}.deeper-k{font-size:1.3rem}.deeper-x{width:38px;height:38px}.deeper-b > .s.night{margin-inline:6px}.chap .ending{padding:18px}.step-ic{width:42px;height:42px}}
+@media (max-width:520px){details.deeper[open]:not(.is-closing) .deeper-m{display:none}}
+@media print{details.deeper::details-content{content-visibility:visible;display:block}details.deeper > summary,.deeper-end,.deeper-toc{display:none}.chap{background:none}}
+
+/* folds are cards: the summary is the card's header, the body is inside it */
+details.fold{border-radius:var(--r);background:var(--card)}
+details.fold > summary{background:transparent}
+details.fold > summary:hover{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+details.fold[open] > summary{border-radius:var(--r) var(--r) 0 0}
+.fold-b{--card:var(--c2);--card-2:var(--c2h);padding:2px 18px 20px 20px}
+.deeper-b .fold-b{--card:var(--c1);--card-2:var(--c1h)}
+.deeper-b .night .fold-b{--card:var(--c2);--card-2:var(--c2h)}
+@media (max-width:520px){.fold-b{padding:2px 12px 14px 14px}}
+
+/* ---------- listen: the audio series ---------- */
+.listen{--acc:var(--purple);--acc-ink:var(--purple-ink);padding:clamp(64px,10vw,120px) 0 0}
+.listen .num::before{display:none}
+.listen .num .ic{width:18px;height:18px}
+.eps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(22px,3.5vw,34px)}
+.ep{display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:26px;background:color-mix(in oklab,var(--c) var(--tint),var(--card))}
+.ep-lead{grid-column:1/-1}
+.ep-top{display:flex;align-items:flex-start;gap:16px}
+.ep-n{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--c);color:#000;font:800 2rem/1 var(--display)}
+.ep-lead .ep-n{width:72px;height:72px;border-radius:22px;font-size:2.6rem}
+.ep-h{min-width:0}
+.ep-k{margin:0 0 .3rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-ink);font-variant-numeric:tabular-nums}
+.ep h3{margin:0 0 .35rem;font-family:var(--display);font-weight:700;font-size:1.45rem;line-height:1.08;color:var(--ink)}
+.ep-lead h3{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.2rem)}
+.ep-d{margin:0;font-size:.92rem;line-height:1.5;color:var(--ink-2)}
+.ep-ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;margin-top:auto}
+.ep-play{display:grid;place-items:center;flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--c);color:#000;cursor:pointer;transition:transform .15s var(--ease),background-color .18s var(--ease)}
+.ep-play:active{transform:scale(.94)}
+.ep-play:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.ep-play svg{width:22px;height:22px}
+.ep-play .pa{display:none}
+.is-playing .ep-play .pl{display:none}
+.is-playing .ep-play .pa{display:block}
+.ep-seek{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;background:transparent;cursor:pointer;--p:0%}
+.ep-seek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--c) var(--p),var(--hair) var(--p))}
+.ep-seek::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--c) var(--p),var(--hair) var(--p))}
+.ep-seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border:0;border-radius:50%;background:var(--ink)}
+.ep-seek::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ink)}
+.ep-seek:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radius:6px}
+.ep-time{font-size:.8rem;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ep-rate{min-width:52px;min-height:40px;padding:0 10px;border:0;border-radius:11px;background:var(--card);color:var(--ink);font:700 .8rem/1 var(--sans);font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .18s var(--ease)}
+.ep-rate:hover{background:var(--card-2)}
+.ep details.fold{margin:0}
+.slips{margin:0;padding:0;list-style:none}
+.slips li{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--hair-2)}
+.slips li:first-child{border-top:0}
+.slip-t{align-self:start;min-height:32px;padding:0 8px;border:0;border-radius:9px;background:var(--card);color:var(--c-ink);font:700 .82rem/1 var(--sans);font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .18s var(--ease)}
+.slip-t:hover{background:var(--card-2)}
+span.slip-t{display:inline-grid;place-items:center;background:none;color:var(--ink-3);font-size:.72rem;line-height:1.2;cursor:default;text-align:center}
+.slips p{margin:0;font-size:.9rem;line-height:1.5}
+.slip-s{color:var(--ink)}
+.slip-r{margin-top:.3rem!important;color:var(--ink-2)}
+.slip-r b{color:var(--green-ink);font-weight:650}
+.sev{margin-right:.45em;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.sev-high{color:var(--red-ink)}.sev-medium{color:var(--orange-ink)}
+.ep-dl{margin:.8rem 0 0;font-size:.84rem;color:var(--ink-3)}
+@media (max-width:760px){.eps{grid-template-columns:1fr}}
+@media (max-width:520px){.ep{padding:16px;border-radius:22px}.ep-top{gap:12px}.ep-n{width:48px;height:48px;border-radius:15px;font-size:1.7rem}.ep-lead .ep-n{width:56px;height:56px;font-size:2rem}.ep-ctl{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.ep-time{grid-column:2;grid-row:2;margin-top:-8px}.ep-rate{grid-column:3;grid-row:1}}
+
 /* ---------- bar ---------- */
 .bar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--hair-2);padding-top:env(safe-area-inset-top)}
 .bar-in{display:flex;align-items:center;gap:8px;width:min(68rem,100% - 24px);margin-inline:auto;min-height:60px}
@@ -226,7 +334,7 @@ details.fold.is-closing > summary::after{transform:none}
 .kicker{display:flex;flex-wrap:wrap;gap:.25em .95em;margin:0 0 1.2rem;padding:0;list-style:none;font:700 .72rem/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase}
 .kicker li{display:inline-flex;align-items:center;gap:.45em}
 .kicker li::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.kicker li:nth-child(1){color:var(--pink-ink)}.kicker li:nth-child(2){color:var(--cyan-ink)}.kicker li:nth-child(3){color:var(--yellow-ink)}.kicker li:nth-child(4){color:var(--orange-ink)}.kicker li:nth-child(5){color:var(--green-ink)}
+.kicker li:nth-child(1){color:var(--pink-ink)}.kicker li:nth-child(2){color:var(--cyan-ink)}.kicker li:nth-child(3){color:var(--green-ink)}.kicker li:nth-child(4){color:var(--yellow-ink)}.kicker li:nth-child(5){color:var(--blue-ink)}
 .hero h1{margin:0 0 .22em;font-family:var(--display);font-weight:800;font-size:clamp(3.9rem,8.4vw,7.4rem);line-height:.84;letter-spacing:-.005em;text-transform:uppercase;color:var(--ink)}
 .hero .lede{max-width:31rem;margin:0;font-size:clamp(1.1rem,1rem + .5vw,1.34rem);line-height:1.46;color:var(--ink-2)}
 .hero .lede b{color:var(--green-ink);font-weight:650}
@@ -712,7 +820,7 @@ p,li,dd,figcaption{text-wrap:pretty}
 <section class="hero" id="top">
   <div class="wide hero-in">
     <div class="hero-copy">
-      <ul class="kicker" aria-label="Five words"><li>Rejection</li><li>Assumption</li><li>Trigger</li><li>Irritation</li><li>Acceptance</li></ul>
+      <ul class="kicker" aria-label="The five steps"><li>Rejected</li><li>Defended</li><li>Received</li><li>Sent</li><li>Living it</li></ul>
       <h1>Received</h1>
       <p class="lede" id="standfirst">Rejection, acceptance, assumptions, triggers and irritation feel like five problems. They run on one thing: <b>a need you keep bringing to people that only God can meet.</b> Under the need sits a fear of being seen and turned away. He has seen you. He has already met it.</p>
     </div>
@@ -722,12 +830,18 @@ p,li,dd,figcaption{text-wrap:pretty}
   </div>
   <nav class="wide dash steps esv-skip" aria-label="The five steps of this page">
     <p class="dash-part"><b>The short version</b>Five steps, a few minutes each. Every step opens into the full study when you want it.</p>
-    <a class="tile t-s1" href="#step-1"><span class="tl">Step 1</span><span class="tv word">Rejected</span><span class="tu">The need</span><span class="seg" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></a>
-    <a class="tile t-s2" href="#step-2"><span class="tl">Step 2</span><span class="tv word">Defended</span><span class="tu">How it shows up</span><span class="seg" aria-hidden="true"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span></a>
-    <a class="tile t-s3" href="#step-3"><span class="tl">Step 3</span><span class="tv word">Received</span><span class="tu">Where it is met</span><span class="seg" aria-hidden="true"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span></a>
-    <a class="tile t-s4" href="#step-4"><span class="tl">Step 4</span><span class="tv word">Sent</span><span class="tu">Wound or calling</span><span class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="off"></i></span></a>
-    <a class="tile t-s5" href="#step-5"><span class="tl">Step 5</span><span class="tv word">Living</span><span class="tu">What a met need does</span><span class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
+    <a class="tile t-s1" href="#step-1"><span class="tl">Step 1</span><span class="ti" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="m12 13-1-1 2-2-3-3 2-2"/></svg></span><span class="tv word">Rejected</span><span class="tu">The need</span><span class="seg" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></a>
+    <a class="tile t-s2" href="#step-2"><span class="tl">Step 2</span><span class="ti" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="tv word">Defended</span><span class="tu">How it shows up</span><span class="seg" aria-hidden="true"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span></a>
+    <a class="tile t-s3" href="#step-3"><span class="tl">Step 3</span><span class="ti" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="tv word">Received</span><span class="tu">Where it is met</span><span class="seg" aria-hidden="true"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span></a>
+    <a class="tile t-s4" href="#step-4"><span class="tl">Step 4</span><span class="ti" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span><span class="tv word">Sent</span><span class="tu">Wound or calling</span><span class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="off"></i></span></a>
+    <a class="tile t-s5" href="#step-5"><span class="tl">Step 5</span><span class="ti" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span><span class="tv word">Living</span><span class="tu">What a met need does</span><span class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
   </nav>
+  <div class="wide hero-listen ep-c-purple" data-ep="/received/audio/part-5b.m4a" data-name="Part 5 · The Whole Thing: The Verdict Before the Work" data-dur="2917">
+    <button class="ep-play" type="button" aria-label="Play Part 5 · The Whole Thing"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.5.86l11-6.9a1 1 0 0 0 0-1.72l-11-6.9A1 1 0 0 0 8 5.1z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg></button>
+    <p class="hl-t"><b>Listen to the whole thing</b><span>Part 5 of the audio series · <span class="ep-now">0:00</span> / 48:37 · AI voices</span></p>
+    <a class="hl-all" href="#listen"><span>All five episodes</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+    <span class="hl-bar" aria-hidden="true"></span>
+  </div>
 </section>
 
 <!-- ======================================================== START -->
@@ -749,9 +863,9 @@ p,li,dd,figcaption{text-wrap:pretty}
 </section>
 
 <!-- ======================================================== STEP 1 OF 5 -->
-<section class="step" id="step-1" aria-labelledby="step-1-h">
+<section class="chap" data-n="1" id="step-1" aria-labelledby="step-1-h">
   <div class="wrap step-in">
-    <p class="step-k">Step 1 of 5 · Rejected <span class="seg" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></p>
+    <p class="step-k"><span class="step-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="m12 13-1-1 2-2-3-3 2-2"/></svg></span><span>Step 1 of 5 · Rejected</span> <span class="seg" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></p>
     <h2 id="step-1-h">You were made to be wanted</h2>
     <p class="big">Wanting to be accepted is not a flaw. God put it there. “It is not good for the man to be alone” <cite class="rr">Genesis 2:18</cite> comes before anything goes wrong.</p>
     <p>Then something does go wrong, and the first thing it brings is a verdict. Adam hides, and God asks him, “Who told you that you were naked?” <cite class="rr">Genesis 3:11</cite> Shame arrives as a voice from outside and gets taken in as who you are. One chapter later the first murder starts with a rejection. God doesn’t shame Cain. He offers him a lifted face: “If you do what is right, will you not be accepted?” <cite class="rr">Genesis 4:7</cite></p>
@@ -760,8 +874,10 @@ p,li,dd,figcaption{text-wrap:pretty}
     <p class="pull">So the real question is <em>whose verdict</em> you built on.</p>
   </div>
   <details class="deeper" id="deeper-1">
-    <summary><span class="wrap deeper-in"><span class="deeper-k">Go deeper</span><span class="deeper-t"><span class="di"><b>01</b>Five faces of one need</span><span class="di"><b>02</b>What fear does</span><span class="di"><b>03</b>Where fights come from</span><span class="di"><b>04</b>Three angry men</span></span></span></summary>
+    <summary><span class="deeper-in"><span class="deeper-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="deeper-k">Go deeper<span class="deeper-m">Step 1 in full · 4 sections · 9 min read</span></span><span class="deeper-t"><span class="di"><b>01</b>Five faces of one need</span><span class="di"><b>02</b>What fear does</span><span class="di"><b>03</b>Where fights come from</span><span class="di"><b>04</b>Three angry men</span></span><span class="deeper-now" aria-hidden="true" data-first="01 · Five faces of one need">01 · Five faces of one need</span><span class="deeper-x" aria-hidden="true"></span></span></summary>
     <div class="deeper-b">
+    <nav class="deeper-toc esv-skip" aria-label="Sections in step 1"><a href="#faces"><b>01</b>Five faces of one need</a><a href="#afraid"><b>02</b>What fear does</a><a href="#james"><b>03</b>Where fights come from</a><a href="#three"><b>04</b>Three angry men</a></nav>
+
 
 
 <!-- ======================================================== 01 -->
@@ -994,9 +1110,9 @@ p,li,dd,figcaption{text-wrap:pretty}
 </section>
 
 <!-- ======================================================== STEP 2 OF 5 -->
-<section class="step" id="step-2" aria-labelledby="step-2-h">
+<section class="chap" data-n="2" id="step-2" aria-labelledby="step-2-h">
   <div class="wrap step-in">
-    <p class="step-k">Step 2 of 5 · Defended <span class="seg" aria-hidden="true"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span></p>
+    <p class="step-k"><span class="step-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span>Step 2 of 5 · Defended</span> <span class="seg" aria-hidden="true"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span></p>
     <h2 id="step-2-h">An open question needs a defense team</h2>
     <p class="big">If the question of your worth is still open, you have to keep defending it. That defense is most of what sets us off in other people.</p>
     <p>Every trigger has an “if” in it. At the river a voice says, “This is my Son, whom I love” <cite class="rr">Matthew 3:17</cite>. In the very next scene the tempter opens with “If you are the Son of God” <cite class="rr">Matthew 4:3</cite>. A trigger reopens a question that was already answered.</p>
@@ -1007,8 +1123,10 @@ p,li,dd,figcaption{text-wrap:pretty}
     <p class="pull">“If I need you, I can’t love you, because <em>I need you.</em>”<span class="said-by">Dan Mohler</span></p>
   </div>
   <details class="deeper" id="deeper-2">
-    <summary><span class="wrap deeper-in"><span class="deeper-k">Go deeper</span><span class="deeper-t"><span class="di"><b>05</b>Research</span><span class="di"><b>06</b>Assumptions</span><span class="di"><b>07</b>Filing people</span><span class="di"><b>08</b>Triggers</span><span class="di"><b>09</b>Irritation</span><span class="di"><b>10</b>The mirror</span><span class="di"><b>11</b>Hidden anger</span><span class="di"><b>12</b>Pleasing</span><span class="di"><b>13</b>Cisterns</span></span></span></summary>
+    <summary><span class="deeper-in"><span class="deeper-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="deeper-k">Go deeper<span class="deeper-m">Step 2 in full · 9 sections · 35 min read</span></span><span class="deeper-t"><span class="di"><b>05</b>Research</span><span class="di"><b>06</b>Assumptions</span><span class="di"><b>07</b>Filing people</span><span class="di"><b>08</b>Triggers</span><span class="di"><b>09</b>Irritation</span><span class="di"><b>10</b>The mirror</span><span class="di"><b>11</b>Hidden anger</span><span class="di"><b>12</b>Pleasing</span><span class="di"><b>13</b>Cisterns</span></span><span class="deeper-now" aria-hidden="true" data-first="05 · Research">05 · Research</span><span class="deeper-x" aria-hidden="true"></span></span></summary>
     <div class="deeper-b">
+    <nav class="deeper-toc esv-skip" aria-label="Sections in step 2"><a href="#research"><b>05</b>Research</a><a href="#assume"><b>06</b>Assumptions</a><a href="#lens"><b>07</b>Filing people</a><a href="#trigger"><b>08</b>Triggers</a><a href="#irritation"><b>09</b>Irritation</a><a href="#mirror"><b>10</b>The mirror</a><a href="#hidden"><b>11</b>Hidden anger</a><a href="#please"><b>12</b>Pleasing</a><a href="#cisterns"><b>13</b>Cisterns</a></nav>
+
 
 
 <!-- ======================================================== 05 -->
@@ -1651,9 +1769,9 @@ p,li,dd,figcaption{text-wrap:pretty}
 </section>
 
 <!-- ======================================================== STEP 3 OF 5 -->
-<section class="step" id="step-3" aria-labelledby="step-3-h">
+<section class="chap" data-n="3" id="step-3" aria-labelledby="step-3-h">
   <div class="wrap step-in">
-    <p class="step-k">Step 3 of 5 · Received <span class="seg" aria-hidden="true"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span></p>
+    <p class="step-k"><span class="step-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>Step 3 of 5 · Received</span> <span class="seg" aria-hidden="true"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span></p>
     <h2 id="step-3-h">The verdict came before the work</h2>
     <p class="big">Here is where the loop breaks. Not by needing less. By the need being met where people can’t reach it.</p>
     <p>Jesus heard “This is my Son, whom I love; with him I am well pleased” before he had preached, healed or called anyone <cite class="rr">Matthew 3:17</cite>. The same order holds for you. The welcome is given “in the One he loves” <cite class="rr">Ephesians 1:6</cite>, before anything you do. Older translations say “accepted in the beloved.”</p>
@@ -1666,8 +1784,10 @@ p,li,dd,figcaption{text-wrap:pretty}
     <p>“Perfect love drives out fear, because fear has to do with punishment” <cite class="rr">1 John 4:18</cite>. Once the verdict is in, there is nothing left to fear from it.</p>
   </div>
   <details class="deeper" id="deeper-3">
-    <summary><span class="wrap deeper-in"><span class="deeper-k">Go deeper</span><span class="deeper-t"><span class="di"><b>14</b>How Jesus lived it</span><span class="di"><b>15</b>Already yours</span></span></span></summary>
+    <summary><span class="deeper-in"><span class="deeper-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="deeper-k">Go deeper<span class="deeper-m">Step 3 in full · 2 sections · 6 min read</span></span><span class="deeper-t"><span class="di"><b>14</b>How Jesus lived it</span><span class="di"><b>15</b>Already yours</span></span><span class="deeper-now" aria-hidden="true" data-first="14 · How Jesus lived it">14 · How Jesus lived it</span><span class="deeper-x" aria-hidden="true"></span></span></summary>
     <div class="deeper-b">
+    <nav class="deeper-toc esv-skip" aria-label="Sections in step 3"><a href="#jesus"><b>14</b>How Jesus lived it</a><a href="#received"><b>15</b>Already yours</a></nav>
+
 
 
 <!-- ======================================================== 14 -->
@@ -1770,9 +1890,9 @@ p,li,dd,figcaption{text-wrap:pretty}
 </section>
 
 <!-- ======================================================== STEP 4 OF 5 -->
-<section class="step" id="step-4" aria-labelledby="step-4-h">
+<section class="chap" data-n="4" id="step-4" aria-labelledby="step-4-h">
   <div class="wrap step-in">
-    <p class="step-k">Step 4 of 5 · Sent <span class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="off"></i></span></p>
+    <p class="step-k"><span class="step-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></span><span>Step 4 of 5 · Sent</span> <span class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="off"></i></span></p>
     <h2 id="step-4-h">Received people get sent back</h2>
     <p class="big">Being received doesn’t take you out of the room. It sends you back into it, no longer needing a verdict from the people there.</p>
     <p>The chosen get rejected all through Scripture: Joseph by his brothers, David by Saul, Moses by his own people, Jesus by his hometown. God uses it. Joseph could say, “You intended to harm me, but God intended it for good” <cite class="rr">Genesis 50:20</cite>. But rejection doesn’t prove a calling. “I was rejected, so I must be chosen” doesn’t follow.</p>
@@ -1781,8 +1901,10 @@ p,li,dd,figcaption{text-wrap:pretty}
     <p>What you received becomes what you can give. God “comforts us in all our troubles, so that we can comfort those in any trouble with the comfort we ourselves receive from God” <cite class="rr">2 Corinthians 1:3-4</cite>. It doesn’t say your wound is your calling. It says the comfort you were given in it is something you can pass on.</p>
   </div>
   <details class="deeper" id="deeper-4">
-    <summary><span class="wrap deeper-in"><span class="deeper-k">Go deeper</span><span class="deeper-t"><span class="di"><b>16</b>Wound or calling</span></span></span></summary>
+    <summary><span class="deeper-in"><span class="deeper-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="deeper-k">Go deeper<span class="deeper-m">Step 4 in full · 1 section · 6 min read</span></span><span class="deeper-t"><span class="di"><b>16</b>Wound or calling</span></span><span class="deeper-now" aria-hidden="true" data-first="16 · Wound or calling">16 · Wound or calling</span><span class="deeper-x" aria-hidden="true"></span></span></summary>
     <div class="deeper-b">
+    <nav class="deeper-toc esv-skip" aria-label="Sections in step 4"><a href="#sent"><b>16</b>Wound or calling</a></nav>
+
 <!-- ======================================================== 16 -->
 <section class="s" id="sent">
   <div class="wrap">
@@ -1880,9 +2002,9 @@ p,li,dd,figcaption{text-wrap:pretty}
 </section>
 
 <!-- ======================================================== STEP 5 OF 5 -->
-<section class="step" id="step-5" aria-labelledby="step-5-h">
+<section class="chap" data-n="5" id="step-5" aria-labelledby="step-5-h">
   <div class="wrap step-in">
-    <p class="step-k">Step 5 of 5 · Living it <span class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p>
+    <p class="step-k"><span class="step-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span><span>Step 5 of 5 · Living it</span> <span class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p>
     <h2 id="step-5-h">Secure people still get hurt</h2>
     <p class="big">Security is not the same as not being hurt. Jesus wept <cite class="rr">John 11:35</cite>. The night before he died he said, “My soul is overwhelmed with sorrow to the point of death” <cite class="rr">Matthew 26:38</cite>. If a church or a family hurt you, you are not failing at faith.</p>
     <p>What security changes is what you do next. Jesus knew he had come from God and was returning to God, “so he got up from the meal … and wrapped a towel around his waist” <cite class="rr">John 13:3-4</cite>. Paul refused both courtrooms, theirs and his own: “I care very little if I am judged by you … It is the Lord who judges me” <cite class="rr">1 Corinthians 4:3-4</cite>. When Jesus was insulted, “he entrusted himself to him who judges justly” <cite class="rr">1 Peter 2:23</cite>.</p>
@@ -1891,8 +2013,10 @@ p,li,dd,figcaption{text-wrap:pretty}
     <p class="ending">Rejected by people, received by God, then sent back to the same people: <em>free to love them, because you no longer need their verdict.</em></p>
   </div>
   <details class="deeper" id="deeper-5">
-    <summary><span class="wrap deeper-in"><span class="deeper-k">Go deeper</span><span class="deeper-t"><span class="di"><b>17</b>Living from it</span><span class="di"><b>18</b>Trace one of your own</span></span></span></summary>
+    <summary><span class="deeper-in"><span class="deeper-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="deeper-k">Go deeper<span class="deeper-m">Step 5 in full · 2 sections · 4 min read</span></span><span class="deeper-t"><span class="di"><b>17</b>Living from it</span><span class="di"><b>18</b>Trace one of your own</span></span><span class="deeper-now" aria-hidden="true" data-first="17 · Living from it">17 · Living from it</span><span class="deeper-x" aria-hidden="true"></span></span></summary>
     <div class="deeper-b">
+    <nav class="deeper-toc esv-skip" aria-label="Sections in step 5"><a href="#so"><b>17</b>Living from it</a><a href="#trace"><b>18</b>Trace one of your own</a></nav>
+
 <!-- ======================================================== 17 -->
 <section class="s" id="so">
   <div class="wrap">
@@ -2038,7 +2162,44 @@ p,li,dd,figcaption{text-wrap:pretty}
 </section>
 
 <!-- ======================================================== GO DEEPER -->
-<section class="part" aria-label="Go deeper">
+<!-- ======================================================== LISTEN -->
+<section class="listen esv-skip" id="listen" aria-labelledby="listen-h">
+  <div class="wrap">
+    <span class="num"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>Listen · The series out loud</span>
+    <h2 id="listen-h">Five episodes, about three hours</h2>
+    <p>These are Deep Dive episodes made in a Gemini Notebook from the same sources as this page: the Scripture, the research and the podcast transcripts. The two hosts are AI voices, not people. They get some things wrong, so each episode lists the slips that matter, with the time and what the sources actually say. Tap a time to hear that moment.</p>
+    <p>New here? Start with Part 5. It tells the whole thing in one sitting.</p>
+  </div>
+  <div class="wide eps">
+<article class="ep ep-c-purple ep-lead" data-ep="/received/audio/part-5b.m4a" data-name="Part 5 · The Whole Thing: The Verdict Before the Work" data-dur="2917">
+  <div class="ep-top"><span class="ep-n" aria-hidden="true">5</span><div class="ep-h"><p class="ep-k">Part 5 · 48:37 · Start here</p><h3>The Whole Thing: The Verdict Before the Work</h3><p class="ep-d">The whole series in one sitting, told as one story, with the slips from the first four parts fixed. Start here, or send this one to a friend.</p></div></div>
+  <div class="ep-ctl"><button class="ep-play" type="button" aria-label="Play Part 5 · The Whole Thing: The Verdict Before the Work"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.5.86l11-6.9a1 1 0 0 0 0-1.72l-11-6.9A1 1 0 0 0 8 5.1z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg></button><input class="ep-seek" type="range" min="0" max="2917" step="1" value="0" aria-label="Seek in part 5"><span class="ep-time"><span class="ep-now">0:00</span> / 48:37</span><button class="ep-rate" type="button" aria-label="Playback speed">1×</button></div>
+  <details class="fold"><summary><span class="fold-k">Known slips</span><span class="fold-t">1 high, 6 medium, 13 small. The 7 that matter, with what the sources say.</span></summary><div class="fold-b"><ol class="slips"><li><button type="button" class="slip-t" data-at="416" aria-label="Play from 6:56">6:56</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>After saying the text is silent, the hosts said shame is always an outside voice, a cultural pressure Adam and Eve accepted.</p><p class="slip-r"><b>The sources:</b> Genesis 3:11 gives no voice, no cultural pressure and no moment of agreeing. The notes say shame “arrives as a voice,” not “always.”</p></div></li><li><button type="button" class="slip-t" data-at="1069" aria-label="Play from 17:49">17:49</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>The prodigal “essentially tells his father to drop dead by demanding his inheritance early.”</p><p class="slip-r"><b>The sources:</b> This was on the do-not list. It is cultural history added as fact, and it is not in any source.</p></div></li><li><button type="button" class="slip-t" data-at="1060" aria-label="Play from 17:40">17:40</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>Luke 15 was read in NIV words only, with no comparison to how the TPT differs.</p><p class="slip-r"><b>The sources:</b> The prompt asked for the TPT difference on Luke 15. The TPT has the father interrupt with “Son, you’re home now!”</p></div></li><li><button type="button" class="slip-t" data-at="1466" aria-label="Play from 24:26">24:26</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>After reading 1 Samuel 18:12 exactly, the hosts said Saul was terrified by losing God’s presence, which he clearly saw on David.</p><p class="slip-r"><b>The sources:</b> The verse says Saul feared David because the LORD was with David but had left Saul. “Terrified” and “clearly saw” are the hosts’ reading.</p></div></li><li><button type="button" class="slip-t" data-at="1544" aria-label="Play from 25:44">25:44</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>False consensus is “a universal law” and “proven,” and it makes us judge others, as shown in 2 Samuel 12.</p><p class="slip-r"><b>The sources:</b> False consensus is Solid only for assuming others are like us. Judging them is projection, rated Mixed, and 2 Samuel 12 shows no rated bias.</p></div></li><li><button type="button" class="slip-t" data-at="2289" aria-label="Play from 38:09">38:09</button><div><p class="slip-s"><span class="sev sev-high">High</span>The hosts turned Taylor Welch’s “I will never give you a word for people that you hate” into “you are not called to lead them.”</p><p class="slip-r"><b>The sources:</b> Taylor says God told him to teach the group that hurt him most. The source calls it a calling on a wound, told as testimony.</p></div></li><li><button type="button" class="slip-t" data-at="2615" aria-label="Play from 43:35">43:35</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>The seven steps were reworded. Step 3 adds false consensus, and step 5 asks if the reaction pushes you from God.</p><p class="slip-r"><b>The sources:</b> Step 3 asks if what I can’t stand in them is in me. Step 5 asks if it is about me or a calling.</p></div></li></ol><p class="ep-dl"><a href="/received/audio/part-5b.m4a" download>Download Part 5</a> (12 MB)</p></div></details>
+</article>
+<article class="ep ep-c-green" data-ep="/received/audio/part-1.m4a" data-name="Part 1 · The Verdict Before the Work" data-dur="2990">
+  <div class="ep-top"><span class="ep-n" aria-hidden="true">1</span><div class="ep-h"><p class="ep-k">Part 1 · 49:50</p><h3>The Verdict Before the Work</h3><p class="ep-d">Acceptance as a need God made, Genesis 3 and Cain, and the verdict at the Jordan that comes before any work.</p></div></div>
+  <div class="ep-ctl"><button class="ep-play" type="button" aria-label="Play Part 1 · The Verdict Before the Work"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.5.86l11-6.9a1 1 0 0 0 0-1.72l-11-6.9A1 1 0 0 0 8 5.1z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg></button><input class="ep-seek" type="range" min="0" max="2990" step="1" value="0" aria-label="Seek in part 1"><span class="ep-time"><span class="ep-now">0:00</span> / 49:50</span><button class="ep-rate" type="button" aria-label="Playback speed">1×</button></div>
+  <details class="fold"><summary><span class="fold-k">Known slips</span><span class="fold-t">1 high, 5 medium, 8 small. The 6 that matter, with what the sources say.</span></summary><div class="fold-b"><ol class="slips"><li><button type="button" class="slip-t" data-at="2333" aria-label="Play from 38:53">38:53</button><div><p class="slip-s"><span class="sev sev-high">High</span>Kate and the cat was retold as a stray she loved at once, a picture of God choosing us.</p><p class="slip-r"><b>The sources:</b> A cat ran off and Kate felt rejected. Taylor sat with her over French fries: “she is still worth choosing. And so are you.”</p></div></li><li><button type="button" class="slip-t" data-at="1094" aria-label="Play from 18:14">18:14</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>People with an unsettled identity “almost always” attack the accepted one instead of the one who withheld approval.</p><p class="slip-r"><b>The sources:</b> The source says the rejected person “often” attacks the accepted one. It is an interpretation label on the Cain reading.</p></div></li><li><button type="button" class="slip-t" data-at="2527" aria-label="Play from 42:07">42:07</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>Sociometer theory “perfectly describes” the orphan spirit, and it is an evolutionary survival mechanism.</p><p class="slip-r"><b>The sources:</b> The source rates it Mixed, and its own author calls the contest unsettled. It never says evolutionary, and orphan spirit is a teaching frame.</p></div></li><li><button type="button" class="slip-t" data-at="1945" aria-label="Play from 32:25">32:25</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>Wealthy older men never ran, and it was shameful. The father wore a signet ring, and the son smelled of pigs.</p><p class="slip-r"><b>The sources:</b> The source has no shame customs. Luke 15:20 says only “he ran to his son,” and the ring is just “a ring on his finger.”</p></div></li><li><button type="button" class="slip-t" data-at="693" aria-label="Play from 11:33">11:33</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>The voice behind Genesis 3:11 was the tempter, and it told them “You are exposed. You are unacceptable.”</p><p class="slip-r"><b>The sources:</b> The source says shame “arrives as a voice” and never says whose voice. Genesis 3:11 asks “Who told you?” and leaves it open.</p></div></li><li><button type="button" class="slip-t" data-at="190" aria-label="Play from 03:10">03:10</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>The hosts promised to compare the NIV with the NASB, NLT and TPT, then mostly did not.</p><p class="slip-r"><b>The sources:</b> NASB came up only twice (Genesis 4:7, Zephaniah 3:17). NLT and TPT were never quoted, though the appendix had Romans 8:15 and Luke 15 TPT.</p></div></li></ol><p class="ep-dl"><a href="/received/audio/part-1.m4a" download>Download Part 1</a> (12 MB)</p></div></details>
+</article>
+<article class="ep ep-c-cyan" data-ep="/received/audio/part-2.m4a" data-name="Part 2 · How an Unsettled Identity Defends Itself" data-dur="1270">
+  <div class="ep-top"><span class="ep-n" aria-hidden="true">2</span><div class="ep-h"><p class="ep-k">Part 2 · 21:10</p><h3>How an Unsettled Identity Defends Itself</h3><p class="ep-d">Justifying yourself, the plank and the speck, the fear of people and offense: how an open question about your worth defends itself.</p></div></div>
+  <div class="ep-ctl"><button class="ep-play" type="button" aria-label="Play Part 2 · How an Unsettled Identity Defends Itself"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.5.86l11-6.9a1 1 0 0 0 0-1.72l-11-6.9A1 1 0 0 0 8 5.1z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg></button><input class="ep-seek" type="range" min="0" max="1270" step="1" value="0" aria-label="Seek in part 2"><span class="ep-time"><span class="ep-now">0:00</span> / 21:10</span><button class="ep-rate" type="button" aria-label="Playback speed">1×</button></div>
+  <details class="fold"><summary><span class="fold-k">Known slips</span><span class="fold-t">5 medium, 6 small. The 5 that matter, with what the sources say.</span></summary><div class="fold-b"><ol class="slips"><li><button type="button" class="slip-t" data-at="643" aria-label="Play from 10:43">10:43</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>Taylor realized he did the same thing, since “he travels and forgets to text people all the time.”</p><p class="slip-r"><b>The sources:</b> The source says only that Lindsay asked if Taylor had done the same to others, “(he had).” Nothing about travel or “all the time.”</p></div></li><li><button type="button" class="slip-t" data-at="917" aria-label="Play from 15:17">15:17</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>A person who believes they are unwanted builds a case to be proven right “to avoid the cognitive panic of being loved.”</p><p class="slip-r"><b>The sources:</b> The dossier says people with negative self-views chose partners who rated them poorly, for predictability and control. It has no panic at being loved.</p></div></li><li><button type="button" class="slip-t" data-at="722" aria-label="Play from 12:02">12:02</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>False consensus is “like Eliab assuming David was conceited because he was.”</p><p class="slip-r"><b>The sources:</b> The source labels Eliab as interpretation about calling triggering rejection. It never says Eliab thought David was conceited or links him to false consensus.</p></div></li><li><button type="button" class="slip-t" data-at="502" aria-label="Play from 8:22">8:22</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>David’s anger at the lamb thief came because “his subconscious recognizes the greed, but projects the guilt outward.”</p><p class="slip-r"><b>The sources:</b> The source says to hold the projection reading loosely, because “the text never theorizes it.” It names no subconscious and no greed.</p></div></li><li><button type="button" class="slip-t" data-at="1046" aria-label="Play from 17:26">17:26</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>The meta-analysis backs that fear of man as a need means chronic anxiety, which makes us incredibly easy to offend.</p><p class="slip-r"><b>The sources:</b> The meta-analysis found a link, mostly in studies that measure at one time, so it can’t show cause. “Easy to offend” was not tested.</p></div></li></ol><p class="ep-dl"><a href="/received/audio/part-2.m4a" download>Download Part 2</a> (5 MB)</p></div></details>
+</article>
+<article class="ep ep-c-yellow" data-ep="/received/audio/part-3.m4a" data-name="Part 3 · Is It Trauma or Your Calling" data-dur="2706">
+  <div class="ep-top"><span class="ep-n" aria-hidden="true">3</span><div class="ep-h"><p class="ep-k">Part 3 · 45:05</p><h3>Is It Trauma or Your Calling</h3><p class="ep-d">Eliab and David, anger that points to a gift, and how to tell a wound from a calling.</p></div></div>
+  <div class="ep-ctl"><button class="ep-play" type="button" aria-label="Play Part 3 · Is It Trauma or Your Calling"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.5.86l11-6.9a1 1 0 0 0 0-1.72l-11-6.9A1 1 0 0 0 8 5.1z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg></button><input class="ep-seek" type="range" min="0" max="2706" step="1" value="0" aria-label="Seek in part 3"><span class="ep-time"><span class="ep-now">0:00</span> / 45:05</span><button class="ep-rate" type="button" aria-label="Playback speed">1×</button></div>
+  <details class="fold"><summary><span class="fold-k">Known slips</span><span class="fold-t">4 medium, 7 small. The 4 that matter, with what the sources say.</span></summary><div class="fold-b"><ol class="slips"><li><button type="button" class="slip-t" data-at="2699" aria-label="Play from 44:59">44:59</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>The parts of your past you hide, defend or fix are “the exact coordinates” for where you are being sent next.</p><p class="slip-r"><b>The sources:</b> The spine says no verse says “your trigger is your calling.” Use it as a question, not a rule. The hosts had warned against it.</p></div></li><li><span class="slip-t">Whole episode</span><div><p class="slip-s"><span class="sev sev-medium">Medium</span>The hosts were asked to compare translations but only touched on how “could not speak a kind word” softens the Hebrew.</p><p class="slip-r"><b>The sources:</b> The prompt said to say how the NASB, NLT or TPT differs from the NIV. Those three are never named anywhere in the episode.</p></div></li><li><span class="slip-t">Whole episode</span><div><p class="slip-s"><span class="sev sev-medium">Medium</span>“The Rise of David” was never featured, and the Eliab line from it is missing from the Eliab discussion.</p><p class="slip-r"><b>The sources:</b> The prompt asked to feature it where Layer 4 has strong moments. Dale Mast’s line that the older brother judges by their heart was skipped.</p></div></li><li><button type="button" class="slip-t" data-at="1607" aria-label="Play from 26:47">26:47</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>Taylor’s anger at broken systems points to his apostolic drive, and his wife’s sadness points to her gift of giving and mercy.</p><p class="slip-r"><b>The sources:</b> The spine calls it a rule of thumb from his experience, not scripture. Lindsay’s gift is “giving” with no “mercy,” and the caution was dropped.</p></div></li></ol><p class="ep-dl"><a href="/received/audio/part-3.m4a" download>Download Part 3</a> (11 MB)</p></div></details>
+</article>
+<article class="ep ep-c-pink" data-ep="/received/audio/part-4.m4a" data-name="Part 4 · Why Rejection Cannot Revoke Your Identity" data-dur="1201">
+  <div class="ep-top"><span class="ep-n" aria-hidden="true">4</span><div class="ep-h"><p class="ep-k">Part 4 · 20:01</p><h3>Why Rejection Cannot Revoke Your Identity</h3><p class="ep-d">New voices on offense, the false self and a fight between spouses, and why people can’t revoke what God gave.</p></div></div>
+  <div class="ep-ctl"><button class="ep-play" type="button" aria-label="Play Part 4 · Why Rejection Cannot Revoke Your Identity"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.5.86l11-6.9a1 1 0 0 0 0-1.72l-11-6.9A1 1 0 0 0 8 5.1z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/></svg></button><input class="ep-seek" type="range" min="0" max="1201" step="1" value="0" aria-label="Seek in part 4"><span class="ep-time"><span class="ep-now">0:00</span> / 20:01</span><button class="ep-rate" type="button" aria-label="Playback speed">1×</button></div>
+  <details class="fold"><summary><span class="fold-k">Known slips</span><span class="fold-t">1 high, 4 medium, 7 small. The 5 that matter, with what the sources say.</span></summary><div class="fold-b"><ol class="slips"><li><button type="button" class="slip-t" data-at="1033" aria-label="Play from 17:13">17:13</button><div><p class="slip-s"><span class="sev sev-high">High</span>“State the grievance” and praying a blessing over the one who hurt you (Romans 12:14) were credited to Mohler and Todd White.</p><p class="slip-r"><b>The sources:</b> Both practices are Taylor Welch on The Deep End. Neither is in the Mohler or Todd White files. Romans 12:14 is the series’ own source.</p></div></li><li><button type="button" class="slip-t" data-at="552" aria-label="Play from 9:12">9:12</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>“There’s this Novos episode called How to Fight with Your Spouse,” with the speakers never named.</p><p class="slip-r"><b>The sources:</b> It is a Deep End episode with Taylor Welch and Lindsay Welch, not a Novos episode. The prompt asked that each teacher be named.</p></div></li><li><button type="button" class="slip-t" data-at="563" aria-label="Play from 9:23">9:23</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>In the spouse story the perfectionist hides a late bill, and the other spouse threatens to leave, which triggers fear of rejection.</p><p class="slip-r"><b>The sources:</b> The source says only “She hid mistakes because of perfectionism. He left first because of betrayal.” No late bill, no threat, no fear of rejection.</p></div></li><li><button type="button" class="slip-t" data-at="995" aria-label="Play from 16:35">16:35</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>The False Self video was by “a Novos guest speaker.”</p><p class="slip-r"><b>The sources:</b> The source lists the speaker as unclear, Taylor’s style but not named. It is not one of the four named guests.</p></div></li><li><button type="button" class="slip-t" data-at="695" aria-label="Play from 11:35">11:35</button><div><p class="slip-s"><span class="sev sev-medium">Medium</span>Dan Mohler defines offense in Footsteps of Jesus as self-interest, seeing others’ value only in how they serve us.</p><p class="slip-r"><b>The sources:</b> Footsteps of Jesus is a thin re-upload. The “take life personal” line is from Overcoming Offense. The value line is a fan site note-taker’s summary.</p></div></li></ol><p class="ep-dl"><a href="/received/audio/part-4.m4a" download>Download Part 4</a> (5 MB)</p></div></details>
+</article>
+  </div>
+</section>
+
+<section class="part" aria-label="Behind the page">
   <div class="wrap part-in">
     <span class="part-k">Behind the page</span>
     <p class="part-t">The voices and the sources</p>
@@ -2358,7 +2519,7 @@ p,li,dd,figcaption{text-wrap:pretty}
           <li>Lysa TerKeurst: “Lysa TerKeurst: Restore Your Confidence In The Midst of Rejection (FULL TEACHING) | Praise on TBN,” <a href="https://www.youtube.com/watch?v=7pd9e3_0Eho" target="_blank" rel="noopener">7pd9e3_0Eho</a>.</li>
           <li>Paul Ellis, “Why did God Hate Esau and Love Jacob?”, Escape to Reality, December 23, 2021, <a href="https://escapetoreality.org/2021/12/23/why-did-god-hate-esau-and-love-jacob/" target="_blank" rel="noopener">escapetoreality.org</a>.</li>
           <li>The Messy Podcast, “The Mess of Fear of Man” with Ed Welch, <a href="https://www.youtube.com/watch?v=noQPybiYU3w" target="_blank" rel="noopener">noQPybiYU3w</a>.</li>
-          <li>All transcripts come from YouTube’s auto-generated English captions, pulled October 27, 2026. The Thompson captions are rough in places, so his quotes were checked against the surrounding lines. The three episodes added November 27, 2026 were pulled that day, and every quote from them was matched word for word against the captions. The sixteen added November 28, 2026 were read from YouTube’s transcript panel that day, and every quote was matched the same way.</li>
+          <li>All transcripts come from YouTube’s auto-generated English captions, pulled between October 27 and November 28, 2026. The Thompson captions are rough in places, so his quotes were checked against the surrounding lines. The three episodes added November 27, 2026 were pulled that day, and every quote from them was matched word for word against the captions. The sixteen added November 28, 2026 were read from YouTube’s transcript panel that day, and every quote was matched the same way.</li>
         </ul>
       </details>
       <details>
@@ -2374,7 +2535,8 @@ p,li,dd,figcaption{text-wrap:pretty}
 <footer>
   <div class="wrap">
     <p>Scripture quotations marked NIV are taken from the Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by <a href="https://www.biblica.com/permissions/" target="_blank" rel="noopener">Biblica, Inc.</a> Used by permission. All rights reserved worldwide. Other translations are chosen with the picker and read live.</p>
-    <p><a href="/">esmrsky</a> · Received · October 27, 2026 · Sections 10 and 16 added November 27, 2026 · Reorganized into three parts, with more voices, November 28, 2026</p>
+    <p><a href="/">esmrsky</a> · Received · October 27, 2026 · Sections 10 and 16 added November 27, 2026 · Reorganized into three parts, with more voices, November 28, 2026 · Five steps and the audio series, November 29, 2026</p>
+    <p><a href="/received/original/">The original version</a>, as it was on November 28, 2026, before the five steps.</p>
   </div>
 </footer>
 
@@ -2383,17 +2545,94 @@ p,li,dd,figcaption{text-wrap:pretty}
   "page": "received",
   "title": "Received",
   "url": "https://esmrsky.github.io/received/",
-  "toggle": {"before": "#toggle-slot", "className": "tog", "label": true},
+  "toggle": {
+    "before": "#toggle-slot",
+    "className": "tog",
+    "label": true
+  },
   "buttonClass": "btn",
-  "note": {"after": "#note-anchor"},
+  "note": {
+    "after": "#note-anchor"
+  },
   "checkpoints": [
-    {"id": "rcv-1", "in": "#start", "q": "Walk an irritation down. What are the four steps, from the feeling to what is underneath it?", "a": "Irritation, then the expectation (I expected them to...), then the demand (they should have), then the need (if they had, it would mean I matter). The need is real and God-given. The trouble is where it gets taken."},
-    {"id": "rcv-2", "in": "#three", "q": "Cain, Jonah and the older brother are all angry. What set each one off, and how does God (or the father) answer?", "a": "Each was angry because someone else was received: Abel, Nineveh, the younger son. Each time the answer is a question (Why are you angry? Is it right for you to be angry?) and an offer of what he wanted: acceptance, mercy, everything I have is yours."},
-    {"id": "rcv-3", "in": "#research", "q": "Which finding comes closest to the idea of a demand, and what does it measure?", "a": "The recalibration account of anger (Sell and colleagues): anger rises when someone seems to weigh your interests less than you expected. It measures the gap between how much you expected to count and how much you seem to."},
-    {"id": "rcv-4", "in": "#trigger", "q": "Why does the tempter in Matthew 4 start with the word if?", "a": "Because the Father had just said who Jesus is. A trigger reopens a question that was already answered. Jesus doesn't argue or prove it; he answers from what God has said."},
-    {"id": "rcv-6", "in": "#mirror", "q": "In Matthew 7, what do the speck and the plank have in common, and what order does Jesus give?", "a": "They are the same material, a chip of wood and a roof beam. Jesus doesn't say leave the speck. He says take the plank out of your own eye first, and then you will see clearly. David, Judah and the men with stones each passed a sentence that turned out to be their own."},
-    {"id": "rcv-7", "in": "#sent", "q": "Eliab and David react to the same giant on the same day. What makes one a wound-reaction and the other a calling-reaction?", "a": "Who it is about. Eliab's anger is about his own place and the brother who took it. David's is about the armies of the living God. Other questions help too: where it goes first, whether it carries contempt, whether it needs to be seen, and what happens when it is refused."},
-    {"id": "rcv-5", "in": "#so", "q": "Why does John tell us what Jesus knew before he tells us about the towel?", "a": "Because the knowing is the reason for the serving. Secure in where he came from and where he was going, he could wash the feet of the man who would betray him. You can't serve someone you still need something from."}
+    {
+      "id": "rcv-1",
+      "in": "#start",
+      "q": "Walk an irritation down. What are the four steps, from the feeling to what is underneath it?",
+      "a": "Irritation, then the expectation (I expected them to...), then the demand (they should have), then the need (if they had, it would mean I matter). The need is real and God-given. The trouble is where it gets taken."
+    },
+    {
+      "id": "rcv-s1",
+      "in": "#step-1",
+      "q": "In Genesis 3 and 4, how does a verdict first arrive, and what does God offer Cain instead of shame?",
+      "a": "Adam is asked, “Who told you that you were naked?” Shame comes as a voice from outside and gets taken in as who you are. God doesn't shame Cain. He offers a lifted face: “If you do what is right, will you not be accepted?”"
+    },
+    {
+      "id": "rcv-2",
+      "in": "#three",
+      "q": "Cain, Jonah and the older brother are all angry. What set each one off, and how does God (or the father) answer?",
+      "a": "Each was angry because someone else was received: Abel, Nineveh, the younger son. Each time the answer is a question (Why are you angry? Is it right for you to be angry?) and an offer of what he wanted: acceptance, mercy, everything I have is yours.",
+      "deep": true
+    },
+    {
+      "id": "rcv-s2",
+      "in": "#step-2",
+      "q": "Saul heard a song and threw a spear the next day. What did he hear in the song, and what does this step say sits under all of it?",
+      "a": "He heard a ranking: David had killed more than he had. Under all of it is the fear of people. “Fear of man will prove to be a snare” (Proverbs 29:25), and Saul said it himself: “I was afraid of the men and so I gave in to them.”"
+    },
+    {
+      "id": "rcv-3",
+      "in": "#research",
+      "q": "Which finding comes closest to the idea of a demand, and what does it measure?",
+      "a": "The recalibration account of anger (Sell and colleagues): anger rises when someone seems to weigh your interests less than you expected. It measures the gap between how much you expected to count and how much you seem to.",
+      "deep": true
+    },
+    {
+      "id": "rcv-4",
+      "in": "#trigger",
+      "q": "Why does the tempter in Matthew 4 start with the word if?",
+      "a": "Because the Father had just said who Jesus is. A trigger reopens a question that was already answered. Jesus doesn't argue or prove it; he answers from what God has said.",
+      "deep": true
+    },
+    {
+      "id": "rcv-6",
+      "in": "#mirror",
+      "q": "In Matthew 7, what do the speck and the plank have in common, and what order does Jesus give?",
+      "a": "They are the same material, a chip of wood and a roof beam. Jesus doesn't say leave the speck. He says take the plank out of your own eye first, and then you will see clearly. David, Judah and the men with stones each passed a sentence that turned out to be their own.",
+      "deep": true
+    },
+    {
+      "id": "rcv-s3",
+      "in": "#step-3",
+      "q": "What did Jesus hear at the river before he had done any work, and what does the father in Luke 15 do before the son finishes his speech?",
+      "a": "“This is my Son, whom I love; with him I am well pleased,” before he had preached, healed or called anyone. The father is filled with compassion, runs, kisses his son and calls for the robe before the son gets to the hired-servant line. The verdict comes before the work."
+    },
+    {
+      "id": "rcv-s4",
+      "in": "#step-4",
+      "q": "What are the five questions for telling a wound from a calling, and what order does Jamie Winship keep?",
+      "a": "Who is it about? Where does it go first? Does it carry contempt? Does it need to be seen? What happens when it's refused? Winship takes the fear of rejection to Jesus first, and only then asks what to do today: the wound first, then the assignment."
+    },
+    {
+      "id": "rcv-7",
+      "in": "#sent",
+      "q": "Eliab and David react to the same giant on the same day. What makes one a wound-reaction and the other a calling-reaction?",
+      "a": "Who it is about. Eliab's anger is about his own place and the brother who took it. David's is about the armies of the living God. Other questions help too: where it goes first, whether it carries contempt, whether it needs to be seen, and what happens when it is refused.",
+      "deep": true
+    },
+    {
+      "id": "rcv-s5",
+      "in": "#step-5",
+      "q": "Does being secure mean you stop getting hurt? What does Scripture show, and what changes instead?",
+      "a": "No. Jesus wept, and the night before he died his soul was overwhelmed with sorrow. Security changes what you do next: Jesus knew where he came from and got up to wash feet, Paul refused both courtrooms, and Jesus entrusted himself to him who judges justly."
+    },
+    {
+      "id": "rcv-5",
+      "in": "#so",
+      "q": "Why does John tell us what Jesus knew before he tells us about the towel?",
+      "a": "Because the knowing is the reason for the serving. Secure in where he came from and where he was going, he could wash the feet of the man who would betray him. You can't serve someone you still need something from.",
+      "deep": true
+    }
   ],
   "close": {
     "after": "#close-anchor",
@@ -2401,18 +2640,26 @@ p,li,dd,figcaption{text-wrap:pretty}
     "keyIdeas": [
       "Irritation goes down in steps: expectation, demand, need.",
       "A demand is a need with the wrong address on it.",
-      "Rejection, assumption, trigger and irritation are one need at different points, and they form a loop.",
-      "James 4: fights come from wanting what people can't give; you do not have because you do not ask God.",
-      "God meets anger with a question: Cain, Jonah, the older brother.",
-      "Ask instead of assume: Hanun went to war, Phinehas asked and found the same fear on both sides.",
+      "Wanting to be accepted is a need God made. The trouble is where you take it.",
       "A trigger has an if in it. It reopens what God already said.",
       "Speck and plank are the same wood: when someone gets to you far more than they should, ask whether any of it is yours.",
-      "Some triggers point to a calling. A wound-reaction is about you; a calling-reaction points outward, and goes to God first.",
-      "Jesus was not received so we could be, and received people become the ones who receive."
+      "Fear of people is a snare. If I need you, I can't love you.",
+      "The verdict came before the work: adopted, not hired, and the father runs before the speech is done.",
+      "Some triggers point to a calling. Take the wound to Jesus first, then the assignment.",
+      "Secure people still get hurt. Jesus wept, and hurt is not failing at faith.",
+      "Rejected by people, received by God, then sent back to the same people."
     ],
     "mixed": [
-      {"id": "rcv-m1", "q": "How do the older brother's complaint and James 4:2 explain each other?", "a": "He says you never gave me even a young goat, but he never asked. James says you do not have because you do not ask God. The father's answer, everything I have is yours, shows the need was already met. He was demanding from people, and resenting others, instead of asking and receiving."},
-      {"id": "rcv-m2", "q": "Using the research and Proverbs 18:17, why is your first reading of an unclear moment usually harsher than the facts?", "a": "The demand sets what you look for: people who expect rejection or were just left out read ambiguity as hostile, and people underestimate how much others like them. Proverbs says the first speaker in a lawsuit seems right until cross-examined. The assumption is the first speaker."}
+      {
+        "id": "rcv-m1",
+        "q": "How do the older brother's complaint and James 4:2 explain each other?",
+        "a": "He says you never gave me even a young goat, but he never asked. James says you do not have because you do not ask God. The father's answer, everything I have is yours, shows the need was already met. He was demanding from people, and resenting others, instead of asking and receiving."
+      },
+      {
+        "id": "rcv-m2",
+        "q": "Using the research and Proverbs 18:17, why is your first reading of an unclear moment usually harsher than the facts?",
+        "a": "The demand sets what you look for: people who expect rejection or were just left out read ambiguity as hostile, and people underestimate how much others like them. Proverbs says the first speaker in a lawsuit seems right until cross-examined. The assumption is the first speaker."
+      }
     ]
   }
 }
@@ -3279,10 +3526,14 @@ if (S){
 </script>
 <script>
 /* Go deeper: a link, a #hash or printing opens the step that holds its
-   target; the button at the end of a step closes it from its summary. */
+   target. While a step is open its header sticks under the bar and names the
+   section you are in; tapping it (or Close at the end) closes the step from
+   where it starts, so you land back on the step, not somewhere below it. */
 (function(){
   "use strict";
-  var d = document;
+  var d = document, bar = d.querySelector(".bar");
+  var dets = [].slice.call(d.querySelectorAll("details.deeper"));
+  function barH(){ return bar ? bar.getBoundingClientRect().height : 0; }
   function openFor(el){
     var det = el && el.closest ? el.closest("details.deeper") : null;
     if (det && !det.open) det.open = true;
@@ -3291,26 +3542,140 @@ if (S){
     if (!h || h.length < 2) return null;
     try { return d.getElementById(decodeURIComponent(h.slice(1))); } catch(e){ return null; }
   }
-  d.addEventListener("click", function(e){
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (a) { openFor(byHash(a.getAttribute("href"))); return; }
-    var b = e.target.closest && e.target.closest(".deeper-close");
-    if (!b) return;
-    var det = b.closest("details.deeper"), sum = det && det.querySelector("summary");
-    if (!sum) return;
-    sum.scrollIntoView({ block: "center", behavior: "instant" });
-    sum.click();
+  function closeFrom(det){
+    var sum = det.querySelector("summary");
+    var top = det.getBoundingClientRect().top;
+    if (top < barH()) window.scrollTo({ top: window.scrollY + top - barH() - 16, behavior: "instant" });
+    det.classList.remove("is-stuck");
+    sum._go = true; sum.click(); sum._go = false;
     sum.focus({ preventScroll: true });
+  }
+  d.addEventListener("click", function(e){
+    if (!e.target.closest) return;
+    var a = e.target.closest('a[href^="#"]');
+    if (a) { openFor(byHash(a.getAttribute("href"))); return; }
+    var b = e.target.closest(".deeper-close");
+    if (b) { closeFrom(b.closest("details.deeper")); return; }
+    var sum = e.target.closest("details.deeper > summary");
+    if (sum && !sum._go && sum.parentNode.open && sum.parentNode.getBoundingClientRect().top < barH()) {
+      e.preventDefault(); e.stopPropagation(); closeFrom(sum.parentNode);
+    }
   }, true);
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var h = barH();
+      dets.forEach(function(det){
+        if (!det.open) { det.classList.remove("is-stuck"); return; }
+        var sum = det.querySelector("summary"), r = det.getBoundingClientRect();
+        det.classList.toggle("is-stuck", r.top < h - 1 && r.bottom > h + sum.offsetHeight + 40);
+        var now = det.querySelector(".deeper-now"), line = h + sum.offsetHeight + 60, label = "";
+        [].forEach.call(det.querySelectorAll(".deeper-b > section.s[id]"), function(sec){
+          if (sec.getBoundingClientRect().top < line) { var n = sec.querySelector(".num"); if (n) label = n.textContent.trim(); }
+        });
+        if (now) now.textContent = label || now.getAttribute("data-first");
+      });
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  dets.forEach(function(det){ det.addEventListener("toggle", onScroll); });
   function fromHash(){
     var t = byHash(location.hash);
     if (t && t.closest("details.deeper:not([open])")) { openFor(t); t.scrollIntoView(); }
   }
   window.addEventListener("hashchange", fromHash);
   fromHash();
-  window.addEventListener("beforeprint", function(){
-    [].forEach.call(d.querySelectorAll("details.deeper"), function(x){ x.open = true; });
+  window.addEventListener("beforeprint", function(){ dets.forEach(function(x){ x.open = true; }); });
+})();
+</script>
+<script>
+/* Listen: one shared audio element for every player on the page. Players
+   with the same episode stay in step (the hero row and the Part 5 card), and
+   each episode remembers where you stopped. */
+(function(){
+  "use strict";
+  var d = document, eps = [].slice.call(d.querySelectorAll("[data-ep]"));
+  if (!eps.length) return;
+  var A = new Audio(); A.preload = "none";
+  var KEY = "received-listen", pos = {}, cur = null, pending = null, rates = [1, 1.25, 1.5, 2], ri = 0, saved = 0;
+  try { pos = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(pos)); } catch(e){} }
+  function fmt(t){ t = Math.max(0, Math.floor(t || 0)); var h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, x = t % 60;
+    return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+  function group(src){ return eps.filter(function(e){ return e.getAttribute("data-ep") === src; }); }
+  function paint(src, t){
+    group(src).forEach(function(e){
+      var D = +e.getAttribute("data-dur") || 1, p = Math.min(1, Math.max(0, t / D));
+      e.style.setProperty("--p", p);
+      var r = e.querySelector(".ep-seek");
+      if (r && !r._drag) { r.value = Math.round(t); r.style.setProperty("--p", (p * 100) + "%"); r.setAttribute("aria-valuetext", fmt(t) + " of " + fmt(D)); }
+      var n = e.querySelector(".ep-now"); if (n) n.textContent = fmt(t);
+    });
+  }
+  function state(){
+    eps.forEach(function(e){
+      var on = e.getAttribute("data-ep") === cur, playing = on && !A.paused;
+      e.classList.toggle("is-playing", playing);
+      var b = e.querySelector(".ep-play");
+      if (b) b.setAttribute("aria-label", (playing ? "Pause " : "Play ") + e.getAttribute("data-name"));
+      var rb = e.querySelector(".ep-rate"); if (rb) { rb.textContent = rates[ri] + "×"; rb.setAttribute("aria-label", "Playback speed, " + rates[ri] + " times"); }
+    });
+  }
+  function use(src){
+    if (cur === src) return;
+    if (cur) { pos[cur] = A.currentTime; save(); }
+    cur = src; A.src = src;
+    pending = pos[src] > 0 ? pos[src] : null;
+  }
+  A.addEventListener("loadedmetadata", function(){
+    if (pending != null) { try { A.currentTime = pending; } catch(e){} pending = null; }
+    A.playbackRate = rates[ri];
   });
+  function play(src, at){
+    use(src);
+    if (at != null) { if (A.readyState >= 1) A.currentTime = at; else pending = at; pos[src] = at; paint(src, at); }
+    A.playbackRate = rates[ri];
+    var p = A.play(); if (p && p.catch) p.catch(function(){ state(); });
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: group(src)[0].getAttribute("data-name"), artist: "Deep Dive, AI voices", album: "Rejected, Received, Sent" }); } catch(e){}
+    }
+  }
+  d.addEventListener("click", function(e){
+    if (!e.target.closest) return;
+    var host = e.target.closest("[data-ep]"); if (!host) return;
+    var src = host.getAttribute("data-ep");
+    if (e.target.closest(".ep-play")) { if (cur === src && !A.paused) A.pause(); else play(src); return; }
+    if (e.target.closest(".ep-rate")) { ri = (ri + 1) % rates.length; A.playbackRate = rates[ri]; state(); return; }
+    var at = e.target.closest("[data-at]"); if (at) play(src, +at.getAttribute("data-at"));
+  });
+  eps.forEach(function(e){
+    var r = e.querySelector(".ep-seek"), src = e.getAttribute("data-ep"); if (!r) return;
+    r.addEventListener("input", function(){
+      r._drag = true; var t = +r.value;
+      r.style.setProperty("--p", (t / (+r.max || 1) * 100) + "%");
+      var n = e.querySelector(".ep-now"); if (n) n.textContent = fmt(t);
+    });
+    r.addEventListener("change", function(){
+      r._drag = false; var t = +r.value;
+      if (cur === src) { if (A.readyState >= 1) A.currentTime = t; else pending = t; }
+      pos[src] = t; save(); paint(src, t);
+    });
+  });
+  A.addEventListener("timeupdate", function(){
+    if (!cur) return; paint(cur, A.currentTime);
+    var n = Date.now(); if (n - saved > 4000) { saved = n; pos[cur] = A.currentTime; save(); }
+  });
+  ["play", "pause", "ended", "error"].forEach(function(ev){
+    A.addEventListener(ev, function(){
+      if (cur && ev === "ended") { pos[cur] = 0; save(); paint(cur, 0); }
+      if (cur && ev === "pause") { pos[cur] = A.currentTime; save(); }
+      state();
+    });
+  });
+  eps.forEach(function(e){ var src = e.getAttribute("data-ep"); if (pos[src]) paint(src, pos[src]); });
+  state();
 })();
 </script>
 </body>
