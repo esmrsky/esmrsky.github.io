@@ -70,9 +70,10 @@ try{if(localStorage.getItem("esmrsky-learn")==="off")document.documentElement.se
   --acc:var(--blue);--acc-ink:var(--blue-ink);
   --shadow:rgba(0,0,0,.6);color-scheme:dark;
 }
-/* the faces: always black, whatever the theme. The hero itself follows the
-   theme now (November 29, 2026); only its art keeps the black face. */
-.hero-face,.night,.art-fig,.summary{
+/* the faces used to be forced black in both themes. Since November 29, 2026
+   every face follows the theme (the art has a light palette below), so this
+   block is kept only for print, where it does nothing. */
+.forced-dark-retired{
   --bg:#000;--card:#1C1C1E;--card-2:#2C2C2E;--face:#0E0E10;--c1:#1C1C1E;--c1h:#2C2C2E;--c2:#2C2C2E;--c2h:#3A3A3C;
   --ink:#F5F5F7;--ink-2:#D1D1D6;--ink-3:#98989D;
   --hair:rgba(255,255,255,.16);--hair-2:rgba(255,255,255,.08);
@@ -177,7 +178,6 @@ details.fold.is-closing > summary::after{transform:none}
 .tile .ti{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--c);color:#000}
 .tile .ti .ic{width:18px;height:18px}
 @media (max-width:720px){.dash.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dash.steps .tile:last-child{grid-column:1/-1}.dash.steps .tile{min-height:132px}}
-.hero-face{border-radius:34px;background:var(--bg);padding:clamp(6px,1.4vw,16px)}
 
 /* the hero's listen row */
 .hero-listen{position:relative;display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px 12px 12px 12px;border-radius:var(--r);background:color-mix(in oklab,var(--c) var(--tint),var(--card));overflow:hidden}
@@ -536,9 +536,9 @@ html.js .face.is-on{animation:fadein .35s ease both}
 
 /* looping graphics: drawn by the script, colored here */
 .art{display:block;width:100%;height:auto;overflow:visible;
-  --g-faint:rgba(255,255,255,.15);--g-ink:rgba(255,255,255,.62);--g-ember:#FF375F;--g-heat:#FF9F0A;--g-lamp:#30D158;--g-teal:#30D158;--g-need:#0A84FF;--g-bg:#000;--g-label:rgba(255,255,255,.72);
+  --g-faint:rgba(255,255,255,.15);--g-ink:rgba(255,255,255,.62);--g-ember:#FF375F;--g-heat:#FF9F0A;--g-lamp:#30D158;--g-teal:#30D158;--g-need:#0A84FF;--g-bg:var(--bg);--g-label:rgba(255,255,255,.72);
   --k0:#0A84FF;--k1:#64D2FF;--k2:#FFD60A;--k3:#FF9F0A;--k4:#FF375F}
-.art-fig .art{--g-bg:var(--face)}
+.art-fig .art{--g-bg:var(--fig)}
 html:not(.js) .art{display:none}
 .g-faint-s{fill:none;stroke:var(--g-faint)}
 .g-ink-s{fill:none;stroke:var(--g-ink)}
@@ -554,7 +554,7 @@ html:not(.js) .art{display:none}
 .g-ink-f{fill:var(--g-ink)}
 .g-heat-f{fill:var(--g-heat)}
 .g-bar{fill:var(--g-faint)}
-.g-shade{fill:rgba(255,255,255,.05)}
+.g-shade{fill:var(--g-shade,rgba(255,255,255,.05))}
 .g-k0-l{fill:none;stroke:var(--k0)}.g-k1-l{fill:none;stroke:var(--k1)}.g-k2-l{fill:none;stroke:var(--k2)}.g-k3-l{fill:none;stroke:var(--k3)}.g-k4-l{fill:none;stroke:var(--k4)}
 .g-k0-f{fill:var(--k0)}.g-k1-f{fill:var(--k1)}.g-k2-f{fill:var(--k2)}.g-k3-f{fill:var(--k3)}.g-k4-f{fill:var(--k4)}
 .g-k0-s{fill:var(--g-bg);stroke:var(--k0)}.g-k1-s{fill:var(--g-bg);stroke:var(--k1)}.g-k2-s{fill:var(--g-bg);stroke:var(--k2)}.g-k3-s{fill:var(--g-bg);stroke:var(--k3)}.g-k4-s{fill:var(--g-bg);stroke:var(--k4)}
@@ -563,7 +563,7 @@ html:not(.js) .art{display:none}
 .g-label-sm{fill:var(--g-label);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:560px){.art .g-label,.art .g-label-lamp{font-size:19px;letter-spacing:.05em}.art .g-label-sm{font-size:17px;letter-spacing:.05em}}
 .art .t0{fill:var(--k0)}.art .t1{fill:var(--k1)}.art .t2{fill:var(--k2)}.art .t3{fill:var(--k3)}.art .t4{fill:var(--k4)}.art .tg{fill:var(--g-lamp)}
-.art-fig{margin:2.4em 0 2.2em;padding:clamp(14px,3vw,28px) clamp(10px,3vw,28px) 18px;background:var(--face);border-radius:28px}
+.art-fig{--fig:var(--face);margin:2.4em 0 2.2em;padding:clamp(14px,3vw,28px) clamp(10px,3vw,28px) 18px;background:var(--fig);border-radius:28px}
 :root[data-theme="dark"] .art-fig{box-shadow:inset 0 0 0 1px var(--hair-2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .art-fig{box-shadow:inset 0 0 0 1px var(--hair-2)}}
 .art-fig .art{max-width:540px;margin-inline:auto}
@@ -631,7 +631,22 @@ html:not(.js) .art{display:none}
 .art{--kh:#5E5CE6;--kc:#63E6E2;--kb:#FF453A;--kf:#BF5AF2}
 .g-kh-f{fill:var(--kh)}.g-kc-f{fill:var(--kc)}.g-kb-f{fill:var(--kb)}.g-kf-f{fill:var(--kf)}
 .g-kh-l{fill:none;stroke:var(--kh)}.g-kc-l{fill:none;stroke:var(--kc)}.g-kb-l{fill:none;stroke:var(--kb)}.g-kf-l{fill:none;stroke:var(--kf)}
-.art .th{fill:#8E8CFF}.art .tc{fill:var(--kc)}.art .tb{fill:var(--kb)}.art .tf{fill:var(--kf)}
+.art .th{fill:var(--th,#8E8CFF)}.art .tc{fill:var(--kc)}.art .tb{fill:var(--kb)}.art .tf{fill:var(--kf)}
+
+/* ---------- light faces (November 29, 2026) ----------
+   The art, the figure panels and the night sections used to be forced black in
+   light mode. Now they follow the theme: dark lines on a light face, the same
+   vivid colors (yellow and cyan a step deeper so thin lines still read), and
+   text in the darkened -ink colors. Dark mode is unchanged. */
+:root[data-theme="light"] .art{--g-faint:rgba(60,60,67,.22);--g-ink:rgba(28,28,30,.58);--g-label:rgba(28,28,30,.74);--g-shade:rgba(60,60,67,.06);--g-ember:#FF2D55;--g-heat:#FF8A00;--g-lamp:#2DB84F;--g-teal:#2DB84F;--g-need:#007AFF;--k0:#007AFF;--k1:#1E9FDB;--k2:#E8B100;--k3:#FF8A00;--k4:#FF2D55;--kh:#5856D6;--kc:#00A9A2;--kb:#FF3B30;--kf:#AF52DE;--th:#4643C2}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .art{--g-faint:rgba(60,60,67,.22);--g-ink:rgba(28,28,30,.58);--g-label:rgba(28,28,30,.74);--g-shade:rgba(60,60,67,.06);--g-ember:#FF2D55;--g-heat:#FF8A00;--g-lamp:#2DB84F;--g-teal:#2DB84F;--g-need:#007AFF;--k0:#007AFF;--k1:#1E9FDB;--k2:#E8B100;--k3:#FF8A00;--k4:#FF2D55;--kh:#5856D6;--kc:#00A9A2;--kb:#FF3B30;--kf:#AF52DE;--th:#4643C2}}
+:root[data-theme="light"] .art-fig{--fig:var(--card)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .art-fig{--fig:var(--card)}}
+.night{--card:var(--c1);--card-2:var(--c1h)}
+:root[data-theme="light"] .night{background:color-mix(in oklab,var(--acc) 7%,var(--c2))}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .night{background:color-mix(in oklab,var(--acc) 7%,var(--c2))}}
+:root[data-theme="light"] .art .t0{fill:var(--blue-ink)}:root[data-theme="light"] .art .t1{fill:var(--cyan-ink)}:root[data-theme="light"] .art .t2{fill:var(--yellow-ink)}:root[data-theme="light"] .art .t3{fill:var(--orange-ink)}:root[data-theme="light"] .art .t4{fill:var(--pink-ink)}:root[data-theme="light"] .art .tg,:root[data-theme="light"] .art .g-label-lamp{fill:var(--green-ink)}:root[data-theme="light"] .art .tc{fill:var(--mint-ink)}:root[data-theme="light"] .art .tb{fill:var(--red-ink)}:root[data-theme="light"] .art .tf{fill:var(--purple-ink)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .art .t0{fill:var(--blue-ink)}:root:not([data-theme="dark"]) .art .t1{fill:var(--cyan-ink)}:root:not([data-theme="dark"]) .art .t2{fill:var(--yellow-ink)}:root:not([data-theme="dark"]) .art .t3{fill:var(--orange-ink)}:root:not([data-theme="dark"]) .art .t4{fill:var(--pink-ink)}:root:not([data-theme="dark"]) .art .tg,:root:not([data-theme="dark"]) .art .g-label-lamp{fill:var(--green-ink)}:root:not([data-theme="dark"]) .art .tc{fill:var(--mint-ink)}:root:not([data-theme="dark"]) .art .tb{fill:var(--red-ink)}:root:not([data-theme="dark"]) .art .tf{fill:var(--purple-ink)}}
 
 /* ---------- 16: trace ---------- */
 .trace{display:grid;gap:8px;margin:2em 0 0}
