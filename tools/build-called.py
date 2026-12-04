@@ -31,9 +31,15 @@ def A(s: str) -> str:
     return escape(s, quote=True)
 
 
+def RA(s: str) -> str:
+    """A data-ru value is an HTML fragment: build-ru only turns &quot; back into a quote,
+    so markup has to stay as markup and only the quotes and bare ampersands are escaped."""
+    return s.replace("&", "&amp;").replace('"', "&quot;")
+
+
 def el(tag: str, en: str, ru: str | None = None, attrs: str = "") -> str:
     a = (" " + attrs) if attrs else ""
-    r = f' data-ru="{A(ru)}"' if ru is not None else ""
+    r = f' data-ru="{RA(ru)}"' if ru is not None else ""
     return f"<{tag}{a}{r}>{en}</{tag}>"
 
 
@@ -186,7 +192,7 @@ APPROACHES = [
          core=("God’s will has a sovereign part (hidden until it happens) and a moral part (revealed in Scripture). There is no third, individual blueprint to find. Where Scripture is silent you are “free and responsible to choose”, and God gives wisdom to choose well.", "У воли Божьей есть суверенная часть (скрыта, пока не исполнится) и нравственная (открыта в Писании). Третьего, личного чертежа, который надо найти, нет. Там, где Писание молчит, ты «свободен и ответственен выбирать», и Бог даёт мудрость выбрать хорошо."),
          how=("Obey what is commanded, gather facts and counsel, choose what is wise, trust God with the outcome.", "Исполнять заповеданное, собрать факты и советы, выбрать мудрое, доверить Богу исход."),
          good=("Ends paralysis. Dignifies ordinary judgment and counsel.", "Снимает паралич. Возвращает достоинство обычному здравому смыслу и совету."),
-         thin=("Critics, including Willard, say it leaves little room for God speaking personally, which many Scriptures and lives describe.", "Критики, включая Уилларда, говорят, что здесь мало места для личной речи Бога, а о ней говорят многие места Писания и многие жизни."),
+         thin=("Critics say it leaves little room for God speaking personally, which many Scriptures and lives describe.", "Критики говорят, что здесь мало места для личной речи Бога, а о ней говорят многие места Писания и многие жизни."),
          src=('<a href="#pr-columns">The three columns practice</a>', '<a href="#pr-columns">Практика «три колонки»</a>')),
     dict(id="vocation", fam="seek", g="reading", x=67, y=6,
          t=("Every station a calling", "Каждое место есть призвание"),
