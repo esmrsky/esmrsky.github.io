@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""Builds /home/index.html, the shelved V2 home, from the list below.
+
+The classic hub at / is left as it is. To add a site to the new home, add an
+entry to its shelf here and run:
+
+    python3 tools/build-home.py
+
+Each entry is (slug_or_href, title, kind, blurb, extras) where extras may hold
+"also" (companion links shown inside the card), "lead" (the shelf's big card)
+and "new" (a small New mark).
+"""
+import html, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def href(s):
+    return s if s.startswith("/") else f"/{s}/"
+
+
+SHELVES = [
+    {
+        "id": "start", "mode": "pairs", "name": "Start here", "short": "Start",
+        "intro": "Two maps of everything else. Read one before you wander.",
+        "cards": [
+            ("the-whole", "The Whole", "The map",
+             "Every project folded into one chain: source becomes meaning, meaning steers attention, attention trains desire, and repetition makes a life.",
+             {"lead": True}),
+            ("throughline", "Throughline", "The eight claims",
+             "Theology, neuroscience and learning research keep landing on the same eight claims. Each one said three ways: in the body, in the text, on a Tuesday.",
+             {"lead": True}),
+        ],
+    },
+    {
+        "id": "scripture", "mode": "L6", "name": "Scripture", "short": "Scripture",
+        "intro": "Reading the text up close: word studies, teachings and the patterns that run through the whole Bible.",
+        "cards": [
+            ("the-thread", "The Thread", "Visual manual",
+             "A field manual to the patterns and codes that point the whole Bible at Jesus.",
+             {"lead": True, "also": [("master-thread", "Master Thread", "book by book")]}),
+            ("most-best-verses", "The Most Best Verses", "Collection",
+             "Ninety-four passages in six translations, with the Hebrew and Greek underneath.", {}),
+            ("the-word", "The Word", "Interactive study",
+             "How something that happens becomes a belief, then a response, then fruit.", {}),
+            ("faith", "Faith", "Teaching",
+             "It comes by hearing, sees before it sees, speaks and acts.", {}),
+            ("salvation", "Salvation", "Teaching",
+             "What happens when you believe, in eleven honest questions answered from the verses.", {}),
+            ("fear-of-god-ii", "Fear of God", "Discussion guide",
+             "The longest study here. Dread and reverence, finally told apart.", {}),
+            ("judgment", "Judgment", "Word study",
+             "Nineteen Greek words that English flattened into one.", {}),
+            ("spirit-soul-body", "Spirit · Soul · Body", "Visual essay",
+             "Paul's three-part picture of a person, and the practices that form each part.", {}),
+            ("ecclesia", "Ecclesia", "Visual study",
+             "What church meant, from Israel's assembly to the heavenly gathering.", {}),
+            ("given", "Given", "Calling & gifts",
+             "The four gift lists side by side, eight gifted people, and five questions with no score.",
+             {"also": [("rendered", "Rendered", "gifts, layer by layer")]}),
+            ("word-in-season", "A Word in Season", "Bible study",
+             "God wakes the ear before he gives the tongue.",
+             {"also": [("word-in-season-talk", "The Talk", "30 slides to teach it")]}),
+            ("one-accord", "One Accord", "Bible study",
+             "Group worship: lock in on your own, or bring the whole room?", {}),
+            ("graded", "Graded", "Field guide",
+             "Numerology and the numbers that really do predict things, every claim graded.", {}),
+        ],
+    },
+    {
+        "id": "church", "mode": "wide", "name": "Church history", "short": "History",
+        "intro": "Two thousand years of the church, built five ways. Same story, so pick the lens that suits you.",
+        "cards": [
+            ("vine-and-branches", "Vine & Branches", "Reference edition",
+             "Forty traditions on one family tree, 137 people, 27 councils and 29 passages Christians read differently.",
+             {"lead": True, "new": True, "lenses": [
+                 ("rose-window", "Rose Window", "as stained glass"),
+                 ("interchange", "Interchange", "as a transit map"),
+                 ("eight-rooms", "Eight Rooms", "as a museum walk"),
+                 ("lineage", "Lineage", "as five data views"),
+             ]}),
+        ],
+    },
+    {
+        "id": "where", "mode": "L6", "name": "Where you are", "short": "Where you are",
+        "intro": "Maps of the walk with God: how near you stand, how deep the water is, and what moves you on.",
+        "cards": [
+            ("soundings", "Soundings", "Field guide",
+             "Ezekiel's rising river as a depth chart: five depths, and the Wall most models have no word for.",
+             {"lead": True, "also": [("where-are-you", "Where Are You?", "same ground, six positions")]}),
+            ("three-territories", "The Three Territories", "Field guide",
+             "Egypt, wilderness and the land, as stages that different parts of one life can sit in at once.", {}),
+            ("draw-near", "Draw Near", "Bible study",
+             "Enemy, stranger, servant, child, friend, beloved: six distances, and how God meets each.", {}),
+            ("father-inside-time", "A Father Inside Time", "Study companion",
+             "One Father with one heart, and a different approach to servants, children and heirs.",
+             {"also": [("before-the-mountains", "Before the Mountains", "inside time or outside it?")]}),
+            ("firsthand", "Firsthand", "Field guide",
+             "Secondhand faith, and how to walk with him on a Tuesday, not only on Sunday.", {"new": True}),
+            ("inner-room", "The Inner Room", "Bible study",
+             "Two people sing the same song. One rests. One is running a song ahead of guilt.", {}),
+            ("same-fire", "The Same Fire", "Bible study",
+             "Three talks on favor, trauma and real change, checked against Scripture and research.", {}),
+            ("/something-in-the-air/compare.html?view=new", "Something in the Air", "Field guide",
+             "A feeling can be real while its first explanation is wrong.", {}),
+        ],
+    },
+    {
+        "id": "heart", "mode": "L8", "name": "Heart", "short": "Heart",
+        "intro": "Rejection, need and the space between people. What is really going on when it hurts.",
+        "cards": [
+            ("received", "Received", "Field guide",
+             "Five problems that all end at one need. A demand is a need with the wrong address on it.",
+             {"lead": True, "also": [("measured", "Three Disguises", "comparison, rejection, pleasing")]}),
+            ("hurt-for", "Hurt For", "Study",
+             "When God hurts, it is mostly for us. Telling love's pain from the pain of rejection.", {"new": True}),
+            ("pursue-or-wait", "Pursue or Wait", "Field guide",
+             "God's heart toward people who walk away, and when to go after someone.", {"new": True}),
+            ("the-gap", "The Gap", "Interactive guide",
+             "Between what someone did and what you are sure they meant.", {}),
+            ("tuned", "Tuned", "The state",
+             "You notice what you are tuned to, and your state does the tuning.", {}),
+            ("two-hundred-milliseconds", "200ms", "Essay",
+             "The pause before a reply. You can fake the words, but not the timing.", {}),
+        ],
+    },
+    {
+        "id": "loops", "mode": "pairs", "name": "Desire & loops", "short": "Loops",
+        "intro": "Why you do the thing you hate, and the way out. Thirteen pieces behind four doors.",
+        "cards": [
+            ("the-loop", "The Loop", "Core theory",
+             "The shame engine, the desire loop and the one structural exit.",
+             {"lead": True, "also": [
+                 ("uncooked", "Get Uncooked", "six patterns"),
+                 ("feedback-loops", "Feedback Loops", "drive and habit"),
+                 ("loop-atlas", "Loop Atlas", "the index"),
+                 ("combo-stern", "The Loop Breaker", "reference"),
+                 ("combo-stern-loop-love", "Loop Breaker Portal", "the system"),
+                 ("Fake-Love", "The Counterfeit Loop", "through literature"),
+             ]}),
+            ("one-shape", "One Shape · Many Wells", "Unified guide",
+             "A real need routed to a broken well, and the way back to the spring.",
+             {"also": [("broken-cistern", "The Broken Cistern", "reflection"),
+                       ("be-filled", "The Living Spring", "real delight")]}),
+            ("architecture-of-desire", "Architecture of Desire", "Synthesis",
+             "Why what we want most satisfies least: wanting, liking and play.",
+             {"also": [("desire-master", "Desire Master", "freedom as training"),
+                       ("the-fixed-point", "The Fixed Point", "never enough"),
+                       ("the-seeking-machine", "The Seeking Machine", "restlessness"),
+                       ("everything-mid", "Everything's Mid", "friction")]}),
+            ("bait-constellation", "The Bait Constellation", "Field guide",
+             "Thirty-seven ways people fish for something, sorted by what they catch.", {}),
+        ],
+    },
+    {
+        "id": "mind", "mode": "L8", "name": "Mind & body", "short": "Mind & body",
+        "intro": "The brain and body that carry everything else: sleep, food, feelings and age.",
+        "cards": [
+            ("sleep-rest-peace", "Sleep, Rest, Peace", "Master guide",
+             "Why you can't fall asleep, why eight hours can still leave you empty, and the older wisdom about stopping.",
+             {"lead": True, "also": [
+                 ("the-return-new", "Out of the Spiral", "the 2 a.m. mind"),
+                 ("still-awake", "Why You're Still Awake", "one night"),
+                 ("anatomy-of-rest", "The Anatomy of Rest", "two kinds"),
+                 ("the-watches-of-the-night", "The Watches of the Night", "21:00 to dawn"),
+                 ("the-weight-of-rest", "The Weight of Rest", "three strands"),
+             ]}),
+            ("predicting-mind", "The Predicting Mind", "Interactive guide",
+             "How your brain predicts, why feelings happen, and what to do when you feel weird.", {}),
+            ("huberman", "Brain & Body", "Protocols",
+             "Huberman's daily protocols made practical, with the shaky claims flagged.", {}),
+            ("how-not-eating-works", "How Not Eating Works", "Field guide",
+             "Fasting as one loop of insulin, sodium and water, with every claim tiered.", {}),
+            ("the-curves-under-the-stages", "The Curves Under the Stages", "Visual essay",
+             "Seven gradients charted from ten to eighty, peaking and crossing.", {}),
+            ("colour-of-middle-c", "The Colour of Middle C", "Interactive essay",
+             "Why the rainbow has seven colours: a decision about music made in 1704.", {}),
+        ],
+    },
+    {
+        "id": "learning", "mode": "L8", "name": "Learning", "short": "Learning",
+        "intro": "How things actually stick, how to teach so they do, and how to keep your mind where you put it.",
+        "cards": [
+            ("feels-like-learning", "Feels Like Learning", "Interactive lab",
+             "Rereading feels like learning. Pulling it back out of your head is what works. Test it on yourself.",
+             {"lead": True}),
+            ("how-to-teach", "The Reconstruction Method", "Teaching",
+             "Active recall, spacing and the point where experts need the opposite.", {}),
+            ("focus", "The Stayed Mind", "Field guide",
+             "Focus is noticing you left and coming back. Which focus numbers are myths, and Isaiah's stayed mind.", {}),
+        ],
+    },
+    {
+        "id": "making", "mode": "L8", "name": "Making", "short": "Making",
+        "intro": "Notes from building things: design, code, sound and shipping.",
+        "cards": [
+            ("specimens", "Specimens", "Field guide",
+             "Web design patterns as live, labelled demos. The vocabulary, not just the code.", {"lead": True}),
+            ("never-done", "Never Done", "Long read",
+             "The build, ship, measure, learn loop, and how to know when to stop.", {}),
+            ("app-playbook", "App Founder Playbook", "Playbook",
+             "Six case files and 36 tips for shipping on your own.", {}),
+            ("coding-agents-guide", "Coding Agents Guide", "Playbook",
+             "Claude Code, Codex, effort levels and the skills worth building next.", {}),
+            ("code-school", "Code School", "Essay",
+             "What is still worth learning when models write the code.", {}),
+            ("soundlab-mixing-academy", "SoundLab Academy", "Interactive",
+             "Vocal mixing, EQ and compression in a studio that runs in the browser.", {}),
+        ],
+    },
+]
+
+ARCHIVE = [
+    ("Twelve tribes, four builds", [
+        ("twelve", "Twelve", "the simple doorway"),
+        ("atlas-v3", "The Mirror", "Atlas III"),
+        ("atlas-v2", "Atlas V2", "legacy experiment"),
+        ("the-atlas", "Convergence Atlas", "the original"),
+    ]),
+    ("Earlier editions", [
+        ("best-verses-v0", "Best Verses v0", "first build"),
+        ("fear-of-god", "Fear of God", "first edition"),
+        ("the-return", "The Return", "before Out of the Spiral"),
+        ("happy-heisenberg", "Metanoia", "early protocol"),
+    ]),
+    ("Elsewhere", [
+        ("quick-faraday", "Torac Champagne", "a landing page"),
+        ("/", "The classic home", "the old grid, still here"),
+        ("/ru/", "Русский", "the Russian hub"),
+    ]),
+]
+
+e = lambda s: html.escape(s, quote=True)
+
+
+def lead_lenses(lenses):
+    out = ['<div class="lenses" role="list">']
+    for i, (slug, title, note) in enumerate(lenses):
+        out.append(
+            f'<a class="lens lens-{i+1}" role="listitem" href="{href(slug)}">'
+            f'<span class="lens-art" aria-hidden="true"></span>'
+            f'<span class="lens-t">{e(title)}</span><span class="lens-n">{e(note)}</span></a>')
+    out.append("</div>")
+    return "".join(out)
+
+
+def fill(rem, per=3):
+    """Spans for the cards after the lead, so no row is left half empty."""
+    if rem <= 0:
+        return []
+    if per == 4 and rem % 4 == 0:
+        return ["s3"] * rem
+    out = []
+    while rem > 3 or rem == 3:
+        out += ["s4"] * 3
+        rem -= 3
+    return out + {0: [], 1: ["s12"], 2: ["s6", "s6"]}[rem]
+
+
+def layout(mode, n):
+    if mode == "pairs":
+        return ["s6"] * (n - 1) + (["s12"] if n % 2 else ["s6"])
+    if mode == "wide":
+        return ["s12"] * n
+    if mode == "L6":
+        beside = min(4, n - 1)
+        return ["L6"] + ["s3"] * beside + fill(n - 1 - beside, 4)
+    beside = min(2, n - 1)
+    return ["L8"] + ["s4"] * beside + fill(n - 1 - beside)
+
+
+def card(shelf, n, slug, title, kind, blurb, x, span="s4"):
+    cls = ["card", span]
+    if x.get("lead"):
+        cls.append("lead")
+    if x.get("lenses"):
+        cls.append("wide")
+    words = " ".join([title, kind, blurb] + [a[1] + " " + a[2] for a in x.get("also", []) + x.get("lenses", [])])
+    num = f"{shelf['num']:02d}.{n:02d}"
+    new = '<span class="new">New</span>' if x.get("new") else ""
+    h = [f'<article class="{" ".join(cls)}" data-words="{e(words.lower())}">']
+    h.append(f'<div class="card-top"><span class="kind">{e(kind)}</span>{new}<span class="num">{num}</span></div>')
+    h.append(f'<h3 class="card-title"><a class="main" href="{href(slug)}">{e(title)}</a></h3>')
+    h.append(f'<p class="blurb">{e(blurb)}</p>')
+    if x.get("lenses"):
+        h.append(lead_lenses(x["lenses"]))
+    if x.get("also"):
+        h.append('<div class="also"><span class="also-l">Also</span><ul>')
+        for s, t, note in x["also"]:
+            h.append(f'<li><a href="{href(s)}">{e(t)}<span class="also-n">{e(note)}</span></a></li>')
+        h.append("</ul></div>")
+    h.append('<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>')
+    h.append("</article>")
+    return "".join(h)
+
+
+def build():
+    spines, sections, nav = [], [], []
+    total = 0
+    for i, s in enumerate(SHELVES):
+        s["num"] = i
+        nav.append(f'<a href="#{s["id"]}" data-shelf="{s["id"]}"><span class="dot"></span>{e(s["short"])}</a>')
+        cards = []
+        count = 0
+        spans = layout(s["mode"], len(s["cards"]))
+        for n, (slug, title, kind, blurb, x) in enumerate(s["cards"], 1):
+            cards.append(card(s, n, slug, title, kind, blurb, x, spans[n - 1]))
+            spines.append((s["id"], href(slug), title))
+            for ls, lt, _ in x.get("lenses", []):
+                spines.append((s["id"], href(ls), lt))
+            count += 1 + len(x.get("also", [])) + len(x.get("lenses", []))
+        total += count
+        piece = "piece" if count == 1 else "pieces"
+        sections.append(
+            f'<section class="shelf" id="{s["id"]}" data-shelf="{s["id"]}" aria-labelledby="h-{s["id"]}">'
+            f'<header class="shelf-head"><span class="shelf-num">{i:02d}</span>'
+            f'<h2 id="h-{s["id"]}">{e(s["name"])}</h2>'
+            f'<p class="shelf-intro">{e(s["intro"])}</p>'
+            f'<span class="shelf-count">{count} {piece}</span></header>'
+            f'<div class="cards">{"".join(cards)}</div></section>')
+
+    arch_count = sum(len(g[1]) for g in ARCHIVE) - 2
+    arch = ['<section class="shelf archive" id="archive" data-shelf="archive" aria-labelledby="h-archive">',
+            f'<header class="shelf-head"><span class="shelf-num">{len(SHELVES):02d}</span><h2 id="h-archive">Archive</h2>'
+            '<p class="shelf-intro">Earlier versions and side roads, kept as they were.</p>'
+            f'<span class="shelf-count">{arch_count} pieces</span></header><div class="arch-grid">']
+    for gname, items in ARCHIVE:
+        arch.append(f'<div class="arch-col" data-words="{e(gname.lower())}"><h3>{e(gname)}</h3><ul>')
+        for slug, title, note in items:
+            arch.append(f'<li data-words="{e((title + " " + note).lower())}"><a href="{href(slug)}"><span class="arch-t">{e(title)}</span><span class="arch-n">{e(note)}</span></a></li>')
+            if slug not in ("/", "/ru/"):
+                spines.append(("archive", href(slug), title))
+        arch.append("</ul></div>")
+    arch.append("</div></section>")
+    nav.append('<a href="#archive" data-shelf="archive"><span class="dot"></span>Archive</a>')
+    total += arch_count
+
+    sp = []
+    for k, (shelf, url, title) in enumerate(spines):
+        hsh = sum(ord(c) * (j + 7) for j, c in enumerate(title))
+        w = 11 + hsh % 7
+        hgt = 62 + (hsh // 7) % 38
+        tone = (hsh // 3) % 4
+        band = (hsh // 11) % 3
+        lean = " first" if k == 0 or spines[k - 1][0] != shelf else ""
+        if shelf == "archive" and k == len(spines) - 1:
+            lean += " lean"
+        sp.append(f'<a class="spine t{tone} b{band}{lean}" data-shelf="{shelf}" href="{url}" '
+                  f'style="--w:{w}px;--h:{hgt}%" aria-label="{e(title)}" data-title="{e(title)}"></a>')
+
+    tpl = open(os.path.join(ROOT, "tools", "home-template.html"), encoding="utf-8").read()
+    out = (tpl.replace("{{NAV}}", "".join(nav))
+              .replace("{{SPINES}}", "".join(sp))
+              .replace("{{SHELVES}}", "".join(sections) + "".join(arch))
+              .replace("{{TOTAL}}", str(total))
+              .replace("{{SHELFCOUNT}}", str(len(SHELVES) + 1)))
+    open(os.path.join(ROOT, "home", "index.html"), "w", encoding="utf-8").write(out)
+    print(f"home/index.html: {total} pieces, {len(spines)} spines")
+
+
+if __name__ == "__main__":
+    build()
