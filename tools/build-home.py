@@ -348,12 +348,19 @@ def build():
         sp.append(f'<a class="spine t{tone} b{band}{lean}" data-shelf="{shelf}" href="{url}" '
                   f'style="--w:{w}px;--h:{hgt}%" aria-label="{e(title)}" data-title="{e(title)}"></a>')
 
+    def asset_version(name):
+        """Short content hash, so a changed stylesheet or script is never served stale."""
+        import hashlib
+        data = open(os.path.join(ROOT, "home", name), "rb").read()
+        return hashlib.sha1(data).hexdigest()[:8]
     tpl = open(os.path.join(ROOT, "tools", "home-template.html"), encoding="utf-8").read()
     out = (tpl.replace("{{NAV}}", "".join(nav))
               .replace("{{SPINES}}", "".join(sp))
               .replace("{{SHELVES}}", "".join(sections) + "".join(arch))
               .replace("{{TOTAL}}", str(total))
-              .replace("{{SHELFCOUNT}}", str(len(SHELVES) + 1)))
+              .replace("{{SHELFCOUNT}}", str(len(SHELVES) + 1))
+              .replace("{{CSSV}}", asset_version("home.css"))
+              .replace("{{JSV}}", asset_version("home.js")))
     open(os.path.join(ROOT, "home", "index.html"), "w", encoding="utf-8").write(out)
     print(f"home/index.html: {total} pieces, {len(spines)} spines")
 
