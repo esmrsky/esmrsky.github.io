@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Word in Season · Direction B, Scenes</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<script>
+try{var t=localStorage.getItem("word-in-season-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
+</script>
+<style>
+/* ==========================================================================
+   DIRECTION B · SCENES
+   One idea at a time. The words come in short beats down one side; the
+   other side is a stage that holds a painting or a moving diagram and
+   changes as each beat reaches the middle of the screen. The stage is always
+   night, and it warms as a section goes on: blue for the ear, ember for the
+   tongue. Every word is in the beats; the stage only shows.
+   ========================================================================== */
+.scn{border-top:1px solid var(--hair)}
+.scn-head{padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(8px,2vw,20px)}
+
+.scrolly{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.beats{grid-column:1;grid-row:1;padding:0 clamp(24px,3.4vw,52px) 0 max(16px,calc((100vw - var(--wide)) / 2 + 40px))}
+.stage{grid-column:2;grid-row:1;align-self:start;position:sticky;top:var(--bar-h);height:calc(100svh - var(--bar-h));overflow:hidden;container-type:size;color:#e9ebe6;background:var(--st,#10171e);transition:background-color .9s ease}
+
+/* the beats ---------------------------------------------------------------- */
+.beat{min-height:76svh;display:flex;flex-direction:column;justify-content:center;padding:6svh 0;transition:opacity .45s ease}
+.beat.sh{min-height:44svh}
+.beat:first-child{padding-top:10svh}
+.beat:last-child{min-height:86svh}
+.live .beat:not(.is-on){opacity:.32}
+.beat p{max-width:31rem;margin:0 0 .7em;font-size:clamp(1.2rem,1.1rem + .4vw,1.38rem);line-height:1.55}
+.beat p:last-child{margin-bottom:0}
+.beat .k{display:block;margin-bottom:12px;font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--k-ink)}
+.beat .big{font-size:clamp(1.7rem,1.3rem + 1.4vw,2.4rem);line-height:1.15}
+.beat .big b{font-weight:600;color:var(--k-ink)}
+.beat blockquote{margin:0;max-width:31rem;padding:4px 0 4px 20px;border-left:3px solid var(--wit)}
+.beat blockquote p{font-size:clamp(1.24rem,1.12rem + .5vw,1.46rem);font-style:italic}
+.beat cite{display:block;margin-top:12px;font-family:var(--sans);font-style:normal;font-size:.86rem;line-height:1.45;color:var(--ink-3)}
+.beat .lex{display:block;margin-bottom:10px;font-family:var(--sans);font-size:.92rem;color:var(--ink-3)}
+.beat .lex b{color:var(--ink)}
+.beat .who{display:flex;align-items:baseline;gap:12px;margin-bottom:10px;font-family:var(--sans);font-size:.9rem;color:var(--wit-ink)}
+.beat .who b{font-family:var(--serif);font-size:1.8rem;font-weight:500;font-variant-numeric:lining-nums;line-height:1}
+
+/* the stage ---------------------------------------------------------------- */
+.frame{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.flabel{position:absolute;left:clamp(16px,4cqw,32px);top:clamp(14px,3.4cqh,26px);font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#97a1a6}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
+.prog i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--k);transition:width .5s var(--ease)}
+[data-part="tongue"] .prog i{background:#e9b97f}
+[data-part="ear"] .prog i{background:#8db7d8}
+.lit-t{transition:opacity .5s ease,color .5s ease,border-color .5s ease,background-color .5s ease,transform .8s var(--ease)}
+
+/* each frame's light */
+.scrolly[data-f="dou"]{--st:#0f161d}
+.scrolly[data-f="meal"]{--st:#122130}
+.scrolly[data-f="hagah"]{--st:#142638}
+.scrolly[data-f="throw"]{--st:#182b3f}
+.scrolly[data-f="week"]{--st:#1d3044}
+.scrolly[data-f="court"]{--st:#1b1714}
+.scrolly[data-f="zech"]{--st:#211812}
+.scrolly[data-f="tell"]{--st:#121a22}
+.scrolly[data-f="job"]{--st:#1f1711}
+.scrolly[data-f="dou"] .f-dou,.scrolly[data-f="meal"] .f-meal,.scrolly[data-f="hagah"] .f-hagah,.scrolly[data-f="throw"] .f-throw,.scrolly[data-f="week"] .f-week,
+.scrolly[data-f="court"] .f-court,.scrolly[data-f="zech"] .f-zech,.scrolly[data-f="tell"] .f-tell,.scrolly[data-f="job"] .f-job{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
+
+/* dou: the painting, moved in on the book and back out to the morning */
+.f-dou .pan{position:absolute;inset:0;transform-origin:52% 56%;transition:transform 1.8s var(--ease)}
+.f-dou picture,.f-dou img{width:100%;height:100%}
+.f-dou img{object-fit:cover;object-position:50% 40%}
+.scrolly[data-s="1"] .f-dou .pan{transform:scale(1.6)}
+.f-dou .glow{position:absolute;inset:0;background:linear-gradient(0deg,rgba(233,185,127,.32),rgba(233,185,127,0) 55%);opacity:0;transition:opacity 1.4s ease}
+.scrolly[data-s="2"] .f-dou .glow{opacity:1}
+.f-dou figcaption{position:absolute;left:0;right:0;bottom:3px;padding:44px clamp(16px,4cqw,32px) 16px;background:linear-gradient(0deg,rgba(8,12,16,.92),rgba(8,12,16,0));font-family:var(--sans);font-size:.82rem;line-height:1.45;color:#c9cfd0}
+
+/* meal: Guigo's ladder, read from the bottom up */
+.f-meal,.f-hagah,.f-throw,.f-week,.f-court,.f-zech,.f-tell,.f-job{display:grid;place-items:center}
+.ladder{position:relative;display:flex;flex-direction:column;gap:clamp(6px,3.2cqh,30px);padding:0 clamp(16px,6cqw,60px)}
+.ladder::before,.ladder::after{content:"";position:absolute;top:-24px;bottom:-24px;width:2px;background:#33414d}
+.ladder::before{left:calc(clamp(16px,6cqw,60px) + clamp(46px,13cqmin,92px) * .5 - 1px)}
+.ladder::after{display:none}
+.rung{--rs:clamp(46px,13cqmin,92px);position:relative;display:grid;grid-template-columns:var(--rs) auto;gap:clamp(12px,3cqw,24px);align-items:center;opacity:.34}
+.rung .ring{width:var(--rs);height:var(--rs);border-radius:50%;display:grid;place-items:center;border:1.5px solid #4a5864;background:var(--st,#10171e);color:#97a1a6}
+.rung .ring .ic{width:calc(var(--rs) * .46);height:calc(var(--rs) * .46);stroke-width:1.5}
+.rung b{display:block;font-family:var(--sans);font-size:clamp(.78rem,2.2cqmin,.95rem);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#97a1a6}
+.rung span.t{font-size:clamp(1.15rem,4cqmin,1.9rem);line-height:1.15;color:#e9ebe6}
+.rung.lit{opacity:1}
+.rung.lit .ring{border-color:#8db7d8;color:#a6c8e3;background:#1b2c3a}
+.rung.lit b{color:#a6c8e3}
+.rung.top.lit .ring{border-color:#e9b97f;color:#f3d2a8;background:#33261a;box-shadow:0 0 0 10px rgba(233,185,127,.10),0 0 60px rgba(233,185,127,.35)}
+.rung.top.lit b{color:#efb67c}
+.swallowed{position:absolute;right:clamp(16px,6cqw,60px);bottom:clamp(20px,7cqh,64px);display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:.92rem;color:#e08a78;opacity:0}
+.swallowed.lit{opacity:1}
+
+/* hagah: the word, and the mutter */
+.hg{text-align:center;padding:0 24px}
+.hg .orig{display:block;font-size:clamp(5rem,30cqmin,12rem);line-height:1;color:#a6c8e3}
+.hg .tr{display:block;margin-top:10px;font-family:var(--sans);font-size:clamp(.9rem,2.6cqmin,1.1rem);letter-spacing:.08em;text-transform:uppercase;color:#97a1a6}
+.hg svg{display:block;width:min(86cqw,460px);height:clamp(40px,10cqh,72px);margin:clamp(18px,5cqh,40px) auto 0;color:#8db7d8}
+.hg rect{fill:currentColor;transform-box:fill-box;transform-origin:center}
+.scrolly[data-f="hagah"] .hg rect{animation:mutter 1.15s ease-in-out infinite;animation-delay:calc(var(--j) * 40ms)}
+@keyframes mutter{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.22)}}
+.hg .lion{display:block;margin-top:16px;font-size:clamp(1rem,3.2cqmin,1.3rem);font-style:italic;color:#c1c8ca;opacity:.35}
+.hg .lion.lit{opacity:1}
+
+/* throw: the line, and the day thrown against it */
+.th{position:relative;width:min(84cqmin,520px);aspect-ratio:1}
+.th svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.th circle{stroke-width:1.6;vector-effect:non-scaling-stroke;transition:transform 1.2s var(--ease)}
+.th .ln{fill:rgba(141,183,216,.24);stroke:#8db7d8}
+.th .ev{fill:rgba(233,235,230,.07);stroke:#7d8a93}
+.th .ev.e1{transform:translate(0,-34px)}
+.th .ev.e2{transform:translate(30px,17px)}
+.th .ev.e3{transform:translate(-30px,17px)}
+.th.lit .ev{transform:none}
+.th.lit .ev.e1{transition-delay:.1s}.th.lit .ev.e2{transition-delay:.45s}.th.lit .ev.e3{transition-delay:.8s}
+.th .lb{position:absolute;transform:translate(-50%,-50%);font-family:var(--sans);font-size:clamp(.8rem,2.6cqmin,1.02rem);text-align:center;color:#c1c8ca;white-space:nowrap}
+.th .lb.c{color:#a6c8e3;font-family:var(--serif);font-size:clamp(1rem,3.6cqmin,1.4rem);font-style:italic}
+.th .gk{position:absolute;left:50%;bottom:-8%;transform:translateX(-50%);font-family:var(--serif);font-size:clamp(1rem,3.4cqmin,1.3rem);font-style:italic;color:#e9ebe6;white-space:nowrap}
+.th .gk small{font-family:var(--sans);font-style:normal;font-size:.75em;color:#97a1a6}
+
+/* week: the ones who stayed */
+.wk{width:min(86cqw,560px);text-align:center}
+.wk .yr{position:relative;height:clamp(54px,14cqmin,96px)}
+.wk .yr span{position:absolute;inset:0;font-size:clamp(3rem,13cqmin,5.6rem);line-height:1;font-variant-numeric:lining-nums;color:#d2bbe6;opacity:0}
+.wk .yr span.lit{opacity:1}
+.wk .who{display:block;margin:10px 0 clamp(18px,5cqh,40px);font-family:var(--sans);font-size:.92rem;color:#97a1a6;min-height:1.4em}
+.wk .art{position:relative;height:clamp(70px,16cqh,120px)}
+.cells{position:absolute;inset:0;display:flex;gap:6px;opacity:0}
+.cells.lit{opacity:1}
+.cells span{flex:1;border-radius:4px;border:1px solid #4a3f58;display:grid;place-items:center;font-family:var(--sans);font-size:.78rem;font-variant-numeric:lining-nums;color:#97a1a6;position:relative}
+.cells span::after{content:"";position:absolute;left:22%;right:22%;top:58%;height:2px;border-radius:2px;background:#c4a8dc;opacity:.25}
+.cells.lit span{animation:cell .5s ease both;animation-delay:calc(var(--i) * .16s + .2s)}
+@keyframes cell{from{background:transparent}to{background:rgba(196,168,220,.16);border-color:#7d6a92}}
+.wpipe{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
+.wpipe.lit{opacity:1}
+.wpipe svg{width:100%;height:60%;overflow:hidden}
+.wpipe .w{stroke:#8db7d8;stroke-width:5;stroke-linecap:round;stroke-dasharray:16 26}
+.wpipe.lit .w{animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-84}}
+.axis{display:flex;justify-content:space-between;margin:clamp(22px,6cqh,48px) 0 0;padding:14px 0 0;list-style:none;border-top:1px solid #33414d;font-family:var(--sans);font-size:clamp(.74rem,2.2cqmin,.86rem);color:#7d8a93}
+.axis li{position:relative;text-align:center;flex:1}
+.axis li::before{content:"";position:absolute;left:50%;top:-19px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#33414d}
+.axis li b{display:block;font-weight:500;color:#97a1a6;font-variant-numeric:lining-nums}
+.axis li.lit{color:#e9ebe6}
+.axis li.lit b{color:#d2bbe6}
+.axis li.lit::before{background:#c4a8dc;box-shadow:0 0 0 5px rgba(196,168,220,.18)}
+
+/* court: two voices, and the one who decides */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4cqw,40px);width:min(90cqw,620px);text-align:center}
+.cs{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.26}
+.cs.lit{opacity:1}
+.cs .ic{width:clamp(48px,15cqmin,110px);height:clamp(48px,15cqmin,110px);stroke-width:1.2}
+.cs b{font-family:var(--sans);font-size:clamp(.8rem,2.4cqmin,1rem);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.cs i{font-size:clamp(1.1rem,3.8cqmin,1.6rem)}
+.cs span{font-size:clamp(.92rem,2.8cqmin,1.12rem);color:#c1c8ca}
+.cs.ac{color:#e08a78}
+.cs.ad{color:#e9b97f}
+.cb{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(10px,4cqh,36px);padding-top:clamp(14px,4cqh,30px);border-top:1px solid #33414d;opacity:.22;color:#e9ebe6}
+.cb.lit{opacity:1}
+.cb .ic{width:clamp(36px,9cqmin,60px);height:clamp(36px,9cqmin,60px);stroke-width:1.3}
+.cb b{font-size:clamp(1.2rem,4.4cqmin,2rem);font-weight:500;line-height:1.15}
+
+/* zech: the robe, stained, then clean */
+.zc{position:relative;width:min(70cqmin,420px);aspect-ratio:1}
+.zc .robe{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#c1c8ca;stroke-linejoin:round;transition:stroke 1s ease,filter 1s ease}
+.zc .robe path{stroke-width:2;vector-effect:non-scaling-stroke}
+.zc .robe .sash{opacity:.5}
+.zc .robe.lit{stroke:#e9b97f;filter:drop-shadow(0 0 18px rgba(233,185,127,.55))}
+.zc .robe .stains{fill:#a0503f;stroke:none;transition:opacity 1.2s ease}
+.zc .robe .stains:not(.lit){opacity:0}
+.zc .tag{position:absolute;font-family:var(--sans);font-size:clamp(.85rem,2.8cqmin,1.1rem);font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:0;white-space:nowrap}
+.zc .tag.lit{opacity:1}
+.zc .t1{left:-6%;top:64%;color:#e08a78}
+.zc .t2{left:-6%;top:72%;color:#e9ebe6;display:flex;align-items:center;gap:6px}
+.zc .t2 .ic{width:1.3em;height:1.3em}
+.zc .t3{left:calc(50% + clamp(24px,7cqmin,42px));top:-3%;color:#e9b97f}
+.zc .t4{right:-2%;top:66%;color:#e9b97f}
+.zc .acc{position:absolute;right:-14%;top:38%;width:clamp(30px,10cqmin,64px);height:clamp(30px,10cqmin,64px);color:#e08a78;opacity:0;stroke-width:1.3}
+.zc .acc.lit{opacity:.9}
+.zc .em{position:absolute;left:50%;top:-6%;width:clamp(30px,10cqmin,60px);height:clamp(30px,10cqmin,60px);margin-left:calc(clamp(30px,10cqmin,60px) / -2);color:#e9b97f;opacity:0;stroke-width:1.3}
+.zc .em.lit{opacity:1;filter:drop-shadow(0 0 12px rgba(233,185,127,.7))}
+
+/* tell */
+.tl{width:min(86cqw,600px);text-align:center}
+.tl .huge{margin:0;font-size:clamp(2rem,9cqmin,4.2rem);line-height:1.05;color:#e9ebe6;transition:transform .9s var(--ease)}
+.tl .huge em{display:block;color:#e08a78}
+.tl .wn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:clamp(18px,6cqh,48px);opacity:0;transform:translateY(12px)}
+.tl .wn.lit{opacity:1;transform:none}
+.tl .wn > div{display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(12px,4cqmin,24px) 10px;border-radius:6px;font-size:clamp(1rem,3.4cqmin,1.4rem);line-height:1.2}
+.tl .wn .ic{width:clamp(28px,8cqmin,48px);height:clamp(28px,8cqmin,48px)}
+.tl .wn .a{color:#f0b4a7;background:rgba(224,138,120,.10);border:1px solid rgba(224,138,120,.35)}
+.tl .wn .b{color:#f3d2a8;background:rgba(233,185,127,.10);border:1px solid rgba(233,185,127,.4)}
+.tl .wn small{display:block;font-family:var(--sans);font-size:.62em;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+
+/* job */
+.jb{width:min(86cqw,560px)}
+.jb .row{display:flex;align-items:center;gap:clamp(12px,3cqw,22px);padding:clamp(10px,3cqh,20px) 0;border-bottom:1px solid #33414d;opacity:.25}
+.jb .row.lit{opacity:1}
+.jb .mk{display:flex;gap:6px;align-items:center;min-width:clamp(120px,36cqmin,190px)}
+.jb .dots i{width:clamp(10px,2.6cqmin,16px);aspect-ratio:1;border-radius:50%;background:#4a3a2c}
+.jb .dots.lit i{animation:dot .4s ease both;animation-delay:calc(var(--i) * .22s + .15s)}
+@keyframes dot{to{background:#e9b97f;box-shadow:0 0 12px rgba(233,185,127,.5)}}
+.jb .talk .ic{width:clamp(24px,6cqmin,34px);height:clamp(24px,6cqmin,34px);color:#e08a78;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s var(--ease)}
+.jb .talk.lit .ic{opacity:1;transform:none}
+.jb .talk.lit .ic:nth-child(2){transition-delay:.3s}.jb .talk.lit .ic:nth-child(3){transition-delay:.6s}
+.jb .row span.t{font-size:clamp(1rem,3.4cqmin,1.35rem);line-height:1.25}
+.jb .vd{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:clamp(16px,5cqh,34px);font-size:clamp(1.1rem,4cqmin,1.7rem);opacity:0;transform:translateY(10px)}
+.jb .vd.lit{opacity:1;transform:none}
+.jb .vd .ok{color:#a6c8e3}
+.jb .vd .no{color:#e08a78;text-decoration:line-through;text-decoration-thickness:1px}
+.jb .mk .ic.sc2{width:clamp(28px,7cqmin,40px);height:clamp(28px,7cqmin,40px);color:#e9ebe6}
+
+/* after the scenes: the rest of the section, in the page's own colors */
+.after{padding:clamp(28px,5vw,56px) 0 clamp(48px,7vw,88px)}
+.after .prose{max-width:var(--col)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1.6em 0}
+.pair > div{padding:18px;border-radius:6px;background:var(--night);color:var(--on-night)}
+.pair h4{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.pair .acc h4{color:#e08a78}
+.pair .adv h4{color:#e9b97f}
+.pair ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.pair li{padding:10px 14px;border-radius:14px 14px 14px 3px;font-size:1.04rem;line-height:1.4}
+.pair .acc li{background:rgba(224,138,120,.10);font-style:italic;color:#e7c3bb}
+.pair .adv li{background:rgba(233,185,127,.11);color:#f3dfc4}
+@media (max-width:620px){.pair{grid-template-columns:1fr}}
+.ask{margin:1.6em 0 1em;font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);line-height:1.35;max-width:34ch}
+.ask b{color:var(--k-ink);font-weight:600}
+.see{display:flex;gap:10px;align-items:baseline;margin:1.4em 0 0;padding:12px 0;border-top:1px solid var(--hair-2);border-bottom:1px solid var(--hair-2);font-size:1rem;color:var(--ink-2)}
+.see .sc{flex:none;color:var(--k-ink)}
+.see a{font-weight:600}
+
+/* phones: the stage sits on top, the beats pass under it */
+@media (max-width:900px){
+  .scrolly{display:block}
+  .stage{height:44svh;z-index:2;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .beats{position:relative;z-index:1;padding:0 16px}
+  .beat{min-height:62svh;justify-content:flex-start;padding:26px 0 18svh}
+  .beat.sh{min-height:40svh}
+  .beat:first-child{padding-top:26px}
+  .beat:last-child{min-height:64svh}
+  .f-dou figcaption{font-size:.74rem;padding-top:30px}
+}
+@media (prefers-reduced-motion: reduce){
+  .stage,.frame,.f-dou .pan,.lit-t,.beat,.th circle,.rung,.cells span,.jb .talk .ic{transition:none!important;animation:none!important}
+  .hg rect,.wpipe .w{animation:none!important}
+}
+</style>
+</head>
+<body>
+<script src="icons.js"></script>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="../" aria-label="A Word in Season, the live page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.5 15.5h19"/><path d="M6.5 15.5a5.5 5.5 0 0 1 11 0" stroke="var(--sun)"/><path d="M12 5.2v2.3M5.4 8.4l1.5 1.5M18.6 8.4l-1.5 1.5" stroke="var(--sun)"/><path d="M5 19h14" opacity=".5"/></svg>
+      <span class="brand-t">A Word in Season</span>
+    </a>
+    <nav class="dirs" aria-label="Design directions">
+      <a href="a.html">A</a><a href="b.html" aria-current="page">B</a><a href="c.html">C</a><a class="now" href="../#stay">Now</a>
+    </nav>
+    <div id="pickerHost"></div>
+    <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="Switch between light and dark">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="read">
+
+<section class="pv">
+  <div class="wrap">
+    <span class="sc">Preview · direction B of 3</span>
+    <h1>Scenes: <em>one idea at a time</em></h1>
+    <p>Every word stays, in the same order, but it comes in short beats. Beside them is a stage: a painting you move into, or a diagram that builds as you read. Scroll slowly; the picture changes when a beat reaches the middle of the screen. Shown on sections 02 and 08.</p>
+  </div>
+</section>
+
+<!-- ======================================================== 02 -->
+<section class="scn" id="stay" data-part="ear">
+  <div class="wrap scn-head">
+    <div class="s-head">
+      <div class="s-num"><span>02</span><svg viewBox="0 0 44 12" aria-hidden="true"><path d="M0 6 Q5.5 0 11 6 T22 6 T33 6 T44 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      <h2>Stop there, and stay</h2>
+      <p class="sub">Not ten minutes. As long as the line is still alive.</p>
+    </div>
+  </div>
+
+  <div class="scrolly" data-f="dou" data-s="0">
+    <div class="stage">
+      <figure class="frame f-dou">
+        <div class="pan"><picture><source type="image/webp" srcset="../img/dou-old-woman-reading.webp"><img src="../img/dou-old-woman-reading.jpg" width="1000" height="1294" alt="An old woman in a fur-trimmed cloak and headscarf holds a large printed book close to her face, reading intently by a light from the left."></picture></div>
+        <div class="glow"></div>
+        <figcaption>Gerrit Dou, <i>Old Woman Reading a Lectionary</i>, about 1631. Rijksmuseum, Amsterdam. Public domain. One page, held close, read slowly.</figcaption>
+      </figure>
+
+      <div class="frame f-meal" aria-hidden="true">
+        <span class="flabel">Guigo II · The Ladder of Monks · 1100s</span>
+        <div class="ladder">
+          <div class="rung top lit-t" data-on="4"><span class="ring"><svg class="ic"><use href="#i-honey"/></svg></span><span><b>Contemplation</b><span class="t">the sweetness itself</span></span></div>
+          <div class="rung lit-t" data-on="3 4"><span class="ring"><svg class="ic"><use href="#i-drop"/></svg></span><span><b>Prayer</b><span class="t">tastes it</span></span></div>
+          <div class="rung lit-t" data-on="2 3 4"><span class="ring"><svg class="ic"><use href="#i-tooth"/></svg></span><span><b>Meditation</b><span class="t">chews it</span></span></div>
+          <div class="rung lit-t" data-on="1 2 3 4 5"><span class="ring"><svg class="ic"><use href="#i-bread"/></svg></span><span><b>Reading</b><span class="t">food in the mouth</span></span></div>
+        </div>
+        <span class="swallowed lit-t" data-on="5"><svg class="ic"><use href="#i-arrow"/></svg>swallowed whole</span>
+      </div>
+
+      <div class="frame f-hagah" aria-hidden="true">
+        <span class="flabel">Psalm 1:2 · the word for “meditate”</span>
+        <div class="hg">
+          <span class="orig" lang="he">הָגָה</span>
+          <span class="tr">hagah · to murmur, to mutter</span>
+          <svg viewBox="0 0 280 40" preserveAspectRatio="none" id="hgWave"></svg>
+          <span class="lion lit-t" data-on="0">a lion growling over its prey</span>
+        </div>
+      </div>
+
+      <div class="frame f-throw" aria-hidden="true">
+        <span class="flabel">Luke 2:19 · Mary pondered</span>
+        <div class="th lit-t" data-on="1">
+          <svg viewBox="0 0 200 200">
+            <circle class="ln" cx="100" cy="104" r="34"/>
+            <circle class="ev e1" cx="100" cy="66" r="30"/>
+            <circle class="ev e2" cx="133" cy="123" r="30"/>
+            <circle class="ev e3" cx="67" cy="123" r="30"/>
+          </svg>
+          <span class="lb c" style="left:50%;top:52%">the line</span>
+          <span class="lb" style="left:50%;top:14%">a hard conversation</span>
+          <span class="lb" style="left:86%;top:80%">a bill</span>
+          <span class="lb" style="left:14%;top:80%">a silence</span>
+          <span class="gk">symballō <small>· throw together</small></span>
+        </div>
+      </div>
+
+      <div class="frame f-week" aria-hidden="true">
+        <span class="flabel">Others who stayed a week</span>
+        <div class="wk">
+          <div class="yr"><span class="lit-t" data-on="0">1930s</span><span class="lit-t" data-on="1">1841</span><span class="lit-t" data-on="2">7 days</span></div>
+          <span class="who" id="wkWho"></span>
+          <div class="art">
+            <div class="cells lit-t" data-on="0 2"><span style="--i:0">1</span><span style="--i:1">2</span><span style="--i:2">3</span><span style="--i:3">4</span><span style="--i:4">5</span><span style="--i:5">6</span><span style="--i:6">7</span></div>
+            <div class="wpipe lit-t" data-on="1"><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 8h400M0 52h400" fill="none" stroke="#7d8a93" stroke-width="2"/><path class="w" d="M-60 30h520" fill="none"/></svg></div>
+          </div>
+          <ol class="axis">
+            <li class="lit-t" data-on="2"><b>1100s</b>Guigo</li>
+            <li class="lit-t" data-on="2"><b>1685</b>Guyon</li>
+            <li class="lit-t" data-on="1 2"><b>1841</b>Müller</li>
+            <li class="lit-t" data-on="0 2"><b>1930s</b>Bonhoeffer</li>
+          </ol>
+        </div>
+      </div>
+      <div class="prog" aria-hidden="true"><i></i></div>
+    </div>
+
+    <div class="beats">
+      <div class="beat" data-f="dou" data-s="0">
+        <p>In 1685 a French widow named Jeanne Guyon published a small book on prayer for ordinary people. Her advice about reading Scripture is one sentence long, and it is the heart of this section: read a little, taste it, and do not move on while the taste is still there.</p>
+      </div>
+      <div class="beat" data-f="dou" data-s="1">
+        <span class="who"><b>1685</b>Jeanne Guyon</span>
+        <blockquote id="qGuyon"><p>“…read only a small portion of it, endeavouring to taste and digest it, to extract the essence and substance thereof, and proceed no farther while any savour or relish remains in the passage.”</p><cite>Jeanne Guyon, <i>A Short and Easy Method of Prayer</i> (1684–85), chapter II, “The Method of Prayer,” public-domain English translation (Christian Classics Ethereal Library)</cite></blockquote>
+      </div>
+      <div class="beat" data-f="dou" data-s="2">
+        <p><a href="/inner-room/#room">The Inner Room</a> tells her story and has a reader built for her method, one passage at a time. This page picks up where a single sitting ends.</p>
+        <p class="big">What if the line is still alive the next morning? Then you are not done with it. <b>You are camping in it.</b></p>
+      </div>
+      <div class="beat" data-f="meal" data-s="0">
+        <span class="k">Four movements, one line</span>
+        <p>In the late 1100s, a Carthusian prior named Guigo wrote a short letter describing how monks read. He used eating as his picture, and his four steps still hold up:</p>
+      </div>
+      <div class="beat sh" data-f="meal" data-s="1"><p class="big"><b>Reading</b> puts the food in your mouth.</p></div>
+      <div class="beat sh" data-f="meal" data-s="2"><p class="big"><b>Meditation</b> chews it.</p></div>
+      <div class="beat sh" data-f="meal" data-s="3"><p class="big"><b>Prayer</b> tastes it.</p></div>
+      <div class="beat sh" data-f="meal" data-s="4"><p class="big"><b>Contemplation</b> is the sweetness itself.</p></div>
+      <div class="beat" data-f="meal" data-s="5"><p class="big">Most of us only do the first one. We swallow whole, then wonder why the meal did nothing.</p></div>
+      <div class="beat" data-f="hagah" data-s="0">
+        <span class="lex"><b>hagah</b> · Hebrew · “meditate” in Psalm 1:2</span>
+        <p>To murmur, to mutter under the breath. Isaiah uses the same word for a lion growling over its prey while the shepherds shout at it (Isaiah 31:4).</p>
+      </div>
+      <div class="beat" data-f="hagah" data-s="1">
+        <p class="big">It is not emptying your mind. It is saying the line again and again and not letting go of it.</p>
+        <p><a href="/the-thread/">The Thread</a> has the full word study.</p>
+      </div>
+      <div class="beat" data-f="throw" data-s="0">
+        <span class="k">Mary's way: throw it together with your day</span>
+        <p>After the shepherds leave, Luke says Mary “kept all these things, and pondered them in her heart” (Luke 2:19). The Greek for pondered, <i>symballousa</i>, means to throw together, to put side by side.</p>
+      </div>
+      <div class="beat" data-f="throw" data-s="1">
+        <p>That is what camping in a word looks like across a week. You do not just repeat it. You hold it up against each thing that happens, a hard conversation, a bill, a silence, and ask what the line says about that.</p>
+      </div>
+      <div class="beat" data-f="week" data-s="0">
+        <span class="k">Others who stayed a week</span>
+        <p>This is not a new idea. In the 1930s the small seminary Dietrich Bonhoeffer led at Finkenwalde gave the whole house one fairly short Bible text to meditate on for a whole week. In <i>Life Together</i> he wrote, “Often we shall have to stop with one sentence or even one word.”</p>
+      </div>
+      <div class="beat" data-f="week" data-s="1">
+        <p>A century earlier, on May 7, 1841, George Müller wrote in his journal that he had finally seen “that the most important thing I had to do was, to give myself to the reading of the word of God and to meditation on it.” Reading without pondering, he said, passes through the mind “just as water runs through a pipe.”</p>
+      </div>
+      <div class="beat" data-f="week" data-s="2">
+        <p>Camping is not a method you finish. It ends when the line stops being news and starts being normal. The tool below is a way to stay with one line for a week, one small move a day. It keeps your line on this device only.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap after">
+    <div class="camp" id="camp" data-part="ear" style="max-width:var(--col)">
+      <div class="camp-head"><h3>Camp in one line</h3><span class="sc">Seven days, one move a day</span></div>
+      <div class="camp-body" id="campBody">
+        <div id="campStart">
+          <label for="campLine" class="sc" style="display:block;margin-bottom:8px;color:var(--ink-3)">The line that stood out</label>
+          <textarea id="campLine" placeholder="Write it out by hand first, if you can. Then type it here."></textarea>
+          <div class="row"><button class="cbtn go" type="button" id="campGo">Start camping</button></div>
+          <p class="fine">Saved only in this browser, on this device. Nothing is sent anywhere.</p>
+        </div>
+        <div id="campOn" hidden>
+          <p class="camp-line" id="campShow"></p>
+          <ul class="camp-days" id="campDays" aria-label="Days"></ul>
+          <div class="camp-prompt" id="campPrompt" aria-live="polite"></div>
+          <div class="row">
+            <button class="cbtn go" type="button" id="campDone" aria-pressed="false">Done for today</button>
+            <button class="cbtn" type="button" id="campReset">Start a new line</button>
+          </div>
+          <p class="fine" id="campFine"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 08 -->
+<section class="scn" id="voices" data-part="tongue">
+  <div class="wrap scn-head">
+    <div class="s-head">
+      <div class="s-num"><span>08</span><svg viewBox="0 0 44 12" aria-hidden="true"><path d="M0 6 Q5.5 0 11 6 T22 6 T33 6 T44 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      <h2>Two voices in a hard season</h2>
+      <p class="sub">When you speak into someone's struggle, you join one of them.</p>
+    </div>
+  </div>
+
+  <div class="scrolly" data-f="court" data-s="0">
+    <div class="stage">
+      <div class="frame f-court" aria-hidden="true">
+        <span class="flabel">Before God</span>
+        <div class="ct">
+          <div class="cs ac lit-t" data-on="1 3"><svg class="ic"><use href="#i-gavel"/></svg><b>The accuser</b><i>katēgōr</i><span>brings the charge</span></div>
+          <div class="cs ad lit-t" data-on="2 3"><svg class="ic"><use href="#i-shield"/></svg><b>The advocate</b><i>paraklētos</i><span>Jesus Christ the righteous</span></div>
+          <div class="cb lit-t" data-on="3"><svg class="ic"><use href="#i-scales"/></svg><b>It is God that justifieth</b></div>
+        </div>
+      </div>
+
+      <div class="frame f-zech" aria-hidden="true">
+        <span class="flabel">Zechariah 3</span>
+        <div class="zc">
+          <svg class="robe lit-t" data-on="3" viewBox="0 0 24 24"><path d="M9.3 3 4.4 5.4 2 13l3.1.8L7.2 8.8 5.4 21.4h13.2L16.8 8.8l1.9 5 3.1-.8-2.4-7.6L14.7 3c-.6 1.3-1.6 2-2.7 2s-2.1-.7-2.7-2z"/><path class="sash" d="M6.7 12.6h10.6"/><g class="stains lit-t" data-on="0 1 2"><circle cx="10.6" cy="14.4" r="1"/><circle cx="13.6" cy="17.4" r="1.2"/><circle cx="13.3" cy="10.8" r=".7"/><circle cx="9.3" cy="18.6" r=".8"/><circle cx="14.7" cy="13.8" r=".55"/><circle cx="11.6" cy="19.6" r=".45"/></g></svg>
+          <span class="tag t1 lit-t" data-on="0 1 2">filthy</span>
+          <span class="tag t2 lit-t" data-on="1 2"><svg class="ic"><use href="#i-check"/></svg>and true</span>
+          <svg class="ic acc lit-t" data-on="0 1"><use href="#i-gavel"/></svg>
+          <svg class="ic em lit-t" data-on="2"><use href="#i-ember"/></svg>
+          <span class="tag t3 lit-t" data-on="2">a brand from the fire</span>
+          <span class="tag t4 lit-t" data-on="3">clean</span>
+        </div>
+      </div>
+
+      <div class="frame f-tell" aria-hidden="true">
+        <span class="flabel">The tell</span>
+        <div class="tl">
+          <p class="huge">The accuser is <em>often accurate.</em></p>
+          <div class="wn lit-t" data-on="1">
+            <div class="a"><svg class="ic"><use href="#i-gavel"/></svg><span><small>He wants</small>a verdict</span></div>
+            <div class="b"><svg class="ic"><use href="#i-robe"/></svg><span><small>God wants</small>a change of clothes</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frame f-job" aria-hidden="true">
+        <span class="flabel">Job's three friends</span>
+        <div class="jb">
+          <div class="row lit-t" data-on="1 2 3"><span class="mk dots lit-t" data-on="1 2 3"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></span><span class="t">seven days of silence</span></div>
+          <div class="row lit-t" data-on="2 3"><span class="mk talk lit-t" data-on="2 3"><svg class="ic"><use href="#i-speech"/></svg><svg class="ic"><use href="#i-speech"/></svg><svg class="ic"><use href="#i-speech"/></svg></span><span class="t">then the explaining</span></div>
+          <div class="row lit-t" data-on="3"><span class="mk"><svg class="ic sc2"><use href="#i-scales"/></svg></span><span class="t">“not the thing that is right”</span></div>
+          <div class="vd lit-t" data-on="3"><span class="ok">Right doctrine</span><span class="no">wrong season</span><span class="no">wrong side</span></div>
+        </div>
+      </div>
+      <div class="prog" aria-hidden="true"><i></i></div>
+    </div>
+
+    <div class="beats">
+      <div class="beat" data-f="court" data-s="0"><p class="big">The New Testament names two voices that speak about a believer before God.</p></div>
+      <div class="beat" data-f="court" data-s="1"><p>One is “the accuser of our brethren… which accused them before our God day and night” (Revelation 12:10). The Greek word is a courtroom word: the one who brings the charge.</p></div>
+      <div class="beat" data-f="court" data-s="2"><p>The other is the advocate, the <i>paraklētos</i>: “if any man sin, we have an advocate with the Father, Jesus Christ the righteous” (1 John 2:1).</p></div>
+      <div class="beat" data-f="court" data-s="3"><p>Paul puts them face to face: “Who shall lay any thing to the charge of God's elect? It is God that justifieth” (Romans 8:33).</p></div>
+      <div class="beat" data-f="zech" data-s="0"><p>The scene that makes this clearest is in Zechariah 3. Joshua, the high priest, stands before the angel of the Lord in filthy clothes, and Satan stands at his right hand to accuse him.</p></div>
+      <div class="beat sh" data-f="zech" data-s="1"><p class="big">What the accuser says is not false. The clothes really are filthy.</p></div>
+      <div class="beat" data-f="zech" data-s="2"><p>But the Lord does not argue the facts. He rebukes the accuser, calls Joshua “a brand plucked out of the fire,”</p></div>
+      <div class="beat sh" data-f="zech" data-s="3"><p class="big">and has the filthy clothes taken off and clean ones put on.</p></div>
+      <div class="beat" data-f="tell" data-s="0"><span class="k">That is the tell.</span><p class="big"><b>The accuser is often accurate.</b></p></div>
+      <div class="beat" data-f="tell" data-s="1"><p>What gives him away is not what he gets wrong. It is what he wants done with what he gets right.</p><p class="big">He wants a verdict. <b>God wants a change of clothes.</b></p></div>
+      <div class="beat" data-f="job" data-s="0"><p>Job's three friends are the warning for the rest of us. Much of what they said was standard, sound theology.</p></div>
+      <div class="beat sh" data-f="job" data-s="1"><p class="big">They sat with Job in silence for seven days, which was the best thing they did.</p></div>
+      <div class="beat sh" data-f="job" data-s="2"><p class="big">Then they started explaining his suffering to him.</p></div>
+      <div class="beat" data-f="job" data-s="3"><p>At the end of the book God says to them, “ye have not spoken of me the thing that is right, as my servant Job hath” (Job 42:7).</p><p class="big"><b>Right doctrine, wrong season, and on the wrong side.</b></p></div>
+    </div>
+  </div>
+
+  <div class="wrap after">
+    <div class="prose">
+      <div class="side-note">
+        <h4>This is not “never say a hard thing”</h4>
+        <p>Nathan told David, “Thou art the man” (2 Samuel 12:7). Paul opposed Peter to his face (Galatians 2:11). Sometimes the loving word is the hard one. The difference is the aim. Paul's own rule is to restore such a one “in the spirit of meekness” (Galatians 6:1). A hard word aimed at restoration is the advocate's word. A soft word aimed at a verdict is still the accuser's.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="acc">
+        <h4><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg>The accuser's sentences</h4>
+        <ul>
+          <li>“You always do this.”</li>
+          <li>“You should be further along by now.”</li>
+          <li>“If you really had faith, this would be over.”</li>
+          <li>“After everything, you'd think you would know better.”</li>
+          <li>“Maybe there's something in your life God is dealing with.”</li>
+        </ul>
+      </div>
+      <div class="adv">
+        <h4><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>The advocate's sentences</h4>
+        <ul>
+          <li>“This isn't the end of your story.”</li>
+          <li>“He hasn't let go of you.”</li>
+          <li>“I've watched you come through hard things before.”</li>
+          <li>“What do you think he thinks of you right now?”</li>
+          <li>“Can I tell you what he did for me?”</li>
+        </ul>
+      </div>
+    </div>
+    <div class="prose">
+      <p class="ask">A good question to ask yourself before you speak: if they heard only this sentence and nothing else from me, <b>whose voice would it sound like?</b></p>
+      <div class="see"><span class="sc">Already covered</span><span>The accuser who “delivers technically accurate facts with a completely toxic spirit”: <a href="/atlas-v2/">the Atlas</a>, the Dan entry. Restoring gently, and Romans 14: <a href="/judgment/">Judgment</a>.</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><div class="wrap">Direction preview · not linked from anywhere · <a href="../">the live page</a></div></footer>
+
+<script src="/assets/scripture-popover.js"></script>
+<script src="base.js"></script>
+<script>
+/* The scenes. Each beat names a frame and a step. Whichever beat crosses a
+   line on the screen (the middle on a wide screen, below the stage on a
+   phone) sets the stage; anything in that frame with a data-on list lights
+   if the step is in its list. With no script the first frame simply stays. */
+(function(){
+  var $$ = WIS.$$;
+  var wave = document.getElementById("hgWave");
+  if (wave){
+    var h = [10,16,24,14,30,20,9,26,34,18,12,28,22,8,17,32,24,11,19,29,15,7,23,31,16,10,27,21,13,33,18,9,24,17,30,12,22,28,11,16], s = "";
+    for (var i = 0; i < h.length; i++) s += '<rect x="' + (i * 7 + 1) + '" y="' + (20 - h[i] / 2) + '" width="3.2" height="' + h[i] + '" rx="1.6" style="--j:' + i + '"/>';
+    wave.innerHTML = s;
+  }
+  var WHO = { "0": "Dietrich Bonhoeffer · Finkenwalde", "1": "George Müller · May 7, 1841", "2": "one line, one small move a day" };
+  function set(sc, f, st, beat){
+    sc.classList.add("live");
+    $$(".beat.is-on", sc).forEach(function(b){ b.classList.remove("is-on"); });
+    beat.classList.add("is-on");
+    var all = $$(".beat", sc);
+    sc.style.setProperty("--p", ((all.indexOf(beat) + 1) / all.length).toFixed(3));
+    $$(".prog", sc).forEach(function(p){ p.style.setProperty("--p", sc.style.getPropertyValue("--p")); });
+    if (sc.dataset.f === f && sc.dataset.s === st) return;
+    sc.dataset.f = f; sc.dataset.s = st;
+    var fr = sc.querySelector(".f-" + f);
+    if (fr) $$("[data-on]", fr).forEach(function(el){ el.classList.toggle("lit", el.dataset.on.split(" ").indexOf(st) > -1); });
+    if (f === "week"){ var w = document.getElementById("wkWho"); if (w) w.textContent = WHO[st] || ""; }
+  }
+  /* light the first frame's resting state even before any scrolling */
+  $$(".scrolly").forEach(function(sc){ var b = sc.querySelector(".beat"); if (b){ var fr = sc.querySelector(".f-" + b.dataset.f); if (fr) $$("[data-on]", fr).forEach(function(el){ el.classList.toggle("lit", el.dataset.on.split(" ").indexOf(b.dataset.s) > -1); }); } });
+  if (!("IntersectionObserver" in window)) return;
+  var mq = matchMedia("(max-width:900px)"), obs;
+  function build(){
+    if (obs) obs.disconnect();
+    obs = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ var b = e.target; set(b.closest(".scrolly"), b.dataset.f, b.dataset.s, b); } });
+    }, { rootMargin: mq.matches ? "-72% 0px -27% 0px" : "-50% 0px -49% 0px", threshold: 0 });
+    $$(".beat").forEach(function(b){ obs.observe(b); });
+  }
+  if (mq.addEventListener) mq.addEventListener("change", build);
+  build();
+})();
+</script>
+</body>
+</html>
