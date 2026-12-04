@@ -518,32 +518,45 @@ RELATED = {  # other shelves a piece belongs next to; drawn as badges on its car
 
 
 def layout_next(mode, n):
-    """A feature card first, then even rows of three, closing on a pair where the count asks for it."""
+    """A feature card first, then pairs, so every picture is big enough to read; an odd one out lies wide."""
     if n == 1:
         return ["feature"]
     r = n - 1
-    if mode == "pairs" and r <= 2:
-        return ["feature"] + ["s6"] * r
-    if r % 3 == 0:
-        rest = ["s4"] * r
-    elif r % 3 == 2:
-        rest = ["s4"] * (r - 2) + ["s6", "s6"]
-    else:
-        rest = ["s4"] * (r - 4) + ["s6"] * 4
-    return ["feature"] + rest
+    return ["feature"] + ["s6"] * (r - r % 2) + (["wide"] if r % 2 else [])
 
 
-SIZES = {"feature": "(max-width: 640px) 92vw, (max-width: 1080px) 92vw, 680px",
+SIZES = {"feature": "(max-width: 640px) 92vw, (max-width: 1080px) 92vw, 700px",
+         "wide": "(max-width: 640px) 92vw, (max-width: 1080px) 92vw, 600px",
          "s6": "(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 580px",
          "s4": "(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 380px"}
 
 
 def badges(shelf_id, slug, names):
-    out = [f'<a class="tag own" data-shelf="{shelf_id}" href="#{shelf_id}">{e(names[shelf_id])}</a>']
-    for r in RELATED.get(slug, []):
-        if r != shelf_id:
-            out.append(f'<a class="tag" data-shelf="{r}" href="#{r}">{e(names[r])}</a>')
-    return f'<p class="tags">{"".join(out)}</p>'
+    """The other topics a piece leans toward; its own topic is already the band it sits in."""
+    rel = [r for r in RELATED.get(slug, []) if r != shelf_id]
+    if not rel:
+        return ""
+    out = [f'<a class="tag" data-shelf="{r}" href="#{r}">{e(names[r])}</a>' for r in rel]
+    return f'<p class="tags"><span class="tags-l">Also</span>{"".join(out)}</p>'
+
+
+COVERS = {
+    # A set cover for pieces whose own first screen reads busy at card size.
+    "called": ('<span class="cv cv-called"><span class="cv-eye">Purpose, calling, gifts, the voice of God</span>'
+               '<span class="cv-title">Called<i>.</i></span>'
+               '<span class="cv-roots"><span><em>vox</em>a voice</span><span><em>vocare</em>to call</span>'
+               '<span><em>vocatio</em>a summons</span></span></span>'),
+}
+
+
+def listen_next(slug, title, eps):
+    """The episode list folded behind one line, so the card reads first and plays second."""
+    total = sum(d for *_, d in eps)
+    body = listen(slug, title, eps)
+    body = body[body.index("<ol>"):body.rindex("</div>")]
+    return (f'<details class="listen"><summary><span class="ep-ic">{PLAY}</span>'
+            f'<span>Listen to the audio overview</span><span class="listen-total">{len(eps)} parts · {mins(total)}</span>'
+            f'</summary>{body}</details>')
 
 
 def card_next(shelf, n, slug, title, kind, blurb, x, span, art, names, first=False):
@@ -552,17 +565,13 @@ def card_next(shelf, n, slug, title, kind, blurb, x, span, art, names, first=Fal
     words = " ".join([title, kind, blurb] + [a[1] + " " + a[2] for a in x.get("also", []) + x.get("lenses", [])]
                      + [names[r] for r in RELATED.get(s, [])]
                      + (["audio listen podcast overview"] + [a[2] for a in x["audio"]] if x.get("audio") else []))
-    num = f"{shelf['num']:02d}.{n:02d}"
     marks = '<span class="new">New</span>' if x.get("new") else ""
-    if x.get("audio"):
-        marks += '<span class="has-audio">Audio</span>'
-    img = art_img(s, art, SIZES[span], eager=first)
+    img = COVERS.get(s) or art_img(s, art, SIZES[span], eager=first)
     h = [f'<article class="{" ".join(cls)}" data-words="{e(words.lower())}">']
-    h.append(f'<a class="shot{"" if img else " bare"}" href="{href(slug)}" tabindex="-1" aria-hidden="true">'
+    h.append(f'<a class="shot{"" if img else " bare"}{" has-cover" if s in COVERS else ""}" href="{href(slug)}" tabindex="-1" aria-hidden="true">'
              f'{img or use(icon_for(s, shelf["id"]), "art-icon")}</a>')
     h.append('<div class="card-body">')
-    h.append(f'<div class="card-top"><span class="chip">{use(icon_for(s, shelf["id"]))}</span>'
-             f'<span class="kind">{e(kind)}</span>{marks}<span class="num">{num}</span></div>')
+    h.append(f'<p class="card-top"><span class="kind">{e(kind)}</span>{marks}</p>')
     h.append(f'<h3 class="card-title"><a class="main" href="{href(slug)}">{e(title)}</a></h3>')
     h.append(f'<p class="blurb">{e(blurb)}</p>')
     h.append(badges(shelf["id"], s, names))
@@ -575,11 +584,12 @@ def card_next(shelf, n, slug, title, kind, blurb, x, span, art, names, first=Fal
                      f'<span class="lens-t">{use(icon_for(l, shelf["id"]))}{e(lt)}</span><span class="lens-n">{e(ln)}</span></a></li>')
         h.append("</ul>")
     if x.get("audio"):
-        h.append(listen(slug, title, x["audio"]))
+        h.append(listen_next(slug, title, x["audio"]))
     if x.get("also"):
-        h.append('<div class="also"><span class="also-l">Also on this shelf</span><ul>')
+        inside = all("#" in a[0] for a in x["also"])
+        h.append(f'<div class="also"><span class="also-l">{"Inside" if inside else "Also on this shelf"}</span><ul>')
         for a_s, a_t, a_n in x["also"]:
-            h.append(f'<li><a href="{href(a_s)}">{e(a_t)}<span class="also-n">{e(a_n)}</span></a></li>')
+            h.append(f'<li><a href="{href(a_s)}"><span class="also-t">{e(a_t)}</span><span class="also-n">{e(a_n)}</span></a></li>')
         h.append("</ul></div>")
     h.append("</div></article>")
     return "".join(h)
