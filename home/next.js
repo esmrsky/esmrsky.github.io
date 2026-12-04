@@ -49,7 +49,8 @@
     peek.style.setProperty('--pg', d.pg);
     if (d.art) { pImg.src = d.art; pArt.classList.remove('bare'); } else { pImg.removeAttribute('src'); pArt.classList.add('bare'); }
     pIcon.setAttribute('href', '#i-' + d.icon);
-    $('#peekShelf').textContent = shelfName[d.shelf] || 'Archive';
+    $('#peekShelfName').textContent = shelfName[d.shelf] || 'Archive';
+    $('#peekShelf').setAttribute('data-shelf', d.shelf);
     $('#peekKind').textContent = d.kind;
     $('#peekTitle').textContent = d.title;
     $('#peekBlurb').textContent = d.blurb;

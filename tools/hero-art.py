@@ -2,12 +2,13 @@
 """Turns hero screenshots into the card art and colours on the shelved home.
 
     node tools/shoot-heroes.mjs   # writes 2x screenshots + headline boxes to /tmp/hero-shots
-    python3 tools/hero-art.py     # crops each around its headline, writes home/art/
+    python3 tools/hero-art.py     # scales each first screen down, writes home/art/
 
 For every piece it writes home/art/<slug>.webp (1120x700), <slug>-s.webp (560x350)
 and one entry in home/art/art.json: the page's background (bg), its strongest
 colour (ac) and a readable ink for text set on that colour (on).
-Pages whose own headline is too small to frame are shown whole (FULL).
+Each image is the page's whole first screen at 16:10, never cropped, so the
+cards show the hero as it is built.
 """
 import colorsys, json, os, sys
 from collections import Counter
@@ -16,10 +17,6 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = sys.argv[1] if len(sys.argv) > 1 else "/tmp/hero-shots"
 OUT = os.path.join(ROOT, "home", "art")
-
-FULL = {"most-best-verses", "interchange", "lineage", "rose-window", "spirit-soul-body", "tuned",
-        "coding-agents-guide", "soundlab-mixing-academy", "atlas-v2", "best-verses-v0",
-        "something-in-the-air", "judgment", "one-shape"}
 
 # Where the strongest colour on screen is not the one the page is known by.
 ACCENT = {
@@ -54,17 +51,6 @@ def rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
 
-def box_for(slug, m):
-    if slug in FULL or not m.get("h") or m.get("fs", 0) < 44:
-        return (0, 0, 1280, 800)
-    x, y, w, h = m["h"]
-    W = min(1280, max(760, w + 200))
-    H = W / 1.6
-    left = min(max(0, x + w / 2 - W / 2), 1280 - W)
-    top = min(max(36 if H < 760 else 0, y + h / 2 - .45 * H), 800 - H)
-    return (left, top, left + W, top + H)
-
-
 def palette(im):
     px = list(im.resize((280, 175)).getdata())
     cnt = Counter((r // 12, g // 12, b // 12) for r, g, b in px)
@@ -97,8 +83,7 @@ def main():
         if not os.path.exists(src):
             continue
         im = Image.open(src).convert("RGB")
-        scale = im.width / 1280
-        crop = im.crop(tuple(round(v * scale) for v in box_for(slug, m)))
+        crop = im  # the whole first screen, never cropped, so nothing on it is cut
         crop.resize((1120, 700), Image.LANCZOS).save(os.path.join(OUT, slug + ".webp"), "WEBP", quality=64, method=6)
         crop.resize((560, 350), Image.LANCZOS).save(os.path.join(OUT, slug + "-s.webp"), "WEBP", quality=66, method=6)
         bg, ac = palette(crop)
