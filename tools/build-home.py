@@ -111,7 +111,12 @@ SHELVES = [
         "cards": [
             ("received", "Received", "Field guide",
              "Five problems that all end at one need. A demand is a need with the wrong address on it.",
-             {"lead": True, "also": [("measured", "Three Disguises", "comparison, rejection, pleasing")]}),
+             {"lead": True, "also": [("measured", "Three Disguises", "comparison, rejection, pleasing")],
+              "audio": [("/received/audio/part-5b.m4a", "Part 5", "The Whole Thing", 2917),
+                        ("/received/audio/part-1.m4a", "Part 1", "The Verdict Before the Work", 2990),
+                        ("/received/audio/part-2.m4a", "Part 2", "How an Unsettled Identity Defends Itself", 1270),
+                        ("/received/audio/part-3.m4a", "Part 3", "Is It Trauma or Your Calling", 2706),
+                        ("/received/audio/part-4.m4a", "Part 4", "Why Rejection Cannot Revoke Your Identity", 1201)]}),
             ("hurt-for", "Hurt For", "Study",
              "When God hurts, it is mostly for us. Telling love's pain from the pain of rejection.", {"new": True}),
             ("pursue-or-wait", "Pursue or Wait", "Field guide",
@@ -269,21 +274,49 @@ def layout(mode, n):
     return ["L8"] + ["s4"] * beside + fill(n - 1 - beside)
 
 
+def mins(sec):
+    m = round(sec / 60)
+    return f"{m // 60} h {m % 60} min" if m >= 60 else f"{m} min"
+
+
+PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'
+
+
+def listen(slug, title, eps):
+    total = sum(d for *_, d in eps)
+    out = [f'<div class="listen"><span class="also-l">Audio overview <span class="listen-total">'
+           f'{len(eps)} parts · {mins(total)}</span></span><ol>']
+    for src, part, name, dur in eps:
+        out.append(
+            f'<li><button class="ep" type="button" data-src="{e(src)}" data-from="{e(title)} · {e(part)}" '
+            f'data-name="{e(name)}" data-page="{href(slug)}" data-dur="{dur}">'
+            f'<span class="ep-ic">{PLAY}</span><span class="ep-t">{e(name)}</span>'
+            f'<span class="ep-d">{mins(dur)}</span></button></li>')
+    out.append("</ol></div>")
+    return "".join(out)
+
+
 def card(shelf, n, slug, title, kind, blurb, x, span="s4"):
     cls = ["card", span]
     if x.get("lead"):
         cls.append("lead")
     if x.get("lenses"):
         cls.append("wide")
-    words = " ".join([title, kind, blurb] + [a[1] + " " + a[2] for a in x.get("also", []) + x.get("lenses", [])])
+    words = " ".join([title, kind, blurb] + [a[1] + " " + a[2] for a in x.get("also", []) + x.get("lenses", [])]
+                     + (["audio listen podcast overview"] + [a[2] for a in x["audio"]] if x.get("audio") else []))
     num = f"{shelf['num']:02d}.{n:02d}"
     new = '<span class="new">New</span>' if x.get("new") else ""
+    if x.get("audio"):
+        new += '<span class="has-audio">Audio</span>'
+        cls.append("with-audio")
     h = [f'<article class="{" ".join(cls)}" data-words="{e(words.lower())}">']
     h.append(f'<div class="card-top"><span class="kind">{e(kind)}</span>{new}<span class="num">{num}</span></div>')
     h.append(f'<h3 class="card-title"><a class="main" href="{href(slug)}">{e(title)}</a></h3>')
     h.append(f'<p class="blurb">{e(blurb)}</p>')
     if x.get("lenses"):
         h.append(lead_lenses(x["lenses"]))
+    if x.get("audio"):
+        h.append(listen(slug, title, x["audio"]))
     if x.get("also"):
         h.append('<div class="also"><span class="also-l">Also</span><ul>')
         for s, t, note in x["also"]:

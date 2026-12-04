@@ -512,3 +512,60 @@ body.searching .card.wide { grid-column: span 12; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .card:hover, .card:focus-within, .btn:hover, .lens:hover { transform: none; }
 }
+
+/* ---- audio overviews: an episode list in the card, one player docked below ---- */
+.has-audio { display: inline-flex; align-items: center; gap: 5px; font: 600 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px 3px 7px; border-radius: 999px; border: 1px solid currentColor; color: var(--a); }
+.has-audio::before { content: ""; width: 9px; height: 8px; background: linear-gradient(currentColor, currentColor) 0 3px / 1.6px 5px no-repeat, linear-gradient(currentColor, currentColor) 2.5px 0 / 1.6px 8px no-repeat, linear-gradient(currentColor, currentColor) 5px 2px / 1.6px 6px no-repeat, linear-gradient(currentColor, currentColor) 7.4px 4px / 1.6px 4px no-repeat; }
+.card.lead .has-audio { color: var(--on); opacity: .85; }
+.listen { position: relative; z-index: 1; margin-top: 14px; }
+.listen-total { margin-left: 8px; opacity: .8; letter-spacing: .04em; text-transform: none; }
+.listen ol { list-style: none; margin: 0; padding: 0; }
+.listen li { border-top: 1px solid color-mix(in oklab, var(--a) 18%, transparent); }
+.card.lead .listen li { border-color: color-mix(in oklab, var(--on) 22%, transparent); }
+.ep { width: 100%; display: flex; align-items: center; gap: 11px; padding: 8px 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: 600 15px/1.25 var(--display); letter-spacing: -.012em; }
+.ep-ic { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid color-mix(in oklab, currentColor 35%, transparent); transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.ep-ic svg, .pl-toggle svg { width: 12px; height: 12px; fill: currentColor; }
+.ep-ic svg { margin-left: 1px; }
+.i-pause { display: none; }
+.ep.playing .i-play, .player.playing .pl-toggle .i-play { display: none; }
+.ep.playing .i-pause, .player.playing .pl-toggle .i-pause { display: inline; }
+.ep.playing .ep-ic svg { margin-left: 0; }
+.ep-t { flex: 1; min-width: 0; }
+.ep-d { font: italic 400 14.5px var(--serif); opacity: .7; white-space: nowrap; }
+.ep:hover .ep-ic, .ep.current .ep-ic { background: var(--a); border-color: var(--a); color: var(--paper-2); }
+.card.lead .ep:hover .ep-ic, .card.lead .ep.current .ep-ic { background: var(--on); border-color: var(--on); color: var(--lead); }
+.ep.current .ep-t { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+.player { position: fixed; z-index: 70; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); width: min(680px, calc(100% - 24px)); display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 10px; border-radius: 20px; background: var(--ink); color: var(--paper); box-shadow: 0 22px 48px -18px rgba(0, 0, 0, .55); transform: translate(-50%, 0); transition: transform .35s var(--ease), opacity .25s ease; }
+.player[hidden] { display: flex; opacity: 0; pointer-events: none; transform: translate(-50%, 24px); visibility: hidden; }
+.pl-btn { flex: none; height: 40px; min-width: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--paper) 22%, transparent); background: none; color: inherit; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.pl-btn:hover { background: color-mix(in oklab, var(--paper) 12%, transparent); }
+.pl-toggle { width: 48px; height: 48px; background: var(--paper); color: var(--ink); border: 0; }
+.pl-toggle:hover { background: var(--paper); transform: scale(1.04); }
+.pl-toggle svg { width: 16px; height: 16px; }
+.pl-back { position: relative; }
+.pl-back svg, .pl-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pl-back span { position: absolute; font: 700 8.5px/1 var(--mono); top: 50%; left: 50%; transform: translate(-50%, -42%); }
+.pl-rate { border-radius: 999px; padding: 0 10px; font: 600 12.5px var(--mono); }
+.pl-meta { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.pl-line { margin: 0; display: flex; justify-content: space-between; gap: 10px; font: 500 11px/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; opacity: .7; }
+.pl-from { text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-from:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pl-time { flex: none; font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; }
+.pl-name { margin: 0; font: 650 15.5px/1.25 var(--display); letter-spacing: -.012em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-seek { -webkit-appearance: none; appearance: none; width: 100%; height: 16px; margin: 2px 0 0; background: none; cursor: pointer; --p: 0%; }
+.pl-seek::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(var(--paper), var(--paper)) 0 0 / var(--p) 100% no-repeat, color-mix(in oklab, var(--paper) 22%, transparent); }
+.pl-seek::-moz-range-track { height: 3px; border-radius: 3px; background: color-mix(in oklab, var(--paper) 22%, transparent); }
+.pl-seek::-moz-range-progress { height: 3px; border-radius: 3px; background: var(--paper); }
+.pl-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4.5px; border-radius: 50%; background: var(--paper); border: 0; }
+.pl-seek::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 0; }
+.pl-seek:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+body.has-player .foot { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+body.has-player .toast { bottom: calc(104px + env(safe-area-inset-bottom)); }
+@media (max-width: 640px) {
+  .player { gap: 8px; padding: 8px 10px 8px 8px; border-radius: 18px; }
+  .pl-back { display: none; }
+  .pl-toggle { width: 44px; height: 44px; }
+  .pl-btn { height: 36px; min-width: 36px; }
+  .pl-name { font-size: 14.5px; }
+}

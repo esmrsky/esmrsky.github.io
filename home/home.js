@@ -122,5 +122,76 @@
   }, { passive: true });
   spy();
 
+  /* Audio overviews: one player for the whole page, docked at the bottom. */
+  var player = $('#player'), audio = $('#plAudio'), eps = $$('.ep');
+  if (player && eps.length) {
+    var seek = $('#plSeek'), time = $('#plTime'), rates = [1, 1.25, 1.5, 2], rateAt = 0, current = null, dragging = false;
+    var clock = function (t) {
+      t = Math.max(0, Math.floor(t || 0));
+      var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = ('0' + t % 60).slice(-2);
+      return h ? h + ':' + ('0' + m).slice(-2) + ':' + sec : m + ':' + sec;
+    };
+    var total = function () { return isFinite(audio.duration) && audio.duration ? audio.duration : +(current && current.dataset.dur) || 0; };
+    var paint = function () {
+      var d = total(), t = audio.currentTime;
+      time.textContent = clock(t) + ' / ' + clock(d);
+      if (!dragging) seek.value = d ? Math.round(t / d * 1000) : 0;
+      seek.style.setProperty('--p', (seek.value / 10) + '%');
+    };
+    var state = function () {
+      var on = !audio.paused;
+      player.classList.toggle('playing', on);
+      $('#plToggle').setAttribute('aria-label', on ? 'Pause' : 'Play');
+      eps.forEach(function (b) { b.classList.toggle('playing', on && b === current); });
+    };
+    var load = function (b) {
+      current = b;
+      eps.forEach(function (x) { x.classList.toggle('current', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      audio.src = b.dataset.src;
+      audio.playbackRate = rates[rateAt];
+      $('#plFrom').textContent = b.dataset.from;
+      $('#plFrom').setAttribute('href', b.dataset.page);
+      $('#plName').textContent = b.dataset.name;
+      player.hidden = false;
+      document.body.classList.add('has-player');
+      if ('mediaSession' in navigator) {
+        try { navigator.mediaSession.metadata = new MediaMetadata({ title: b.dataset.name, artist: b.dataset.from, album: 'esmrsky' }); } catch (e) {}
+      }
+      paint();
+      audio.play().catch(function () {});
+    };
+    eps.forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        if (b === current) { if (audio.paused) audio.play().catch(function () {}); else audio.pause(); }
+        else load(b);
+      });
+    });
+    $('#plToggle').addEventListener('click', function () { if (audio.paused) audio.play().catch(function () {}); else audio.pause(); });
+    $('#plBack').addEventListener('click', function () { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+    $('#plRate').addEventListener('click', function () {
+      rateAt = (rateAt + 1) % rates.length;
+      audio.playbackRate = rates[rateAt];
+      this.textContent = rates[rateAt] + '\u00d7';
+    });
+    $('#plClose').addEventListener('click', function () {
+      audio.pause(); player.hidden = true; document.body.classList.remove('has-player');
+      eps.forEach(function (x) { x.classList.remove('current', 'playing'); x.setAttribute('aria-pressed', 'false'); });
+      current = null;
+    });
+    seek.addEventListener('input', function () { dragging = true; seek.style.setProperty('--p', (seek.value / 10) + '%'); time.textContent = clock(seek.value / 1000 * total()) + ' / ' + clock(total()); });
+    seek.addEventListener('change', function () { var d = total(); if (d) audio.currentTime = seek.value / 1000 * d; dragging = false; });
+    ['play', 'pause', 'ended'].forEach(function (ev) { audio.addEventListener(ev, state); });
+    audio.addEventListener('timeupdate', paint);
+    audio.addEventListener('loadedmetadata', paint);
+    audio.addEventListener('ended', function () {
+      var list = $$('.ep', current.closest('ol')), next = list[list.indexOf(current) + 1];
+      if (next) load(next);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === ' ' && !player.hidden && document.activeElement === document.body) { e.preventDefault(); $('#plToggle').click(); }
+    });
+  }
+
   $('#toTop').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 })();
