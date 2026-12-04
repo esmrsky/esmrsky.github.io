@@ -234,13 +234,13 @@ e = lambda s: html.escape(s, quote=True)
 
 
 def lead_lenses(lenses):
-    out = ['<div class="lenses" role="list">']
+    out = ['<ul class="lenses">']
     for i, (slug, title, note) in enumerate(lenses):
         out.append(
-            f'<a class="lens lens-{i+1}" role="listitem" href="{href(slug)}">'
+            f'<li><a class="lens lens-{i+1}" href="{href(slug)}">'
             f'<span class="lens-art" aria-hidden="true"></span>'
-            f'<span class="lens-t">{e(title)}</span><span class="lens-n">{e(note)}</span></a>')
-    out.append("</div>")
+            f'<span class="lens-t">{e(title)}</span><span class="lens-n">{e(note)}</span></a></li>')
+    out.append("</ul>")
     return "".join(out)
 
 

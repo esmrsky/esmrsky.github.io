@@ -18,6 +18,7 @@
 
   /* Bookcase: hovering or focusing a spine names it underneath. */
   var label = $('#spineLabel'), spines = $('#spines');
+  if (window.matchMedia('(hover: none)').matches) label.textContent = 'Tap a spine to open it. Swipe the shelf for more.';
   var resting = label.innerHTML;
   function name(sp) {
     label.innerHTML = '';
