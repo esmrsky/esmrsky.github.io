@@ -106,6 +106,20 @@ SHELVES = [
         ],
     },
     {
+        "id": "calling", "mode": "wide", "name": "Calling", "short": "Calling",
+        "intro": "Purpose, gifts, bloodlines and hearing God, gathered from the pieces above into one place.",
+        "cards": [
+            ("called", "Called", "Field guide",
+             "Thirteen ways of knowing your calling side by side, eight ways God speaks with a tool to weigh what you heard, what research measured, and twelve practices.",
+             {"lead": True, "new": True, "also": [
+                 ("/called/#layers", "Five layers", "from Someone to this week"),
+                 ("/called/#voice", "His voice", "eight channels and a weigher"),
+                 ("/called/#gifts", "Gifts and bloodlines", "what's given, what's only claimed"),
+                 ("/called/#practice", "Twelve practices", "pick where you are"),
+             ]}),
+        ],
+    },
+    {
         "id": "heart", "mode": "L8", "name": "Heart", "short": "Heart",
         "intro": "Rejection, need and the space between people. What is really going on when it hurts.",
         "cards": [
@@ -341,7 +355,7 @@ def build():
             spines.append((s["id"], href(slug), title))
             for ls, lt, _ in x.get("lenses", []):
                 spines.append((s["id"], href(ls), lt))
-            count += 1 + len(x.get("also", [])) + len(x.get("lenses", []))
+            count += 1 + len([a for a in x.get("also", []) if "#" not in a[0]]) + len(x.get("lenses", []))  # a link into a page is not a piece
         total += count
         piece = "piece" if count == 1 else "pieces"
         sections.append(
