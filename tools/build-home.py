@@ -30,6 +30,9 @@ SHELVES = [
             ("throughline", "Throughline", "The eight claims",
              "Theology, neuroscience and learning research keep landing on the same eight claims. Each one said three ways: in the body, in the text, on a Tuesday.",
              {"lead": True}),
+            ("what-held-up", "What Held Up", "The audit",
+             "Loops, stages of growth, worth, sleep and learning, checked against the research. What holds, what doesn't, and what it means for the pages here.",
+             {"lead": True, "new": True}),
         ],
     },
     {
