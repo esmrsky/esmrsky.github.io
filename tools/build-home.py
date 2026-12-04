@@ -9,8 +9,13 @@ entry to its shelf here and run:
 Each entry is (slug_or_href, title, kind, blurb, extras) where extras may hold
 "also" (companion links shown inside the card), "lead" (the shelf's big card)
 and "new" (a small New mark).
+
+The same list also builds the redesigned home at /home/next/ (cards that show
+each piece's own hero, colours and icon; a bookcase whose spines open into a
+preview). Its art comes from tools/hero-art.py; a piece with no art yet gets
+its shelf's colours and icon until that is rerun.
 """
-import html, os
+import html, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -413,6 +418,264 @@ def build():
               .replace("{{JSV}}", asset_version("home.js")))
     open(os.path.join(ROOT, "home", "index.html"), "w", encoding="utf-8").write(out)
     print(f"home/index.html: {total} pieces, {len(spines)} spines")
+    build_next(total)
+
+
+# ---- the redesigned home (/home/next/) ---------------------------------------
+# Every card carries its own page: a slice of that page's hero, its colours
+# and an icon. The bookcase up top shows every piece as a spine in its page's
+# colour; pointing at one opens a preview of the page.
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from home_icons import ICON, SHELF_ICON, sprite  # noqa: E402
+
+# While False the redesign builds to /home/next/ as a preview, marked noindex,
+# and the shelved home above stays at /home/. Set True to make it the home.
+NEXT_IS_HOME = False
+
+SHELF_TONE = {  # fallback colours for a piece with no art yet: (accent, ink on it)
+    "start": ("#3352D8", "#FFFFFF"), "scripture": ("#8C2A2A", "#FFFFFF"), "church": ("#E3AB3E", "#21170A"),
+    "where": ("#0F6872", "#FFFFFF"), "calling": ("#1F2E8F", "#FFFFFF"), "heart": ("#B03D55", "#FFFFFF"),
+    "loops": ("#17180F", "#CBE54B"), "mind": ("#2C6A46", "#FFFFFF"), "learning": ("#C2531B", "#FFFFFF"),
+    "making": ("#2B2E35", "#F1F2F5"), "archive": ("#A39C8F", "#17150F"),
+}
+
+
+def slug_of(url):
+    return url.split("?")[0].split("#")[0].strip("/").split("/")[0]
+
+
+def load_art():
+    p = os.path.join(ROOT, "home", "art", "art.json")
+    return json.load(open(p)) if os.path.exists(p) else {}
+
+
+def _rgb(h):
+    return [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+
+
+def _mix(a, b, t):
+    a, b = _rgb(a), _rgb(b)
+    return "#%02X%02X%02X" % tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+
+
+def _lum(h):
+    def ch(v):
+        v /= 255
+        return v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
+    r, g, b = _rgb(h)
+    return .2126 * ch(r) + .7152 * ch(g) + .0722 * ch(b)
+
+
+def _contrast(a, b):
+    la, lb = sorted((_lum(a), _lum(b)), reverse=True)
+    return (la + .05) / (lb + .05)
+
+
+def tone(slug, shelf, art):
+    """(accent, ink on accent, page background) for a piece."""
+    a = art.get(slug)
+    if not a:
+        ac, on = SHELF_TONE[shelf]
+        return ac, on, ac
+    return a["ac"], a["on"], a["bg"]
+
+
+def spine_colours(slug, shelf, art):
+    """A dark page becomes a deep cloth spine lettered in its accent; a light one a spine in its accent."""
+    a = art.get(slug)
+    if not a:
+        return SHELF_TONE[shelf]
+    if a["dark"]:
+        bk = _mix(a["bg"], a["ac"], .2)
+        ink = a["ac"] if _contrast(a["ac"], bk) >= 4.5 else "#EFEAE0"
+        return bk, ink
+    return a["ac"], a["on"]
+
+
+def icon_for(slug, shelf):
+    return ICON.get(slug, SHELF_ICON.get(shelf, "rings"))
+
+
+def use(icon, cls=""):
+    c = f' class="{cls}"' if cls else ""
+    return f'<svg{c} aria-hidden="true"><use href="#i-{icon}"/></svg>'
+
+
+def art_img(slug, art, sizes, eager=False):
+    if slug not in art:
+        return ""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img src="/home/art/{slug}-s.webp" srcset="/home/art/{slug}-s.webp 560w, /home/art/{slug}.webp 1120w" '
+            f'sizes="{sizes}" width="560" height="350" alt="" decoding="async" {load}>')
+
+
+def layout_next(mode, n):
+    if mode == "wide":
+        return ["s12 row"] * n
+    if mode == "pairs":
+        out = ["s6"] * n
+        if n % 2:
+            out[-1] = "s12 row"
+        return out
+    out = ["L8"] + ["s4"] * min(2, n - 1)
+    rem = n - len(out)
+    while rem >= 3:
+        out += ["s4"] * 3
+        rem -= 3
+    return out + {0: [], 1: ["s12 row"], 2: ["s6", "s6"]}[rem]
+
+
+SIZES = {"L8": "(max-width: 640px) 92vw, (max-width: 1080px) 92vw, 760px",
+         "s12 row": "(max-width: 640px) 92vw, (max-width: 1080px) 92vw, 680px",
+         "s6": "(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 600px",
+         "s4": "(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 400px"}
+
+
+def card_next(shelf, n, slug, title, kind, blurb, x, span, art, first=False):
+    s = slug_of(href(slug))
+    ac, on, bg = tone(s, shelf["id"], art)
+    cls = ["card", *span.split()]
+    if x.get("lead"):
+        cls.append("lead")
+    if x.get("lenses"):
+        cls.append("wide")
+    if x.get("audio"):
+        cls.append("with-audio")
+    words = " ".join([title, kind, blurb] + [a[1] + " " + a[2] for a in x.get("also", []) + x.get("lenses", [])]
+                     + (["audio listen podcast overview"] + [a[2] for a in x["audio"]] if x.get("audio") else []))
+    num = f"{shelf['num']:02d}.{n:02d}"
+    marks = '<span class="new">New</span>' if x.get("new") else ""
+    if x.get("audio"):
+        marks += '<span class="has-audio">Audio</span>'
+    img = art_img(s, art, SIZES.get(span, SIZES["s4"]), eager=first)
+    h = [f'<article class="{" ".join(cls)}" style="--ac:{ac};--on:{on};--pg:{bg}" data-words="{e(words.lower())}">']
+    h.append(f'<div class="art{"" if img else " bare"}">{img or use(icon_for(s, shelf["id"]), "art-icon")}</div>')
+    h.append(f'<div class="card-body"><span class="chip">{use(icon_for(s, shelf["id"]))}</span>')
+    h.append(f'<div class="card-top"><span class="kind">{e(kind)}</span>{marks}<span class="num">{num}</span></div>')
+    h.append(f'<h3 class="card-title"><a class="main" href="{href(slug)}">{e(title)}</a></h3>')
+    h.append(f'<p class="blurb">{e(blurb)}</p>')
+    if x.get("lenses"):
+        h.append('<ul class="lenses">')
+        for ls, lt, ln in x["lenses"]:
+            l = slug_of(href(ls))
+            lac, lon, _ = tone(l, shelf["id"], art)
+            h.append(f'<li><a class="lens" href="{href(ls)}" style="--ac:{lac};--on:{lon}">'
+                     f'<span class="lens-art">{art_img(l, art, "(max-width: 640px) 44vw, 260px")}</span>'
+                     f'<span class="lens-t">{use(icon_for(l, shelf["id"]))}{e(lt)}</span><span class="lens-n">{e(ln)}</span></a></li>')
+        h.append("</ul>")
+    if x.get("audio"):
+        h.append(listen(slug, title, x["audio"]))
+    if x.get("also"):
+        h.append('<div class="also"><span class="also-l">Also</span><ul>')
+        for a_s, a_t, a_n in x["also"]:
+            h.append(f'<li><a href="{href(a_s)}">{e(a_t)}<span class="also-n">{e(a_n)}</span></a></li>')
+        h.append("</ul></div>")
+    h.append('<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>')
+    h.append("</div></article>")
+    return "".join(h)
+
+
+def book(shelf_id, url, title, kind, blurb, art, k):
+    s = slug_of(url)
+    bk, ink = spine_colours(s, shelf_id, art)
+    ac, on, pg = tone(s, shelf_id, art)
+    hsh = sum(ord(c) * (j + 7) for j, c in enumerate(title))
+    w = 32 + hsh % 9
+    need = 52 + len(title) * 7.2
+    hgt = round(min(272, max(196 + (hsh // 7) % 58, need)))
+    band = (hsh // 11) % 3
+    pic = f"/home/art/{s}-s.webp" if s in art else ""
+    return (f'<a class="book b{band}" href="{url}" data-shelf="{shelf_id}" data-title="{e(title)}" data-kind="{e(kind)}" '
+            f'data-blurb="{e(blurb)}" data-art="{pic}" data-icon="{icon_for(s, shelf_id)}" '
+            f'style="--bk:{bk};--ink:{ink};--w:{w}px;--h:{hgt}px" data-ac="{ac}" data-on="{on}" data-pg="{pg}" aria-label="{e(title)}, {e(kind.lower())}">'
+            f'{use(icon_for(s, shelf_id), "book-i")}<span class="book-t">{e(title)}</span></a>')
+
+
+def all_slugs():
+    """Every piece the home links to, for tools/shoot-heroes.mjs."""
+    out = set()
+    for s in SHELVES:
+        for slug, _t, _k, _b, x in s["cards"]:
+            out.add(slug)
+            out.update(ls for ls, _lt, _ln in x.get("lenses", []))
+            out.update(a[0] for a in x.get("also", []) if "#" not in a[0])
+    for _h, items in ARCHIVE:
+        out.update(slug for slug, _t, _n in items)
+    return sorted(slug_of(href(s)) for s in out if slug_of(href(s)))
+
+
+def build_next(total):
+    art = load_art()
+    bays, sections, nav = [], [], []
+    for i, s in enumerate(SHELVES):
+        s["num"] = i
+        nav.append(f'<a href="#{s["id"]}" data-shelf="{s["id"]}"><span class="dot"></span>{e(s["short"])}</a>')
+        spans = layout_next(s["mode"], len(s["cards"]))
+        cards, books, count = [], [], 0
+        for n, (slug, title, kind, blurb, x) in enumerate(s["cards"], 1):
+            cards.append(card_next(s, n, slug, title, kind, blurb, x, spans[n - 1], art, first=(i == 0 and n == 1)))
+            books.append(book(s["id"], href(slug), title, kind, blurb, art, len(books)))
+            for ls, lt, ln in x.get("lenses", []):
+                books.append(book(s["id"], href(ls), lt, "Church history " + ln, blurb, art, len(books)))
+            count += 1 + len([a for a in x.get("also", []) if "#" not in a[0]]) + len(x.get("lenses", []))
+        piece = "piece" if count == 1 else "pieces"
+        bays.append(f'<div class="bay" data-shelf="{s["id"]}"><div class="bay-books">{"".join(books)}</div>'
+                    f'<a class="bay-label" href="#{s["id"]}"><span class="dot"></span>{e(s["short"])}</a></div>')
+        sections.append(
+            f'<section class="shelf" id="{s["id"]}" data-shelf="{s["id"]}" aria-labelledby="h-{s["id"]}">'
+            f'<header class="shelf-head"><span class="shelf-num">{i:02d}</span>'
+            f'<h2 id="h-{s["id"]}">{e(s["name"])}</h2>'
+            f'<p class="shelf-intro">{e(s["intro"])}</p>'
+            f'<span class="shelf-count">{count} {piece}</span></header>'
+            f'<div class="cards">{"".join(cards)}</div></section>')
+
+    arch_count = sum(len(g[1]) for g in ARCHIVE) - 2
+    arch = ['<section class="shelf archive" id="archive" data-shelf="archive" aria-labelledby="h-archive">',
+            f'<header class="shelf-head"><span class="shelf-num">{len(SHELVES):02d}</span><h2 id="h-archive">Archive</h2>'
+            '<p class="shelf-intro">Earlier versions and side roads, kept as they were.</p>'
+            f'<span class="shelf-count">{arch_count} pieces</span></header><div class="arch-grid">']
+    abooks = []
+    for gname, items in ARCHIVE:
+        arch.append(f'<div class="arch-col" data-words="{e(gname.lower())}"><h3>{e(gname)}</h3><ul>')
+        for slug, title, note in items:
+            s_ = slug_of(href(slug)) if slug not in ("/", "/ru/") else ""
+            thumb = (f'<span class="arch-art" style="--ac:{tone(s_, "archive", art)[0]}">'
+                     f'{art_img(s_, art, "56px") or use(icon_for(s_, "archive"))}</span>') if s_ else ""
+            arch.append(f'<li data-words="{e((title + " " + note).lower())}"><a href="{href(slug)}">{thumb}'
+                        f'<span class="arch-t">{e(title)}</span><span class="arch-n">{e(note)}</span></a></li>')
+            if s_:
+                abooks.append(book("archive", href(slug), title, "Archive · " + note, gname, art, len(abooks)))
+        arch.append("</ul></div>")
+    arch.append("</div></section>")
+    nav.append('<a href="#archive" data-shelf="archive"><span class="dot"></span>Archive</a>')
+    bays.append(f'<div class="bay" data-shelf="archive"><div class="bay-books">{"".join(abooks)}</div>'
+                f'<a class="bay-label" href="#archive"><span class="dot"></span>Archive</a></div>')
+
+    def asset_version(name):
+        import hashlib
+        return hashlib.sha1(open(os.path.join(ROOT, "home", name), "rb").read()).hexdigest()[:8]
+
+    live = NEXT_IS_HOME
+    banner = "" if live else (
+        '<p class="preview-bar">A preview of the new home. The current one stays at '
+        '<a href="/home/">/home/</a> until this one replaces it.</p>')
+    tpl = open(os.path.join(ROOT, "tools", "home-next-template.html"), encoding="utf-8").read()
+    out = (tpl.replace("{{NAV}}", "".join(nav))
+              .replace("{{BAYS}}", "".join(bays))
+              .replace("{{SHELVES}}", "".join(sections) + "".join(arch))
+              .replace("{{SPRITE}}", sprite())
+              .replace("{{BANNER}}", banner)
+              .replace("{{ROBOTS}}", "" if live else '<meta name="robots" content="noindex">')
+              .replace("{{BASE}}", "/home/")
+              .replace("{{TOTAL}}", str(total))
+              .replace("{{SHELFCOUNT}}", str(len(SHELVES) + 1))
+              .replace("{{CSSV}}", asset_version("next.css"))
+              .replace("{{JSV}}", asset_version("next.js")))
+    dest = os.path.join(ROOT, "home", "index.html") if live else os.path.join(ROOT, "home", "next", "index.html")
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, "w", encoding="utf-8").write(out)
+    print(f"{os.path.relpath(dest, ROOT)}: {total} pieces, {len(art)} with art")
 
 
 if __name__ == "__main__":

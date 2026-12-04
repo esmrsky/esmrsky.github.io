@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Built by tools/build-home.py from this template. Edit the list there, then rerun it. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>esmrsky · Home</title>
+<meta name="description" content="Field guides, visual essays and Bible studies by esmrsky, shelved by what they are about.">
+{{ROBOTS}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23171512'/%3E%3Crect x='14' y='18' width='7' height='30' rx='1.5' fill='%238C2A2A'/%3E%3Crect x='24' y='12' width='6' height='36' rx='1.5' fill='%23116A74'/%3E%3Crect x='33' y='22' width='8' height='26' rx='1.5' fill='%23E0A93B'/%3E%3Crect x='43' y='15' width='6' height='33' rx='1.5' transform='rotate(8 46 48)' fill='%233352D8'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('esmrsky-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+  })();
+</script>
+<style id="polish-pack">/* touch + type courtesies (estate pass Aug 2026; paragraphs Oct 15, 2026; every other text block Oct 30, 2026) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,a,button,summary,label,[role="button"]{-webkit-tap-highlight-color:transparent}
+a,button,summary,[role="button"]{touch-action:manipulation}
+@media (pointer:coarse){a:active,button:active,summary:active,[role="button"]:active{scale:.975}}
+body{text-wrap-style:pretty}
+h1,h2,h3{text-wrap:balance}
+:where(h4,h5,h6,summary,legend,caption,dt,th,button){text-wrap-style:balance}
+p,li,dd,figcaption{text-wrap:pretty}
+</style>
+<link rel="stylesheet" href="{{BASE}}next.css?v={{CSSV}}">
+</head>
+<body>
+{{SPRITE}}
+<a class="skip" href="#shelves">Skip to the shelves</a>
+{{BANNER}}
+<div class="topbar" id="top">
+  <a class="wordmark" href="/home/" aria-label="esmrsky home">esmrsky</a>
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    <input id="q" type="search" placeholder="Find a piece" autocomplete="off" spellcheck="false" aria-label="Find a piece">
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.3M19.3 12h2.3M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+  </button>
+</div>
+
+<header class="mast">
+  <p class="eyebrow"><span>{{TOTAL}} pieces</span><span>{{SHELFCOUNT}} shelves</span><a href="/">Classic home</a><a href="/ru/" lang="ru">RU</a></p>
+  <div class="mast-grid">
+    <h1>Field guides, Bible studies and visual essays, <em>shelved by what they are about.</em></h1>
+    <div class="mast-side">
+      <p class="mast-lede">Every book on the case below is one piece. Point at a spine to look inside, or let the shelf choose.</p>
+      <div class="mast-actions">
+        <a class="btn primary" href="/the-whole/">Start with the map</a>
+        <button class="btn" id="pick" type="button">Pick one for me</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="case" id="case" aria-label="Every piece, as a bookcase">
+  <div class="bays" id="bays">{{BAYS}}</div>
+  <div class="peek" id="peek" hidden>
+    <div class="peek-art"><img id="peekImg" alt="" width="560" height="350"><span class="chip peek-chip"><svg><use id="peekIcon" href="#i-rings"/></svg></span></div>
+    <div class="peek-body">
+      <p class="peek-top"><span id="peekShelf"></span><span id="peekKind"></span></p>
+      <p class="peek-title" id="peekTitle"></p>
+      <p class="peek-blurb" id="peekBlurb"></p>
+      <a class="peek-open" id="peekOpen" href="/">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <p class="case-hint" id="caseHint">Point at a spine to look inside. Click to open it.</p>
+</section>
+
+<nav class="shelfnav" id="shelfnav" aria-label="Shelves">
+  <div class="shelfnav-in">{{NAV}}</div>
+</nav>
+
+<main id="shelves">
+  <p class="empty" id="empty" hidden>Nothing on the shelves matches that. Try a shorter word.</p>
+  {{SHELVES}}
+</main>
+
+<footer class="foot">
+  <p>esmrsky</p>
+  <p><a href="/">Classic home</a> · <a href="/ru/" lang="ru">Русский</a> · <a href="#top" id="toTop">Back to the top</a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<section class="player" id="player" aria-label="Audio player" hidden>
+  <button class="pl-btn pl-toggle" id="plToggle" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+  <button class="pl-btn pl-back" id="plBack" type="button" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><span>15</span></button>
+  <div class="pl-meta">
+    <p class="pl-line"><a class="pl-from" id="plFrom" href="/"></a><span class="pl-time" id="plTime">0:00</span></p>
+    <p class="pl-name" id="plName"></p>
+    <input class="pl-seek" id="plSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position">
+  </div>
+  <button class="pl-btn pl-rate" id="plRate" type="button" aria-label="Playback speed">1×</button>
+  <button class="pl-btn pl-close" id="plClose" type="button" aria-label="Close the player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <audio id="plAudio" preload="none"></audio>
+</section>
+<script src="{{BASE}}next.js?v={{JSV}}" defer></script>
+</body>
+</html>
