@@ -610,6 +610,61 @@ def book(shelf_id, url, title, kind, blurb, art, k):
             f'style="--w:{w}px;--h:{hgt}%" data-ac="{ac}" data-on="{on}" data-pg="{pg}" aria-label="{e(title)}, {e(kind.lower())}"></a>')
 
 
+# ---- New and updated: the latest pieces, newest first, above the shelves ------
+# Each still sits on its own shelf too. Add a line here when a piece ships or
+# changes a lot; the row shows the first FRESH_SHOW. (slug, date, mark, note)
+# mark is "New" or "Updated"; note (optional) says what changed.
+FRESH = [
+    ("what-held-up", "2026-12-04", "New", None),
+    ("called", "2026-12-04", "New", None),
+    ("received", "2026-11-29", "Updated", "Five short steps up top, and a five-part audio series."),
+    ("hurt-for", "2026-11-11", "New", None),
+    ("vine-and-branches", "2026-11-11", "New", None),
+    ("firsthand", "2026-11-09", "New", None),
+    ("pursue-or-wait", "2026-11-09", "New", None),
+    ("rendered", "2026-11-09", "New", "Taylor Welch's layered model of gifts, laid out and checked."),
+]
+FRESH_SHOW = 7
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def find_piece(slug):
+    """(shelf id, title, kind, blurb) for a slug, from the shelves or a card's companions."""
+    for s in SHELVES:
+        for c_slug, title, kind, blurb, x in s["cards"]:
+            if slug_of(href(c_slug)) == slug:
+                return s["id"], title, kind, blurb
+            for a_s, a_t, a_n in x.get("also", []) + x.get("lenses", []):
+                if "#" not in a_s and slug_of(href(a_s)) == slug:
+                    return s["id"], a_t, a_n[:1].upper() + a_n[1:], ""
+    raise KeyError(f"FRESH lists {slug}, which is on no shelf")
+
+
+def fresh_row(art, names):
+    items = []
+    for i, (slug, date, mark, note) in enumerate(FRESH[:FRESH_SHOW]):
+        shelf, title, kind, blurb = find_piece(slug)
+        y, m, d = (int(v) for v in date.split("-"))
+        when = f"{MONTHS[m - 1]} {d}"
+        img = art_img(slug, art, "(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 600px" if i == 0 else
+                      "(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 300px") or use(icon_for(slug, shelf), "art-icon")
+        text = note or blurb
+        items.append(
+            f'<li class="fresh-card{" first" if i == 0 else ""}" data-shelf="{shelf}">'
+            f'<a href="{href(slug)}"><span class="fresh-art{"" if slug in art else " bare"}">{img}</span>'
+            f'<span class="fresh-body"><span class="fresh-meta"><span class="fresh-mark m-{mark.lower()}">{e(mark)}</span>'
+            f'<time datetime="{date}">{when}</time></span>'
+            f'<span class="fresh-title">{e(title)}</span>'
+            + (f'<span class="fresh-blurb">{e(text)}</span>' if text else "") +
+            f'<span class="fresh-shelf">{use(SHELF_ICON.get(shelf, "rings"))}{e(names[shelf])} · {e(kind)}</span>'
+            f'</span></a></li>')
+    return ('<section class="fresh" id="new" aria-labelledby="h-new"><div class="shelf-in">'
+            '<header class="fresh-head"><p class="fresh-eye"><span class="pulse" aria-hidden="true"></span>New and updated</p>'
+            '<h2 id="h-new">Just added</h2>'
+            '<p class="fresh-intro">The latest pieces, newest first. Each one also sits on its own shelf below.</p></header>'
+            f'<ol class="fresh-list">{"".join(items)}</ol></div></section>')
+
+
 def all_slugs():
     """Every piece the home links to, for tools/shoot-heroes.mjs."""
     out = set()
@@ -681,7 +736,9 @@ def build_next(total):
         '<p class="preview-bar">A preview of the new home. The current one stays at '
         '<a href="/home/">/home/</a> until this one replaces it.</p>')
     tpl = open(os.path.join(ROOT, "tools", "home-next-template.html"), encoding="utf-8").read()
+    nav.insert(0, '<a href="#new" class="nav-new"><span class="dot"></span>New</a>')
     out = (tpl.replace("{{NAV}}", "".join(nav))
+              .replace("{{FRESH}}", fresh_row(art, names))
               .replace("{{BAYS}}", "".join(bays))
               .replace("{{SHELVES}}", "".join(sections) + "".join(arch))
               .replace("{{SPRITE}}", sprite())
