@@ -117,9 +117,17 @@ SHELVES = [
         "id": "calling", "mode": "wide", "name": "Calling", "short": "Calling",
         "intro": "Purpose, gifts, bloodlines and hearing God, gathered from the pieces above into one place.",
         "cards": [
+            ("voice-and-calling", "Voice & Calling", "Master guide",
+             "Hearing God, calling and purpose in one place: how his voice comes and how to tell it apart, what calling is, gifts, wound or calling, and how to test teachers and critics. Every disputed claim graded.",
+             {"lead": True, "new": True, "also": [
+                 ("/voice-and-calling/#channels", "How the voice comes", "six channels, and how each goes wrong"),
+                 ("/voice-and-calling/#stranger", "Telling his voice apart", "the counterfeit and the Accuser"),
+                 ("/voice-and-calling/#calling", "Called to Someone first", "five layers"),
+                 ("/voice-and-calling/#practice", "Practices", "pick where you are"),
+             ]}),
             ("called", "Called", "Field guide",
              "Thirteen ways of knowing your calling side by side, eight ways God speaks with a tool to weigh what you heard, what research measured, and twelve practices.",
-             {"lead": True, "new": True, "also": [
+             {"new": True, "also": [
                  ("/called/#layers", "Five layers", "from Someone to this week"),
                  ("/called/#voice", "His voice", "eight channels and a weigher"),
                  ("/called/#gifts", "Gifts and bloodlines", "what's given, what's only claimed"),
@@ -506,7 +514,7 @@ RELATED = {  # other shelves a piece belongs next to; drawn as badges on its car
     "graded": ["learning"], "vine-and-branches": ["scripture"], "soundings": ["scripture"],
     "three-territories": ["scripture"], "draw-near": ["heart"], "father-inside-time": ["heart"],
     "firsthand": ["calling"], "inner-room": ["mind"], "same-fire": ["heart"], "something-in-the-air": ["mind"],
-    "called": ["scripture", "where"], "received": ["loops"], "hurt-for": ["where"], "pursue-or-wait": ["where"],
+    "called": ["scripture", "where"], "voice-and-calling": ["scripture", "heart"], "received": ["loops"], "hurt-for": ["where"], "pursue-or-wait": ["where"],
     "the-gap": ["mind"], "tuned": ["mind"], "two-hundred-milliseconds": ["mind"], "the-loop": ["heart", "mind"],
     "one-shape": ["scripture"], "architecture-of-desire": ["mind"], "bait-constellation": ["heart"],
     "sleep-rest-peace": ["scripture"], "predicting-mind": ["heart"], "huberman": ["learning"],
@@ -615,6 +623,7 @@ def book(shelf_id, url, title, kind, blurb, art, k):
 # changes a lot; the row shows the first FRESH_SHOW. (slug, date, mark, note)
 # mark is "New" or "Updated"; note (optional) says what changed.
 FRESH = [
+    ("voice-and-calling", "2026-12-05", "New", "The master guide: hearing God, calling and purpose in one place, with every disputed claim graded."),
     ("what-held-up", "2026-12-04", "New", None),
     ("called", "2026-12-04", "New", None),
     ("received", "2026-11-29", "Updated", "Five short steps up top, and a five-part audio series."),

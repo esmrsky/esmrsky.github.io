@@ -80,7 +80,7 @@ ICON = {
     "lineage": "lineage",
     "soundings": "depth", "three-territories": "terrain", "draw-near": "near", "father-inside-time": "hourglass",
     "firsthand": "hand", "inner-room": "keyhole", "same-fire": "flame", "something-in-the-air": "wind",
-    "called": "compass",
+    "called": "compass", "voice-and-calling": "ear",
     "received": "inbox", "hurt-for": "heart", "pursue-or-wait": "signpost", "the-gap": "gap", "tuned": "fork",
     "two-hundred-milliseconds": "stopwatch",
     "the-loop": "loop", "one-shape": "drop", "architecture-of-desire": "arch", "bait-constellation": "hook",
