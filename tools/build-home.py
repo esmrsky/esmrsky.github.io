@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds /home/index.html, the shelved V2 home, from the list below.
+"""Builds the home at / (and the shelved V2 at /home/v2/) from the list below.
 
 The classic hub at / is left as it is. To add a site to the new home, add an
 entry to its shelf here and run:
@@ -260,7 +260,7 @@ ARCHIVE = [
     ]),
     ("Elsewhere", [
         ("quick-faraday", "Torac Champagne", "a landing page"),
-        ("/", "The classic home", "the old grid, still here"),
+        ("/classic/", "Old homepage", "the first grid, still here"),
         ("/ru/", "Русский", "the Russian hub"),
     ]),
 ]
@@ -424,8 +424,10 @@ def build():
               .replace("{{SHELFCOUNT}}", str(len(SHELVES) + 1))
               .replace("{{CSSV}}", asset_version("home.css"))
               .replace("{{JSV}}", asset_version("home.js")))
-    open(os.path.join(ROOT, "home", "index.html"), "w", encoding="utf-8").write(out)
-    print(f"home/index.html: {total} pieces, {len(spines)} spines")
+    v2 = os.path.join(ROOT, "home", "v2", "index.html") if NEXT_IS_HOME else os.path.join(ROOT, "home", "index.html")
+    os.makedirs(os.path.dirname(v2), exist_ok=True)
+    open(v2, "w", encoding="utf-8").write(out)
+    print(f"{os.path.relpath(v2, ROOT)}: {total} pieces, {len(spines)} spines")
     build_next(total)
 
 
@@ -439,7 +441,7 @@ from home_icons import ICON, SHELF_ICON, sprite  # noqa: E402
 
 # While False the redesign builds to /home/next/ as a preview, marked noindex,
 # and the shelved home above stays at /home/. Set True to make it the home.
-NEXT_IS_HOME = False
+NEXT_IS_HOME = True
 
 SHELF_TONE = {  # fallback colours for a piece with no art yet: (accent, ink on it)
     "start": ("#3352D8", "#FFFFFF"), "scripture": ("#8C2A2A", "#FFFFFF"), "church": ("#E3AB3E", "#21170A"),
@@ -498,10 +500,25 @@ def use(icon, cls=""):
     return f'<svg{c} aria-hidden="true"><use href="#i-{icon}"/></svg>'
 
 
+def has_og(slug):
+    return bool(slug) and os.path.exists(os.path.join(ROOT, "og", f"{slug}-s.webp"))
+
+
+def pic(slug, art):
+    """The small picture for a piece: its link-preview image, else its old first-screen shot."""
+    if has_og(slug):
+        return f"/og/{slug}-s.webp"
+    return f"/home/art/{slug}-s.webp" if slug in art else ""
+
+
 def art_img(slug, art, sizes, eager=False):
+    """A piece's link-preview image (its hero re-set at 1200x630), or nothing."""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    if has_og(slug):
+        return (f'<img src="/og/{slug}-s.webp" srcset="/og/{slug}-s.webp 600w, /og/{slug}.webp 1200w" '
+                f'sizes="{sizes}" width="600" height="315" alt="" decoding="async" {load}>')
     if slug not in art:
         return ""
-    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img src="/home/art/{slug}-s.webp" srcset="/home/art/{slug}-s.webp 560w, /home/art/{slug}.webp 1120w" '
             f'sizes="{sizes}" width="560" height="350" alt="" decoding="async" {load}>')
 
@@ -526,11 +543,8 @@ RELATED = {  # other shelves a piece belongs next to; drawn as badges on its car
 
 
 def layout_next(mode, n):
-    """A feature card first, then pairs, so every picture is big enough to read; an odd one out lies wide."""
-    if n == 1:
-        return ["feature"]
-    r = n - 1
-    return ["feature"] + ["s6"] * (r - r % 2) + (["wide"] if r % 2 else [])
+    """Three across, every card the same; a piece alone on its shelf lies wide."""
+    return ["feature"] if n == 1 else ["s4"] * n
 
 
 SIZES = {"feature": "(max-width: 640px) 92vw, (max-width: 1080px) 92vw, 700px",
@@ -545,8 +559,10 @@ def badges(shelf_id, slug, names):
     if not rel:
         return ""
     out = [f'<a class="tag" data-shelf="{r}" href="#{r}">{e(names[r])}</a>' for r in rel]
-    return f'<p class="tags"><span class="tags-l">Also</span>{"".join(out)}</p>'
+    return "".join(out)
 
+
+ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
 
 COVERS = {
     # A set cover for pieces whose own first screen reads busy at card size.
@@ -573,16 +589,16 @@ def card_next(shelf, n, slug, title, kind, blurb, x, span, art, names, first=Fal
     words = " ".join([title, kind, blurb] + [a[1] + " " + a[2] for a in x.get("also", []) + x.get("lenses", [])]
                      + [names[r] for r in RELATED.get(s, [])]
                      + (["audio listen podcast overview"] + [a[2] for a in x["audio"]] if x.get("audio") else []))
-    marks = '<span class="new">New</span>' if x.get("new") else ""
-    img = COVERS.get(s) or art_img(s, art, SIZES[span], eager=first)
+    marks = '<span class="pill pill-new">New</span>' if x.get("new") else ""
+    cover = s in COVERS and not has_og(s)
+    img = (COVERS[s] if cover else "") or art_img(s, art, SIZES[span], eager=first)
     h = [f'<article class="{" ".join(cls)}" data-words="{e(words.lower())}">']
-    h.append(f'<a class="shot{"" if img else " bare"}{" has-cover" if s in COVERS else ""}" href="{href(slug)}" tabindex="-1" aria-hidden="true">'
-             f'{img or use(icon_for(s, shelf["id"]), "art-icon")}</a>')
+    h.append(f'<a class="shot{"" if img else " bare"}{" has-cover" if cover else ""}" href="{href(slug)}" tabindex="-1" aria-hidden="true">'
+             f'{img or use(icon_for(s, shelf["id"]), "art-icon")}<span class="veil"><span>Open</span>{ARROW}</span></a>')
     h.append('<div class="card-body">')
-    h.append(f'<p class="card-top"><span class="kind">{e(kind)}</span>{marks}</p>')
     h.append(f'<h3 class="card-title"><a class="main" href="{href(slug)}">{e(title)}</a></h3>')
     h.append(f'<p class="blurb">{e(blurb)}</p>')
-    h.append(badges(shelf["id"], s, names))
+    h.append(f'<p class="pills"><span class="pill pill-kind">{e(kind)}</span>{marks}{badges(shelf["id"], s, names)}</p>')
     if x.get("lenses"):
         h.append('<ul class="lenses">')
         for ls, lt, ln in x["lenses"]:
@@ -612,9 +628,9 @@ def book(shelf_id, url, title, kind, blurb, art, k):
     hgt = 62 + (hsh // 7) % 37
     t = (hsh // 5) % 4
     band = (hsh // 11) % 3
-    pic = f"/home/art/{s}-s.webp" if s in art else ""
+    pic_ = pic(s, art)
     return (f'<a class="book t{t} b{band}" href="{url}" data-shelf="{shelf_id}" data-title="{e(title)}" data-kind="{e(kind)}" '
-            f'data-blurb="{e(blurb)}" data-art="{pic}" data-icon="{icon_for(s, shelf_id)}" '
+            f'data-blurb="{e(blurb)}" data-art="{pic_}" data-icon="{icon_for(s, shelf_id)}" '
             f'style="--w:{w}px;--h:{hgt}%" data-ac="{ac}" data-on="{on}" data-pg="{pg}" aria-label="{e(title)}, {e(kind.lower())}"></a>')
 
 
@@ -660,7 +676,7 @@ def fresh_row(art, names):
         text = note or blurb
         items.append(
             f'<li class="fresh-card{" first" if i == 0 else ""}" data-shelf="{shelf}">'
-            f'<a href="{href(slug)}"><span class="fresh-art{"" if slug in art else " bare"}">{img}</span>'
+            f'<a href="{href(slug)}"><span class="fresh-art{"" if (slug in art or has_og(slug)) else " bare"}">{img}<span class="veil"><span>Open</span>{ARROW}</span></span>'
             f'<span class="fresh-body"><span class="fresh-meta"><span class="fresh-mark m-{mark.lower()}">{e(mark)}</span>'
             f'<time datetime="{date}">{when}</time></span>'
             f'<span class="fresh-title">{e(title)}</span>'
@@ -672,6 +688,35 @@ def fresh_row(art, names):
             '<h2 id="h-new">Just added</h2>'
             '<p class="fresh-intro">The latest pieces, newest first. Each one also sits on its own shelf below.</p></header>'
             f'<ol class="fresh-list">{"".join(items)}</ol></div></section>')
+
+
+HEADMETA = """<link rel="canonical" href="https://esmrsky.github.io/">
+<link rel="alternate" hreflang="en" href="https://esmrsky.github.io/">
+<link rel="alternate" hreflang="ru" href="https://esmrsky.github.io/ru/">
+<link rel="alternate" hreflang="x-default" href="https://esmrsky.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="esmrsky">
+<meta property="og:url" content="https://esmrsky.github.io/">
+<meta property="og:title" content="esmrsky: field guides, Bible studies and visual essays">
+<meta property="og:description" content="Field guides, visual essays and Bible studies by esmrsky, shelved by what they are about.">
+<meta property="og:image" content="https://esmrsky.github.io/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">"""
+
+REDIRECT = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>esmrsky</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://esmrsky.github.io/">
+<meta http-equiv="refresh" content="0; url=/">
+<script>location.replace('/' + location.hash);</script>
+</head>
+<body><p>The home moved to <a href="/">esmrsky.github.io</a>.</p></body>
+</html>
+"""
 
 
 def all_slugs():
@@ -723,7 +768,7 @@ def build_next(total):
     for gname, items in ARCHIVE:
         arch.append(f'<div class="arch-col" data-words="{e(gname.lower())}"><h3>{e(gname)}</h3><ul>')
         for slug, title, note in items:
-            s_ = slug_of(href(slug)) if slug not in ("/", "/ru/") else ""
+            s_ = slug_of(href(slug)) if slug not in ("/", "/ru/", "/classic/") else ""
             thumb = (f'<span class="arch-art" style="--ac:{tone(s_, "archive", art)[0]}">'
                      f'{art_img(s_, art, "56px") or use(icon_for(s_, "archive"))}</span>') if s_ else ""
             arch.append(f'<li data-words="{e((title + " " + note).lower())}"><a href="{href(slug)}">{thumb}'
@@ -754,13 +799,18 @@ def build_next(total):
               .replace("{{BANNER}}", banner)
               .replace("{{ROBOTS}}", "" if live else '<meta name="robots" content="noindex">')
               .replace("{{BASE}}", "/home/")
+              .replace("{{HOME}}", "/" if live else "/home/next/")
+              .replace("{{HEADMETA}}", HEADMETA if live else "")
               .replace("{{TOTAL}}", str(total))
               .replace("{{SHELFCOUNT}}", str(len(SHELVES) + 1))
               .replace("{{CSSV}}", asset_version("next.css"))
               .replace("{{JSV}}", asset_version("next.js")))
-    dest = os.path.join(ROOT, "home", "index.html") if live else os.path.join(ROOT, "home", "next", "index.html")
+    dest = os.path.join(ROOT, "index.html") if live else os.path.join(ROOT, "home", "next", "index.html")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, "w", encoding="utf-8").write(out)
+    if live:  # the old preview address and the shelved V2's address both lead home now
+        for old in ("home/next", "home"):
+            open(os.path.join(ROOT, old, "index.html"), "w", encoding="utf-8").write(REDIRECT)
     print(f"{os.path.relpath(dest, ROOT)}: {total} pieces, {len(art)} with art")
 
 

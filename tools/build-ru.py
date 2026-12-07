@@ -622,6 +622,11 @@ GRID_COLS = 4
 # move to /<site>/ru/ like any translated site's.
 EXTERNAL_RU = {"the-thread"}
 
+# The home at / is built by tools/build-home.py, which writes its own Russian
+# copy to /ru/; it carries no data-ru, so it is named here to keep "home" links
+# on Russian pages pointing at /ru/.
+EXTERNAL_RU |= {""}
+
 # Below this many surviving cards the "Other projects" drawer is not worth a
 # disclosure control — everything fits in one grid.
 DRAWER_MIN = 12
