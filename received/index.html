@@ -223,12 +223,16 @@ details.deeper.is-stuck > summary{border-radius:0 0 18px 18px;box-shadow:0 1px 0
 .deeper-ic .ic{width:23px;height:23px}
 .deeper-k{grid-column:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.1;color:var(--ink)}
 .deeper-m{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--acc-ink)}
-.deeper-t{grid-column:2;display:flex;flex-wrap:wrap;gap:3px 16px;font-size:.86rem;font-weight:500;line-height:1.45;color:var(--ink-3)}
+.deeper-k{grid-row:1}
+.deeper-t{grid-column:2;grid-row:2;align-self:start;display:flex;flex-wrap:wrap;gap:3px 16px;max-height:var(--tH,12em);overflow:hidden;font-size:.86rem;font-weight:500;line-height:1.45;color:var(--ink-3);transition:max-height .36s cubic-bezier(.22,.68,.28,1),opacity .2s var(--ease)}
 .deeper-t .di{white-space:nowrap}
 .deeper-t b{margin-right:.45em;font-weight:700;color:var(--acc-ink);font-variant-numeric:tabular-nums}
-.deeper-now{grid-column:2;display:none;font-size:.86rem;font-weight:650;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-details.deeper[open]:not(.is-closing) .deeper-t{display:none}
-details.deeper[open]:not(.is-closing) .deeper-now{display:block}
+.deeper-now{grid-column:2;grid-row:2;align-self:start;opacity:0;visibility:hidden;transition:opacity .24s var(--ease) .08s,visibility 0s .32s;font-size:.86rem;font-weight:650;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* open: the list of parts folds up and the "you are here" line fades in over it, in the time the drawer opens (was an instant swap that shook the header) */
+details.deeper[open]:not(.is-closing) .deeper-t{max-height:0;opacity:0}
+details.deeper[open]:not(.is-closing) .deeper-now{opacity:1;visibility:visible;transition:opacity .24s var(--ease) .1s,visibility 0s}
+details.deeper.is-closing .deeper-now{transition:opacity .12s var(--ease),visibility 0s .12s}
+@media (prefers-reduced-motion:reduce){.deeper-t,.deeper-now{transition:none}}
 .deeper-x{grid-column:3;grid-row:1/span 2;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#000;font-size:1.45rem;font-weight:500;line-height:1;transition:transform .2s var(--ease)}
 .deeper-x::after{content:"+"}
 details.deeper[open] .deeper-x{transform:rotate(45deg)}
@@ -3548,6 +3552,8 @@ if (S){
   "use strict";
   var d = document, bar = d.querySelector(".bar");
   var dets = [].slice.call(d.querySelectorAll("details.deeper"));
+  function measure(){ dets.forEach(function(det){ var t = det.querySelector(".deeper-t"); if (t) t.style.setProperty("--tH", t.scrollHeight + "px"); }); }
+  measure(); window.addEventListener("resize", measure); if (d.fonts) d.fonts.ready.then(measure);
   function barH(){ return bar ? bar.getBoundingClientRect().height : 0; }
   function openFor(el){
     var det = el && el.closest ? el.closest("details.deeper") : null;
@@ -3560,7 +3566,8 @@ if (S){
   function closeFrom(det){
     var sum = det.querySelector("summary");
     var top = det.getBoundingClientRect().top;
-    if (top < barH()) window.scrollTo({ top: window.scrollY + top - barH() - 16, behavior: "instant" });
+    var st = sum.getBoundingClientRect().top;
+    if (top < barH()) window.scrollTo({ top: window.scrollY + top - st, behavior: "instant" }); /* the header stays exactly where it is; the step folds up under it */
     det.classList.remove("is-stuck");
     sum._go = true; sum.click(); sum._go = false;
     sum.focus({ preventScroll: true });
