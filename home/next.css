@@ -615,20 +615,23 @@ body.searching .fresh { display: none; }
 .cards > .s4 { grid-column: span 4; }
 .cards > .s6 { grid-column: span 6; }
 
-.feature, .rich, .lone { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: stretch; }
-.rich { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.feature, .rich, .lone { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; }
+/* the picture keeps its own shape, so nothing is cut; the words sit centred beside it */
 .feature > .shot, .rich > .shot, .lone > .shot {
-  align-self: stretch; height: auto; aspect-ratio: auto; min-height: clamp(240px, 25vw, 360px); border-bottom: 0;
+  align-self: center; height: auto; aspect-ratio: 1200 / 630; min-height: 0; border-bottom: 0;
   border-right: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2));
 }
-.feature > .shot img, .rich > .shot img, .lone > .shot img, .odd2 > .shot img { position: absolute; inset: 0; object-position: 0 0; }
+.feature > .shot img, .rich > .shot img, .lone > .shot img, .odd2 > .shot img { position: absolute; inset: 0; }
+.feature > .shot.has-cover { aspect-ratio: 1200 / 630; }
+.rich .blurb { -webkit-line-clamp: 3; }
 .feature > .card-body, .rich > .card-body, .lone > .card-body { justify-content: center; padding: clamp(26px, 3.2vw, 46px) clamp(24px, 3.2vw, 46px); }
 .feature .card-title { font-size: clamp(34px, 3.6vw, 50px); letter-spacing: -.035em; }
 .rich .card-title, .lone .card-title { font-size: clamp(26px, 2.5vw, 36px); letter-spacing: -.03em; }
 .feature .blurb, .rich .blurb, .lone .blurb { font-size: 18px; -webkit-line-clamp: 4; min-height: 0; }
 
-/* the index of a rich card runs in two columns, so the words stay about as tall as the picture */
-.rich .also ul { columns: 2; column-gap: clamp(20px, 2.4vw, 32px); }
+/* the index of a rich card runs under the whole card, in three columns */
+.rich > .also { grid-column: 1 / -1; margin: 0; padding: clamp(16px, 2vw, 24px) clamp(20px, 2.6vw, 32px) clamp(14px, 1.8vw, 22px); border-top: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2)); }
+.rich .also ul { columns: 3; column-gap: clamp(20px, 2.4vw, 32px); }
 .rich .also li { break-inside: avoid; }
 
 /* one or two companions: a single line, so the card keeps its neighbours' height */
@@ -657,8 +660,9 @@ body.searching .fresh { display: none; }
 @media (max-width: 1080px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards > .s4, .cards > .s6 { grid-column: span 1; }
-  .cards > .odd2 { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: stretch; }
-  .odd2 > .shot { align-self: stretch; height: auto; aspect-ratio: auto; min-height: 240px; border-bottom: 0; border-right: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2)); }
+  .cards > .odd2 { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; }
+  .rich .also ul { columns: 2; }
+  .odd2 > .shot { align-self: center; height: auto; aspect-ratio: 1200 / 630; min-height: 0; border-bottom: 0; border-right: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2)); }
   .odd2 > .card-body { justify-content: center; padding: clamp(24px, 3vw, 40px); }
   .odd2 .pills { margin-top: 0; }
 }
@@ -673,6 +677,7 @@ body.searching .fresh { display: none; }
   .lone, .cards > .odd2 { display: flex; flex-direction: column; }
   .lone > .shot, .cards > .odd2 > .shot { height: auto; min-height: 0; aspect-ratio: 1200 / 630; border-right: 0; border-bottom: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2)); }
   .rich .also ul { columns: 1; }
+  .rich > .also { padding: 14px 20px 18px; }
   .feature .card-title { font-size: 30px; }
   .rich .card-title, .lone .card-title { font-size: 26px; }
   .feature .blurb, .rich .blurb, .lone .blurb { font-size: 17px; }
@@ -719,3 +724,16 @@ body.searching .rich .also ul { columns: 1; }
   .arch-col:last-child:nth-child(odd) ul { columns: 2; column-gap: clamp(18px, 3vw, 40px); border-bottom: 0; }
   .arch-col:last-child:nth-child(odd) li { break-inside: avoid; border-bottom: 1px solid var(--rule); border-top: 0; }
 }
+/* on narrower screens the words beside a picture tighten, so they never run taller than the picture */
+@media (max-width: 1080px) {
+  .feature > .card-body, .rich > .card-body, .lone > .card-body, .cards > .odd2 > .card-body { padding: 20px 26px; gap: 8px; }
+  .feature .card-title { font-size: clamp(28px, 3.4vw, 36px); }
+  .rich .card-title, .lone .card-title, .odd2 .card-title { font-size: clamp(22px, 2.6vw, 28px); }
+  .feature .blurb, .rich .blurb, .lone .blurb, .odd2 .blurb { font-size: 16.5px; -webkit-line-clamp: 2; min-height: 0; }
+}
+@media (max-width: 760px) {
+  .cards > .odd2 { display: flex; flex-direction: column; }
+  .cards > .odd2 > .shot { border-right: 0; border-bottom: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2)); }
+}
+/* four in the index: two columns of two, so no column stands empty */
+@media (min-width: 1081px) { .rich .also ul:has(> li:nth-child(4):last-child) { columns: 2; } }

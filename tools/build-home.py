@@ -625,12 +625,12 @@ def card_next(shelf, n, slug, title, kind, blurb, x, span, art, names, first=Fal
         if len(x["also"]) < 3:  # one or two companions: a single quiet line, so the card keeps its neighbours' height
             links = " · ".join(f'<a href="{href(a_s)}" title="{e(a_n)}">{e(a_t)}</a>' for a_s, a_t, a_n in x["also"])
             h.append(f'<p class="also-line"><span class="also-l">{label}</span>{links}</p>')
-        else:
-            h.append(f'<div class="also"><span class="also-l">{label}</span><ul>')
-            for a_s, a_t, a_n in x["also"]:
-                h.append(f'<li><a href="{href(a_s)}"><span class="also-t">{e(a_t)}</span><span class="also-n">{e(a_n)}</span></a></li>')
-            h.append("</ul></div>")
     h.append("</div>")
+    if len(x.get("also", [])) >= 3:  # a long index runs under the whole card, so the picture beside the words shows whole
+        h.append(f'<div class="also"><span class="also-l">{label}</span><ul>')
+        for a_s, a_t, a_n in x["also"]:
+            h.append(f'<li><a href="{href(a_s)}"><span class="also-t">{e(a_t)}</span><span class="also-n">{e(a_n)}</span></a></li>')
+        h.append("</ul></div>")
     if x.get("lenses"):  # the lenses run as a strip under the whole card, not down its side
         h.append('<ul class="lenses">')
         for ls, lt, ln in x["lenses"]:
