@@ -139,6 +139,7 @@ function compose(graphic) {
   return size;
 }
 
+// MOTION=reduce shoots with reduced motion asked for; SETTLE=<ms> waits longer first.
 // "plain:<slug>" skips the re-set and shoots the page's own first screen with its bars hidden,
 // for heroes whose headline is built from moving pieces that do not survive a copy.
 const HIDE = `nav,[role=navigation],[role=banner],.preview-bar,.skip,.skip-link,.lang,.lang-switch,.theme,.theme-toggle,#themeBtn,.progress,.toast{display:none!important}
@@ -154,7 +155,8 @@ async function plain(p, slug) {
 async function one(slug) {
   const isPlain = slug.startsWith('plain:'); slug = slug.replace(/^plain:/, '');
   const dark = process.env.THEME === 'dark';
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, colorScheme: dark ? 'dark' : 'no-preference' });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, colorScheme: dark ? 'dark' : 'no-preference',
+    reducedMotion: process.env.MOTION === 'reduce' ? 'reduce' : 'no-preference' });
   await ctx.addInitScript(() => { try { localStorage.clear(); } catch (e) {} });
   if (dark) await ctx.addInitScript(() => {
     try { const g = Storage.prototype.getItem;
@@ -163,7 +165,7 @@ async function one(slug) {
   const p = await ctx.newPage();
   try {
     try { await p.goto(`${base}/${slug}/`, { waitUntil: 'networkidle', timeout: 25000 }); } catch (e) {}
-    await p.waitForTimeout(2600);   // let entrance animations land
+    await p.waitForTimeout(+process.env.SETTLE || 2600);   // let entrance animations land (SETTLE=ms for slow ones)
     if (isPlain) { await plain(p, slug); console.log('plain', slug); await ctx.close(); return; }
     const m = await p.evaluate(mark);
     if (!m) {   // no hero headline (an app or a slide deck): the first screen as it stands, minus its bars

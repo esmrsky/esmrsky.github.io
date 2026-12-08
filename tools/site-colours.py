@@ -26,9 +26,18 @@ _s.loader.exec_module(ha)
 OG = os.path.join(ROOT, "og")
 OUT = os.path.join(ROOT, "home", "art", "colours.json")
 DARK = sys.argv[1] if len(sys.argv) > 1 else None
-# pages whose dark first screen is caught mid-animation (letters still flying in, a blank hero):
-# they keep their light picture in dark mode until a cleaner shot is taken
-SKIP_DARK = {"faith", "feedback-loops", "measured", "rendered", "two-hundred-milliseconds"}
+# Pages whose hero the shooter re-sets badly in dark (letters stacked, lines overlapping):
+# shoot them as "plain:<slug>" with THEME=dark, which keeps the page's own first screen.
+PLAIN_DARK = {"faith", "feedback-loops", "measured", "rendered", "two-hundred-milliseconds"}
+SKIP_DARK = set()
+# Pages whose picture is ink on paper: their key colour, read by hand from each page's own CSS.
+HAND = {
+    "before-the-mountains": "#B0552B",  # --in, the "in time" terracotta
+    "feedback-loops": "#5B4FD6",        # --ch, the first loop's violet
+    "loop-atlas": "#2454FF",            # --cobalt
+    "rendered": "#FF3B30",              # --head, the headline red
+    "still-awake": "#2933F0",           # --blue, the first plate
+}
 
 
 def neutral(h):
@@ -94,7 +103,9 @@ def main():
         if d_ok and "dbg" not in row and old.get(slug, {}).get("dbg"):
             row["dbg"] = old[slug]["dbg"]
         row["darkart"] = d_ok
-        if neutral(row["ac"]):  # the page's accent is ink or paper: take its picture's colour, else the shelf's
+        if slug in HAND:
+            row["ac"] = HAND[slug]
+        elif neutral(row["ac"]):  # the page's accent is ink or paper: take its picture's colour, else the shelf's
             pick = strongest_hue(im) or (d_ok and strongest_hue(Image.open(os.path.join(OG, slug + "-d.webp"))))
             row["ac"] = pick or None
         res[slug] = row
