@@ -743,3 +743,61 @@ body.searching .rich .also ul { columns: 1; }
 @media (max-width: 640px) { .lone { align-items: stretch; } .lone > .shot { align-self: stretch; } }
 body.searching .card { align-items: stretch; }
 body.searching .card > .shot { align-self: stretch; }
+
+/* ---- each card wears its own page's colours, not its shelf's ---------------------- */
+:is(.card, .fresh-card)[style] { --a: var(--a-l); --on-a: var(--on-l); --pg: var(--pg-l); }
+:root[data-theme="dark"] :is(.card, .fresh-card)[style] { --a: var(--a-d); --on-a: var(--on-d); --pg: var(--pg-d); }
+
+/* the picture sits flush: no rule round it, and its own ground behind it, so nothing pale
+   shows at the edge of a dark picture when the card fills with colour */
+.card > .shot, .fresh-art { border: 0 !important; background: var(--pg, var(--paper-2)); }
+.card > .shot.bare, .fresh-art.bare { background: color-mix(in oklab, var(--a) 14%, var(--paper-2)); }
+
+/* dark mode shows each page as it looks in its own dark theme, where it has one */
+:is(.shot, .fresh-art, .lens-art) img.dk { display: none; }
+:root[data-theme="dark"] :is(.shot, .fresh-art, .lens-art) img.lt { display: none; }
+:root[data-theme="dark"] :is(.shot, .fresh-art, .lens-art) img.dk { display: block; }
+/* a page with only a light look is dimmed a touch at night, and brightens when pointed at */
+:root[data-theme="dark"] :is(.shot, .fresh-art, .lens-art) img.lp { filter: brightness(.82) saturate(.95); }
+:root[data-theme="dark"] :is(.card:hover, .fresh-card > a:hover) img.lp { filter: none; }
+
+/* ---- the page's own mark beside its title, as on the classic home ------------------- */
+.card-head { display: flex; align-items: flex-start; gap: 12px; }
+.card-ic {
+  flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; margin-top: -2px;
+  border-radius: 11px; color: var(--a); background: color-mix(in oklab, var(--a) 13%, transparent);
+  transition: color .28s var(--ease), background-color .28s var(--ease), transform .45s var(--ease);
+}
+.card-ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.feature .card-ic, .rich .card-ic, .lone .card-ic { width: 44px; height: 44px; border-radius: 13px; margin-top: 2px; }
+.feature .card-ic svg, .rich .card-ic svg, .lone .card-ic svg { width: 25px; height: 25px; }
+.fresh-title { display: flex; align-items: flex-start; gap: 11px; }
+.fresh-ic { width: 32px; height: 32px; border-radius: 10px; margin-top: -2px; }
+.fresh-ic svg { width: 19px; height: 19px; }
+.fresh-card.first .fresh-ic { width: 44px; height: 44px; border-radius: 13px; margin-top: 2px; }
+.fresh-card.first .fresh-ic svg { width: 25px; height: 25px; }
+@media (hover: hover) {
+  .card:hover .card-ic, .fresh-card > a:hover .card-ic { color: var(--on-a); background: color-mix(in oklab, var(--on-a) 16%, transparent); transform: rotate(-6deg) scale(1.06); }
+}
+
+/* ---- motion: cards rise into place as they come into view; pointing lifts them -------- */
+.rv { opacity: 0; transform: translateY(22px); }
+.rv.in { opacity: 1; transform: none; }
+.card.rv, .fresh-card.rv, .shelf-head.rv {
+  transition: opacity .7s var(--ease) var(--d, 0s), transform .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s),
+              background-color .28s var(--ease), box-shadow .35s var(--ease);
+}
+.shelf-head.rv .shelf-num { transform: translateY(.18em); opacity: 0; transition: transform .9s cubic-bezier(.2, .7, .2, 1) .12s, opacity .6s var(--ease) .12s; }
+.shelf-head.rv.in .shelf-num { transform: none; opacity: 1; }
+.shot img, .fresh-art img { transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .35s var(--ease); }
+.fresh-card > a { transition: background-color .28s var(--ease), box-shadow .35s var(--ease), transform .45s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) {
+  .cards > .card.rv.in { transition: opacity .7s var(--ease) var(--d, 0s), transform .45s cubic-bezier(.2, .7, .2, 1), background-color .28s var(--ease), box-shadow .35s var(--ease); }
+  .cards > .card:hover, .cards > .card.rv.in:hover, .fresh-card > a:hover { transform: translateY(-4px); }
+  .card:hover .shot img, .fresh-card > a:hover .fresh-art img { transform: scale(1.035); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv, .shelf-head.rv .shelf-num { opacity: 1 !important; transform: none !important; }
+  .cards > .card:hover, .cards > .card.rv.in:hover, .fresh-card > a:hover { transform: none; }
+  .card:hover .shot img, .fresh-card > a:hover .fresh-art img, .card:hover .card-ic, .fresh-card > a:hover .card-ic { transform: none; }
+}

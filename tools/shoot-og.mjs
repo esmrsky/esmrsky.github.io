@@ -9,6 +9,10 @@
 // the kicker, the headline (scaled to fill), the first lines of the lede and,
 // when the hero has one, its main graphic on the right. No header, menu,
 // banner or switch comes along. Output: <outDir>/<slug>.png at 2x (2400x1260).
+//
+// THEME=dark shoots each page in its dark theme instead: the browser asks for
+// dark, and any saved "...theme" setting the page reads comes back "dark".
+// tools/og-dark.py then keeps only the shots that really changed.
 import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
@@ -149,8 +153,13 @@ async function plain(p, slug) {
 }
 async function one(slug) {
   const isPlain = slug.startsWith('plain:'); slug = slug.replace(/^plain:/, '');
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, colorScheme: 'no-preference' });
+  const dark = process.env.THEME === 'dark';
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, colorScheme: dark ? 'dark' : 'no-preference' });
   await ctx.addInitScript(() => { try { localStorage.clear(); } catch (e) {} });
+  if (dark) await ctx.addInitScript(() => {
+    try { const g = Storage.prototype.getItem;
+      Storage.prototype.getItem = function (k) { return /theme/i.test(k) ? 'dark' : g.call(this, k); }; } catch (e) {}
+  });
   const p = await ctx.newPage();
   try {
     try { await p.goto(`${base}/${slug}/`, { waitUntil: 'networkidle', timeout: 25000 }); } catch (e) {}

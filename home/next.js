@@ -20,7 +20,7 @@
   var caseEl = $('#case'), bays = $('#bays'), peek = $('#peek'), hint = $('#caseHint');
   var books = $$('.book'), hoverable = window.matchMedia('(hover: hover)').matches;
   var pImg = $('#peekImg'), pArt = $('.peek-art', peek), pIcon = $('#peekIcon');
-  var open = null, hideT = null;
+  var open = null, hideT = null, side = null;
   if (!hoverable) hint.textContent = 'Tap a spine to look inside, tap again to open it. Swipe for more shelves.';
 
   function place(b) {
@@ -29,8 +29,12 @@
     var w = peek.offsetWidth, h = peek.offsetHeight;
     var cx = r.left + r.width / 2 - c.left;
     var left = Math.max(12, Math.min(c.width - w - 12, cx - w / 2));
-    var top = r.top - c.top - h - 22, below = false;
-    if (r.top - h - 22 < 8) { top = r.bottom - c.top + 12; below = true; }
+    /* Above or below is settled once, when the preview first opens, against its tallest
+       size (picture and all), and kept while you move along the spines. Deciding again for
+       every spine made it jump between the two at some scroll positions. */
+    if (side === null) side = r.top - Math.max(h, w * .525 + 210) - 22 < 8 ? 'below' : 'above';
+    var below = side === 'below';
+    var top = below ? r.bottom - c.top + 12 : r.top - c.top - h - 22;
     peek.classList.toggle('below', below);
     peek.style.left = left + 'px';
     peek.style.top = top + 'px';
@@ -47,7 +51,9 @@
     peek.style.setProperty('--ac', d.ac);
     peek.style.setProperty('--on', d.on);
     peek.style.setProperty('--pg', d.pg);
-    if (d.art) { pImg.src = d.art; pArt.classList.remove('bare'); } else { pImg.removeAttribute('src'); pArt.classList.add('bare'); }
+    var dk = root.getAttribute('data-theme') === 'dark' && d.artD;
+    if (dk) peek.style.setProperty('--pg', d.pgD);
+    if (d.art) { pImg.src = dk ? d.artD : d.art; pArt.classList.remove('bare'); } else { pImg.removeAttribute('src'); pArt.classList.add('bare'); }
     pIcon.setAttribute('href', '#i-' + d.icon);
     $('#peekShelfName').textContent = shelfName[d.shelf] || 'Archive';
     $('#peekShelf').setAttribute('data-shelf', d.shelf);
@@ -64,7 +70,7 @@
     clearTimeout(hideT);
     var go = function () {
       if (open) open.classList.remove('on');
-      open = null;
+      open = null; side = null;
       bays.classList.remove('peeking');
       peek.classList.remove('show');
     };
@@ -94,6 +100,9 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) hide(true); });
   window.addEventListener('resize', function () { if (open) place(open); });
   bays.addEventListener('scroll', function () { if (open) hide(true); }, { passive: true });
+  /* scrolling the page moves the spines out from under a placed preview: close it, and the
+     next spine you point at places a fresh one */
+  window.addEventListener('scroll', function () { if (open && hoverable) hide(true); }, { passive: true });
 
   /* Pick one for me: a spine lifts, shows its page, and opens. */
   var toast = $('#toast'), picking = false;
@@ -256,4 +265,23 @@
   }
 
   $('#toTop').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* Cards rise into place as they come into view, a row at a time; nothing moves for
+     people who ask for less motion, and without this script everything is simply there. */
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var items = $$('.cards > .card, .fresh-card, .shelf-head');
+    var io = new IntersectionObserver(function (es) {
+      var batch = es.filter(function (x) { return x.isIntersecting; }).sort(function (a, b) {
+        return (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left);
+      });
+      batch.forEach(function (x, i) {
+        var el = x.target;
+        el.style.setProperty('--d', Math.min(i, 5) * 70 + 'ms');
+        el.classList.add('in');
+        io.unobserve(el);
+        setTimeout(function () { el.style.setProperty('--d', '0s'); }, 1300);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+    items.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+  }
 })();

@@ -500,6 +500,49 @@ def use(icon, cls=""):
     return f'<svg{c} aria-hidden="true"><use href="#i-{icon}"/></svg>'
 
 
+def _load_json(*parts):
+    p = os.path.join(ROOT, *parts)
+    return json.load(open(p)) if os.path.exists(p) else {}
+
+
+COLOURS = _load_json("home", "art", "colours.json")   # tools/site-colours.py: each page's own colours
+CLASSIC_ICONS = _load_json("tools", "classic_icons.json")  # each page's mark, as the old home drew it
+PAPER_L, PAPER_D = "#FBF9F4", "#1B1A16"
+INK_L, INK_D = "#FFFDF8", "#12110E"
+
+
+def _readable(c, ground, toward, need):
+    for _ in range(30):
+        if _contrast(c, ground) >= need:
+            break
+        c = _mix(c, toward, .07)
+    return c
+
+
+def site_tone(slug, shelf, art):
+    """A card's own colours, light and dark, as CSS custom properties."""
+    c = COLOURS.get(slug)
+    ac = (c or {}).get("ac") or SHELF_TONE[shelf][0]
+    a_l = _readable(ac, PAPER_L, "#17150F", 4.6)
+    a_d = _readable(ac, PAPER_D, "#FFFFFF", 6)
+    on = lambda a: INK_L if _contrast(a, INK_L) >= _contrast(a, INK_D) else INK_D
+    pg = (c or {}).get("bg") or tone(slug, shelf, art or load_art())[2]
+    pg_d = (c or {}).get("dbg", pg) if has_dark(slug) else pg
+    # --pg/--pg-d: the picture's own ground, behind it, so no sliver of card colour shows at its edge
+    return f"--a-l:{a_l};--on-l:{on(a_l)};--a-d:{a_d};--on-d:{on(a_d)};--pg-l:{pg};--pg-d:{pg_d}"
+
+
+def site_mark(slug, shelf, cls="card-ic"):
+    """The page's own icon in a small chip: the old home's drawing, else the shelf set's."""
+    svg = CLASSIC_ICONS.get(slug)
+    inner = svg.replace("<svg ", '<svg aria-hidden="true" ', 1) if svg else use(icon_for(slug, shelf))
+    return f'<span class="{cls}">{inner}</span>'
+
+
+def has_dark(slug):
+    return bool(COLOURS.get(slug, {}).get("darkart")) and os.path.exists(os.path.join(ROOT, "og", f"{slug}-d-s.webp"))
+
+
 def has_og(slug):
     return bool(slug) and os.path.exists(os.path.join(ROOT, "og", f"{slug}-s.webp"))
 
@@ -515,7 +558,13 @@ def art_img(slug, art, sizes, eager=False):
     """A piece's link-preview image (its hero re-set at 1200x630), or nothing."""
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     if has_og(slug):
-        return (f'<img src="/og/{slug}-s.webp" srcset="/og/{slug}-s.webp 600w, /og/{slug}.webp 1200w" '
+        if has_dark(slug):  # light and dark pictures; the page's theme shows one, and the hidden one never loads
+            return (f'<img class="lt" src="/og/{slug}-s.webp" srcset="/og/{slug}-s.webp 600w, /og/{slug}.webp 1200w" '
+                    f'sizes="{sizes}" width="600" height="315" alt="" decoding="async" {load}>'
+                    f'<img class="dk" src="/og/{slug}-d-s.webp" srcset="/og/{slug}-d-s.webp 600w, /og/{slug}-d.webp 1200w" '
+                    f'sizes="{sizes}" width="600" height="315" alt="" decoding="async" loading="lazy">')
+        lp = "" if COLOURS.get(slug, {}).get("dark", True) else ' class="lp"'
+        return (f'<img{lp} src="/og/{slug}-s.webp" srcset="/og/{slug}-s.webp 600w, /og/{slug}.webp 1200w" '
                 f'sizes="{sizes}" width="600" height="315" alt="" decoding="async" {load}>')
     if slug not in art:
         return ""
@@ -610,11 +659,11 @@ def card_next(shelf, n, slug, title, kind, blurb, x, span, art, names, first=Fal
     marks = '<span class="pill pill-new">New</span>' if x.get("new") else ""
     cover = s in COVERS and not has_og(s)
     img = (COVERS[s] if cover else "") or art_img(s, art, SIZES[span.split()[0]], eager=first)
-    h = [f'<article class="{" ".join(cls)}" data-words="{e(words.lower())}">']
+    h = [f'<article class="{" ".join(cls)}" style="{site_tone(s, shelf["id"], art)}" data-words="{e(words.lower())}">']
     h.append(f'<a class="shot{"" if img else " bare"}{" has-cover" if cover else ""}" href="{href(slug)}" tabindex="-1" aria-hidden="true">'
              f'{img or use(icon_for(s, shelf["id"]), "art-icon")}</a>')
     h.append('<div class="card-body">')
-    h.append(f'<h3 class="card-title"><a class="main" href="{href(slug)}">{e(title)}</a></h3>')
+    h.append(f'<div class="card-head">{site_mark(s, shelf["id"])}<h3 class="card-title"><a class="main" href="{href(slug)}">{e(title)}</a></h3></div>')
     h.append(f'<p class="blurb">{e(blurb)}</p>')
     h.append(f'<p class="pills"><span class="pill pill-kind">{e(kind)}</span>{marks}{badges(shelf["id"], s, names)}</p>')
     if x.get("audio"):
@@ -654,7 +703,7 @@ def book(shelf_id, url, title, kind, blurb, art, k):
     band = (hsh // 11) % 3
     pic_ = pic(s, art)
     return (f'<a class="book t{t} b{band}" href="{url}" data-shelf="{shelf_id}" data-title="{e(title)}" data-kind="{e(kind)}" '
-            f'data-blurb="{e(blurb)}" data-art="{pic_}" data-icon="{icon_for(s, shelf_id)}" '
+            f'data-blurb="{e(blurb)}" data-art="{pic_}"{f' data-art-d="/og/{s}-d-s.webp" data-pg-d="{COLOURS[s].get("dbg", "#15140F")}"' if has_dark(s) else ""} data-icon="{icon_for(s, shelf_id)}" '
             f'style="--w:{w}px;--h:{hgt}%" data-ac="{ac}" data-on="{on}" data-pg="{pg}" aria-label="{e(title)}, {e(kind.lower())}"></a>')
 
 
@@ -699,11 +748,11 @@ def fresh_row(art, names):
                       "(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 300px") or use(icon_for(slug, shelf), "art-icon")
         text = note or blurb
         items.append(
-            f'<li class="fresh-card{" first" if i == 0 else ""}" data-shelf="{shelf}">'
+            f'<li class="fresh-card{" first" if i == 0 else ""}" data-shelf="{shelf}" style="{site_tone(slug, shelf, art)}">'
             f'<a href="{href(slug)}"><span class="fresh-art{"" if (slug in art or has_og(slug)) else " bare"}">{img}</span>'
             f'<span class="fresh-body"><span class="fresh-meta"><span class="fresh-mark m-{mark.lower()}">{e(mark)}</span>'
             f'<time datetime="{date}">{when}</time></span>'
-            f'<span class="fresh-title">{e(title)}</span>'
+            f'<span class="fresh-title">{site_mark(slug, shelf, "card-ic fresh-ic")}{e(title)}</span>'
             + (f'<span class="fresh-blurb">{e(text)}</span>' if text else "") +
             f'<span class="fresh-shelf">{use(SHELF_ICON.get(shelf, "rings"))}{e(names[shelf])} · {e(kind)}</span>'
             f'</span></a></li>')
