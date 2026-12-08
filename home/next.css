@@ -303,7 +303,6 @@ main { margin: 0 auto; }
 .cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); align-items: stretch; }
 .s6 { grid-column: span 6; }
 .s4 { grid-column: span 4; }
-.feature, .wide { grid-column: span 12; }
 
 /* ---- card: the page's whole first screen, then a few quiet lines ------------- */
 .card {
@@ -321,21 +320,6 @@ main { margin: 0 auto; }
 }
 .shot img { width: 100%; height: 100%; object-fit: cover; }
 
-/* hover: the picture stays put; a wash of the shelf's colour says where the click goes */
-.veil {
-  position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between;
-  padding: clamp(14px, 1.6vw, 20px) clamp(16px, 1.8vw, 22px);
-  background: linear-gradient(to top, color-mix(in oklab, var(--a) 88%, #000 6%) 0%, color-mix(in oklab, var(--a) 55%, transparent) 46%, transparent 100%);
-  color: #fff; font: 640 15px/1 var(--display); letter-spacing: -.005em;
-  opacity: 0; transition: opacity .32s var(--ease);
-  pointer-events: none;
-}
-.veil svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-  transform: translateX(-6px); transition: transform .4s var(--ease); }
-@media (hover: hover) {
-  .card:hover .veil, .card:focus-within .veil, .fresh-card > a:hover .veil, .fresh-card > a:focus-visible .veil { opacity: 1; }
-  .card:hover .veil svg, .fresh-card > a:hover .veil svg { transform: none; }
-}
 .shot.bare { display: grid; place-items: center; background: color-mix(in oklab, var(--a) 14%, var(--paper-2)); color: var(--a); }
 .art-icon { width: 22%; max-width: 88px; height: auto; aspect-ratio: 1; stroke-width: 1.2; }
 .card-body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: clamp(18px, 1.8vw, 24px) clamp(18px, 2vw, 26px) clamp(20px, 2vw, 26px); }
@@ -350,7 +334,6 @@ main { margin: 0 auto; }
 .card-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: color-mix(in oklab, var(--a) 55%, transparent); }
 .blurb { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.5; max-width: 46ch; text-wrap: pretty;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3em; }
-.feature .blurb { -webkit-line-clamp: 4; min-height: 0; }
 
 /* one row of pills: what kind of piece, whether it is new, and the other topics it leans toward */
 .pills { position: relative; z-index: 1; margin: 0; padding-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -374,14 +357,6 @@ main { margin: 0 auto; }
 .tag:hover { background: var(--a); color: var(--paper); }
 .tag:hover::before { background: var(--paper); }
 
-/* feature: the first card on each shelf, picture left, words right */
-.feature, .wide { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: stretch; }
-.feature .shot, .wide .shot { border-bottom: 0; border-right: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2)); align-self: start; }
-.feature .card-body { padding: clamp(28px, 3.4vw, 48px) clamp(26px, 3.4vw, 48px); justify-content: center; }
-.feature .card-title { font-size: clamp(34px, 3.6vw, 50px); letter-spacing: -.035em; }
-.feature .blurb { font-size: 19px; }
-.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.wide .card-body { justify-content: center; padding: clamp(24px, 3vw, 40px); }
 
 /* companions inside a card: a quiet index */
 .also { position: relative; z-index: 1; margin-top: 14px; }
@@ -409,15 +384,6 @@ main { margin: 0 auto; }
 :root[data-theme="dark"] .cv-roots { border-color: #2C2E38; color: #C9C5BB; }
 :root[data-theme="dark"] .cv-roots em { color: #8B9BFF; }
 
-/* church history: four lenses, each with its own page */
-.lenses { position: relative; z-index: 1; list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.lens { display: flex; flex-direction: column; gap: 8px; padding: 0 0 6px; border-radius: 12px; text-decoration: none; transition: border-color .2s ease, transform .3s var(--ease); }
-.lens:hover .lens-t { color: color-mix(in oklab, var(--a) 80%, var(--ink)); }
-.lens-art { aspect-ratio: 1200 / 630; border-radius: 7px; overflow: hidden; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule-2); }
-.lens-art img { width: 100%; height: 100%; object-fit: cover; }
-.lens-t { display: flex; align-items: center; gap: 7px; padding: 0 4px; font: 650 15.5px/1.2 var(--display); letter-spacing: -.012em; }
-.lens-t svg { display: none; }
-.lens-n { padding: 0 4px; font: italic 400 14px var(--serif); color: var(--ink-3); }
 
 /* ---- archive -------------------------------------------------------------- */
 .arch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); }
@@ -467,16 +433,8 @@ body.searching .shelf { padding: 40px 0; }
 @media (max-width: 1080px) {
   .mast-grid { grid-template-columns: minmax(0, 1fr); }
   .mast h1 { max-width: 18ch; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .s6, .s4 { grid-column: span 1; }
-  .feature, .wide { grid-column: span 2; }
   body.searching .card { grid-column: span 1; }
   .arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 820px) {
-  .feature, .wide { display: flex; }
-  .feature .shot, .wide .shot { border-right: 0; border-bottom: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2)); align-self: stretch; }
-  .feature .card-body, .wide .card-body { padding: 24px 24px 28px; }
 }
 @media (max-width: 640px) {
   body { font-size: 16.5px; }
@@ -498,16 +456,13 @@ body.searching .shelf { padding: 40px 0; }
   .peek-title { font-size: 19px; }
   .peek-blurb { font-size: 14.5px; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .cards { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
-  .s6, .s4, .feature, .wide, body.searching .card { grid-column: span 1; }
+  body.searching .card { grid-column: span 1; }
   .card { border-radius: 18px; }
-  .card-body, .feature .card-body, .wide .card-body { padding: 20px 20px 24px; gap: 10px; }
-  .feature .card-title { font-size: 30px; }
-  .feature .blurb, .blurb { font-size: 17px; }
+  .card-body, .cards > .card > .card-body { padding: 20px 20px 24px; gap: 10px; }
+  .blurb { font-size: 17px; }
   .shelf-head { grid-template-columns: auto 1fr; }
   .shelf-num { grid-row: span 3; }
   .shelf-count { grid-column: 2; grid-row: auto; justify-self: start; }
-  .lenses { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .lens-t { font-size: 14.5px; }
   .arch-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -578,9 +533,6 @@ body.has-player .toast { bottom: calc(104px + env(safe-area-inset-bottom)); }
   .pl-name { font-size: 14.5px; }
 }
 
-/* a set cover fills its side of a feature card, however tall the words run */
-.feature .shot.has-cover { align-self: stretch; aspect-ratio: auto; min-height: 100%; }
-@media (max-width: 820px) { .feature .shot.has-cover { aspect-ratio: 16 / 10; min-height: 0; } }
 
 /* ---- New and updated: the latest pieces, above the shelves --------------- */
 .fresh { padding: clamp(40px, 5vw, 72px) 0 clamp(8px, 2vw, 24px); }
@@ -650,4 +602,120 @@ body.searching .fresh { display: none; }
   .fresh-card:not(.first) .fresh-body { padding: 14px 16px 15px; gap: 7px; }
   .fresh-card:not(.first) .fresh-title { font-size: 19px; }
   .fresh-card:not(.first) .fresh-blurb { font-size: 15px; -webkit-line-clamp: 2; }
+}
+
+/* ---- rows that always fill (Dec 8, 2026) -------------------------------------
+   Every row is full: three across, a short last row split into halves, a piece with
+   a long index on a row of its own, and a lone piece lying wide. Side-by-side cards
+   stretch the picture to the words, so neither half leaves a blank. */
+:root { --on-a: #FFFDF8; }
+:root[data-theme="dark"] { --on-a: #12110E; }
+
+.cards > .card { grid-column: 1 / -1; }
+.cards > .s4 { grid-column: span 4; }
+.cards > .s6 { grid-column: span 6; }
+
+.feature, .rich, .lone { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: stretch; }
+.rich { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.feature > .shot, .rich > .shot, .lone > .shot {
+  align-self: stretch; height: auto; aspect-ratio: auto; min-height: clamp(240px, 25vw, 360px); border-bottom: 0;
+  border-right: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2));
+}
+.feature > .shot img, .rich > .shot img, .lone > .shot img, .odd2 > .shot img { position: absolute; inset: 0; object-position: 0 0; }
+.feature > .card-body, .rich > .card-body, .lone > .card-body { justify-content: center; padding: clamp(26px, 3.2vw, 46px) clamp(24px, 3.2vw, 46px); }
+.feature .card-title { font-size: clamp(34px, 3.6vw, 50px); letter-spacing: -.035em; }
+.rich .card-title, .lone .card-title { font-size: clamp(26px, 2.5vw, 36px); letter-spacing: -.03em; }
+.feature .blurb, .rich .blurb, .lone .blurb { font-size: 18px; -webkit-line-clamp: 4; min-height: 0; }
+
+/* the index of a rich card runs in two columns, so the words stay about as tall as the picture */
+.rich .also ul { columns: 2; column-gap: clamp(20px, 2.4vw, 32px); }
+.rich .also li { break-inside: avoid; }
+
+/* one or two companions: a single line, so the card keeps its neighbours' height */
+.also-line { position: relative; z-index: 1; margin: 2px 0 0; font: 580 14.5px/1.5 var(--display); letter-spacing: -.005em; color: var(--ink-3); text-wrap: pretty; }
+.also-line .also-l { display: inline; margin: 0 10px 0 0; }
+.also-line a { color: color-mix(in oklab, var(--a) 80%, var(--ink)); text-decoration: none; }
+.also-line a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* in a row of cards the pills sit on one line across, whatever runs above them */
+.s4 .pills, .s6 .pills { margin-top: auto; }
+
+/* church history: four lenses as a strip under the whole card */
+.lenses {
+  grid-column: 1 / -1; position: relative; z-index: 1; list-style: none; margin: 0;
+  padding: clamp(18px, 2vw, 26px) clamp(20px, 2.6vw, 32px) clamp(20px, 2.4vw, 30px);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px);
+  border-top: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2));
+}
+.lens { display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+.lens:hover .lens-t { text-decoration: underline; text-underline-offset: 3px; }
+.lens-art { display: block; aspect-ratio: 1200 / 630; border-radius: 8px; overflow: hidden; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule-2); }
+.lens-art img { width: 100%; height: 100%; object-fit: cover; }
+.lens-t { display: flex; align-items: center; gap: 7px; padding: 2px 2px 0; font: 650 15.5px/1.2 var(--display); letter-spacing: -.012em; }
+.lens-t svg { display: none; }
+.lens-n { padding: 0 2px; font: italic 400 14px var(--serif); color: var(--ink-3); }
+
+@media (max-width: 1080px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards > .s4, .cards > .s6 { grid-column: span 1; }
+  .cards > .odd2 { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: stretch; }
+  .odd2 > .shot { align-self: stretch; height: auto; aspect-ratio: auto; min-height: 240px; border-bottom: 0; border-right: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2)); }
+  .odd2 > .card-body { justify-content: center; padding: clamp(24px, 3vw, 40px); }
+  .odd2 .pills { margin-top: 0; }
+}
+@media (max-width: 820px) {
+  .feature, .rich { display: flex; flex-direction: column; }
+  .feature > .shot, .rich > .shot { height: auto; min-height: 0; aspect-ratio: 1200 / 630; border-right: 0; border-bottom: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2)); }
+  .feature > .shot.has-cover { aspect-ratio: 16 / 10; }
+  .lenses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .cards > .card { grid-column: 1 / -1; }
+  .lone, .cards > .odd2 { display: flex; flex-direction: column; }
+  .lone > .shot, .cards > .odd2 > .shot { height: auto; min-height: 0; aspect-ratio: 1200 / 630; border-right: 0; border-bottom: 1px solid color-mix(in oklab, var(--a) 10%, var(--rule-2)); }
+  .rich .also ul { columns: 1; }
+  .feature .card-title { font-size: 30px; }
+  .rich .card-title, .lone .card-title { font-size: 26px; }
+  .feature .blurb, .rich .blurb, .lone .blurb { font-size: 17px; }
+  .lenses { gap: 10px; padding: 16px 20px 20px; }
+  .lens-t { font-size: 14.5px; }
+}
+body.searching .card > .lenses { display: none; }
+body.searching .card > .shot { height: auto; min-height: 0; aspect-ratio: 1200 / 630; border-right: 0; }
+body.searching .rich .also ul { columns: 1; }
+
+/* ---- hover: the whole card fills with its shelf's colour, the words turn to suit ---- */
+.card, .fresh-card > a { transition: background-color .28s var(--ease), box-shadow .35s var(--ease); }
+.card *, .fresh-card > a * { transition-property: color, background-color, box-shadow, border-color; transition-duration: .28s; transition-timing-function: var(--ease); }
+@media (hover: hover) {
+  .card:hover, .fresh-card > a:hover { background: var(--a); color: var(--on-a); }
+  .card:hover :is(.kind, .card-title, .card-title a, .also-t, .lens-t, .also-line a),
+  .fresh-card > a:hover :is(.fresh-title, .fresh-shelf) { color: var(--on-a); }
+  .card:hover :is(.blurb, .also-n, .lens-n, .also-l, .tags-l, .listen-total, .also-line, .new),
+  .fresh-card > a:hover :is(.fresh-blurb, .fresh-meta) { color: color-mix(in oklab, var(--on-a) 84%, transparent); }
+  .card:hover .also a::before { color: color-mix(in oklab, var(--on-a) 70%, transparent); }
+  .card:hover .pill-kind { background: color-mix(in oklab, var(--on-a) 18%, transparent); color: var(--on-a); }
+  .card:hover .pill-new, .fresh-card > a:hover .m-new { background: var(--on-a); color: var(--a); }
+  .fresh-card > a:hover .m-updated { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--on-a) 60%, transparent); color: var(--on-a); }
+  .card:hover .tag { color: var(--on-a); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--on-a) 45%, transparent); }
+  .card:hover .tag::before { background: var(--on-a); }
+  .card:hover .tag:hover { background: var(--on-a); color: var(--a); }
+  .card:hover .tag:hover::before { background: var(--a); }
+  .card:hover :is(.also li, .listen, .listen li, .lenses, .shot),
+  .fresh-card > a:hover .fresh-art { border-color: color-mix(in oklab, var(--on-a) 24%, transparent); }
+  .card:hover .lens-art { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--on-a) 30%, transparent); }
+  .card:hover .listen summary .ep-ic { background: var(--on-a); border-color: var(--on-a); color: var(--a); }
+  .card:hover .card-title a:hover { text-decoration: none; }
+  .card:hover .also a:hover .also-t { color: var(--on-a); text-decoration: underline; text-underline-offset: 3px; }
+  .card:hover .shot.bare, .fresh-card > a:hover .fresh-art.bare { background: color-mix(in oklab, var(--on-a) 16%, var(--a)); color: var(--on-a); }
+}
+
+/* the newest piece: its picture runs the full height of its words */
+.fresh-card.first .fresh-art { align-self: stretch; height: auto; aspect-ratio: auto; min-height: clamp(220px, 24vw, 340px); }
+.fresh-card.first .fresh-art img { object-position: 0 0; position: absolute; inset: 0; }
+@media (max-width: 640px) { .fresh-card.first .fresh-art { min-height: 0; aspect-ratio: 1200 / 630; } }
+/* archive: an odd last list on two columns takes the whole width */
+@media (max-width: 1080px) and (min-width: 641px) {
+  .arch-col:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .arch-col:last-child:nth-child(odd) ul { columns: 2; column-gap: clamp(18px, 3vw, 40px); border-bottom: 0; }
+  .arch-col:last-child:nth-child(odd) li { break-inside: avoid; border-bottom: 1px solid var(--rule); border-top: 0; }
 }

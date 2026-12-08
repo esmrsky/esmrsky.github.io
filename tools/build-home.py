@@ -542,12 +542,30 @@ RELATED = {  # other shelves a piece belongs next to; drawn as badges on its car
 }
 
 
-def layout_next(mode, n):
-    """Three across, every card the same; a piece alone on its shelf lies wide."""
-    return ["feature"] if n == 1 else ["s4"] * n
+def plan_next(cards):
+    """Rows that always fill. A piece alone on its shelf lies wide as the feature. A piece with three
+    or more companions takes a whole row, picture beside its words and its index, so a long list never
+    stretches the cards next to it. The rest run three across; a short last row splits into halves,
+    and when the shelf drops to two across an odd one out lies wide."""
+    if len(cards) == 1:
+        return [(cards[0], "feature")]
+    rich = [c for c in cards if len(c[4].get("also", [])) >= 3]
+    plain = [c for c in cards if len(c[4].get("also", [])) < 3]
+    out = [(c, "rich") for c in rich]
+    n = len(plain)
+    if n == 1:
+        spans = ["lone"]
+    else:
+        rem = n % 3
+        spans = (["s4"] * n if rem == 0 else ["s4"] * (n - 2) + ["s6"] * 2 if rem == 2
+                 else ["s4"] * (n - 4) + ["s6"] * 4)
+        if n % 2:
+            spans[-1] += " odd2"
+    return out + list(zip(plain, spans))
 
 
-SIZES = {"feature": "(max-width: 640px) 92vw, (max-width: 1080px) 92vw, 700px",
+SIZES = {"rich": "(max-width: 820px) 92vw, 520px", "lone": "(max-width: 640px) 92vw, 700px",
+         "feature": "(max-width: 640px) 92vw, (max-width: 1080px) 92vw, 700px",
          "wide": "(max-width: 640px) 92vw, (max-width: 1080px) 92vw, 600px",
          "s6": "(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 580px",
          "s4": "(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 380px"}
@@ -591,31 +609,37 @@ def card_next(shelf, n, slug, title, kind, blurb, x, span, art, names, first=Fal
                      + (["audio listen podcast overview"] + [a[2] for a in x["audio"]] if x.get("audio") else []))
     marks = '<span class="pill pill-new">New</span>' if x.get("new") else ""
     cover = s in COVERS and not has_og(s)
-    img = (COVERS[s] if cover else "") or art_img(s, art, SIZES[span], eager=first)
+    img = (COVERS[s] if cover else "") or art_img(s, art, SIZES[span.split()[0]], eager=first)
     h = [f'<article class="{" ".join(cls)}" data-words="{e(words.lower())}">']
     h.append(f'<a class="shot{"" if img else " bare"}{" has-cover" if cover else ""}" href="{href(slug)}" tabindex="-1" aria-hidden="true">'
-             f'{img or use(icon_for(s, shelf["id"]), "art-icon")}<span class="veil"><span>Open</span>{ARROW}</span></a>')
+             f'{img or use(icon_for(s, shelf["id"]), "art-icon")}</a>')
     h.append('<div class="card-body">')
     h.append(f'<h3 class="card-title"><a class="main" href="{href(slug)}">{e(title)}</a></h3>')
     h.append(f'<p class="blurb">{e(blurb)}</p>')
     h.append(f'<p class="pills"><span class="pill pill-kind">{e(kind)}</span>{marks}{badges(shelf["id"], s, names)}</p>')
-    if x.get("lenses"):
-        h.append('<ul class="lenses">')
-        for ls, lt, ln in x["lenses"]:
-            l = slug_of(href(ls))
-            h.append(f'<li><a class="lens" href="{href(ls)}">'
-                     f'<span class="lens-art">{art_img(l, art, "(max-width: 640px) 44vw, 240px")}</span>'
-                     f'<span class="lens-t">{use(icon_for(l, shelf["id"]))}{e(lt)}</span><span class="lens-n">{e(ln)}</span></a></li>')
-        h.append("</ul>")
     if x.get("audio"):
         h.append(listen_next(slug, title, x["audio"]))
     if x.get("also"):
         inside = all("#" in a[0] for a in x["also"])
-        h.append(f'<div class="also"><span class="also-l">{"Inside" if inside else "Also on this shelf"}</span><ul>')
-        for a_s, a_t, a_n in x["also"]:
-            h.append(f'<li><a href="{href(a_s)}"><span class="also-t">{e(a_t)}</span><span class="also-n">{e(a_n)}</span></a></li>')
-        h.append("</ul></div>")
-    h.append("</div></article>")
+        label = "Inside" if inside else "Also on this shelf"
+        if len(x["also"]) < 3:  # one or two companions: a single quiet line, so the card keeps its neighbours' height
+            links = " · ".join(f'<a href="{href(a_s)}" title="{e(a_n)}">{e(a_t)}</a>' for a_s, a_t, a_n in x["also"])
+            h.append(f'<p class="also-line"><span class="also-l">{label}</span>{links}</p>')
+        else:
+            h.append(f'<div class="also"><span class="also-l">{label}</span><ul>')
+            for a_s, a_t, a_n in x["also"]:
+                h.append(f'<li><a href="{href(a_s)}"><span class="also-t">{e(a_t)}</span><span class="also-n">{e(a_n)}</span></a></li>')
+            h.append("</ul></div>")
+    h.append("</div>")
+    if x.get("lenses"):  # the lenses run as a strip under the whole card, not down its side
+        h.append('<ul class="lenses">')
+        for ls, lt, ln in x["lenses"]:
+            l = slug_of(href(ls))
+            h.append(f'<li><a class="lens" href="{href(ls)}">'
+                     f'<span class="lens-art">{art_img(l, art, "(max-width: 640px) 44vw, 280px")}</span>'
+                     f'<span class="lens-t">{use(icon_for(l, shelf["id"]))}{e(lt)}</span><span class="lens-n">{e(ln)}</span></a></li>')
+        h.append("</ul>")
+    h.append("</article>")
     return "".join(h)
 
 
@@ -676,7 +700,7 @@ def fresh_row(art, names):
         text = note or blurb
         items.append(
             f'<li class="fresh-card{" first" if i == 0 else ""}" data-shelf="{shelf}">'
-            f'<a href="{href(slug)}"><span class="fresh-art{"" if (slug in art or has_og(slug)) else " bare"}">{img}<span class="veil"><span>Open</span>{ARROW}</span></span>'
+            f'<a href="{href(slug)}"><span class="fresh-art{"" if (slug in art or has_og(slug)) else " bare"}">{img}</span>'
             f'<span class="fresh-body"><span class="fresh-meta"><span class="fresh-mark m-{mark.lower()}">{e(mark)}</span>'
             f'<time datetime="{date}">{when}</time></span>'
             f'<span class="fresh-title">{e(title)}</span>'
@@ -740,10 +764,9 @@ def build_next(total):
     for i, s in enumerate(SHELVES):
         s["num"] = i
         nav.append(f'<a href="#{s["id"]}" data-shelf="{s["id"]}"><span class="dot"></span>{e(s["short"])}</a>')
-        spans = layout_next(s["mode"], len(s["cards"]))
         cards, books, count = [], [], 0
-        for n, (slug, title, kind, blurb, x) in enumerate(s["cards"], 1):
-            cards.append(card_next(s, n, slug, title, kind, blurb, x, spans[n - 1], art, names, first=(i == 0 and n == 1)))
+        for n, ((slug, title, kind, blurb, x), span) in enumerate(plan_next(s["cards"]), 1):
+            cards.append(card_next(s, n, slug, title, kind, blurb, x, span, art, names, first=(i == 0 and n == 1)))
             books.append(book(s["id"], href(slug), title, kind, blurb, art, len(books)))
             for ls, lt, ln in x.get("lenses", []):
                 books.append(book(s["id"], href(ls), lt, "Church history " + ln, blurb, art, len(books)))
