@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 
 # Both pages name each other, so a search engine can offer the right one. The language
 # switch is the EN · RU pair in the top bar; no redirect (standing decision
-# in esmrsky.github.io/TRANSLATION-ROUTINE.md).
+# in archive/hub-private_09Dec26/TRANSLATION-ROUTINE.md).
 HREFLANG='<link rel="alternate" hreflang="en" href="https://esmrsky.github.io/the-thread/">\n<link rel="alternate" hreflang="ru" href="https://esmrsky.github.io/the-thread/ru/">\n<link rel="alternate" hreflang="x-default" href="https://esmrsky.github.io/the-thread/">\n'
 
 JS_FILES="src/20-icons.js src/21-data-threads.js src/22-data-pattern.js src/23-data-codes.js src/24-data-walking.js src/25-data-mind.js src/26-data-triune.js src/30-app.js"

@@ -21,4 +21,4 @@ The Worker checks NIV, NASB 2020, and TPT with the supplied YouVersion app key.
 
 YouVersion drops its footnote markers without keeping the space beside them, so words run together ("inChrist", "the Lordfrom your mouth"). The Worker always fetches HTML, repairs those joins in `src/unjoin.js`, and flattens the result for plain-text requests, which reproduces YouVersion's own plain text. The edge cache key carries `_repair`: bump it whenever the repair changes, or the edge keeps serving copies made before it for up to a day. Sites can use the public-domain WEB as their final local fallback.
 
-See `../SCRIPTURE_API.md` for the browser client and integration example.
+The browser client is `assets/scripture-api.js`.

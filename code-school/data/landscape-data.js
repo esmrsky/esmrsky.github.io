@@ -1,7 +1,6 @@
 // ============================================================
 // AI LANDSCAPE DATA — the perishable file. Edit this to refresh
-// the site (or ask Claude Code to: "update landscape-data.js
-// with the current state of AI capabilities").
+// the site.
 //
 // rating:     "strong" | "decent" | "weak"
 // trajectory: "fast"   | "steady" | "slow"
