@@ -27,8 +27,11 @@ def href(s):
 SHELVES = [
     {
         "id": "start", "mode": "pairs", "name": "Start here", "short": "Start",
-        "intro": "Two maps of everything else. Read one before you wander.",
+        "intro": "Start with how to read, then the two maps of everything else.",
         "cards": [
+            ("unveiled", "Unveiled", "How to read it",
+             "Read the Bible with Jesus in the middle: five steps, fifteen places people get stuck about God, the side quests, and the three pieces to read first.",
+             {"lead": True, "new": True}),
             ("the-whole", "The Whole", "The map",
              "Every project folded into one chain: source becomes meaning, meaning steers attention, attention trains desire, and repetition makes a life.",
              {"lead": True}),
@@ -712,6 +715,7 @@ def book(shelf_id, url, title, kind, blurb, art, k):
 # changes a lot; the row shows the first FRESH_SHOW. (slug, date, mark, note)
 # mark is "New" or "Updated"; note (optional) says what changed.
 FRESH = [
+    ("unveiled", "2026-12-14", "New", "How to read the Bible with Jesus in the middle, fifteen common confusions about God, and where to start."),
     ("father-inside-time", "2026-12-10", "Updated", "Lessons 6, 7 and 8 added: why God calls himself Jealous, the consuming fire, and Father as the lens for every other attribute."),
     ("voice-and-calling", "2026-12-05", "New", "The master guide: hearing God, calling and purpose in one place, with every disputed claim graded."),
     ("what-held-up", "2026-12-04", "New", None),
