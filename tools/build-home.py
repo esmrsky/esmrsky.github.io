@@ -715,8 +715,8 @@ def book(shelf_id, url, title, kind, blurb, art, k):
 # changes a lot; the row shows the first FRESH_SHOW. (slug, date, mark, note)
 # mark is "New" or "Updated"; note (optional) says what changed.
 FRESH = [
+    ("father-inside-time", "2026-12-15", "Updated", "Guest session added: seven things the blood of Jesus does, and the blood that speaks a better word than Abel's."),
     ("unveiled", "2026-12-14", "New", "How to read the Bible with Jesus in the middle, fifteen common confusions about God, and where to start."),
-    ("father-inside-time", "2026-12-10", "Updated", "Lessons 6, 7 and 8 added: why God calls himself Jealous, the consuming fire, and Father as the lens for every other attribute."),
     ("voice-and-calling", "2026-12-05", "New", "The master guide: hearing God, calling and purpose in one place, with every disputed claim graded."),
     ("what-held-up", "2026-12-04", "New", None),
     ("called", "2026-12-04", "New", None),
