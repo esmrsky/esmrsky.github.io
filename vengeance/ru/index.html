@@ -47,7 +47,7 @@ body{margin:0}
 img,svg{max-width:100%}
 button{font:inherit;color:inherit}
 :root{
-  --ease: cubic-bezier(.23,1,.32,1);
+  --ease:cubic-bezier(.2,.7,.2,1);
   --paper:#EFE9DE;--paper-2:#E6DECF;--paper-3:#D8CDB8;
   --ink:#1B1A17;--ink-2:#45413A;--ink-3:#5C564B;
   --refuge:#0F5C55;--refuge-ink:#0B4A44;--refuge-wash:#D3E6E0;
@@ -355,15 +355,15 @@ footer p{max-width:72ch;margin:0 0 .8em}
 .esv-tip{position:absolute;z-index:130;display:none;max-width:360px;padding:15px 17px;border:1px solid var(--hair);border-radius:14px;
   background:var(--paper);box-shadow:0 24px 64px var(--shadow-soft);color:var(--ink);font-size:.98rem;line-height:1.55;opacity:0}
 .esv-tip.open{display:block;opacity:1}
-.esv-tip{transition:opacity .18s var(--ease), display .18s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1))}
+.esv-tip{transition:opacity .18s var(--ease),display .18s allow-discrete}
 @starting-style{.esv-tip.open{opacity:0}}
-.esv-pick-menu{transition:opacity .18s var(--ease), display .18s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1))}
+.esv-pick-menu{transition:opacity .18s var(--ease),display .18s allow-discrete}
 .esv-pick-menu[hidden]{display:none;opacity:0}
 @starting-style{.esv-pick-menu:not([hidden]){opacity:0}}
-.esv-ctx{opacity:0;scale:.985;transition:opacity .26s var(--ease), scale .26s var(--ease), display .26s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1)), overlay .26s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1))}
+.esv-ctx{opacity:0;scale:.985;transition:opacity .26s var(--ease),scale .26s var(--ease),display .26s allow-discrete,overlay .26s allow-discrete}
 .esv-ctx[open]{opacity:1;scale:1}
 @starting-style{.esv-ctx[open]{opacity:0;scale:.985}}
-.esv-ctx::backdrop{background:rgba(12,11,9,.62);opacity:0;transition:opacity .26s var(--ease), display .26s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1)), overlay .26s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1))}
+.esv-ctx::backdrop{background:rgba(12,11,9,.62);opacity:0;transition:opacity .26s var(--ease),display .26s allow-discrete,overlay .26s allow-discrete}
 .esv-ctx[open]::backdrop{opacity:1}
 @starting-style{.esv-ctx[open]::backdrop{opacity:0}}
 .esv-tip-ref{display:block;margin-bottom:7px;color:var(--refuge-ink);font-family:var(--mono);font-size:.8125rem;font-weight:600}
@@ -469,7 +469,26 @@ function stripHeading(html){
     var head = parts[0].trim();
     if (head && head.length < 60 && !/[.!?\u201d\u2019:;,]$/.test(head)) parts.shift();
   }
-  return parts.join(" ").replace(/\s+/g, " ").trim();
+  return balance(parts.join(" ").replace(/\s+/g, " ").trim());
+}
+/* A verse cut out of a longer speech can end on the speech's closing quote mark
+   or open one that closes a verse later. Drop the stray closer, close the opener. */
+function count(t, ch){ return t.split(ch).length - 1; }
+function balance(t){
+  if (!t) return t;
+  var lo = count(t, "\u201e"), q = count(t, "\u201c"), c = count(t, "\u201d");
+  if (lo || (q && !c && /[\u0400-\u04ff]/.test(t))){
+    /* Russian \u201e...\u201c pairs: a stray \u201c closer at the end goes. */
+    if (q > lo) t = t.replace(/\u201c([.,!?;:]?)$/, "$1");
+  } else {
+    if (c > q) t = t.replace(/\u201d$/, "");
+    else if (q > c) t = t + "\u201d";
+  }
+  if (!count(t, "\u2018")) t = t.replace(/([.,!?;:])\u2019$/, "$1");
+  var ao = count(t, "\u00ab"), ac = count(t, "\u00bb");
+  if (ac > ao) t = t.replace(/\u00bb([.,!?;:]?)$/, "$1");
+  else if (ao > ac) t = t + "\u00bb";
+  return t.trim();
 }
 function swapIn(el){ el.classList.remove("swap-in"); void el.offsetWidth; el.classList.add("swap-in"); }
 
@@ -625,7 +644,6 @@ if (go) go.addEventListener("click", function(){
 })();
 </script>
 
-<nav class="kit-versions" aria-label="Версии страницы"><a href="/changes/#vengeance">Что изменилось</a></nav>
 <script>
 /* Static Russian page. The old EN/RU toggle is gone; this only tells a
    page's own JS which language it is rendering into. */
