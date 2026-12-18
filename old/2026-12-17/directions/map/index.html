@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><link rel="canonical" href="https://esmrsky.github.io/directions/map/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>esmrsky · The map (direction 5)</title>
+<meta name="description" content="Homepage direction 5: every esmrsky site as a card, grouped by topic, each with a plain line on what it is. Filter at the top.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0f14'/%3E%3Ccircle cx='22' cy='24' r='9' fill='%23F5B83D'/%3E%3Ccircle cx='43' cy='22' r='7' fill='%232CC8B0'/%3E%3Ccircle cx='40' cy='42' r='10' fill='%23F05BB0'/%3E%3Ccircle cx='20' cy='45' r='6' fill='%239479FF'/%3E%3C/svg%3E">
+<script>
+  /* Same key as the hub, so a reader's light or dark choice follows them here. */
+  (function () {
+    try {
+      var t = localStorage.getItem('esmrsky-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0d0f14; --panel: #151923; --panel-2: #1d2233;
+    --ink: #f3f1ec; --dim: rgba(243, 241, 236, .7); --faint: rgba(243, 241, 236, .46); --hair: rgba(243, 241, 236, .12);
+    --t-start: #f3f1ec; --t-bible: #f5b83d; --t-practice: #2cc8b0; --t-mind: #9479ff;
+    --t-body: #ff7a5c; --t-loops: #f05bb0; --t-tools: #4d9bff;
+    --ct-mix: 100%; --tile: 20%; --card-hi: 9%; --shadow: rgba(0, 0, 0, .45);
+    --sans: "Onest", system-ui, sans-serif;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+    --spring: cubic-bezier(.34, 1.56, .64, 1);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f6f5f1; --panel: #ffffff; --panel-2: #efede7;
+    --ink: #15161a; --dim: rgba(21, 22, 26, .7); --faint: rgba(21, 22, 26, .5); --hair: rgba(21, 22, 26, .12);
+    --t-start: #2a2b30; --t-bible: #c88a0e; --t-practice: #0f9a85; --t-mind: #6c4ff0;
+    --t-body: #e0502f; --t-loops: #cc2f8c; --t-tools: #2470dc;
+    --ct-mix: 66%; --tile: 14%; --card-hi: 6%; --shadow: rgba(30, 28, 20, .14);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      color-scheme: light;
+      --bg: #f6f5f1; --panel: #ffffff; --panel-2: #efede7;
+      --ink: #15161a; --dim: rgba(21, 22, 26, .7); --faint: rgba(21, 22, 26, .5); --hair: rgba(21, 22, 26, .12);
+      --t-start: #2a2b30; --t-bible: #c88a0e; --t-practice: #0f9a85; --t-mind: #6c4ff0;
+      --t-body: #e0502f; --t-loops: #cc2f8c; --t-tools: #2470dc;
+      --ct-mix: 66%; --tile: 14%; --card-hi: 6%; --shadow: rgba(30, 28, 20, .14);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); scroll-padding-top: var(--bar-h, 120px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; padding-bottom: 96px; }
+  a { color: inherit; }
+  button, select { font: inherit; color: inherit; }
+  .wrap { width: min(1320px, 100% - 32px); margin-inline: auto; }
+  @media (min-width: 760px) { .wrap { width: min(1320px, 100% - 64px); } }
+  [style*="--c"] { --ct: color-mix(in srgb, var(--c) var(--ct-mix), var(--ink)); }
+  .ico { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---- top */
+  .top { display: flex; align-items: center; gap: 8px; padding-block: 14px; }
+  .mark { font-weight: 800; font-size: 20px; letter-spacing: -.02em; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; }
+  .mark i { display: inline-grid; grid-template-columns: 8px 8px; gap: 3px; }
+  .mark i b { width: 8px; height: 8px; border-radius: 50%; }
+  .theme { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hair); background: transparent; cursor: pointer; display: grid; place-items: center; transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+  .theme:hover { border-color: var(--faint); background: var(--panel); }
+  .theme .ico { width: 18px; height: 18px; }
+  .theme .moon { display: none; }
+  :root[data-theme="light"] .theme .sun { display: none; }
+  :root[data-theme="light"] .theme .moon { display: block; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme]) .theme .sun { display: none; } :root:not([data-theme]) .theme .moon { display: block; } }
+
+  /* ---- hero */
+  .hero { padding-block: clamp(16px, 4vh, 44px) 22px; display: grid; gap: 14px 48px; align-items: end; }
+  @media (min-width: 980px) { .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+  .hero h1 { font: 800 clamp(38px, 5.2vw, 74px)/.95 var(--sans); letter-spacing: -.045em; margin: 0; }
+  .hero h1 span { background: linear-gradient(90deg, var(--t-bible), var(--t-body) 30%, var(--t-loops) 55%, var(--t-mind) 78%, var(--t-practice)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { margin: 0; color: var(--dim); font-size: clamp(16px, 1.4vw, 19px); max-width: 32em; }
+
+  /* ---- the filter bar: stays at the top while you scroll */
+  .bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s var(--ease); }
+  .bar.stuck { border-bottom-color: var(--hair); }
+  .bar-in { display: grid; gap: 10px; padding-block: 12px; }
+  .bar-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .search { flex: 1 1 220px; max-width: 420px; position: relative; }
+  .search input { width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid var(--hair); background: var(--panel); color: var(--ink); font: 500 16px/1 var(--sans); padding: 0 40px 0 40px; transition: border-color .2s var(--ease); }
+  .search input::placeholder { color: var(--faint); }
+  .search input:focus { outline: none; border-color: var(--ink); }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .search > .ico { position: absolute; left: 13px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; color: var(--faint); pointer-events: none; }
+  .search button { position: absolute; right: 2px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--faint); cursor: pointer; display: none; place-items: center; }
+  .search button .ico { width: 16px; height: 16px; }
+  .search.has-q button { display: grid; }
+  .kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+  .count { margin-left: auto; font-size: 14px; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px 6px 10px; border-radius: 12px; border: 1px solid var(--hair); background: var(--panel); cursor: pointer; font-size: 14.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; transition: border-color .15s var(--ease), background-color .15s var(--ease), color .15s var(--ease); }
+  .chip .ico { width: 17px; height: 17px; color: var(--ct, var(--dim)); }
+  .chip .n { color: var(--faint); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .chip:hover { border-color: color-mix(in srgb, var(--c, var(--ink)) 60%, transparent); }
+  .chip[aria-pressed="true"] { border-color: var(--c, var(--ink)); background: color-mix(in srgb, var(--c, var(--ink)) 20%, var(--panel)); }
+  .chip.plain { padding-inline: 13px; }
+  @media (pointer: coarse) { .chip { min-height: 44px; } }
+  .topics { display: flex; flex-wrap: wrap; gap: 6px; }
+  /* on a phone the topics are one row you swipe, so the bar stays short */
+  @media (max-width: 700px) {
+    .topics { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; -webkit-mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent); }
+    .topics::-webkit-scrollbar { display: none; }
+    .kinds { display: none; }
+    .kind-select { display: block !important; }
+    .search { flex: 1 1 0; min-width: 0; }
+    .bar-row { flex-wrap: nowrap; }
+    .count { display: none; }
+  }
+  .kind-select { display: none; position: relative; flex: none; }
+  .kind-select select { appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 34px 0 12px; border-radius: 12px; border: 1px solid var(--hair); background: var(--panel); font-size: 15px; font-weight: 600; cursor: pointer; }
+  .kind-select .ico { position: absolute; right: 10px; top: 50%; width: 16px; height: 16px; margin-top: -8px; pointer-events: none; color: var(--faint); }
+  .chip:focus-visible, .theme:focus-visible, .card:focus-visible, .search button:focus-visible, .kind-select select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* ---- groups */
+  .groups { padding-top: 20px; }
+  .group { margin-bottom: 52px; scroll-margin-top: var(--bar-h, 120px); }
+  .group[hidden] { display: none; }
+  .group-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .group-badge { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; flex: none; background: var(--c); color: var(--bg); }
+  .group-badge .ico { width: 26px; height: 26px; }
+  .group h2 { margin: 0; font: 800 clamp(24px, 2.6vw, 32px)/1.1 var(--sans); letter-spacing: -.03em; }
+  .group h2 .n { font-size: .55em; font-weight: 700; color: var(--faint); letter-spacing: 0; margin-left: 8px; vertical-align: .2em; font-variant-numeric: tabular-nums; }
+  .group-top p { margin: 3px 0 0; color: var(--dim); font-size: 15.5px; max-width: 46em; }
+
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+  .cards li[hidden] { display: none; }
+  .card { display: flex; flex-direction: column; height: 100%; padding: 16px 16px 14px; border-radius: 18px; text-decoration: none; background: var(--panel); border: 1px solid var(--hair); transition: border-color .18s var(--ease), background-color .18s var(--ease), box-shadow .18s var(--ease); }
+  .card:hover { border-color: color-mix(in srgb, var(--c) 70%, transparent); background: color-mix(in srgb, var(--c) var(--card-hi), var(--panel)); box-shadow: 0 10px 28px var(--shadow); }
+  .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .tile { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; flex: none; color: var(--ct); background: color-mix(in srgb, var(--c) var(--tile), var(--panel)); transition: rotate .35s var(--spring), scale .35s var(--spring), background-color .18s var(--ease); }
+  .card:hover .tile { rotate: -8deg; scale: 1.08; background: color-mix(in srgb, var(--c) calc(var(--tile) + 10%), var(--panel)); }
+  .kind { font-size: 12.5px; font-weight: 650; color: var(--ct); line-height: 1.25; text-wrap: balance; }
+  .card h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.15; letter-spacing: -.02em; }
+  .card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--dim); }
+  .go { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 650; color: var(--faint); transition: color .18s var(--ease); }
+  .go .ico { width: 18px; height: 18px; color: var(--ct); transition: translate .2s var(--ease); }
+  .card:hover .go { color: var(--ink); }
+  .card:hover .go .ico { translate: 3px 0; }
+  .card.old { background: transparent; border-style: dashed; }
+  .card.old .tile { background: transparent; border: 1px dashed color-mix(in srgb, var(--c) 50%, transparent); }
+  .start .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+  .start .card { padding: 20px 20px 16px; }
+  .start .card h3 { font-size: 25px; }
+  .start .card p { font-size: 16px; }
+  @media (prefers-reduced-motion: reduce) { .card:hover .tile { rotate: none; scale: none; } .card:hover .go .ico { translate: none; } }
+
+  .empty { display: none; padding: 48px 20px; border: 1px dashed var(--hair); border-radius: 18px; text-align: center; color: var(--dim); }
+  .empty.on { display: block; }
+  .empty p { margin: 0 0 12px; }
+
+  .foot { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--faint); }
+  .foot p { margin: 0 0 6px; }
+</style>
+<style id="polish-pack">/* touch + type courtesies (estate pass Aug 2026; paragraphs Oct 15, 2026; every other text block Oct 30, 2026) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,a,button,summary,label,[role="button"]{-webkit-tap-highlight-color:transparent}
+a,button,summary,[role="button"]{touch-action:manipulation}
+@media (pointer:coarse){a:active,button:active,summary:active,[role="button"]:active{scale:.975}}
+body{text-wrap-style:pretty}
+h1,h2,h3{text-wrap:balance}
+:where(h4,h5,h6,summary,legend,caption,dt,th,button){text-wrap-style:balance}
+p,li,dd,figcaption{text-wrap:pretty}
+</style>
+<script src="/old/2026-12-17/assets/no-orphans.js" defer></script>
+</head>
+<body><div class="old-version-note" style="position:relative;z-index:2147483000;margin:0;padding:10px 16px;font:14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;background:#1b1916;color:#f2ede6;text-align:center">This is the earlier version of this page, kept as it was on December 17, 2026. <a href="/directions/map/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See the current version</a></div>
+<!--sprite--><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Lucide icons, ISC license, lucide.dev --><symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol><symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2" /><path d="M5 3 2 6" /><path d="m22 6-3-3" /><path d="M6.38 18.7 4 21" /><path d="M17.64 18.67 20 21" /></symbol><symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /><path d="M10 12h4" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol><symbol id="i-battery-charging" viewBox="0 0 24 24"><path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2" /><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1" /><path d="m11 7-3 5h4l-3 5" /><line x1="22" x2="22" y1="11" y2="13" /></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16" /><path d="M2 8h18a2 2 0 0 1 2 2v10" /><path d="M2 17h20" /><path d="M6 8v9" /></symbol><symbol id="i-book-heart" viewBox="0 0 24 24"><path d="M16 8.2A2.22 2.22 0 0 0 13.8 6c-.8 0-1.4.3-1.8.9-.4-.6-1-.9-1.8-.9A2.22 2.22 0 0 0 8 8.2c0 .6.3 1.2.7 1.6A226.652 226.652 0 0 0 12 13a404 404 0 0 0 3.3-3.1 2.413 2.413 0 0 0 .7-1.7" /><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /></symbol><symbol id="i-book-marked" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2" /><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></symbol><symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" /><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" /><path d="M17.599 6.5a3 3 0 0 0 .399-1.375" /><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /><path d="M3.477 10.896a4 4 0 0 1 .585-.396" /><path d="M19.938 10.5a4 4 0 0 1 .585.396" /><path d="M6 18a4 4 0 0 1-1.967-.516" /><path d="M19.967 17.484A4 4 0 0 1 18 18" /></symbol><symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /><path d="M9 13a4.5 4.5 0 0 0 3-4" /><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /><path d="M3.477 10.896a4 4 0 0 1 .585-.396" /><path d="M6 18a4 4 0 0 1-1.967-.516" /><path d="M12 13h4" /><path d="M12 18h6a2 2 0 0 1 2 2v1" /><path d="M12 8h8" /><path d="M16 8V5a2 2 0 0 1 2-2" /><circle cx="16" cy="13" r=".5" /><circle cx="18" cy="3" r=".5" /><circle cx="20" cy="21" r=".5" /><circle cx="20" cy="8" r=".5" /></symbol><symbol id="i-chart-spline" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-church" viewBox="0 0 24 24"><path d="M10 9h4" /><path d="M12 7v5" /><path d="M14 22v-4a2 2 0 0 0-4 0v4" /><path d="M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22" /><path d="m18 7 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7" /></symbol><symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></symbol><symbol id="i-compass" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /><circle cx="12" cy="12" r="10" /></symbol><symbol id="i-door-closed" viewBox="0 0 24 24"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14" /><path d="M2 20h20" /><path d="M14 12v.01" /></symbol><symbol id="i-door-open" viewBox="0 0 24 24"><path d="M13 4h3a2 2 0 0 1 2 2v14" /><path d="M2 20h3" /><path d="M13 20h9" /><path d="M10 12v.01" /><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z" /></symbol><symbol id="i-droplets" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" /><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></symbol><symbol id="i-ear" viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z" /><path d="M16 8 2 22" /><path d="M17.5 15H9" /></symbol><symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></symbol><symbol id="i-fish" viewBox="0 0 24 24"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /><path d="M18 12v.5" /><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></symbol><symbol id="i-flask-round" viewBox="0 0 24 24"><path d="M10 2v7.31" /><path d="M14 9.3V1.99" /><path d="M8.5 2h7" /><path d="M14 9.3a6.5 6.5 0 1 1-4 0" /><path d="M5.52 16h12.96" /></symbol><symbol id="i-flip-horizontal" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3" /><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" /><path d="M12 20v2" /><path d="M12 14v2" /><path d="M12 8v2" /><path d="M12 2v2" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /></symbol><symbol id="i-glass-water" viewBox="0 0 24 24"><path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z" /><path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-grid-3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" /><path d="M15 3v18" /></symbol><symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9" /><line x1="4" x2="20" y1="15" y2="15" /><line x1="10" x2="8" y1="3" y2="21" /><line x1="16" x2="14" y1="3" y2="21" /></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol><symbol id="i-heart-handshake" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" /><path d="m18 15-2-2" /><path d="m15 18-2-2" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></symbol><symbol id="i-infinity" viewBox="0 0 24 24"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z" /></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22" /><line x1="6" x2="6" y1="18" y2="11" /><line x1="10" x2="10" y1="18" y2="11" /><line x1="14" x2="14" y1="18" y2="11" /><line x1="18" x2="18" y1="18" y2="11" /><polygon points="12 2 20 7 4 7" /></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></symbol><symbol id="i-layout-template" viewBox="0 0 24 24"><rect width="18" height="7" x="3" y="3" rx="1" /><rect width="9" height="7" x="3" y="14" rx="1" /><rect width="5" height="7" x="16" y="14" rx="1" /></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></symbol><symbol id="i-locate" viewBox="0 0 24 24"><line x1="2" x2="5" y1="12" y2="12" /><line x1="19" x2="22" y1="12" y2="12" /><line x1="12" x2="12" y1="2" y2="5" /><line x1="12" x2="12" y1="19" y2="22" /><circle cx="12" cy="12" r="7" /></symbol><symbol id="i-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15" /><path d="m5 8 4 4" /><path d="m12 15 4 4" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol><symbol id="i-message-circle-question" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></symbol><symbol id="i-message-square-quote" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><path d="M8 12a2 2 0 0 0 2-2V8H8" /><path d="M14 12a2 2 0 0 0 2-2V8h-2" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol><symbol id="i-moon-star" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9" /><path d="M20 3v4" /><path d="M22 5h-4" /></symbol><symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></symbol><symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></symbol><symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" /><path d="M4 6h.01" /><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35" /><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67" /><path d="M12 18h.01" /><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67" /><circle cx="12" cy="12" r="2" /><path d="m13.41 10.59 5.66-5.66" /></symbol><symbol id="i-radio" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" /><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" /><circle cx="12" cy="12" r="2" /><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" /><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" /></symbol><symbol id="i-refresh-ccw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" /><path d="M16 16h5v5" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" /><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3" /><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /><circle cx="18" cy="5" r="3" /></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="M7 21h10" /><path d="M12 3v18" /><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol><symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /><rect x="3" y="14" width="7" height="7" rx="1" /><circle cx="17.5" cy="17.5" r="3.5" /></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4" /><line x1="10" x2="3" y1="4" y2="4" /><line x1="21" x2="12" y1="12" y2="12" /><line x1="8" x2="3" y1="12" y2="12" /><line x1="21" x2="16" y1="20" y2="20" /><line x1="12" x2="3" y1="20" y2="20" /><line x1="14" x2="14" y1="2" y2="6" /><line x1="8" x2="8" y1="10" y2="14" /><line x1="16" x2="16" y1="18" y2="22" /></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10" /><path d="M10 20c5.5-2.5.8-6.4 3-10" /><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></symbol><symbol id="i-tent" viewBox="0 0 24 24"><path d="M3.5 21 14 3" /><path d="M20.5 21 10 3" /><path d="M15.5 21 12 15l-3.5 6" /><path d="M2 21h20" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-utensils-crossed" viewBox="0 0 24 24"><path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8" /><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7" /><path d="m2.1 21.8 6.4-6.3" /><path d="m19 5-7 7" /></symbol><symbol id="i-venetian-mask" viewBox="0 0 24 24"><path d="M2 12a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V7h-5a8 8 0 0 0-5 2 8 8 0 0 0-5-2H2Z" /><path d="M6 11c1.5 0 3 .5 3 2-2 0-3 0-3-2Z" /><path d="M18 11c-1.5 0-3 .5-3 2 2 0 3 0 3-2Z" /></symbol><symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /></symbol><symbol id="i-waypoints" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5" /><path d="m10.2 6.3-3.9 3.9" /><circle cx="4.5" cy="12" r="2.5" /><path d="M7 12h10" /><circle cx="19.5" cy="12" r="2.5" /><path d="m13.8 17.7 3.9-3.9" /><circle cx="12" cy="19.5" r="2.5" /></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2" /><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /><path d="M9.8 4.4A2 2 0 1 1 11 8H2" /></symbol><symbol id="i-wine" viewBox="0 0 24 24"><path d="M8 22h8" /><path d="M7 10h10" /><path d="M12 15v7" /><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol></svg><!--/sprite-->
+<header class="wrap top">
+  <a class="mark" href="/"><i aria-hidden="true"><b style="background:var(--t-bible)"></b><b style="background:var(--t-practice)"></b><b style="background:var(--t-mind)"></b><b style="background:var(--t-loops)"></b></i>esmrsky</a>
+  <button class="theme" type="button" aria-label="Switch light or dark">
+    <svg class="ico sun" aria-hidden="true"><use href="#i-sun"/></svg>
+    <svg class="ico moon" aria-hidden="true"><use href="#i-moon"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <h1>Everything here, <span>sorted.</span></h1>
+    <p id="hero-p">Studies, guides and tools on Scripture, the mind and the body, in six topics. Every card says in one line what you’ll find. Filter at the top, or just scroll.</p>
+  </section>
+
+  <div class="bar" id="bar">
+    <div class="wrap bar-in">
+      <div class="bar-row">
+        <label class="search" id="search">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="q" type="search" placeholder="Search: sleep, Greek, habits…" autocomplete="off" aria-label="Search every site">
+          <button type="button" id="q-x" aria-label="Clear search"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </label>
+        <div class="kinds" id="kinds" role="group" aria-label="Filter by format"></div>
+        <label class="kind-select"><select id="kind-sel" aria-label="Filter by format"></select><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></label>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="topics" id="topics" role="group" aria-label="Filter by topic"></div>
+    </div>
+  </div>
+
+  <div class="wrap groups" id="groups"></div>
+  <div class="wrap"><div class="empty" id="empty"><p>Nothing matches that yet.</p><button type="button" class="chip plain" id="reset">Show everything</button></div></div>
+
+  <footer class="wrap foot">
+    <p>The six topics, the four formats and the one-line descriptions are a first pass for this preview, written from each site’s own card.</p>
+    <p>Preview only. The live homepage is unchanged at <a href="/">esmrsky.github.io</a>. Earlier versions of this direction: <a href="/directions/map/v1.html">bubbles and lines</a>, <a href="/directions/map/v2.html">topic islands</a>.</p>
+  </footer>
+</main>
+
+<script src="/old/2026-12-17/directions/data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.ESMRSKY, doc = document, root = doc.documentElement;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var icon = function (n) { return '<svg class="ico" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; };
+
+  doc.querySelector('.theme').addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    var next = cur === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('esmrsky-theme', next); } catch (e) {}
+  });
+
+  /* ---------- topics and formats (first pass) */
+  var TOPICS = [
+    { id: 'start', name: 'Start here', icon: 'compass', blurb: 'New here? Each of these two gives you the whole picture.' },
+    { id: 'bible', name: 'Bible & word studies', chip: 'Bible', icon: 'book-open', blurb: 'Close readings: single words, whole books, and studies you can teach from.' },
+    { id: 'practice', name: 'Faith in practice', icon: 'heart', blurb: 'Field guides for the inner life: what you feel, what you chase, and where you stand with God.' },
+    { id: 'mind', name: 'Mind & learning', icon: 'brain', blurb: 'How attention, memory and prediction work, and why easy can feel like learning.' },
+    { id: 'body', name: 'Body, rest & sleep', chip: 'Body & sleep', icon: 'bed', blurb: 'Sleep, rest, fasting and your nervous system.' },
+    { id: 'loops', name: 'Loops & desire', icon: 'repeat', blurb: 'Habits and cravings: how a loop forms, what it pays you, and how to get out.' },
+    { id: 'tools', name: 'Tools & making', icon: 'wrench', blurb: 'Guides and labs for building apps, coding with AI and making things.' }
+  ];
+  var BODY = ['sleep-rest-peace', 'huberman', 'how-not-eating-works', 'still-awake', 'anatomy-of-rest', 'the-watches-of-the-night', 'the-weight-of-rest'];
+  var OLD = { 'still-awake': 1, 'anatomy-of-rest': 1, 'the-watches-of-the-night': 1, 'the-weight-of-rest': 1, 'the-atlas': 1, 'atlas-v2': 1, 'best-verses-v0': 1 };
+  var secOf = {};
+  D.sections.forEach(function (x) { x.s.forEach(function (k) { secOf[k] = x.id; }); });
+  var topicOf = function (k) {
+    if (BODY.indexOf(k) > -1) return 'body';
+    var s = secOf[k];
+    if (s === 'earlier') return k === 'best-verses-v0' ? 'bible' : 'practice';
+    return s;
+  };
+  var KINDS = [
+    { id: 'study', name: 'Studies', re: /bible|teaching|companion|word study|calling|discussion|manual|scripture|catalog|slides/i },
+    { id: 'guide', name: 'Field guides', re: /guide|theory|pedagogy|the state|protocol field/i },
+    { id: 'essay', name: 'Essays', re: /essay|reflection|synthesis|literary|long read|journey|start here|the map/i },
+    { id: 'tool', name: 'Tools & labs', re: /./ }
+  ];
+  var kindOf = function (kind) { for (var i = 0; i < KINDS.length; i++) if (KINDS[i].re.test(kind)) return KINDS[i].id; };
+
+  /* ---------- one plain line and one icon for every site, written from its own card */
+  var LINES = {
+    'the-whole': ['compass', 'Everything on this site in one page: how what you take in becomes what you want, and who you become.'],
+    'throughline': ['route', 'Eight ideas that keep turning up, whether the source is the Bible, the brain or an ordinary Tuesday.'],
+    'feels-like-learning': ['brain-circuit', 'Rereading feels like learning. Pulling it back out of your head is what makes it stick. Test it on yourself.'],
+    'huberman': ['activity', 'Huberman’s daily routines made usable: a day plan, a calming breath, and which claims need more proof.'],
+    'how-not-eating-works': ['utensils-crossed', 'Fasting made simple: one loop of insulin, salt and water explains most of how it feels. Every claim graded.'],
+    'the-curves-under-the-stages': ['chart-spline', 'Life stages aren’t boxes. Seven curves from age 10 to 80, each peaking at a different time.'],
+    'the-thread': ['book-open', 'A visual guide to the whole Bible: the patterns and links that point to Jesus, Genesis to Revelation.'],
+    'faith': ['sprout', 'How faith works: it comes by hearing, speaks and acts. The Greek behind it, plus a catalog of 166 miracles.'],
+    'salvation': ['door-open', 'What happens when you believe, and what never changes. Eleven honest questions, answered from the verses.'],
+    'the-word': ['message-square-quote', 'How something that happens to you turns into a belief, then a response. Tested against Scripture, with a practice lab.'],
+    'ecclesia': ['church', 'What “church” means in the Bible: assembly, body, temple, priesthood, and the gathering still to come.'],
+    'the-return-new': ['moon', 'Why your mind spirals at 2 a.m., why forcing it quiet backfires, and six practiced ways out.'],
+    'spirit-soul-body': ['layers', 'You as spirit, soul and body: Paul’s picture, where brain science lines up with it, and practices for each.'],
+    'soundings': ['waves', 'How deep are you in the river? Ezekiel’s rising water as five depths of faith, with a short test.'],
+    'where-are-you': ['map-pin', 'The same ground as Soundings in six positions: how each feels from inside, and how to help someone there.'],
+    'draw-near': ['heart-handshake', 'Enemy, stranger, servant, child, friend, beloved: six distances from God in Scripture, and where you stand.'],
+    'inner-room': ['door-closed', 'Two people sing the same song. One rests; one is running ahead of guilt. Which engine is driving you?'],
+    'same-fire': ['flame', 'The same fire makes gold glow and chaff smoke. Three talks on favor, trauma and real change, checked.'],
+    'word-in-season': ['ear', 'God wakes the ear before he gives the tongue. Staying with what he’s saying before you speak to someone else.'],
+    'word-in-season-talk': ['presentation', 'A Word in Season as 30 slides for teaching it out loud. Big paintings, a few words each.'],
+    'received': ['inbox', 'Rejection, triggers and irritation all lead down to one need, brought to people who can’t meet it.'],
+    'focus': ['target', 'Focus isn’t never drifting. It’s noticing and coming back. Which focus facts are myths, and what Isaiah meant.'],
+    'one-accord': ['users', 'One person locked in, or the whole room? Two views on group worship, read against Scripture and history.'],
+    'father-inside-time': ['hourglass', 'A companion to a lecture on God as Father and time: how one Father treats servants, children, friends and heirs.'],
+    'before-the-mountains': ['mountain', 'Is God inside time or outside it? Every view side by side, with 86 passages in seven translations.'],
+    'tuned': ['radio', 'You notice what you’re tuned to, and your body sets the tuning. It starts with whether you feel safe.'],
+    'judgment': ['scale', 'Nineteen Greek words became one English word: judge. What “judge not” actually means.'],
+    'broken-cistern': ['droplets', 'A short reflection on the leaky wells we dig for ourselves, set against the living spring.'],
+    'measured': ['venetian-mask', 'Comparison, rejection and people-pleasing are usually one fear: that your worth has to be earned.'],
+    'the-fixed-point': ['gauge', 'Your brain measures change, so it can never read “enough” on its own. Feel it on an interactive gauge.'],
+    'most-best-verses': ['bookmark', '94 well-loved passages in six translations, with the Hebrew or Greek behind each one.'],
+    'one-shape': ['shapes', 'How a real need ends up at a broken well, and the way back. Feelings, loops and repair in one guide.'],
+    'desire-master': ['magnet', '“Do whatever I feel like” sounds free. It’s a training program. What desire teaches your brain.'],
+    'master-thread': ['fingerprint', 'Every book of the Bible has its own fingerprint pointing to the same center. The full catalog.'],
+    'given': ['gift', 'Calling and gifts from the texts up: the four gift lists side by side, and where Christians disagree.'],
+    'fear-of-god-ii': ['shield', 'The longest study here. “Fear of God” is several Hebrew and Greek words squeezed into one. Untangling them.'],
+    'architecture-of-desire': ['landmark', 'Why what we want most satisfies least: wanting versus liking, play, and a life that actually satisfies.'],
+    'be-filled': ['glass-water', 'A guide to real delight and being spiritually full.'],
+    'three-territories': ['tent', 'Egypt, the wilderness, the promised land: a map of growing in faith that isn’t a straight line.'],
+    'something-in-the-air': ['wind', 'A feeling can be real even when your first explanation of it is wrong. How to test the story.'],
+    'graded': ['hash', 'Numerology, Bible numbers and math that really predicts things, each claim color-coded by how well it holds.'],
+    'everything-mid': ['minus', 'The internet went pleasant, smooth and forgettable. Why friction is the way out.'],
+    'uncooked': ['refresh-ccw', 'You’re not broken, you’re in a loop. Six patterns, how each one works, and a way out.'],
+    'the-seeking-machine': ['radar', 'Why nobody can sit still: four layers of restlessness, from one neuron to the crowd. Every claim graded.'],
+    'the-loop': ['repeat', 'Why you do the thing you hate: the shame engine, desire loops, and the way out.'],
+    'predicting-mind': ['brain', 'A guide to your own head: how your brain predicts, why feelings happen, and what to do when you feel weird.'],
+    'how-to-teach': ['graduation-cap', 'For teachers and learners: six study tactics that hold up, four that don’t, and why a smile misleads.'],
+    'combo-stern-loop-love': ['waypoints', 'One place that maps fake loops, inner leaks and the paths back.'],
+    'loop-atlas': ['library', 'A reference index of habit loops and how each one works.'],
+    'feedback-loops': ['refresh-cw', 'Habits, drive, and the emotional cycles running underneath them.'],
+    'combo-stern': ['book-marked', 'Desire, theology and behavior models, collected in one reference.'],
+    'Fake-Love': ['book-heart', 'Desire cycles seen through literature: classic books read against modern scrolling.'],
+    'the-gap': ['message-circle-question', 'What someone did and what they meant aren’t the same. How your brain fills the gap before you notice.'],
+    'sleep-rest-peace': ['bed', 'Four sleep pieces in one: why you can’t fall asleep, why eight hours can still leave you drained, and how to stop.'],
+    'colour-of-middle-c': ['palette', 'Newton gave the rainbow seven colors because a scale has seven notes. Where color, sound and number really meet.'],
+    'two-hundred-milliseconds': ['timer', 'The pause between speakers is about 200 milliseconds in every language measured. You can fake words, not timing.'],
+    'bait-constellation': ['fish', '37 ways people bait each other, sorted by what they’re fishing for: status, sympathy, an argument, control.'],
+    'best-verses-v0': ['archive', 'The first build of Best Verses, kept as it was.'],
+    'twelve': ['grid-3x3', 'The twelve tribes as twelve patterns: each one’s calling, its pressure point, and a way through.'],
+    'atlas-v2': ['flask-round', 'An earlier experiment with the twelve-tribe model, kept for comparison.'],
+    'atlas-v3': ['flip-horizontal', 'Twelve originals and twelve forgeries, with Scripture and interpretation kept clearly apart.'],
+    'the-atlas': ['locate', 'The original calling map and self-assessment, kept as it was.'],
+    'quick-faraday': ['wine', 'A showcase landing page for a winemaker.'],
+    'happy-heisenberg': ['undo-2', 'A step-by-step reset for getting out of mental ruts.'],
+    'code-school': ['code', 'What’s still worth learning now that AI can write code.'],
+    'soundlab-mixing-academy': ['sliders-horizontal', 'Learn vocal mixing, EQ and compression in a studio that runs in your browser.'],
+    'coding-agents-guide': ['bot', 'Working with Claude Code and Codex: effort levels, habits that fade, and skills worth building next.'],
+    'app-playbook': ['rocket', 'Shipping an app on your own: six case files and 36 labeled tips.'],
+    'specimens': ['layout-template', 'Web design patterns as live, labeled demos, so you learn the words, not just copy the code.'],
+    'never-done': ['infinity', 'A history of the build, ship, measure, learn loop, and how to know when to stop.'],
+    'still-awake': ['alarm-clock', 'Two forces decide whether you’re asleep. One night walked through, from the first yawn to the last cycle.'],
+    'anatomy-of-rest': ['battery-charging', 'Rest is two things, not one: deep rest without sleep, the brain’s night shift, and the Sabbath.'],
+    'the-watches-of-the-night': ['moon-star', 'A walk from 9 p.m. to dawn through sleep, fake rest, and the older wisdom of stopping.'],
+    'the-weight-of-rest': ['feather', 'Sleep, rest and peace as three strands of one rope.']
+  };
+
+  var sites = D.sites.map(function (s, i) {
+    var L = LINES[s.slug] || ['book-open', s.desc];
+    return Object.assign({}, s, { topic: topicOf(s.slug), fmt: kindOf(s.kind), old: !!OLD[s.slug], icon: L[0], line: L[1], i: i });
+  });
+  doc.getElementById('hero-p').textContent = sites.length + ' studies, guides and tools on Scripture, the mind and the body, in six topics. Every card says in one line what you’ll find. Filter at the top, or just scroll.';
+
+  /* ---------- the groups */
+  var groupsEl = doc.getElementById('groups');
+  groupsEl.innerHTML = TOPICS.map(function (t) {
+    var list = sites.filter(function (s) { return s.topic === t.id; })
+      .sort(function (a, b) { return (a.old - b.old) || (a.i - b.i); });
+    return '<section class="group' + (t.id === 'start' ? ' start' : '') + '" id="g-' + t.id + '" data-topic="' + t.id + '" style="--c:var(--t-' + t.id + ')" aria-labelledby="h-' + t.id + '">' +
+      '<div class="group-top"><span class="group-badge">' + icon(t.icon) + '</span><div><h2 id="h-' + t.id + '">' + esc(t.name) + '<span class="n" data-n>' + list.length + '</span></h2><p>' + esc(t.blurb) + '</p></div></div>' +
+      '<ul class="cards">' + list.map(function (s) {
+        var hay = (s.title + ' ' + s.kind + ' ' + s.line + ' ' + s.desc + ' ' + s.inside.join(' ') + ' ' + s.pills.join(' ')).toLowerCase();
+        return '<li data-fmt="' + s.fmt + '" data-hay="' + esc(hay) + '"><a class="card' + (s.old ? ' old' : '') + '" href="' + s.href + '">' +
+          '<span class="card-top"><span class="tile">' + icon(s.icon) + '</span><span class="kind">' + esc(s.kind) + (s.old ? ' · earlier version' : '') + '</span></span>' +
+          '<h3>' + esc(s.title) + '</h3><p>' + esc(s.line) + '</p>' +
+          '<span class="go">Open' + icon('arrow-right') + '</span></a></li>';
+      }).join('') + '</ul></section>';
+  }).join('');
+  var groups = [].slice.call(groupsEl.querySelectorAll('.group'));
+
+  /* ---------- filters */
+  var state = { topic: 'all', fmt: 'all', words: [] };
+  var topicsEl = doc.getElementById('topics'), kindsEl = doc.getElementById('kinds'), kindSel = doc.getElementById('kind-sel');
+  var countIn = function (id) { return sites.filter(function (s) { return s.topic === id; }).length; };
+  topicsEl.innerHTML = '<button type="button" class="chip plain" data-topic="all" aria-pressed="true">All topics</button>' + TOPICS.map(function (t) {
+    return '<button type="button" class="chip" data-topic="' + t.id + '" aria-pressed="false" style="--c:var(--t-' + t.id + ')">' + icon(t.icon) + esc(t.chip || t.name) + '<span class="n">' + countIn(t.id) + '</span></button>';
+  }).join('');
+  kindsEl.innerHTML = '<button type="button" class="chip plain" data-fmt="all" aria-pressed="true">Any format</button>' + KINDS.map(function (k) {
+    return '<button type="button" class="chip plain" data-fmt="' + k.id + '" aria-pressed="false">' + esc(k.name) + '</button>';
+  }).join('');
+  kindSel.innerHTML = '<option value="all">Any format</option>' + KINDS.map(function (k) { return '<option value="' + k.id + '">' + esc(k.name) + '</option>'; }).join('');
+
+  var countEl = doc.getElementById('count'), emptyEl = doc.getElementById('empty');
+  var apply = function () {
+    var total = 0;
+    groups.forEach(function (g) {
+      var t = g.getAttribute('data-topic'), shown = 0, items = g.querySelectorAll('.cards li');
+      var topicOk = state.topic === 'all' || state.topic === t;
+      [].forEach.call(items, function (li) {
+        var ok = topicOk && (state.fmt === 'all' || li.getAttribute('data-fmt') === state.fmt) &&
+          state.words.every(function (w) { return li.getAttribute('data-hay').indexOf(w) > -1; });
+        li.hidden = !ok; if (ok) shown++;
+      });
+      g.hidden = !shown; total += shown;
+      g.querySelector('[data-n]').textContent = shown === items.length ? items.length : shown + ' of ' + items.length;
+    });
+    countEl.textContent = total === sites.length ? 'All ' + total : total + ' of ' + sites.length;
+    emptyEl.classList.toggle('on', !total);
+    [].forEach.call(topicsEl.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-topic') === state.topic)); });
+    [].forEach.call(kindsEl.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-fmt') === state.fmt)); });
+    kindSel.value = state.fmt;
+  };
+  /* when a filter changes the page under the bar, bring the first result up to just below it */
+  var bar = doc.getElementById('bar');
+  var toTop = function () {
+    var y = groupsEl.getBoundingClientRect().top + scrollY - bar.offsetHeight;
+    if (scrollY > y) scrollTo({ top: y, behavior: 'auto' });
+  };
+  topicsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-topic]'); if (!b) return;
+    var t = b.getAttribute('data-topic');
+    state.topic = state.topic === t && t !== 'all' ? 'all' : t;
+    apply(); toTop();
+    var r = b.getBoundingClientRect(), box = topicsEl.getBoundingClientRect();
+    if (r.left < box.left || r.right > box.right) topicsEl.scrollLeft += r.left - box.left - 16;
+  });
+  kindsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fmt]'); if (!b) return;
+    var f = b.getAttribute('data-fmt');
+    state.fmt = state.fmt === f && f !== 'all' ? 'all' : f; apply(); toTop();
+  });
+  kindSel.addEventListener('change', function () { state.fmt = kindSel.value; apply(); toTop(); });
+  var q = doc.getElementById('q'), search = doc.getElementById('search');
+  if (innerWidth < 700) q.placeholder = 'Search';
+  q.addEventListener('input', function () {
+    state.words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    search.classList.toggle('has-q', !!q.value); apply(); toTop();
+  });
+  doc.getElementById('q-x').addEventListener('click', function () { q.value = ''; state.words = []; search.classList.remove('has-q'); apply(); q.focus(); });
+  doc.getElementById('reset').addEventListener('click', function () { q.value = ''; search.classList.remove('has-q'); state = { topic: 'all', fmt: 'all', words: [] }; apply(); });
+
+  /* the bar gets a hairline once it is holding on at the top */
+  var setBar = function () { root.style.setProperty('--bar-h', (bar.offsetHeight + 12) + 'px'); };
+  if ('IntersectionObserver' in window) {
+    var sentinel = doc.createElement('div'); bar.parentNode.insertBefore(sentinel, bar);
+    new IntersectionObserver(function (es) { bar.classList.toggle('stuck', !es[0].isIntersecting); }).observe(sentinel);
+  }
+  addEventListener('resize', setBar); setBar();
+  apply();
+})();
+</script>
+<script src="/old/2026-12-17/directions/frame.js" defer></script>
+</body>
+</html>

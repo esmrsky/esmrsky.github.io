@@ -145,7 +145,7 @@ def main():
     if "--all" in sys.argv:
         files = []
         for d, dirs, fs in os.walk(ROOT):
-            dirs[:] = [x for x in dirs if not x.startswith(".") and x not in ("ru", "node_modules", "directions", "audit-out")]
+            dirs[:] = [x for x in dirs if not x.startswith(".") and x not in ("ru", "node_modules", "directions", "audit-out", "old")]
             files += [os.path.join(d, f) for f in fs if is_page(os.path.relpath(os.path.join(d, f), ROOT))]
     elif args:
         files = [os.path.abspath(a) for a in args]

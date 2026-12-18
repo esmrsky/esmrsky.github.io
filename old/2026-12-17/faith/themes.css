@@ -1,0 +1,555 @@
+/* ============================================================
+   FAITH — eight directions (preview layer)
+
+   Loaded *after* styles.css on /faith/new/ only. It never edits the
+   site; it re-points the tokens the site already reads, and adds a
+   small number of structural overrides where a direction is more than
+   a palette — a hard grid, a 1px drafting stroke, a mono readout.
+
+   Nothing here fires without a `data-dir` on <html>, so removing the
+   attribute returns the page to the original exactly.
+
+   Light/dark: the site resolves its own three-state theme (explicit
+   dark / explicit light / system) into `data-mode` on <html> at first
+   paint, and switcher.js keeps it in sync. So every direction needs
+   only two blocks here instead of three.
+
+   Colour tokens are @property-registered by styles.css and eased by
+   :root.theme-eases, so a direction change cross-fades the palette.
+   Type is NOT eased and deliberately does not use a view transition —
+   the switcher is a control a reader presses repeatedly, and a
+   document-wide view transition makes the page un-hit-testable while
+   it runs.
+   ============================================================ */
+
+/* ══════════════ shared: the shape dials every direction sets ══════════════ */
+
+html[data-dir] {
+  --dir-label: var(--sans);          /* smallcaps, chips, tags, captions */
+  --dir-greek: "IBM Plex Sans", "IBM Plex Sans Fallback", Georgia, serif;  /* must cover Greek */
+  --dir-head-weight: 700;
+  --dir-head-track: -0.02em;
+  --dir-head-lh: 1.06;
+  --dir-head-case: none;
+  --dir-quote-style: italic;
+  --dir-rule-h: 3px;
+  --dir-rule-w: 5.5rem;
+  --dir-rule-r: 999px;
+  --dir-medallion-r: 999px;
+  --dir-chip-r: 999px;
+  --dir-ctl-r: 999px;      /* nav controls: toggle, version picker, switcher */
+  --dir-bw: 1px;
+  --dir-card-mix: 4%;
+  --dir-card-line-mix: 20%;
+  --dir-tint: 5%;
+  --dir-lift: -4px;
+  --dir-hero-glow: 17%;
+  --dir-ring-w: 1;
+  --dir-ring-dash: none;
+  --dir-hero-track: 0.05em;
+  --dir-dot-r: 999px;
+  --dir-line-bg: linear-gradient(180deg, color-mix(in srgb, var(--c) 55%, transparent), color-mix(in srgb, var(--c) 12%, transparent));
+  --dir-footer-bg: linear-gradient(180deg, var(--paper-2), var(--card-2));
+  --dir-footer-fg: var(--ink-soft);
+  --dir-footer-word: var(--ink);
+  /* the accent at full chroma on a near-black footer measured 2.33:1 — lift it
+     toward the footer's own text colour instead */
+  --dir-footer-link: color-mix(in srgb, var(--gold) 55%, var(--dir-footer-word));
+}
+
+/* ---- type ---- */
+html[data-dir] :is(h1, h2, h3, h4) {
+  font-weight: var(--dir-head-weight);
+  letter-spacing: var(--dir-head-track);
+  line-height: var(--dir-head-lh);
+  text-transform: var(--dir-head-case);
+}
+html[data-dir] :is(.pull blockquote, .grand blockquote, .footer-word, .step-verse, .m-quote),
+html[data-dir] .hero .hero-verse {
+  font-style: var(--dir-quote-style);
+}
+html[data-dir] :is(.smallcaps, .brief-head, .stat-label, .count-line, .chip, .tag,
+                   .eg-label, .study-cite, .verpick-btn, .theme-toggle, .btn,
+                   .mcard-src, .tooltip-ref, .context-heading) {
+  font-family: var(--dir-label);
+}
+/* Greek needs a face that actually has Greek glyphs — most of the display
+   faces below do not, and silently fall back mid-word. */
+html[data-dir] :is(.hero-greek, .greek-word, .greek-translit),
+html[data-dir] .greek-card::before { font-family: var(--dir-greek); }
+
+/* ---- the drawn rule under a heading ---- */
+html[data-dir] :is(h1, h2, h3, h4):has(> .rule-draw)::after {
+  height: var(--dir-rule-h);
+  max-width: var(--dir-rule-w);
+  border-radius: var(--dir-rule-r);
+  background: var(--dir-rule-bg, linear-gradient(90deg, var(--c, var(--gold)), color-mix(in srgb, var(--c, var(--gold)) 25%, transparent)));
+}
+
+/* ---- surfaces and edges ---- */
+html[data-dir] .section {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) var(--dir-tint), transparent), transparent min(560px, 46vh));
+}
+html[data-dir] .card {
+  border-width: var(--dir-bw);
+  background: color-mix(in srgb, var(--c, var(--gold)) var(--dir-card-mix), var(--card));
+  border-color: color-mix(in srgb, var(--c, var(--gold)) var(--dir-card-line-mix), var(--line));
+}
+html[data-dir] .card:hover { transform: translateY(var(--dir-lift)); }
+/* .verse-card is its own component, not a .card — it needs the dials too,
+   and it carries a literal 6px radius that no direction would want. */
+html[data-dir] .verse-card {
+  border-radius: var(--r);
+  border-width: var(--dir-bw);
+  background: color-mix(in srgb, var(--c, var(--gold)) var(--dir-card-mix), var(--card));
+  border-color: color-mix(in srgb, var(--c, var(--gold)) var(--dir-card-line-mix), var(--line));
+  border-left: 3px solid var(--c, var(--gold-hi));
+}
+html[data-dir] .verse-card:hover,
+html[data-dir] .mcard:hover { transform: translateY(var(--dir-lift)); }
+html[data-dir] .drawer {
+  background: color-mix(in srgb, var(--c, var(--gold)) var(--dir-card-mix), var(--card));
+  border-color: color-mix(in srgb, var(--c, var(--gold)) var(--dir-card-line-mix), var(--line));
+  border-width: var(--dir-bw);
+}
+html[data-dir] .mcard {
+  background: color-mix(in srgb, var(--mc, var(--gold)) var(--dir-card-mix), var(--card));
+  border-color: color-mix(in srgb, var(--mc, var(--gold)) var(--dir-card-line-mix), var(--line));
+}
+html[data-dir] .brief {
+  border-radius: var(--r);
+  border-width: var(--dir-bw);
+  border-left-width: 3px;
+  background: color-mix(in srgb, var(--c, var(--gold)) var(--dir-card-mix), var(--card));
+}
+html[data-dir] :is(.section-label .medallion, .step-ic, .card-icon),
+html[data-dir] .drawer > summary::before {
+  border-radius: var(--dir-medallion-r);
+}
+html[data-dir] .brief li::before { border-radius: var(--dir-medallion-r); }
+html[data-dir] :is(.chip, .tag) { border-radius: var(--dir-chip-r); }
+/* the toggle, the version picker and the direction switcher are one set of controls
+   and have to change shape together, or the nav reads as three different systems */
+html[data-dir] :is(.theme-toggle, .verpick-btn, .dirsw, .ctxprefs-btn, .context-dialog-close) {
+  border-radius: var(--dir-ctl-r);
+}
+html[data-dir] :is(.verpick-menu, .ctxprefs-menu) { border-radius: var(--r); }
+/* …and so do the controls inside the reading panel */
+html[data-dir] :is(.ctxp-seg, .ctxp-step, .ctxp-seg button, .ctxp-step button, .ctxp-reset) {
+  border-radius: var(--dir-ctl-r);
+}
+html[data-dir] .ctxp-faces button { border-radius: var(--r); }
+html[data-dir] .mirror {
+  background: var(--line);
+  border-color: var(--line);
+  border-radius: var(--r-lg);
+}
+
+/* ---- the colours styles.css hardcoded for a dark band ---- */
+/* The faith/fear mirror is fixed at source now: styles.css derives it from --mir-a
+   and --mir-b, which each direction sets below. Nothing to override here. */
+html[data-dir] .card-can { border-top-color: var(--pos); }
+html[data-dir] .card-cannot { border-top-color: var(--neg); }
+html[data-dir] .card-can .card-list li::before { background: var(--pos); }
+html[data-dir] .card-cannot .card-list li::before { background: var(--neg); }
+
+html[data-dir] :is(.stat-label, .ribbon-track span) { color: var(--ink-faint); }
+html[data-dir] .ribbon { border-block-color: var(--line-soft); }
+html[data-dir] .signs li { border-top-color: var(--line-soft); }
+
+
+html[data-dir] .footer {
+  background: var(--dir-footer-bg);
+  color: var(--dir-footer-fg);
+  border-top: var(--dir-bw) solid var(--line);
+}
+html[data-dir] .footer .footer-word { color: var(--dir-footer-word); }
+html[data-dir] .footer :is(a, .ref-link) { color: var(--dir-footer-link); }
+html[data-dir] .footer .ref-link:hover { color: var(--dir-footer-word); }
+
+/* ---- the drawn marks: timeline spine, moment dots, list bullets ---- */
+html[data-dir] .timeline::before { background: var(--dir-line-bg); border-radius: var(--dir-dot-r); }
+html[data-dir] .moment::before { border-radius: var(--dir-dot-r); }
+html[data-dir] .signs li::before { content: var(--dir-mark, "\2726"); }
+html[data-dir] .ribbon-track span::after { content: var(--dir-mark, "\2726"); }
+
+/* ---- hero ---- */
+html[data-dir] .hero {
+  background:
+    radial-gradient(ellipse 90% 68% at 50% -12%, color-mix(in srgb, var(--gold-hi) var(--dir-hero-glow), transparent), transparent 70%),
+    var(--paper);
+}
+html[data-dir] .hero h1 { letter-spacing: var(--dir-hero-track); }
+/* clamp(11rem, 30vw, 26rem) was set for a narrow Garamond — a sans or a
+   mono at that size runs off both edges of the hero as two blobs. */
+html[data-dir] .hero-greek { font-size: var(--dir-greek-size, clamp(7rem, 19vw, 16rem)); }
+html[data-dir] .hero-rings :is(.ring, .ring-static) {
+  stroke-width: var(--dir-ring-w);
+  stroke-dasharray: var(--dir-ring-dash);
+}
+
+
+/* ══════════════ 01 · BULLETIN ══════════════
+   Flat colour, wide display, high contrast. No print effects, no
+   texture, no simulated ink — so every gradient, radius and lift
+   comes off. Archivo at 850 / wdth 112 for display. */
+
+html[data-dir="bulletin"] {
+  --dir-hero-track: -0.008em;
+  --dir-dot-r: 0;
+  --dir-mark: "\25AA";
+  --dir-line-bg: var(--c);
+  --serif-display: "Archivo", "Archivo Fallback", system-ui, sans-serif;
+  --serif-text: "Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif;
+  --sans: "Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif;
+  --dir-label: "Space Mono", "Space Mono Fallback", ui-monospace, monospace;
+  --dir-greek: "IBM Plex Sans", "IBM Plex Sans Fallback", Georgia, serif;
+  --dir-head-weight: 850;
+  --dir-head-track: -0.028em;
+  --dir-head-lh: 0.98;
+  --dir-rule-h: 8px;
+  --dir-rule-w: 4.5rem;
+  --dir-rule-r: 0;
+  --dir-rule-bg: var(--c, var(--gold));
+  --dir-medallion-r: 0;
+  --dir-chip-r: 0;
+  --dir-ctl-r: 0;
+  --dir-card-mix: 6.5%;
+  --dir-card-line-mix: 34%;
+  --dir-tint: 0%;
+  --dir-lift: 0px;
+  --dir-hero-glow: 0%;
+  --dir-ring-w: 2;
+  --r: 0; --r-lg: 0;
+  --shadow-lift: none;
+  --measure: 64ch;
+}
+html[data-dir="bulletin"][data-mode="light"] {
+  --paper: #EEF0F6; --paper-2: #E4E7F0; --card: #FFFFFF; --card-2: #E9ECF3;
+  --ink: #111014; --ink-soft: #3B3E47;
+  --line: #C9CDD9; --line-soft: #DDE0E9;
+  --gold: #2933F0; --gold-deep: #1B22B4; --gold-hi: #2933F0;
+  --c-word: #2933F0; --c-greek: #14A06A; --c-fear: #E01B4C; --c-mech: #6A2BD9;
+  --c-jesus: #0B7FC4; --c-sci: #0E8F8F; --c-mir: #B57E00; --c-auth: #B0186E; --c-walk: #D2451B;
+  --mir-a: #2933F0; --mir-b: #E01B4C;
+  --pos: #14A06A; --neg: #E01B4C;
+  --k-healing: #14A06A; --k-resurrection: #E01B4C; --k-provision: #B57E00; --k-nature: #0B7FC4;
+  --k-deliverance: #6A2BD9; --k-judgment: #B0186E; --k-wonder: #0E8F8F;
+  --dir-footer-bg: #111014; --dir-footer-fg: #B9BDC8; --dir-footer-word: #FFFFFF;
+}
+html[data-dir="bulletin"][data-mode="dark"] {
+  --paper: #0E1016; --paper-2: #12141C; --card: #171A22; --card-2: #1D202A;
+  --ink: #EDEFF5; --ink-soft: #B4B8C4;
+  --line: #2C3140; --line-soft: #232834;
+  --gold: #6B84FF; --gold-deep: #8DA0FF; --gold-hi: #6B84FF;
+  --c-word: #6B84FF; --c-greek: #35C88A; --c-fear: #FF6A86; --c-mech: #A88BFF;
+  --c-jesus: #4FB3F0; --c-sci: #4FCFCF; --c-mir: #FFD75C; --c-auth: #FF6FA5; --c-walk: #FF9459;
+  --mir-a: #6B84FF; --mir-b: #FF6A86;
+  --pos: #35C88A; --neg: #FF6A86;
+  --k-healing: #35C88A; --k-resurrection: #FF6A86; --k-provision: #FFD75C; --k-nature: #4FB3F0;
+  --k-deliverance: #A88BFF; --k-judgment: #FF6FA5; --k-wonder: #4FCFCF;
+  --dir-footer-bg: #171A22; --dir-footer-fg: #B4B8C4; --dir-footer-word: #EDEFF5;
+}
+/* flat fills only: the ring wash and the watermark are print effects */
+html[data-dir="bulletin"] .hero-greek { opacity: 0; }
+html[data-dir="bulletin"] .hero-rings svg { opacity: 0.22; }
+html[data-dir="bulletin"] .hero h1 { font-variation-settings: "wght" 850, "wdth" 112; }
+html[data-dir="bulletin"] .section-label .medallion { background: var(--c); color: var(--paper); border-color: var(--c); }
+html[data-dir="bulletin"] .card:hover { box-shadow: none; border-color: var(--c, var(--gold)); }
+html[data-dir="bulletin"] .btn { border-radius: 0; }
+html[data-dir="bulletin"] .pull { border-left-width: 8px; }
+html[data-dir="bulletin"] .stat-num { color: var(--gold); }
+
+
+/* ══════════════ 02 · PRISM ══════════════
+   Five hues, one per category, assigned once and held document-wide.
+   Small multiples on a white ground. */
+
+html[data-dir="prism"] {
+  --dir-hero-track: -0.02em;
+  --dir-dot-r: 999px;
+  --dir-mark: "\25CF";
+  --serif-display: "Chivo", "Chivo Fallback", system-ui, sans-serif;
+  --serif-text: "Schibsted Grotesk", "Schibsted Grotesk Fallback", system-ui, sans-serif;
+  --sans: "Schibsted Grotesk", "Schibsted Grotesk Fallback", system-ui, sans-serif;
+  --dir-label: "Martian Mono", "Martian Mono Fallback", ui-monospace, monospace;
+  --dir-head-weight: 800;
+  --dir-head-track: -0.024em;
+  --dir-head-lh: 1.02;
+  --dir-rule-h: 2px;
+  --dir-rule-w: 8rem;
+  --dir-rule-r: 0;
+  --dir-rule-bg: var(--c, var(--gold));
+  --dir-medallion-r: 999px;
+  --dir-chip-r: 4px;
+  --dir-ctl-r: 4px;
+  --dir-card-mix: 6%;
+  --dir-card-line-mix: 26%;
+  --dir-tint: 0%;
+  --dir-lift: -3px;
+  --dir-hero-glow: 8%;
+  --r: 4px; --r-lg: 6px;
+  --measure: 68ch;
+}
+html[data-dir="prism"][data-mode="light"] {
+  --paper: #F7F8FC; --paper-2: #EEF0F7; --card: #FFFFFF; --card-2: #F3F5FA;
+  --ink: #111114; --ink-soft: #45464E;
+  --line: #DCDEE5; --line-soft: #E9EAEF;
+  --gold: #0B4CFF; --gold-deep: #0838C4; --gold-hi: #0B4CFF;
+  --c-word: #0B4CFF; --c-greek: #8A22F0; --c-fear: #D62800; --c-mech: #00875F;
+  --c-jesus: #0072B8; --c-sci: #007C93; --c-mir: #B87F00; --c-auth: #C0006B; --c-walk: #C25400;
+  --mir-a: #0B4CFF; --mir-b: #E23200;
+  --pos: #00875F; --neg: #E23200;
+  --k-healing: #00875F; --k-resurrection: #D62800; --k-provision: #B87F00; --k-nature: #0072B8;
+  --k-deliverance: #8A22F0; --k-judgment: #C0006B; --k-wonder: #007C93;
+  --dir-footer-bg: #F4F5F8; --dir-footer-fg: #45464E; --dir-footer-word: #111114;
+  --grid-line: rgba(17, 17, 20, 0.055);
+  --shadow-lift: 0 12px 30px rgba(17, 17, 20, 0.11);
+}
+html[data-dir="prism"][data-mode="dark"] {
+  --paper: #0C0C10; --paper-2: #111116; --card: #16161C; --card-2: #1C1C24;
+  --ink: #F2F2F5; --ink-soft: #B5B6BE;
+  --line: #2A2A33; --line-soft: #212128;
+  --gold: #5B85FF; --gold-deep: #86A5FF; --gold-hi: #5B85FF;
+  --c-word: #5B85FF; --c-greek: #BE85FF; --c-fear: #FF6357; --c-mech: #2FD9A4;
+  --c-jesus: #56B6F0; --c-sci: #4FCFCF; --c-mir: #FFC94D; --c-auth: #FF6FA5; --c-walk: #FFA24D;
+  --mir-a: #5B85FF; --mir-b: #FF7A4D;
+  --pos: #2FD9A4; --neg: #FF7A4D;
+  --k-healing: #2FD9A4; --k-resurrection: #FF6357; --k-provision: #FFC94D; --k-nature: #56B6F0;
+  --k-deliverance: #BE85FF; --k-judgment: #FF6FA5; --k-wonder: #4FCFCF;
+  --dir-footer-bg: #16161C; --dir-footer-fg: #B5B6BE; --dir-footer-word: #F2F2F5;
+  --grid-line: rgba(242, 242, 245, 0.045);
+  --shadow-lift: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+/* a report is read on a grid — the ruled ground Field used to carry */
+html[data-dir="prism"] .section {
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 100% 34px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 34px 100%,
+    linear-gradient(180deg, color-mix(in srgb, var(--c) var(--dir-tint), transparent), transparent min(560px, 46vh));
+}
+
+/* the hue owns the category: it fills the medallion and caps the card */
+html[data-dir="prism"] .section-label .medallion { background: var(--c); color: var(--paper); border-color: var(--c); }
+html[data-dir="prism"] .card { border-top: 3px solid var(--c, var(--gold)); }
+html[data-dir="prism"] .verse-card { border-left-width: 4px; }
+html[data-dir="prism"] .card:hover { border-color: var(--line); border-top-color: var(--c, var(--gold)); }
+html[data-dir="prism"] .step-ic { background: var(--c); color: var(--paper); }
+html[data-dir="prism"] .brief { border-left-color: var(--c, var(--gold)); }
+
+
+/* ══════════════ 03 · PLACARD ══════════════
+   Two inks and a hard grid. Anton has one weight, so hierarchy is
+   size and colour only — never faux-bold, never italic. Red leads,
+   blue supports, and the nine section colours collapse to those two. */
+
+html[data-dir="placard"] {
+  --dir-hero-track: 0.01em;
+  --dir-dot-r: 0;
+  --dir-mark: "\25AE";
+  --dir-line-bg: var(--c);
+  --serif-display: "Anton", "Anton Fallback", Impact, system-ui, sans-serif;
+  --serif-text: "Manrope", "Manrope Fallback", system-ui, sans-serif;
+  --sans: "Manrope", "Manrope Fallback", system-ui, sans-serif;
+  --dir-label: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, monospace;
+  --dir-head-weight: 400;
+  --dir-head-track: -0.012em;
+  --dir-head-lh: 0.94;
+  --dir-head-case: uppercase;
+  --dir-quote-style: normal;
+  --dir-rule-h: 10px;
+  --dir-rule-w: 6rem;
+  --dir-rule-r: 0;
+  --dir-rule-bg: var(--c, var(--gold));
+  --dir-medallion-r: 0;
+  --dir-chip-r: 0;
+  --dir-ctl-r: 0;
+  --dir-bw: 2px;
+  --dir-card-mix: 6%;
+  --dir-card-line-mix: 100%;
+  --dir-tint: 0%;
+  --dir-lift: 0px;
+  --dir-hero-glow: 0%;
+  --dir-ring-w: 3;
+  --r: 0; --r-lg: 0;
+  --shadow-lift: none;
+  --measure: 62ch;
+}
+html[data-dir="placard"][data-mode="light"] {
+  --paper: #F4F5F7; --paper-2: #E8EAEE; --card: #FFFFFF; --card-2: #EDEFF2;
+  --ink: #0F0F10; --ink-soft: #3A3B3E;
+  --line: #0F0F10; --line-soft: #C7CAD1;
+  --gold: #E8112D; --gold-deep: #B8001F; --gold-hi: #E8112D;
+  --c-word: #0026FF; --c-greek: #7A00E0; --c-fear: #E8112D; --c-mech: #00893F;
+  --c-jesus: #0072D6; --c-sci: #007A8C; --c-mir: #A66200; --c-auth: #C4006B; --c-walk: #E04A00;
+  --mir-a: #0026FF; --mir-b: #E8112D;
+  --pos: #0026FF; --neg: #E8112D;
+  --k-healing: #00893F; --k-resurrection: #E04A00; --k-provision: #C97A00; --k-nature: #0072D6;
+  --k-deliverance: #7A00E0; --k-judgment: #C4006B; --k-wonder: #007A8C;
+  --dir-footer-bg: #0F0F10; --dir-footer-fg: #B7B9BE; --dir-footer-word: #FFFFFF;
+  --on-accent: #FFFFFF;
+}
+html[data-dir="placard"][data-mode="dark"] {
+  --paper: #0F0F11; --paper-2: #151518; --card: #191A1D; --card-2: #202126;
+  --ink: #F4F5F7; --ink-soft: #B9BBC0;
+  --line: #F4F5F7; --line-soft: #2B2C31;
+  --gold: #FF3E58; --gold-deep: #FF6D80; --gold-hi: #FF3E58;
+  --c-word: #5470FF; --c-greek: #A96BFF; --c-fear: #FF3E58; --c-mech: #35C77A;
+  --c-jesus: #4FB3F0; --c-sci: #4FC6D6; --c-mir: #FFB03C; --c-auth: #FF6FA5; --c-walk: #FF7A3C;
+  --mir-a: #5470FF; --mir-b: #FF3E58;
+  --pos: #5470FF; --neg: #FF3E58;
+  --k-healing: #35C77A; --k-resurrection: #FF7A3C; --k-provision: #FFB03C; --k-nature: #4FB3F0;
+  --k-deliverance: #A96BFF; --k-judgment: #FF6FA5; --k-wonder: #4FC6D6;
+  --dir-footer-bg: #191A1D; --dir-footer-fg: #B9BBC0; --dir-footer-word: #F4F5F7;
+  --on-accent: #0F0F11;   /* #fff on the lifted red is 3.45:1; the ground is 5.9:1 */
+}
+/* Anton is a display face: hold it to the display sizes and let the
+   grot carry anything set small, or the page turns into a poster. */
+html[data-dir="placard"] :is(.card h3, .mcard h3, .moment-ref h3, .mirror-col h3) {
+  font-family: var(--sans);
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  line-height: 1.14;
+}
+html[data-dir="placard"] :is(.pull blockquote, .grand blockquote, .footer-word),
+html[data-dir="placard"] .hero .hero-verse {
+  font-family: var(--sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+}
+html[data-dir="placard"] .hero-greek { opacity: 0; }
+html[data-dir="placard"] .hero-rings svg { opacity: 0.16; }
+html[data-dir="placard"] .section { border-top-width: 2px; border-top-color: var(--ink); }
+html[data-dir="placard"] .section-label .medallion { background: var(--c); color: var(--paper); border-color: var(--c); }
+html[data-dir="placard"] .section-label::after { height: 2px; background: var(--ink); opacity: 0.14; }
+html[data-dir="placard"] .card:hover { box-shadow: none; background: color-mix(in srgb, var(--c) 8%, var(--card)); }
+html[data-dir="placard"] .btn { border-radius: 0; text-transform: uppercase; letter-spacing: 0.1em; }
+html[data-dir="placard"] .btn-solid { background: var(--c, var(--gold)); color: var(--on-accent); }
+html[data-dir="placard"] .pull { border-left-width: 10px; }
+html[data-dir="placard"] .step { border-top-width: 2px; border-top-color: var(--ink); }
+html[data-dir="placard"] .step-num { color: var(--c); font-family: var(--serif-display); }
+html[data-dir="placard"] .stat-num { color: var(--gold); }
+
+
+/* ══════════════ 06 · MARGIN ══════════════
+   Long-form with an apparatus. The prose is black; colour lives only
+   in the references, the marks and the notes — so the tints come off
+   the cards and the sections entirely. */
+
+html[data-dir="margin"] {
+  --dir-hero-track: 0.03em;
+  --dir-dot-r: 999px;
+  --dir-mark: "\00A7";
+  --serif-display: "Spectral", "Spectral Fallback", Georgia, serif;
+  --serif-text: "Literata", "Literata Fallback", Georgia, serif;
+  --sans: "Literata", "Literata Fallback", Georgia, serif;
+  --dir-label: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, monospace;
+  --dir-greek: "Spectral", "Spectral Fallback", Georgia, serif;
+  --dir-head-weight: 700;
+  --dir-head-track: -0.016em;
+  --dir-head-lh: 1.1;
+  --dir-rule-h: 1px;
+  --dir-rule-w: 3.4rem;
+  --dir-rule-r: 0;
+  --dir-rule-bg: var(--c, var(--gold));
+  --dir-medallion-r: 0;
+  --dir-chip-r: 2px;
+  --dir-ctl-r: 0;
+  --dir-card-mix: 5%;
+  --dir-card-line-mix: 24%;
+  --dir-tint: 0%;
+  --dir-lift: 0px;
+  --dir-hero-glow: 5%;
+  --dir-ring-w: 0.75;
+  --r: 0; --r-lg: 0;
+  --shadow-lift: none;
+  --measure: 64ch;
+}
+html[data-dir="margin"][data-mode="light"] {
+  --paper: #FBFBF9; --paper-2: #F2F2EE; --card: #FFFFFF; --card-2: #F6F6F3;
+  --ink: #14141A; --ink-soft: #45454E;
+  --line: #DDDDD7; --line-soft: #EAEAE5;
+  --gold: #D6002E; --gold-deep: #A50024; --gold-hi: #D6002E;
+  --c-word: #1B3BFF; --c-greek: #6B2FA8; --c-fear: #D6002E; --c-mech: #007A5E;
+  --c-jesus: #0060A8; --c-sci: #00707F; --c-mir: #8A6410; --c-auth: #A8003C; --c-walk: #B4531A;
+  --mir-a: #1B3BFF; --mir-b: #D6002E;
+  --pos: #007A5E; --neg: #D6002E;
+  --k-healing: #007A5E; --k-resurrection: #B4531A; --k-provision: #8A6410; --k-nature: #0060A8;
+  --k-deliverance: #6B2FA8; --k-judgment: #A8003C; --k-wonder: #00707F;
+  --dir-footer-bg: #F2F2EE; --dir-footer-fg: #45454E; --dir-footer-word: #14141A;
+}
+html[data-dir="margin"][data-mode="dark"] {
+  --paper: #131318; --paper-2: #18181E; --card: #1C1C22; --card-2: #22222A;
+  --ink: #EDEDF0; --ink-soft: #B0B0B8;
+  --line: #2E2E36; --line-soft: #24242B;
+  --gold: #FF5470; --gold-deep: #FF8398; --gold-hi: #FF5470;
+  --c-word: #7E97FF; --c-greek: #B98CE0; --c-fear: #FF5470; --c-mech: #35C79A;
+  --c-jesus: #5AA8E0; --c-sci: #4FBCC9; --c-mir: #D6A650; --c-auth: #FF7092; --c-walk: #E0925C;
+  --mir-a: #7E97FF; --mir-b: #FF5470;
+  --pos: #35C79A; --neg: #FF5470;
+  --k-healing: #35C79A; --k-resurrection: #E0925C; --k-provision: #D6A650; --k-nature: #5AA8E0;
+  --k-deliverance: #B98CE0; --k-judgment: #FF7092; --k-wonder: #4FBCC9;
+  --dir-footer-bg: #18181E; --dir-footer-fg: #B0B0B8; --dir-footer-word: #EDEDF0;
+}
+/* Colour still stays out of the prose — but not out of the cards. Stripping them back to
+   the page left a column of outlines with nothing to separate them from the paper. */
+html[data-dir="margin"] .card:hover { border-color: color-mix(in srgb, var(--c, var(--gold)) 45%, var(--line)); }
+html[data-dir="margin"] .brief { border-left-color: var(--c, var(--gold)); }
+html[data-dir="margin"] .section h2 .tint { color: var(--ink); font-style: italic; }
+html[data-dir="margin"] .section-label .medallion { background: transparent; border-color: var(--line); color: var(--c); }
+html[data-dir="margin"] .section-label::after { background: var(--line); }
+html[data-dir="margin"] .step-ic { background: transparent; border: 1px solid var(--line); }
+html[data-dir="margin"] .hero-greek { color: color-mix(in srgb, var(--ink) 5%, transparent); }
+html[data-dir="margin"] .hero-rings svg { opacity: 0.28; }
+html[data-dir="margin"] .btn { border-radius: 0; }
+html[data-dir="margin"] .stat-num { color: var(--ink); }
+html[data-dir="margin"] .pull { border-left-width: 1px; }
+html[data-dir="margin"] .pull blockquote { font-size: clamp(1.35rem, 2.6vw, 1.85rem); }
+
+
+/* ══════════════ the direction switcher ══════════════
+   One more control in the nav rather than a floating panel, so it sits with the
+   theme toggle and behaves like it: click to advance. It borrows .theme-toggle's
+   box so the two read as a pair in every direction. */
+
+.dirsw {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.dirsw:hover { border-color: var(--ink-faint); background: var(--card); }
+.dirsw:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (pointer: coarse) { .dirsw:active { scale: 0.94; } }
+/* 40px reads right beside the theme toggle; the tap target is the 44px floor */
+.dirsw::after { content: ""; position: absolute; inset: -2px; }
+
+.dirsw-sw { display: flex; gap: 2px; }
+.dirsw-sw i {
+  width: 4px;
+  height: 14px;
+  border-radius: 1px;
+  display: block;
+  background: var(--sw1, #a1761c);
+}
+.dirsw-sw i:nth-child(2) { background: var(--sw2, #3c5a96); }
+.dirsw-sw i:nth-child(3) { background: var(--sw3, #b03a2a); }
+
+html[data-dir="bulletin"] .dirsw-sw i,
+html[data-dir="placard"] .dirsw-sw i { border-radius: 0; }
+html[data-dir="placard"] :is(.dirsw, .theme-toggle, .verpick-btn) { border-width: 2px; }
+
+@media print { .dirsw { display: none; } }

@@ -895,7 +895,7 @@ def discover() -> list[str]:
     pages = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames
-                       if d not in {".git", "ru", "tools", "node_modules"}]
+                       if d not in {".git", "ru", "tools", "node_modules", "old"}]
         for name in sorted(filenames):
             if not name.endswith(".html"):
                 continue

@@ -28,7 +28,7 @@ LOCAL = {
     "mono": (['"Courier New"', '"CourierNewPSMT"', '"Liberation Mono"'],
              ['"Courier New Bold"', '"CourierNewPS-BoldMT"', '"Liberation Mono Bold"']),
 }
-SKIP_DIRS = {"node_modules", ".git", "classic"}
+SKIP_DIRS = {"node_modules", ".git", "classic", "old"}
 # Pages where the stand-ins measured worse than the plain swap, phone and desktop
 # together (a row of labels or a headline that happens to wrap differently).
 # Measured Dec 8 at 390 and 1280px; leave them on the old swap.
