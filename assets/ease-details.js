@@ -22,7 +22,7 @@
   "use strict";
   var me = document.currentScript;
   var SEL = (me && me.getAttribute("data-select")) || "details";
-  var DUR = 360, EASE = "cubic-bezier(.22,.68,.28,1)";
+  var DUR = 360, EASE = "cubic-bezier(.23,1,.32,1)"; // the kit curve (assets/kit.css)
   var CLIP = window.CSS && CSS.supports && CSS.supports("overflow", "clip") ? "clip" : "hidden";
   var hold = document.createElement("style");
   hold.textContent = ".ed-hold,.ed-hold *,.ed-hold *::before,.ed-hold *::after{transition:none!important}";
