@@ -1,0 +1,112 @@
+/* The esmrsky kit: one motion curve, one set of durations, smooth theme
+   changes and drawers, quiet scrollbars, and the version links at the foot of
+   every page. Loaded on every page after the page's own styles.
+
+     <link rel="stylesheet" href="/assets/kit.css">
+     <script src="/assets/kit.js" defer></script>
+
+   Every rule sits inside :where(), so a page's own rule always wins. The kit
+   fills gaps; it never repaints a site. Dec 18, 2026. */
+
+:root {
+  /* one curve for everything that moves: quick start, soft landing */
+  --kit-ease: cubic-bezier(.23, 1, .32, 1);
+  /* for things that leave: a touch quicker, still eased */
+  --kit-ease-exit: cubic-bezier(.4, 0, .6, 1);
+  --kit-tap: 120ms;     /* press, hover, small color changes */
+  --kit-menu: 220ms;    /* menus, popovers, tooltips */
+  --kit-sheet: 360ms;   /* drawers, sheets, accordions, dialogs */
+  --kit-theme: 380ms;   /* light to dark and back */
+}
+
+/* Quiet scrollbars on inner scrollers, drawn from each box's own text color. */
+:where(*:not(html)) {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 28%, transparent) transparent;
+}
+
+/* Keyboard focus that reads on any palette. */
+:where(a, button, summary, select, input, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Theme changes cross-fade instead of snapping. kit.js adds .kit-theming to
+   <html> for the length of the change, only when a light/dark switch happens. */
+html.kit-theming,
+html.kit-theming *,
+html.kit-theming *::before,
+html.kit-theming *::after {
+  transition:
+    background-color var(--kit-theme) var(--kit-ease),
+    color var(--kit-theme) var(--kit-ease),
+    border-color var(--kit-theme) var(--kit-ease),
+    outline-color var(--kit-theme) var(--kit-ease),
+    fill var(--kit-theme) var(--kit-ease),
+    stroke var(--kit-theme) var(--kit-ease),
+    box-shadow var(--kit-theme) var(--kit-ease) !important;
+}
+
+/* Dialogs and popovers open and close as sheets, not as a cut. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(dialog[open], [popover]:popover-open) {
+    transition:
+      opacity var(--kit-menu) var(--kit-ease),
+      translate var(--kit-sheet) var(--kit-ease),
+      overlay var(--kit-sheet) allow-discrete,
+      display var(--kit-sheet) allow-discrete;
+  }
+  @starting-style {
+    :where(dialog[open], [popover]:popover-open) { opacity: 0; translate: 0 10px; }
+  }
+  :where(dialog)::backdrop {
+    transition: background-color var(--kit-sheet) var(--kit-ease), overlay var(--kit-sheet) allow-discrete, display var(--kit-sheet) allow-discrete;
+  }
+  @starting-style {
+    :where(dialog[open])::backdrop { background-color: transparent; }
+  }
+  /* scrolling to an anchor glides */
+  :where(html) { scroll-behavior: smooth; }
+}
+
+/* The version links at the very end of each page. Plain, small, in the
+   page's own type and color, so it sits under any design. */
+.kit-versions {
+  box-sizing: border-box;
+  inline-size: 100%;
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+  clear: both;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 22px 20px calc(26px + env(safe-area-inset-bottom));
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: center;
+}
+.kit-versions a {
+  color: inherit;
+  opacity: .72;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: opacity var(--kit-tap) var(--kit-ease), text-decoration-color var(--kit-tap) var(--kit-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .kit-versions a:hover { opacity: 1; text-decoration-color: currentColor; }
+}
+@media print { .kit-versions { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.kit-theming, html.kit-theming *, html.kit-theming *::before, html.kit-theming *::after { transition: none !important; }
+}
