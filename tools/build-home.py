@@ -247,7 +247,7 @@ SHELVES = [
         "intro": "Notes from building things: design, code, sound and shipping.",
         "cards": [
             ("brand-atlas", "Brand Atlas", "Design system",
-             "Every esmrsky site sorted into the seven looks it uses, with five new directions for the next ones.",
+             "Every esmrsky site sorted into the eight looks it uses, with five new directions for the next ones.",
              {"new": True}),
             ("specimens", "Specimens", "Field guide",
              "Web design patterns as live, labelled demos. The vocabulary, not just the code.", {"lead": True}),
