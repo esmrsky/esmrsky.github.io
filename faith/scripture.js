@@ -514,7 +514,7 @@
   function swapNote(asked, shown, why) {
     var lead = RU ? versionLabel(asked) + ' не удалось загрузить'
       : why === 'missing' ? asked + ' does not carry this book' : asked + ' could not be loaded';
-    return '<span class="verse-fallback-note' + (shown === NIV_STANDIN ? ' is-standin' : '') + '">' + lead + tr(' — showing ', ' — показан ') + versionLabel(shown) + '.</span>';
+    return '<span class="verse-fallback-note' + (shown === NIV_STANDIN ? ' is-standin' : '') + '">' + lead + tr(', so this shows ', ', поэтому показан ') + versionLabel(shown) + '.</span>';
   }
 
   function tptCoversBook(ref) {

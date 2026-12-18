@@ -2392,13 +2392,13 @@ const TPT_FALLBACK_VERSION = 'NIV';
 function tptFallbackNote(parsed, reason, shown = TPT_FALLBACK_VERSION) {
   const book = (parsed && BOOK_FULL_BY_ID[parsed.bookId]) || 'this book';
   return reason === 'missing'
-    ? 'TPT does not carry ' + book + ' — showing ' + shown
-    : 'TPT is unavailable right now — showing ' + shown;
+    ? 'TPT does not carry ' + book + ', so this shows ' + shown
+    : 'TPT is unavailable right now, so this shows ' + shown;
 }
 
 /* The same sentence for any other translation that had to be stood in for. */
 function swapNote(version, shown) {
-  return TXTF('{v} is unavailable right now — showing {s}', { v: versionLabel(version), s: versionLabel(shown) });
+  return TXTF('{v} is unavailable right now, so this shows {s}', { v: versionLabel(version), s: versionLabel(shown) });
 }
 
 function tptCoversBook(ref) {

@@ -891,6 +891,9 @@ def set_alt_block(src: str, block: str) -> str:
 # Driver
 # --------------------------------------------------------------------------
 
+KIT_NAV = re.compile(r'<nav class="kit-versions"[^>]*>.*?</nav>', re.S)
+
+
 def discover() -> list[str]:
     pages = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
@@ -903,7 +906,10 @@ def discover() -> list[str]:
             if rel in SKIP:
                 continue
             with open(os.path.join(dirpath, name), encoding="utf-8") as fh:
-                if "data-ru" in fh.read():
+                # The kit's footer nav ("Earlier version / What changed") carries
+                # data-ru on every page; it alone doesn't make a site Russian.
+                body = KIT_NAV.sub("", fh.read())
+                if "data-ru" in body:
                     pages.append(rel)
     return sorted(pages)
 

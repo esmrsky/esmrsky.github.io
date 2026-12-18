@@ -417,7 +417,7 @@
     var ru = why === 'missing' ? 'В ' + asked + ' этой книги нет'
       : why === 'context' ? asked + ' не показывает соседние стихи'
       : asked + ' не удалось загрузить';
-    return '<span class="esv-note">' + t(en + ' — showing ' + shown + '.', ru + ' — показан ' + shown + '.') + '</span>';
+    return '<span class="esv-note">' + t(en + ', so this shows ' + shown + '.', ru + ', поэтому показан ' + shown + '.') + '</span>';
   }
 
   function loadVerse(ref, version) {

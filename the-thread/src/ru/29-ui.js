@@ -257,7 +257,7 @@ const UI_RU = {
   'Could not retrieve scripture text.': 'Не удалось получить текст Писания.',
   'Verse not found.': 'Стих не найден.',
   'Verse not found in {v}.': 'Стих не найден в {v}.',
-  '{v} is unavailable right now — showing {s}': '{v} сейчас недоступен, показан {s}',
+  '{v} is unavailable right now, so this shows {s}': '{v} сейчас недоступен, показан {s}',
   'Unable to load verse.': 'Не удалось загрузить стих.',
   'Click the reference to read it in context': 'Нажми на ссылку, чтобы прочитать в контексте',
   'See in context': 'Читать в контексте',
