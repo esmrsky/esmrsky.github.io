@@ -7,7 +7,7 @@
 .hero { padding: clamp(2.5rem, 1.5rem + 6vw, 6rem) 0 clamp(2rem,1rem+3vw,3.5rem); text-align: center; }
 .hero h1 { font-size: var(--step-4); margin-bottom: .3em; letter-spacing: -.025em; }
 .hero h1 .accent { color: var(--accent-ink); font-style: italic; }
-.hero .kicker { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 1.4rem; }
+.hero .kicker { font-family: var(--font-mono); font-size:max(12px,.74rem); letter-spacing:0.01em; text-transform:none; color: var(--ink-faint); margin-bottom: 1.4rem; }
 .one-sentence {
   max-width: 46rem; margin: 1.6rem auto 0; font-family: var(--font-serif);
   font-size: var(--step-1); line-height: 1.5; color: var(--ink-dim);
@@ -21,14 +21,14 @@
 .door {
   text-align: left; background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 1.4rem; cursor: pointer; color: inherit;
-  font-family: inherit; transition: transform .25s, border-color .25s, box-shadow .25s;
+  font-family: inherit; transition:transform .25s var(--kit-ease,cubic-bezier(.23,1,.32,1)), border-color .25s var(--kit-ease,cubic-bezier(.23,1,.32,1)), box-shadow .25s var(--kit-ease,cubic-bezier(.23,1,.32,1));
   display: flex; flex-direction: column; gap: .5rem; box-shadow: var(--shadow); text-decoration: none;
 }
-.door:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-lg); }
+@media (hover:hover) and (pointer:fine){.door:hover{ transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-lg); }}
 .door .door-ic { width: 30px; height: 30px; color: var(--accent); }
 .door .door-t { font-family: var(--font-serif); font-size: var(--step-1); color: var(--ink); }
 .door .door-d { font-size: var(--step--1); color: var(--ink-dim); margin: 0; }
-.door .door-go { margin-top: auto; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); display: inline-flex; align-items: center; gap: .4ch; }
+.door .door-go { margin-top: auto; font-family: var(--font-mono); font-size:max(12px,.68rem); letter-spacing:0.01em; text-transform:none; color: var(--accent-ink); display: inline-flex; align-items: center; gap: .4ch; }
 
 /* ---- Loop diagram ----
    Two hand-authored SVGs, swapped at 720px. A single wide
@@ -49,17 +49,17 @@
 .loop-node { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
 .loop-node-label { font-family: var(--font-sans); font-size: 13px; font-weight: 600; fill: var(--ink); }
 .loop-edge { fill: none; stroke: var(--line-strong); stroke-width: 2; }
-.loop-edge-lbl { font-family: var(--font-mono); font-size: 10.5px; fill: var(--ink-faint); letter-spacing: .04em; }
+.loop-edge-lbl { font-family: var(--font-mono); font-size:max(12px,10.5px); fill: var(--ink-faint); letter-spacing: .04em; }
 .loop-exit { stroke: var(--grace); stroke-width: 2.5; stroke-dasharray: 1 6; stroke-linecap: round; fill: none; }
 .loop-exit-node { fill: var(--grace-soft); stroke: var(--grace); stroke-width: 1.5; }
 .loop-exit-label { font-family: var(--font-sans); font-size: 13px; font-weight: 600; fill: var(--grace); }
 .loop-almost { font-family: var(--font-serif); font-size: 19px; font-style: italic; fill: var(--ink-dim); }
 .loop-almost tspan { fill: var(--accent-ink); }
-.loop-shame { fill: var(--leak-ink); font-family: var(--font-mono); font-size: 10.5px; }
+.loop-shame { fill: var(--leak-ink); font-family: var(--font-mono); font-size:max(12px,10.5px); }
 
 /* Narrow variant carries slightly larger type — it is read closer */
 .loop-narrow .loop-node-label { font-size: 13px; }
-.loop-narrow .loop-edge-lbl, .loop-narrow .loop-shame { font-size: 10px; }
+.loop-narrow .loop-edge-lbl, .loop-narrow .loop-shame { font-size:max(12px,10px); }
 .loop-narrow .loop-almost { font-size: 17px; }
 .loop-narrow .loop-exit-label { font-size: 12.5px; }
 
@@ -67,21 +67,21 @@
 .lens-cards { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; margin-top: 1.4rem; }
 .lens-card {
   text-align: left; background: var(--surface); border: 1px solid var(--line);
-  border-left: 4px solid var(--lc, var(--accent)); border-radius: var(--radius);
+  border-left: 4px solid var(--lc, var(--accent)); border-radius:0 var(--radius) var(--radius) 0;
   padding: 1.3rem; cursor: pointer; font-family: inherit; color: inherit;
-  transition: transform .25s, box-shadow .25s; box-shadow: var(--shadow);
+  transition:transform .25s var(--kit-ease,cubic-bezier(.23,1,.32,1)), box-shadow .25s var(--kit-ease,cubic-bezier(.23,1,.32,1)); box-shadow: var(--shadow);
   text-decoration: none; display: block;
 }
-.lens-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+@media (hover:hover) and (pointer:fine){.lens-card:hover{ transform: translateY(-2px); box-shadow: var(--shadow-lg); }}
 .lens-card h3 { margin-bottom: .25rem; }
 .lens-card p { font-size: var(--step--1); color: var(--ink-dim); margin: 0; }
-.lens-card .lc-role { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lc, var(--accent-ink)); }
+.lens-card .lc-role { font-family: var(--font-mono); font-size:max(12px,.64rem); letter-spacing:0.01em; text-transform:none; color: var(--lc, var(--accent-ink)); }
 
 /* ---- Spine strip (the five moves) ---- */
 .spine { border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); padding: var(--pad); background: var(--bg-tint); margin-top: 1.4rem; }
 .spine ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; list-style: none; padding: 0; margin: 1rem 0 0; counter-reset: r; }
 .spine li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .8rem .9rem; counter-increment: r; }
-.spine li::before { content: counter(r); font-family: var(--font-mono); font-size: .7rem; color: var(--accent-ink); display: block; }
+.spine li::before { content: counter(r); font-family: var(--font-mono); font-size:max(12px,.7rem); color: var(--accent-ink); display: block; }
 .spine li b { font-family: var(--font-serif); font-weight: 500; font-size: 1.06rem; }
 .spine li span { display: block; font-size: var(--step--1); color: var(--ink-dim); line-height: 1.45; }
 @media (max-width: 900px) { .spine ol { grid-template-columns: repeat(2, 1fr); } }
@@ -89,7 +89,7 @@
 
 /* ---- Guardrail note ---- */
 .guard { border-left: 3px solid var(--warn); background: color-mix(in srgb, var(--warn) 8%, var(--surface)); padding: 1rem 1.2rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; }
-.guard .gt { display: block; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--warn); }
+.guard .gt { display: block; font-family: var(--font-mono); font-size:max(12px,.68rem); letter-spacing:0.01em; text-transform:none; color: var(--warn); }
 .guard p { margin: .3rem 0 0; }
 
 @media (max-width: 720px) { .doors, .lens-cards { grid-template-columns: 1fr; } }

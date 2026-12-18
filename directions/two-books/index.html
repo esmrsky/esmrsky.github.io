@@ -29,7 +29,7 @@
     --hair-s: rgba(18, 48, 94, .16);
     --serif: "Alegreya", "Alegreya Fallback", Georgia, serif;
     --mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, monospace;
-    --ease: cubic-bezier(.22, .61, .36, 1);
+    --ease: cubic-bezier(.23,1,.32,1);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -68,7 +68,7 @@
   .hero-page { padding: clamp(40px, 8vw, 96px) clamp(16px, 5vw, 72px) clamp(36px, 6vw, 72px); }
   .hero .vellum { text-align: right; }
   @media (max-width: 899px) { .hero .vellum { text-align: left; } }
-  .eyebrow { font: 500 12px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 18px; }
+  .eyebrow { font: 500 12px/1.3 var(--mono); letter-spacing:0.01em; text-transform:none; margin: 0 0 18px; }
   .vellum .eyebrow { color: var(--rubric); }
   .slate .eyebrow { color: var(--sdim); }
   .hero h1, .hero .h1b { margin: 0; font-size: clamp(42px, 6.4vw, 96px); line-height: .98; letter-spacing: -.02em; }
@@ -96,10 +96,10 @@
   .row + .row .claim { border-top: 1px solid rgba(128, 120, 108, .16); }
   .row + .row .side.vellum { border-top: 1px solid var(--hair-v); }
   .row + .row .side.slate { border-top: 1px solid var(--hair-s); }
-  .cn { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gdim); margin: 0 0 12px; }
+  .cn { font: 500 12px/1 var(--mono); letter-spacing:0.01em; text-transform:none; color: var(--gdim); margin: 0 0 12px; }
   .ct { font: 500 clamp(23px, 2.1vw, 29px)/1.15 var(--serif); margin: 0; text-wrap: balance; }
 
-  .side-label { display: none; font: 500 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; }
+  .side-label { display: none; font: 500 max(12px,11.5px)/1 var(--mono); letter-spacing:0.01em; text-transform:none; margin: 0 0 12px; }
   @media (max-width: 899px) { .side-label { display: block; } .vellum .side-label { color: var(--rubric); } .slate .side-label { color: var(--sdim); } }
   .side ul { list-style: none; margin: 0; padding: 0; }
   .side a { display: block; min-height: 44px; padding-block: 7px; text-decoration: none; }
@@ -108,8 +108,8 @@
   .vellum .ttl { font: 500 21px/1.2 var(--serif); }
   .slate .ttl { font: 500 15.5px/1.35 var(--mono); letter-spacing: -.01em; }
   @media (min-width: 900px) { .row .side.vellum { text-align: right; } }
-  .vellum a:hover .ttl { color: var(--rubric); }
-  .slate a:hover .ttl { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  @media (hover:hover) and (pointer:fine){.vellum a:hover .ttl{ color: var(--rubric); }}
+  @media (hover:hover) and (pointer:fine){.slate a:hover .ttl{ text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }}
   .side a:focus-visible, .top a:focus-visible, .rest a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
   .none { font-style: italic; opacity: .55; font-size: 15px; margin: 8px 0 0; }
 
@@ -124,10 +124,10 @@
   @media (min-width: 1200px) { .rest ul { columns: 2; } }
   .rest li { break-inside: avoid; }
   .shelf { border-top: 1px solid rgba(128, 120, 108, .2); padding: 32px clamp(16px, 3vw, 44px) 40px; }
-  .shelf h3 { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gdim); margin: 0 0 14px; }
+  .shelf h3 { font: 500 12px/1 var(--mono); letter-spacing:0.01em; text-transform:none; color: var(--gdim); margin: 0 0 14px; }
   .shelf ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; }
   .shelf a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font: 500 15px/1.3 var(--mono); }
-  .shelf a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (hover:hover) and (pointer:fine){.shelf a:hover{ text-decoration: underline; text-underline-offset: 4px; }}
   .rest .side.vellum { text-align: left; }
   .rest .side-label { display: block; }
   .rest .vellum .side-label { color: var(--rubric); }
@@ -147,6 +147,9 @@ h1,h2,h3{text-wrap:balance}
 p,li,dd,figcaption{text-wrap:pretty}
 </style>
 <script src="/assets/no-orphans.js" defer></script>
+<script>document.documentElement.classList.add("kit-js")</script>
+<link rel="stylesheet" href="/assets/kit.css">
+<script src="/assets/kit.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -238,5 +241,6 @@ p,li,dd,figcaption{text-wrap:pretty}
 })();
 </script>
 <script src="/directions/frame.js" defer></script>
+<nav class="kit-versions" aria-label="Page versions" data-ru-aria-label="Версии страницы"><a href="/old/2026-12-17/directions/two-books/" data-ru="Прежняя версия, 17 декабря">Earlier version, Dec 17</a><a href="/changes/#directions" data-ru="Что изменилось">What changed</a></nav>
 </body>
 </html>

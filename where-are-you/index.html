@@ -14,7 +14,7 @@
 <title data-ru="Где ты? — Полевая карта христианской зрелости" data-ru-src="3e9f5ff602">Where Are You? — A Field Map of Christian Maturity</title>
 <meta name="description" data-ru-content="Шесть позиций христианской зрелости, одиннадцать моделей рядом друг с другом и тест из восьми вопросов." content="Six positions in Christian maturity, eleven frameworks cross-referenced, and an eight-question test.">
 <style>
-:root{--ease:cubic-bezier(.2,.7,.3,1)}
+:root{--ease: cubic-bezier(.23,1,.32,1)}
 
 /* minimal reset — supplied by the artifact runtime, inlined here for standalone use */
 *,*::before,*::after{box-sizing:border-box}
@@ -26,8 +26,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 <style id="scripture-layer">/* THE SCRIPTURE LAYER. Behavior from /assets/scripture-popover.js, which ships no colors; these are this page's clothes for it. */
 .esv-ref{position:relative;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:color-mix(in srgb,var(--ink) 70%,transparent);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s var(--ease),text-decoration-color .2s var(--ease)}
 .esv-ref::after{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}
-.esv-ref:hover,.esv-ref:focus-visible{color:var(--ink);text-decoration-color:var(--ink)}
-.esv-tip{position:absolute;z-index:120;display:none;max-width:360px;padding:15px 17px 13px;border:1px solid transparent;border-radius:0;background:var(--pink);box-shadow:0 14px 34px rgba(17,17,20,.32);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.55;text-align:left;opacity:0;transition:opacity .2s var(--ease),display .2s allow-discrete}
+.esv-ref:focus-visible{color:var(--ink);text-decoration-color:var(--ink)}@media (hover:hover) and (pointer:fine){.esv-ref:hover{color:var(--ink);text-decoration-color:var(--ink)}}
+.esv-tip{position:absolute;z-index:120;display:none;max-width:360px;padding:15px 17px 13px;border:1px solid transparent;border-radius:0;background:var(--pink);box-shadow:0 14px 34px rgba(17,17,20,.32);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.55;text-align:left;opacity:0;transition:opacity .2s var(--ease), display .2s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1))}
 .esv-tip.open{display:block;opacity:1}
 @starting-style{.esv-tip.open{opacity:0}}
 .esv-tip-ref{display:block;margin-bottom:6px;color:var(--ink);font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.04em}
@@ -36,26 +36,26 @@ button,input,select,textarea{font:inherit;color:inherit}
 .esv-note{display:block;margin-top:8px;color:var(--ink-2);font-family:var(--sans);font-size:.78rem}
 .esv-tip-actions{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid transparent}
 .esv-tip-ctx,.esv-tip-out{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid transparent;border-radius:999px;background:none;color:var(--ink);font-family:var(--sans);font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:none;transition:border-color .2s var(--ease),color .2s var(--ease)}
-.esv-tip-ctx:hover,.esv-tip-out:hover{border-color:var(--ink);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.esv-tip-ctx:hover,.esv-tip-out:hover{border-color:var(--ink);color:var(--ink)}}
 .esv-pick{position:relative;flex-shrink:0}
 .esv-pick-btn{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 12px;border:1px solid transparent;border-radius:999px;background:none;color:var(--ink);font-family:var(--sans);font-size:.84rem;font-weight:700;cursor:pointer;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
-.esv-pick-btn:hover,.esv-pick.open .esv-pick-btn{border-color:var(--ink)}
+.esv-pick.open .esv-pick-btn{border-color:var(--ink)}@media (hover:hover) and (pointer:fine){.esv-pick-btn:hover{border-color:var(--ink)}}
 .esv-pick-ic{width:15px;height:15px;color:var(--ink);flex:none}
 .esv-pick-caret{width:12px;height:12px;color:var(--ink-2);transition:rotate .2s var(--ease)}
 .esv-pick.open .esv-pick-caret{rotate:180deg}
-.esv-pick-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:130;min-width:250px;max-height:min(62dvh,420px);overflow-y:auto;padding:6px;border:1px solid transparent;border-radius:0;background:var(--pink);box-shadow:0 14px 34px rgba(17,17,20,.32);opacity:1;transition:opacity .2s var(--ease),display .2s allow-discrete}
+.esv-pick-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:130;min-width:250px;max-height:min(62dvh,420px);overflow-y:auto;padding:6px;border:1px solid transparent;border-radius:0;background:var(--pink);box-shadow:0 14px 34px rgba(17,17,20,.32);opacity:1;transition:opacity .2s var(--ease), display .2s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1))}
 .esv-pick-menu[hidden]{display:none;opacity:0}
 @starting-style{.esv-pick-menu:not([hidden]){opacity:0}}
 .esv-pick-head{display:block;padding:8px 10px;margin-bottom:4px;border-bottom:1px solid transparent;color:var(--ink-2);font-family:var(--sans);font-size:.78rem;font-weight:600}
 .esv-pick-opt{display:flex;align-items:baseline;gap:10px;width:100%;min-height:44px;padding:9px 10px;border:0;border-radius:8px;background:none;color:var(--ink-2);text-align:left;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
 .esv-pick-opt .code{flex:none;width:46px;color:var(--ink);font-family:var(--sans);font-size:.82rem;font-weight:700}
 .esv-pick-opt .full{font-family:var(--sans);font-size:.95rem;line-height:1.3}
-.esv-pick-opt:hover,.esv-pick-opt.cursor{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+.esv-pick-opt.cursor{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}@media (hover:hover) and (pointer:fine){.esv-pick-opt:hover{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}}
 .esv-pick-opt[aria-selected="true"] .code{color:var(--ink)}
-.esv-ctx{width:min(880px,calc(100% - 24px));max-height:min(86dvh,800px);padding:0;border:1px solid transparent;border-radius:0;background:var(--paper);color:var(--ink);box-shadow:0 34px 100px rgba(0,0,0,.4);overflow:hidden;opacity:0;scale:.98;transition:opacity .32s var(--ease),scale .32s var(--ease),display .32s allow-discrete,overlay .32s allow-discrete}
+.esv-ctx{width:min(880px,calc(100% - 24px));max-height:min(86dvh,800px);padding:0;border:1px solid transparent;border-radius:0;background:var(--paper);color:var(--ink);box-shadow:0 34px 100px rgba(0,0,0,.4);overflow:hidden;opacity:0;scale:.98;transition:opacity .32s var(--ease), scale .32s var(--ease), display .32s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1)), overlay .32s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1))}
 .esv-ctx[open]{opacity:1;scale:1}
 @starting-style{.esv-ctx[open]{opacity:0;scale:.98}}
-.esv-ctx::backdrop{background:rgba(17,17,20,0);transition:background-color .32s var(--ease),display .32s allow-discrete,overlay .32s allow-discrete}
+.esv-ctx::backdrop{background:rgba(17,17,20,0);transition:background-color .32s var(--ease), display .32s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1)), overlay .32s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1))}
 .esv-ctx[open]::backdrop{background:rgba(17,17,20,.62)}
 @starting-style{.esv-ctx[open]::backdrop{background:rgba(17,17,20,0)}}
 .esv-ctx:focus{outline:none}
@@ -65,7 +65,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .esv-ctx-head h3{margin:0;font-family:var(--sans);font-weight:500;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.15;color:var(--ink)}
 .esv-ctx-actions{display:flex;align-items:center;gap:8px;flex:none}
 .esv-ctx-close{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid transparent;border-radius:50%;background:none;color:var(--ink-2);font-size:18px;line-height:1;cursor:pointer;transition:border-color .2s var(--ease),color .2s var(--ease)}
-.esv-ctx-close:hover{color:var(--ink);border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.esv-ctx-close:hover{color:var(--ink);border-color:var(--ink)}}
 .esv-ctx-body{padding:18px 22px 22px;overflow-y:auto;font-family:var(--sans);text-align:left}
 .esv-ctx-passage{margin:0}
 .esv-ctx-verse{display:inline}
@@ -75,33 +75,33 @@ button,input,select,textarea{font:inherit;color:inherit}
 .esv-ctx-loading{color:var(--ink-2);font-family:var(--sans);font-size:.9rem}
 .esv-ctx-foot{padding:10px 20px 14px;border-top:1px solid transparent;display:flex;gap:8px;flex-wrap:wrap}
 .esv-ctx-more,.esv-ctx-out{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:999px;background:none;color:var(--ink-2);font-family:var(--sans);font-size:.86rem;font-weight:600;cursor:pointer;text-decoration:none;transition:border-color .2s var(--ease),color .2s var(--ease)}
-.esv-ctx-more:hover,.esv-ctx-out:hover{border-color:var(--ink);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.esv-ctx-more:hover,.esv-ctx-out:hover{border-color:var(--ink);color:var(--ink)}}
 .esv-ctx-more:disabled{opacity:.5;cursor:default}
 @media (max-width:560px){.esv-ctx-head{flex-wrap:wrap}.esv-ctx-body{padding:16px 16px 18px}}
 @media (prefers-reduced-motion:reduce){.esv-tip,.esv-pick-menu,.esv-ctx,.esv-ctx::backdrop{transition:none}}
 /* Flat Swiss: square corners, no drawn rules. Edges are seams between fields: the tip is a pink field, the dialog is paper with paper-2 bands. */
 .esv-ref{text-decoration-color:color-mix(in srgb,currentColor 70%,transparent)}
-.esv-ref:hover,.esv-ref:focus-visible{color:inherit;text-decoration-style:solid;text-decoration-color:currentColor}
+.esv-ref:focus-visible{color:inherit;text-decoration-style:solid;text-decoration-color:currentColor}@media (hover:hover) and (pointer:fine){.esv-ref:hover{color:inherit;text-decoration-style:solid;text-decoration-color:currentColor}}
 .esv-tip{border:0;border-radius:0;background:var(--pink);color:var(--on-pink)}
-.esv-tip-ref{color:var(--on-pink);font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.esv-tip-ref{color:var(--on-pink);font-family:var(--mono);font-size:max(12px,.625rem);font-weight:500;letter-spacing:0.01em;text-transform:none}
 .esv-note{color:var(--on-pink);opacity:.8}
 .esv-tip-actions{border-top:0;padding-top:0}
-.esv-tip-ctx,.esv-tip-out{border:0;border-radius:0;background:var(--on-pink);color:var(--pink);font-family:var(--mono);font-size:.6875rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:background-color .2s var(--ease),color .2s var(--ease)}
-.esv-tip-ctx:hover,.esv-tip-out:hover{border:0;background:var(--paper);color:var(--ink)}
+.esv-tip-ctx,.esv-tip-out{border:0;border-radius:0;background:var(--on-pink);color:var(--pink);font-family:var(--mono);font-size:max(12px,.6875rem);font-weight:500;letter-spacing:0.01em;text-transform:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){.esv-tip-ctx:hover,.esv-tip-out:hover{border:0;background:var(--paper);color:var(--ink)}}
 .esv-ctx{border:0;border-radius:0;box-shadow:0 34px 100px rgba(17,17,20,.4)}
 .esv-ctx-head{background:var(--paper-2);border-bottom:0}
-.esv-ctx-label{color:var(--ink-2);font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.esv-ctx-label{color:var(--ink-2);font-family:var(--mono);font-size:max(12px,.625rem);font-weight:500;letter-spacing:0.01em;text-transform:none}
 .esv-ctx-head h3{font-family:var(--sans);font-weight:800;letter-spacing:-.03em}
 .esv-ctx-foot{background:var(--paper-2);border-top:0}
-.esv-ctx-close,.esv-ctx-more,.esv-ctx-out,.esv-pick-btn{border:0;border-radius:0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.6875rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.esv-ctx-close,.esv-ctx-more,.esv-ctx-out,.esv-pick-btn{border:0;border-radius:0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:max(12px,.6875rem);font-weight:500;letter-spacing:0.01em;text-transform:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
 .esv-ctx-close{border-radius:0}
-.esv-ctx-close:hover,.esv-ctx-more:hover,.esv-ctx-out:hover,.esv-pick-btn:hover,.esv-pick.open .esv-pick-btn{border:0;background:var(--pink);color:var(--on-pink)}
+.esv-pick.open .esv-pick-btn{border:0;background:var(--pink);color:var(--on-pink)}@media (hover:hover) and (pointer:fine){.esv-ctx-close:hover,.esv-ctx-more:hover,.esv-ctx-out:hover,.esv-pick-btn:hover{border:0;background:var(--pink);color:var(--on-pink)}}
 .esv-pick-ic,.esv-pick-caret{color:currentColor}
 .esv-pick-menu{border:0;border-radius:0;background:var(--paper-3);color:var(--ink)}
 .esv-pick-head{border-bottom:0;background:var(--paper-2);color:var(--ink-2)}
 .esv-pick-opt{border-radius:0;color:var(--ink-2)}
-.esv-pick-opt:hover,.esv-pick-opt.cursor{background:var(--pink);color:var(--on-pink)}
-.esv-pick-opt:hover .code,.esv-pick-opt.cursor .code{color:var(--on-pink)}
+.esv-pick-opt.cursor{background:var(--pink);color:var(--on-pink)}@media (hover:hover) and (pointer:fine){.esv-pick-opt:hover{background:var(--pink);color:var(--on-pink)}}
+.esv-pick-opt.cursor .code{color:var(--on-pink)}@media (hover:hover) and (pointer:fine){.esv-pick-opt:hover .code{color:var(--on-pink)}}
 .esv-pick-opt[aria-selected="true"] .code{color:var(--ink)}
 .esv-ctx-verse.is-selected{background:var(--pink);color:var(--on-pink);box-shadow:0 0 0 3px var(--pink);border-radius:0}
 </style>
@@ -132,10 +132,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 <style id="lang-switch">
 /* EN · RU: two links, the current one underlined; the generator writes the mirror */
 .lang-switch{display:flex;align-items:center;flex:none}
-.lang-switch .lang-opt{display:inline-grid;place-items:center;min-width:44px;min-height:44px;font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.1em;line-height:1;text-transform:uppercase;text-decoration:none;color:color-mix(in srgb,var(--paper) 62%,var(--ink));transition:color .2s var(--ease)}
-.lang-switch .lang-opt:hover{color:var(--paper)}
+.lang-switch .lang-opt{display:inline-grid;place-items:center;min-width:44px;min-height:44px;font-family:var(--mono);font-size:max(12px,.6875rem);font-weight:600;letter-spacing:0.01em;line-height:1;text-transform:none;text-decoration:none;color:color-mix(in srgb,var(--paper) 62%,var(--ink));transition:color .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){.lang-switch .lang-opt:hover{color:var(--paper)}}
 .lang-switch .lang-opt[aria-current="page"]{color:var(--paper);text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:1.5px;text-underline-offset:5px;pointer-events:none}
-.lang-switch .lang-sep{font-size:.6875rem;color:color-mix(in srgb,var(--paper) 62%,var(--ink));opacity:.6}
+.lang-switch .lang-sep{font-size:max(12px,.6875rem);color:color-mix(in srgb,var(--paper) 62%,var(--ink));opacity:.6}
 @media (prefers-reduced-motion:reduce){.lang-switch .lang-opt{transition:none}}
 .top__act .lang-switch{margin-right:.25rem}
 /* at phone width the switch would squeeze the title to its first letter: the color dots step aside (compound
@@ -163,6 +163,9 @@ p,li,dd,figcaption{text-wrap:pretty}
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script src="/assets/no-orphans.js" defer></script>
+<script>document.documentElement.classList.add("kit-js")</script>
+<link rel="stylesheet" href="/assets/kit.css">
+<script src="/assets/kit.js" defer></script>
 </head>
 <body>
 <style>
@@ -289,8 +292,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 
 .mono{font-family:var(--mono)}
 .tag{
-  font-family:var(--mono);font-size:.625rem;font-weight:500;
-  letter-spacing:.16em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(12px,.625rem);font-weight:500;
+  letter-spacing:0.01em;text-transform:none;
 }
 
 /* --------------------------------------------------------------- topbar */
@@ -315,8 +318,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 .top__act{display:flex;flex:none}
 
 .btn{
-  font-family:var(--mono);font-size:.6875rem;font-weight:500;
-  letter-spacing:.1em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(12px,.6875rem);font-weight:500;
+  letter-spacing:0.01em;text-transform:none;
   background:var(--ink);color:var(--paper);
   border:0;
   padding:0 .95rem;min-height:44px;
@@ -324,16 +327,16 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
   cursor:pointer;
   transition:background .2s var(--ease),color .2s var(--ease);
 }
-.btn:hover,.btn:active{background:var(--pink);color:var(--on-pink)}
+.btn:active{background:var(--pink);color:var(--on-pink)}@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--pink);color:var(--on-pink)}}
 .btn--pink{background:var(--pink);color:var(--on-pink)}
-.btn--pink:hover,.btn--pink:active{background:var(--ink);color:var(--paper)}
+.btn--pink:active{background:var(--ink);color:var(--paper)}@media (hover:hover) and (pointer:fine){.btn--pink:hover{background:var(--ink);color:var(--paper)}}
 .btn--icon{width:44px;padding:0}
 .btn[hidden]{display:none}   /* display:inline-flex otherwise beats the UA [hidden] rule */
 .btn--lg{min-height:60px;font-size:.75rem;padding:0 1.7rem}
 .top .btn{background:var(--paper);color:var(--ink)}
-.top .btn:hover{background:var(--pink);color:var(--on-pink)}
+@media (hover:hover) and (pointer:fine){.top .btn:hover{background:var(--pink);color:var(--on-pink)}}
 .top .btn--pink{background:var(--pink);color:var(--on-pink)}
-.top .btn--pink:hover{background:var(--paper);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.top .btn--pink:hover{background:var(--paper);color:var(--ink)}}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 
 /* --------------------------------------------------------------- hero */
@@ -512,7 +515,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
   padding:clamp(1.5rem,3vw,2.5rem) var(--gutter);
 }
 .opener__b h3{
-  font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(12px,.625rem);letter-spacing:0.01em;text-transform:none;
   color:var(--ink);margin-bottom:1rem;
   display:flex;align-items:center;gap:.45rem;
 }
@@ -557,7 +560,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 
 .pos__head{padding:1.7rem var(--gutter) 1.75rem;display:flex;flex-direction:column;gap:.65rem}
 .pos__top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
-.pos__n{font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;font-weight:500;opacity:.7;padding-top:.5rem}
+.pos__n{font-family:var(--mono);font-size:max(12px,.6875rem);letter-spacing:.16em;font-weight:500;opacity:.7;padding-top:.5rem}
 .pos__ico{width:40px;height:40px;flex:none}
 .pos__ico svg{width:100%;height:100%;display:block}
 .pos__head h3{font-size:clamp(1.7rem,3.1vw,2.3rem);font-weight:800;letter-spacing:-.045em;line-height:.94}
@@ -569,7 +572,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
   min-width:0;
 }
 .fact h4{
-  font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(12px,.625rem);letter-spacing:0.01em;text-transform:none;
   display:flex;align-items:center;gap:.55rem;
 }
 /* the chip inverts against the card rather than taking pink/green: on a
@@ -603,7 +606,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 }
 .verse cite{
   display:block;font-family:var(--mono);font-style:normal;
-  font-size:.5625rem;letter-spacing:.14em;text-transform:uppercase;
+  font-size:max(12px,.5625rem);letter-spacing:0.01em;text-transform:none;
   opacity:.72;margin-top:.55rem;
 }
 
@@ -662,7 +665,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
   .reg__r{grid-template-columns:minmax(0,.78fr) minmax(0,.92fr) minmax(0,1.7fr);gap:0 2.25rem}
 }
 .reg__yr{
-  font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(12px,.625rem);letter-spacing:0.01em;text-transform:none;
   opacity:.62;display:block;margin-bottom:.3rem;
 }
 .reg__nm{font-size:.9375rem;font-weight:700;letter-spacing:-.02em;line-height:1.3}
@@ -705,8 +708,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 .tal b{display:block;font-size:2.25rem;font-weight:800;letter-spacing:-.05em;line-height:.9}
 .tal span{display:block;font-size:.875rem;line-height:1.45;margin-top:.5rem;max-width:32ch}
 .tal i{
-  display:block;font-family:var(--mono);font-style:normal;font-size:.5625rem;
-  letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-top:.6rem;
+  display:block;font-family:var(--mono);font-style:normal;font-size:max(12px,.5625rem);
+  letter-spacing:0.01em;text-transform:none;opacity:.7;margin-top:.6rem;
   /* five names over two lines orphaned the last one; balance splits them */
   text-wrap:balance;
 }
@@ -733,8 +736,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
   .wall__close{grid-template-columns:minmax(0,.78fr) minmax(0,2.62fr);gap:0 2.25rem}
 }
 .wall__close b{
-  font-family:var(--mono);font-size:.625rem;font-weight:500;
-  letter-spacing:.14em;text-transform:uppercase;opacity:.68;
+  font-family:var(--mono);font-size:max(12px,.625rem);font-weight:500;
+  letter-spacing:0.01em;text-transform:none;opacity:.68;
   display:flex;align-items:center;gap:.45rem;line-height:1.2;
 }
 /* only once the kicker sits BESIDE the statement: it drops the 10px label onto
@@ -758,7 +761,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 }
 .siren svg{flex:none;margin-top:.1rem;color:var(--pink)}
 .siren p{font-size:.9375rem;line-height:1.55;max-width:64ch}
-.siren b{display:block;font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.35rem;color:var(--pink)}
+.siren b{display:block;font-family:var(--mono);font-size:max(12px,.625rem);letter-spacing:0.01em;text-transform:none;margin-bottom:.35rem;color:var(--pink)}
 
 /* --------------------------------------------------------------- quiz */
 .inst__bar{
@@ -770,7 +773,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 .pips i{width:22px;height:8px;background:color-mix(in srgb, var(--paper) 26%, var(--ink));display:block;margin-right:3px;transition:background .2s var(--ease)}
 .pips i[data-on="1"]{background:var(--pink)}
 .inst__body{padding:clamp(1.5rem,3.5vw,2.5rem) 0 0}
-.q__n{font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;color:var(--pink);display:block;margin-bottom:.7rem}
+.q__n{font-family:var(--mono);font-size:max(12px,.6875rem);letter-spacing:.16em;color:var(--pink);display:block;margin-bottom:.7rem}
 .q__t{
   font-size:clamp(1.5rem,3.4vw,2.5rem);font-weight:800;
   letter-spacing:-.04em;line-height:1;margin-bottom:1.75rem;max-width:26ch;
@@ -792,8 +795,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
   .opts > .opt:nth-child(even){background:var(--paper-2)}
   .opts > .opt:nth-child(4n+1),.opts > .opt:nth-child(4n){background:var(--paper-3)}
 }
-.opt:hover,.opt:active{background:var(--pink);color:var(--on-pink)}
-.opt b{font-family:var(--mono);font-size:.6875rem;font-weight:500;padding-top:.2rem;flex:none;opacity:.6}
+.opt:active{background:var(--pink);color:var(--on-pink)}@media (hover:hover) and (pointer:fine){.opt:hover{background:var(--pink);color:var(--on-pink)}}
+.opt b{font-family:var(--mono);font-size:max(12px,.6875rem);font-weight:500;padding-top:.2rem;flex:none;opacity:.6}
 
 .res{display:none}
 .res[data-on="1"]{display:block}
@@ -804,10 +807,10 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 @media (min-width:900px){ .res__grid{grid-template-columns:minmax(0,1fr) 320px} }
 .res__say{font-size:1.0625rem;line-height:1.55;color:var(--ink-2)}
 .res__second{margin-top:1.25rem;background:color-mix(in srgb, var(--pink) 14%, var(--paper));padding:1.1rem 1.2rem}
-.res__second b{display:block;font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:.35rem}
+.res__second b{display:block;font-family:var(--mono);font-size:max(12px,.625rem);letter-spacing:0.01em;text-transform:none;color:var(--pink);margin-bottom:.35rem}
 .res__second span{font-size:.875rem;line-height:1.5;color:var(--ink-2)}
 .plot{background:var(--paper-2);padding:1rem}
-.plot__r{display:flex;align-items:center;gap:.6rem;padding:.3rem 0;font-family:var(--mono);font-size:.5625rem;letter-spacing:.08em;color:var(--ink-3)}
+.plot__r{display:flex;align-items:center;gap:.6rem;padding:.3rem 0;font-family:var(--mono);font-size:max(12px,.5625rem);letter-spacing:.08em;color:var(--ink-3)}
 .plot__r span:first-child{width:74px;flex:none}
 .plot__b{flex:1;height:14px;background:var(--paper);position:relative;overflow:hidden}
 .plot__b i{position:absolute;inset:0 auto 0 0;width:0;background:var(--pc);transition:width .8s var(--ease)}
@@ -867,8 +870,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 .ledger > .led__k{background:var(--c);color:var(--on-aqua);padding-block:.95rem}
 .ledger > .led--b.led__k{color:var(--on-pink)}
 .led__k h3{
-  font-family:var(--mono);font-size:.625rem;font-weight:500;
-  letter-spacing:.16em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(12px,.625rem);font-weight:500;
+  letter-spacing:0.01em;text-transform:none;
 }
 
 .trio{display:grid;grid-template-columns:1fr}
@@ -879,7 +882,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
   padding:1.8rem var(--gutter) 2rem;
   display:flex;flex-direction:column;gap:.55rem;min-width:0;
 }
-.tri__n{font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;opacity:.72}
+.tri__n{font-family:var(--mono);font-size:max(12px,.625rem);letter-spacing:0.01em;text-transform:none;opacity:.72}
 .tri h3{font-size:clamp(1.25rem,2.2vw,1.65rem);font-weight:800;letter-spacing:-.035em;line-height:1.05}
 .tri p{font-size:.9375rem;line-height:1.55;opacity:.92}
 
@@ -936,7 +939,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
   background:var(--fc);color:var(--on-fc);
   padding:.7rem var(--gutter);
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+  font-family:var(--mono);font-size:max(12px,.625rem);letter-spacing:0.01em;text-transform:none;font-weight:500;
 }
 .frame__k b{font-weight:700;letter-spacing:.1em}
 .frame__id{display:flex;align-items:center;gap:.6rem;min-width:0}
@@ -952,7 +955,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
    still perfectly legible as a block. */
 .frame__tag{
   padding:0 var(--gutter) 1.15rem;
-  font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(12px,.625rem);letter-spacing:0.01em;text-transform:none;
   color:var(--ink);font-weight:500;
   display:flex;align-items:center;gap:.45rem;
 }
@@ -969,7 +972,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
    now lives only in the no-subgrid fallback.) */
 .frame__map{background:color-mix(in srgb, var(--fc) 22%, var(--paper));padding:1.3rem var(--gutter) 1.55rem}
 .frame__map h4{
-  font-family:var(--mono);font-size:.5625rem;letter-spacing:.14em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(12px,.5625rem);letter-spacing:0.01em;text-transform:none;
   color:var(--ink);margin-bottom:.6rem;display:flex;align-items:center;gap:.4rem;
 }
 .frame__map h4::before{content:"";width:8px;height:8px;flex:none;background:var(--fc)}
@@ -983,7 +986,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 }
 .frame__map li{display:flex;gap:.65rem;align-items:baseline}
 .frame__no{
-  font-family:var(--mono);font-size:.5625rem;letter-spacing:.08em;
+  font-family:var(--mono);font-size:max(12px,.5625rem);letter-spacing:.08em;
   color:var(--ink);opacity:.45;flex:none;
 }
 .frame__st{min-width:0}
@@ -995,14 +998,14 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
    still has a colour change at every seam — parity would not survive the wrap */
 .filters{display:flex;flex-wrap:wrap;margin-bottom:1.75rem}
 .fchip{
-  font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(12px,.625rem);letter-spacing:0.01em;text-transform:none;
   border:0;background:color-mix(in srgb, var(--kc,var(--ink)) 17%, var(--paper));color:var(--ink);
   padding:0 1rem;min-height:44px;cursor:pointer;
   display:inline-flex;align-items:center;gap:.45rem;
   transition:background .2s var(--ease),color .2s var(--ease);
 }
-.fchip:hover{background:color-mix(in srgb, var(--kc,var(--ink)) 34%, var(--paper))}
-.fchip[aria-pressed="true"],.fchip[aria-pressed="true"]:hover{background:var(--ink);color:var(--paper)}
+@media (hover:hover) and (pointer:fine){.fchip:hover{background:color-mix(in srgb, var(--kc,var(--ink)) 34%, var(--paper))}}
+.fchip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}@media (hover:hover) and (pointer:fine){.fchip[aria-pressed="true"]:hover{background:var(--ink);color:var(--paper)}}
 .fchip i{width:11px;height:11px;background:var(--kc,var(--ink));display:block}
 
 .src{
@@ -1012,15 +1015,15 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 }
 .src__k{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-bottom:.1rem}
 .pill{
-  font-family:var(--mono);font-size:.5625rem;letter-spacing:.12em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(12px,.5625rem);letter-spacing:0.01em;text-transform:none;
   padding:.2rem .45rem;background:var(--k);color:var(--on-k);font-weight:500;
 }
 .src h4{font-size:1.125rem;font-weight:800;letter-spacing:-.03em;line-height:1.12}
-.src__by{font-family:var(--mono);font-size:.625rem;color:var(--ink-3);letter-spacing:.04em}
+.src__by{font-family:var(--mono);font-size:max(12px,.625rem);color:var(--ink-3);letter-spacing:.04em}
 .src p{font-size:.8125rem;line-height:1.55;color:var(--ink-2);max-width:66ch}
 .src p b{color:var(--ink)}
 .src__link{
-  font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;
+  font-family:var(--mono);font-size:max(12px,.625rem);letter-spacing:0.01em;text-transform:none;
   margin-top:auto;color:var(--ink);font-weight:700;
   display:inline-flex;align-items:flex-end;align-self:flex-start;
   min-height:44px;padding-top:.75rem;
@@ -1039,13 +1042,13 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
 .cav{padding:1.75rem var(--gutter) 1.9rem;background:color-mix(in srgb, var(--fc) 24%, var(--paper));min-width:0}
 .cav h4{font-size:1.0625rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.4rem}
 .cav p{font-size:.8125rem;line-height:1.55;color:var(--ink-2)}
-.cav__n{font-family:var(--mono);font-size:.625rem;color:var(--ink-2);letter-spacing:.14em;display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem}
+.cav__n{font-family:var(--mono);font-size:max(12px,.625rem);color:var(--ink-2);letter-spacing:.14em;display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem}
 .cav__n::before{content:"";width:9px;height:9px;flex:none;background:var(--fc)}
 
 footer{padding-block:2.5rem 3.5rem;background:var(--ink);color:var(--paper)}
-footer p{font-family:var(--mono);font-size:.6875rem;line-height:1.9;letter-spacing:.03em;opacity:.7;max-width:74ch}
-footer .home{display:inline-flex;align-items:center;min-height:44px;margin-top:1.5rem;padding:0 .95rem;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:.6875rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
-footer .home:hover,footer .home:active{background:var(--pink);color:var(--on-pink)}
+footer p{font-family:var(--mono);font-size:max(12px,.6875rem);line-height:1.9;letter-spacing:.03em;opacity:.7;max-width:74ch}
+footer .home{display:inline-flex;align-items:center;min-height:44px;margin-top:1.5rem;padding:0 .95rem;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:max(12px,.6875rem);font-weight:500;letter-spacing:0.01em;text-transform:none;text-decoration:none;transition:background-color .2s var(--ease),color .2s var(--ease)}
+footer .home:active{background:var(--pink);color:var(--on-pink)}@media (hover:hover) and (pointer:fine){footer .home:hover{background:var(--pink);color:var(--on-pink)}}
 
 /* --------------------------------------------------------------- motion */
 /* Only transform, opacity and stroke-dashoffset are animated. The previous set
@@ -1091,7 +1094,7 @@ footer .home:hover,footer .home:active{background:var(--pink);color:var(--on-pin
    Everything is one-shot — the observer unobserves on first intersection, so
    nothing re-animates on the way back up, which is the difference between a
    reveal and a gimmick. */
-.rv-js .rise, .rv-js .stagger > *, .rv-js .sec__head .sec__t > *{
+:where(html.kit-js) .rv-js .rise,.rv-js .stagger > *,.rv-js .sec__head .sec__t > *{
   opacity:0;transform:translateY(30px);
   transition:opacity .8s var(--ease),transform .8s var(--ease);
 }
@@ -2281,5 +2284,6 @@ document.getElementById("theme").addEventListener("click", function(){
   S.init({key:"where-are-you",scan:".verse cite, .frame h3, .reg__nm",versions:["NIV","NASB","ESV","KJV","NLT"]});
 })();
 </script>
+<nav class="kit-versions" aria-label="Page versions" data-ru-aria-label="Версии страницы"><a href="/old/2026-12-17/where-are-you/" data-ru="Прежняя версия, 17 декабря" data-ru-href="/old/2026-12-17/where-are-you/ru/">Earlier version, Dec 17</a><a href="/changes/#where-are-you" data-ru="Что изменилось">What changed</a></nav>
 </body>
 </html>

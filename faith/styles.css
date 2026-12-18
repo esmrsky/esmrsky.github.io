@@ -177,14 +177,14 @@ h1, h2, h3, h4 {
 p + p { margin-top: 1.1em; }
 
 a { color: var(--gold-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--ink); }
+@media (hover:hover) and (pointer:fine){a:hover{ color: var(--ink); }}
 
 .smallcaps {
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size:max(12px,0.72rem);
   font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
 }
 
 .muted { color: var(--ink-soft); }
@@ -192,9 +192,9 @@ a:hover { color: var(--ink); }
 /* ---------- scroll reveals ---------- */
 /* Hidden only while scripting is live (html.rv-on, set in <head>; dropped again if the
    observer has not answered within 2.5s), so a failed script never strands the text. */
-html.rv-on .reveal:not(.in) { opacity: 0; transform: translateY(26px); }
+html.rv-on .reveal:not(.in){ opacity: 0; transform: translateY(26px); }
 .reveal {
-  transition: opacity 0.7s cubic-bezier(.2, .7, .3, 1), transform 0.7s cubic-bezier(.2, .7, .3, 1);
+  transition:opacity 0.7s var(--kit-ease,cubic-bezier(.23,1,.32,1)), transform 0.7s var(--kit-ease,cubic-bezier(.23,1,.32,1));
   transition-delay: var(--rd, 0s);
 }
 .reveal.in { opacity: 1; transform: none; }
@@ -205,7 +205,7 @@ html.rv-on .reveal:not(.in) { opacity: 0; transform: translateY(26px); }
 /* staggered grids: the container reveals, children follow in sequence */
 html.rv-on .stagger:not(.in) > * { opacity: 0; transform: translateY(22px); }
 .stagger > * {
-  transition: opacity 0.6s cubic-bezier(.2, .7, .3, 1), transform 0.6s cubic-bezier(.2, .7, .3, 1);
+  transition:opacity 0.6s var(--kit-ease,cubic-bezier(.23,1,.32,1)), transform 0.6s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 .stagger.in > * { opacity: 1; transform: none; }
 .stagger.in > *:nth-child(2) { transition-delay: 0.07s; }
@@ -256,7 +256,7 @@ html.rv-on .stagger:not(.in) > * { opacity: 0; transform: translateY(22px); }
   background: linear-gradient(90deg, var(--c, var(--gold)), color-mix(in srgb, var(--c, var(--gold)) 25%, transparent));
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.9s cubic-bezier(.2, .7, .3, 1) 0.15s;
+  transition:transform 0.9s var(--kit-ease,cubic-bezier(.23,1,.32,1)) 0.15s;
 }
 
 :is(h1, h2, h3, h4).in:has(> .rule-draw)::after,
@@ -272,9 +272,7 @@ html:not(.rv-on) :is(h1, h2, h3, h4):has(> .rule-draw)::after { transform: scale
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
-  background: color-mix(in srgb, var(--paper) 86%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
   border-bottom: 1px solid var(--line-soft);
 }
 
@@ -330,10 +328,10 @@ html:not(.rv-on) :is(h1, h2, h3, h4):has(> .rule-draw)::after { transform: scale
   background: var(--gold-hi);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.22s cubic-bezier(.2, .7, .3, 1);
+  transition:transform 0.22s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
-.nav-links a:hover { color: var(--ink); }
-.nav-links a:hover::after { transform: scaleX(1); }
+@media (hover:hover) and (pointer:fine){.nav-links a:hover{ color: var(--ink); }}
+@media (hover:hover) and (pointer:fine){.nav-links a:hover::after{ transform: scaleX(1); }}
 .nav-links a.active { color: var(--gold-deep); }
 .nav-links a.active::after { transform: scaleX(1); }
 
@@ -347,9 +345,9 @@ html:not(.rv-on) :is(h1, h2, h3, h4):has(> .rule-draw)::after { transform: scale
   background: var(--card-2);
   color: var(--ink-soft);
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  transition:color 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1)), border-color 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1)), background 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
-.theme-toggle:hover { color: var(--ink); border-color: var(--ink-faint); background: var(--card); }
+@media (hover:hover) and (pointer:fine){.theme-toggle:hover{ color: var(--ink); border-color: var(--ink-faint); background: var(--card); }}
 /* The 40px circle reads right beside the switcher; the tap target reaches the 44px floor,
    the same way .dirsw's does. The picker and the nav links get the same invisible margin. */
 .theme-toggle, .verpick-btn { position: relative; }
@@ -370,18 +368,18 @@ html:not(.rv-on) :is(h1, h2, h3, h4):has(> .rule-draw)::after { transform: scale
 .verpick-btn {
   display: flex; align-items: center; gap: 6px;
   font-family: var(--sans);
-  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.09em;
+  font-size:max(12px,0.68rem); font-weight: 700; letter-spacing: 0.09em;
   color: var(--ink-soft);
   background: var(--card-2);
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 11px 12px 11px 11px;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  transition:border-color 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1)), color 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1)), background 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
-.verpick-btn:hover { color: var(--ink); border-color: var(--ink-faint); background: var(--card); }
+@media (hover:hover) and (pointer:fine){.verpick-btn:hover{ color: var(--ink); border-color: var(--ink-faint); background: var(--card); }}
 .verpick-ic { width: 13px; height: 13px; color: var(--gold); flex-shrink: 0; }
-.verpick-caret { width: 12px; height: 12px; color: var(--ink-faint); transition: transform 0.18s ease; }
+.verpick-caret { width: 12px; height: 12px; color: var(--ink-faint); transition:transform 0.18s var(--kit-ease,cubic-bezier(.23,1,.32,1)); }
 .verpick.open .verpick-btn { color: var(--ink); border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); background: var(--card); }
 .verpick.open .verpick-caret { transform: rotate(180deg); }
 
@@ -402,8 +400,8 @@ html:not(.rv-on) :is(h1, h2, h3, h4):has(> .rule-draw)::after { transform: scale
 }
 .verpick-head {
   display: block; padding: 5px 9px 7px;
-  font-family: var(--sans); font-size: 0.56rem; font-weight: 700;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint);
+  font-family: var(--sans); font-size:max(12px,0.56rem); font-weight: 700;
+  letter-spacing:0.01em; text-transform:none; color: var(--ink-faint);
   border-bottom: 1px dashed var(--line-soft); margin-bottom: 5px;
 }
 .verpick-opt {
@@ -413,13 +411,13 @@ html:not(.rv-on) :is(h1, h2, h3, h4):has(> .rule-draw)::after { transform: scale
   color: var(--ink-soft);
 }
 .verpick-opt .code {
-  font-family: var(--sans); font-size: 0.7rem; font-weight: 700;
+  font-family: var(--sans); font-size:max(12px,0.7rem); font-weight: 700;
   letter-spacing: 0.1em; color: var(--ink);
 }
 .verpick-opt .full {
-  font-family: var(--sans); font-size: 0.66rem; color: var(--ink-faint);
+  font-family: var(--sans); font-size:max(12px,0.66rem); color: var(--ink-faint);
 }
-.verpick-opt:hover, .verpick-opt.cursor { background: var(--card-2); color: var(--ink); }
+.verpick-opt.cursor{ background: var(--card-2); color: var(--ink); }@media (hover:hover) and (pointer:fine){.verpick-opt:hover{ background: var(--card-2); color: var(--ink); }}
 .verpick-opt[aria-selected="true"] { background: color-mix(in srgb, var(--gold) 13%, transparent); }
 .verpick-opt[aria-selected="true"] .code { color: var(--gold); }
 
@@ -554,14 +552,14 @@ html:not(.rv-on) :is(h1, h2, h3, h4):has(> .rule-draw)::after { transform: scale
   font-family: var(--sans);
   font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   text-decoration: none;
   padding: 1rem 1.7rem;
   border-radius: 999px;
   position: relative;
   overflow: hidden;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition:transform 0.18s var(--kit-ease,cubic-bezier(.23,1,.32,1)), box-shadow 0.18s var(--kit-ease,cubic-bezier(.23,1,.32,1)), border-color 0.18s var(--kit-ease,cubic-bezier(.23,1,.32,1)), color 0.18s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 .btn svg { width: 15px; height: 15px; }
 
@@ -573,13 +571,13 @@ html:not(.rv-on) :is(h1, h2, h3, h4):has(> .rule-draw)::after { transform: scale
   width: 55%; height: 100%;
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.18), transparent);
   transform: skewX(-18deg);
-  transition: left 0.55s cubic-bezier(.2, .7, .3, 1);
+  transition:left 0.55s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
-.btn-solid:hover { color: var(--paper); transform: translateY(-2px); box-shadow: 0 12px 28px color-mix(in srgb, var(--ink) 26%, transparent); }
-.btn-solid:hover::after { left: 130%; }
+@media (hover:hover) and (pointer:fine){.btn-solid:hover{ color: var(--paper); transform: translateY(-2px); box-shadow: 0 12px 28px color-mix(in srgb, var(--ink) 26%, transparent); }}
+@media (hover:hover) and (pointer:fine){.btn-solid:hover::after{ left: 130%; }}
 
 .btn-ghost { color: var(--ink); border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 55%, transparent); }
-.btn-ghost:hover { border-color: var(--gold); color: var(--ink); transform: translateY(-2px); }
+@media (hover:hover) and (pointer:fine){.btn-ghost:hover{ border-color: var(--gold); color: var(--ink); transform: translateY(-2px); }}
 
 .hero-scroll {
   margin: 3.6rem auto 0;
@@ -750,13 +748,13 @@ strong { font-weight: 600; }
   border-radius: var(--r);
   padding: 1.7rem 1.6rem;
   position: relative;
-  transition: transform 0.22s cubic-bezier(.2, .7, .3, 1), box-shadow 0.22s cubic-bezier(.2, .7, .3, 1), border-color 0.22s ease;
+  transition:transform 0.22s var(--kit-ease,cubic-bezier(.23,1,.32,1)), box-shadow 0.22s var(--kit-ease,cubic-bezier(.23,1,.32,1)), border-color 0.22s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
-.card:hover {
+@media (hover:hover) and (pointer:fine){.card:hover{
   transform: translateY(-4px);
   box-shadow: var(--shadow-lift);
   border-color: color-mix(in srgb, var(--c, var(--gold)) 38%, var(--line));
-}
+}}
 .card h3 { font-size: 1.35rem; margin-bottom: 0.55rem; }
 .card p { font-size: 1rem; line-height: 1.62; color: var(--ink-soft); }
 
@@ -781,9 +779,9 @@ strong { font-weight: 600; }
   line-height: 1;
   color: color-mix(in srgb, var(--c-greek) 8%, transparent);
   pointer-events: none;
-  transition: color 0.25s ease, transform 0.25s ease;
+  transition:color 0.25s var(--kit-ease,cubic-bezier(.23,1,.32,1)), transform 0.25s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
-.greek-card:hover::before { color: color-mix(in srgb, var(--c-greek) 15%, transparent); transform: translateY(-4px); }
+@media (hover:hover) and (pointer:fine){.greek-card:hover::before{ color: color-mix(in srgb, var(--c-greek) 15%, transparent); transform: translateY(-4px); }}
 .greek-word {
   font-family: var(--serif-display);
   font-size: 2.3rem;
@@ -792,10 +790,10 @@ strong { font-weight: 600; }
 }
 .greek-translit {
   font-family: var(--sans);
-  font-size: 0.74rem;
+  font-size:max(12px,0.74rem);
   font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   color: color-mix(in srgb, var(--c-greek) 56%, var(--ink));   /* caption size: 80% left it at 4.41:1 */
   margin: 0.4rem 0 0.85rem;
 }
@@ -812,11 +810,11 @@ strong { font-weight: 600; }
   background: color-mix(in srgb, var(--c, var(--gold)) 5%, var(--card));
   border: 1px solid color-mix(in srgb, var(--c, var(--gold)) 22%, var(--line));
   border-left: 3px solid var(--c, var(--gold-hi));
-  border-radius: 6px;
+  border-radius:0 6px 6px 0;
   padding: 1.4rem 1.5rem;
-  transition: transform 0.22s cubic-bezier(.2, .7, .3, 1), box-shadow 0.22s cubic-bezier(.2, .7, .3, 1);
+  transition:transform 0.22s var(--kit-ease,cubic-bezier(.23,1,.32,1)), box-shadow 0.22s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
-.verse-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+@media (hover:hover) and (pointer:fine){.verse-card:hover{ transform: translateY(-3px); box-shadow: var(--shadow-lift); }}
 /* Scripture meant to be READ uses the text face, not the display face.
    Cormorant is a display Garamond — gorgeous at 3rem in the hero, but its
    italic strokes go thin and muddy at reading size, worst of all on dark.
@@ -829,7 +827,7 @@ strong { font-weight: 600; }
   font-size: 1.3rem;
   line-height: 1.6;
   color: var(--ink);
-  transition: opacity 0.25s ease;
+  transition:opacity 0.25s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 .verse-card blockquote.is-swapping { opacity: 0.35; }
 .verse-card cite { display: block; margin-top: 0.75rem; font-style: normal; color: color-mix(in srgb, var(--c, var(--gold)) 56%, var(--ink)); }
@@ -842,7 +840,7 @@ strong { font-weight: 600; }
 }
 
 /* any live-verse blockquote (hero, pulls, grand) */
-[data-verse] { transition: opacity 0.25s ease; }
+[data-verse] { transition:opacity 0.25s var(--kit-ease,cubic-bezier(.23,1,.32,1)); }
 [data-verse].is-swapping { opacity: 0.35; }
 
 /* ---------- mirror (faith vs fear) ---------- */
@@ -884,16 +882,16 @@ strong { font-weight: 600; }
 .mirror-col li strong {
   display: block;
   font-family: var(--sans);
-  font-size: 0.74rem;
+  font-size:max(12px,0.74rem);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   margin-bottom: 0.3rem;
 }
 .mirror-faith li strong { color: color-mix(in srgb, var(--mir-a) 54%, var(--ink)); }
 .mirror-fear li strong { color: color-mix(in srgb, var(--mir-b) 54%, var(--ink)); }
 .mirror-col .ref-link { color: inherit; border-bottom-color: color-mix(in srgb, var(--ink) 38%, transparent); }
-.mirror-col .ref-link:hover { color: var(--ink); }
+@media (hover:hover) and (pointer:fine){.mirror-col .ref-link:hover{ color: var(--ink); }}
 
 /* ---------- steps (how faith works) ---------- */
 .steps { counter-reset: step; margin-top: 3rem; }
@@ -964,9 +962,9 @@ strong { font-weight: 600; }
   border-radius: 999px;
   background: var(--paper);
   border: 3px solid color-mix(in srgb, var(--c) 75%, var(--ink));
-  transition: background 0.2s ease;
+  transition:background 0.2s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
-.moment:hover::before { background: color-mix(in srgb, var(--c) 45%, var(--paper)); }
+@media (hover:hover) and (pointer:fine){.moment:hover::before{ background: color-mix(in srgb, var(--c) 45%, var(--paper)); }}
 .moment-ref .smallcaps { color: color-mix(in srgb, var(--c) 56%, var(--ink)); display: inline-block; margin-bottom: 0.3rem; }
 .moment-ref .smallcaps .ref-link { color: inherit; }
 .moment-ref h3 { font-size: 1.5rem; line-height: 1.12; margin-bottom: 0.6rem; }
@@ -1064,8 +1062,8 @@ strong { font-weight: 600; }
   font-family: var(--sans);
   font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   color: var(--ink-faint);
 }
 
@@ -1085,7 +1083,7 @@ strong { font-weight: 600; }
   width: max-content;
   animation: ribbon-slide 60s linear infinite;
 }
-.ribbon:hover .ribbon-track { animation-play-state: paused; }
+@media (hover:hover) and (pointer:fine){.ribbon:hover .ribbon-track{ animation-play-state: paused; }}
 @keyframes ribbon-slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } }
 .ribbon-track span {
@@ -1098,7 +1096,7 @@ strong { font-weight: 600; }
   align-items: center;
   gap: 2.6rem;
 }
-.ribbon-track span::after { content: "✦"; font-size: 0.6rem; color: var(--gold-hi); font-style: normal; }
+.ribbon-track span::after { content: "✦"; font-size:max(12px,0.6rem); color: var(--gold-hi); font-style: normal; }
 
 /* ---------- chips & filters (miracles page) ---------- */
 .chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0 1.1rem; }
@@ -1113,9 +1111,9 @@ strong { font-weight: 600; }
   background: var(--card);
   color: var(--ink-soft);
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  transition:border-color 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1)), color 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1)), background 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1)), transform 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
-.chip:hover { border-color: var(--ink-faint); color: var(--ink); transform: translateY(-1px); }
+@media (hover:hover) and (pointer:fine){.chip:hover{ border-color: var(--ink-faint); color: var(--ink); transform: translateY(-1px); }}
 .chip.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 /* ---------- the kind filters wear the colour they filter ----------
@@ -1135,10 +1133,10 @@ strong { font-weight: 600; }
   border-color: color-mix(in srgb, var(--ck) 40%, var(--line));
   color: color-mix(in srgb, var(--ck) 58%, var(--ink));
 }
-.chip[data-type]:not([data-type="all"]):hover {
+@media (hover:hover) and (pointer:fine){.chip[data-type]:not([data-type="all"]):hover{
   border-color: color-mix(in srgb, var(--ck) 62%, var(--line));
   color: color-mix(in srgb, var(--ck) 44%, var(--ink));
-}
+}}
 .chip[data-type]:not([data-type="all"]).on {
   background: color-mix(in srgb, var(--ck) 86%, var(--ink));
   border-color: transparent;
@@ -1166,7 +1164,7 @@ strong { font-weight: 600; }
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.78rem 1.1rem 0.78rem 2.5rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:border-color 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1)), box-shadow 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 .search-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent); }
 .search-input::placeholder { color: var(--ink-faint); }
@@ -1187,9 +1185,9 @@ strong { font-weight: 600; }
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  transition: transform 0.22s cubic-bezier(.2, .7, .3, 1), box-shadow 0.22s cubic-bezier(.2, .7, .3, 1);
+  transition:transform 0.22s var(--kit-ease,cubic-bezier(.23,1,.32,1)), box-shadow 0.22s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
-.mcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+@media (hover:hover) and (pointer:fine){.mcard:hover{ transform: translateY(-4px); box-shadow: var(--shadow-lift); }}
 @media (prefers-reduced-motion: no-preference) {
   .mcard { animation: card-in 0.35s ease backwards; }
   @keyframes card-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -1205,10 +1203,10 @@ strong { font-weight: 600; }
 .mcard-tags { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
 .tag {
   font-family: var(--sans);
-  font-size: 0.63rem;
+  font-size:max(12px,0.63rem);
   font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   padding: 0.3rem 0.6rem;
   border-radius: 4px;
 }
@@ -1229,7 +1227,7 @@ strong { font-weight: 600; }
   padding: 0.8rem 0.95rem;
   background: color-mix(in srgb, var(--gold-hi) 10%, transparent);
   border-left: 2px solid var(--gold-hi);
-  border-radius: 4px;
+  border-radius:0 4px 4px 0;
   font-size: 0.92rem;
   line-height: 1.52;
 }
@@ -1237,14 +1235,14 @@ strong { font-weight: 600; }
   display: block;
   color: color-mix(in srgb, var(--gold) 56%, var(--ink));
   margin-bottom: 0.3rem;
-  font-size: 0.6rem;
+  font-size:max(12px,0.6rem);
 }
 .mcard .mcard-src {
   margin-top: auto;
   padding-top: 0.75rem;
   border-top: 1px dashed var(--line-soft);
   font-family: var(--sans);
-  font-size: 0.74rem;
+  font-size:max(12px,0.74rem);
   letter-spacing: 0.02em;
   line-height: 1.5;
   color: var(--ink-faint);
@@ -1312,7 +1310,7 @@ strong { font-weight: 600; }
 .footer .footer-note { max-width: 66ch; margin-top: 1.4rem; opacity: 0.78; }
 .footer-links { display: flex; gap: 1.5rem; margin-top: 2.2rem; flex-wrap: wrap; }
 .footer-links a { text-decoration: none; padding: 0.4rem 0; }
-.footer-links a:hover { text-decoration: underline; }
+@media (hover:hover) and (pointer:fine){.footer-links a:hover{ text-decoration: underline; }}
 
 /* ============================================================
    SCRIPTURE SYSTEM (ported from the-thread)
@@ -1326,8 +1324,8 @@ strong { font-weight: 600; }
   white-space: nowrap;
   cursor: pointer;
 }
-.ref-link:hover { color: var(--gold-deep); border-bottom-color: var(--gold-deep); border-bottom-style: solid; }
-.footer .ref-link:hover { color: var(--gold-hi); border-bottom-color: var(--gold-hi); }
+@media (hover:hover) and (pointer:fine){.ref-link:hover{ color: var(--gold-deep); border-bottom-color: var(--gold-deep); border-bottom-style: solid; }}
+@media (hover:hover) and (pointer:fine){.footer .ref-link:hover{ color: var(--gold-hi); border-bottom-color: var(--gold-hi); }}
 cite .ref-link { color: inherit; }
 .ref-separator { color: var(--ink-faint); }
 
@@ -1338,8 +1336,6 @@ cite .ref-link { color: inherit; }
   display: none;
   max-width: 350px;
   background: color-mix(in srgb, var(--card) 96%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1.5px solid var(--line);
   border-radius: var(--r);
   padding: 14px 16px;
@@ -1359,10 +1355,10 @@ cite .ref-link { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .verse-tooltip { transition: none; } }
 .verse-tooltip .tooltip-ref {
   font-family: var(--sans);
-  font-size: 0.64rem;
+  font-size:max(12px,0.64rem);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   color: var(--gold);
   margin-bottom: 6px;
   display: block;
@@ -1370,14 +1366,14 @@ cite .ref-link { color: inherit; }
 .verse-tooltip .tooltip-text {
   white-space: pre-line;
   min-height: 3.1em;
-  transition: opacity 0.15s ease;
+  transition:opacity 0.15s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 .verse-tooltip .tooltip-text.is-loading { opacity: 0.45; }
 .verse-fallback-note {
   display: block;
   margin-top: 6px;
   font-family: var(--sans);
-  font-size: 0.6rem;
+  font-size:max(12px,0.6rem);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-faint);
@@ -1385,8 +1381,8 @@ cite .ref-link { color: inherit; }
 .tooltip-actions { display: flex; margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
 .tooltip-actions.is-hint {
   display: block;
-  font-family: var(--sans); font-size: 0.6rem; font-weight: 700;
-  letter-spacing: 0.11em; text-transform: uppercase;
+  font-family: var(--sans); font-size:max(12px,0.6rem); font-weight: 700;
+  letter-spacing:0.01em; text-transform:none;
   color: var(--ink-faint);
 }
 .tooltip-context-button {
@@ -1396,10 +1392,10 @@ cite .ref-link { color: inherit; }
   color: var(--gold-deep);
   padding: 9px 13px;
   font-family: var(--sans);
-  font-size: 0.64rem;
+  font-size:max(12px,0.64rem);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   cursor: pointer;
 }
 
@@ -1430,9 +1426,7 @@ cite .ref-link { color: inherit; }
   @keyframes ctx-veil { from { opacity: 0; } to { opacity: 1; } }
 }
 .verse-context-dialog::backdrop {
-  background: color-mix(in srgb, var(--paper) 18%, rgba(0, 0, 0, 0.72));
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
+  background: color-mix(in srgb, var(--paper) 18%, rgba(0,0,0,.96));
 }
 .context-dialog-inner {
   display: flex; flex-direction: column;
@@ -1459,7 +1453,7 @@ cite .ref-link { color: inherit; }
   cursor: pointer;
 }
 .context-dialog-close svg { width: 15px; height: 15px; display: block; }
-.context-dialog-close:hover { color: var(--ink); border-color: var(--ink-faint); }
+@media (hover:hover) and (pointer:fine){.context-dialog-close:hover{ color: var(--ink); border-color: var(--ink-faint); }}
 .context-dialog-body {
   flex: 1 1 auto;
   min-height: 0;
@@ -1469,7 +1463,7 @@ cite .ref-link { color: inherit; }
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--gold) 55%, var(--line)) transparent;
   overscroll-behavior: contain;
-  transition: opacity 0.18s ease;
+  transition:opacity 0.18s var(--kit-ease,cubic-bezier(.23,1,.32,1));
   font-family: var(--serif-text);
 }
 .context-dialog-body.is-refreshing { opacity: 0.4; }
@@ -1486,8 +1480,8 @@ cite .ref-link { color: inherit; }
 .context-fallback-note { margin: 12px 0 0; }
 .context-heading {
   display: block; margin: 1.1em 0 0.35em;
-  font-family: var(--sans); font-size: 0.66em; font-weight: 700;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint);
+  font-family: var(--sans); font-size:max(12px,0.66em); font-weight: 700;
+  letter-spacing:0.01em; text-transform:none; color: var(--ink-faint);
   line-height: 1.3;
 }
 .context-passage > .context-heading:first-child { margin-top: 0; }
@@ -1504,7 +1498,7 @@ cite .ref-link { color: inherit; }
   margin-right: 0.3em;
   color: var(--ink-faint);
   font-family: var(--sans);
-  font-size: 0.62em;
+  font-size:max(12px,0.62em);
   font-weight: 700;
 }
 /* The mark covers the whole verse, its number included. Set on `.ctx-t` it began one glyph in,
@@ -1535,13 +1529,13 @@ cite .ref-link { color: inherit; }
   color: var(--gold-deep);
   background: color-mix(in srgb, var(--gold) 9%, var(--card));
   font-family: var(--sans);
-  font-size: 0.65rem;
+  font-size:max(12px,0.65rem);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   cursor: pointer;
 }
-.context-more-button:hover { background: color-mix(in srgb, var(--gold) 14%, var(--card)); }
+@media (hover:hover) and (pointer:fine){.context-more-button:hover{ background: color-mix(in srgb, var(--gold) 14%, var(--card)); }}
 .context-more-button:disabled { cursor: wait; opacity: 0.58; }
 
 /* ---------- misc ---------- */
@@ -1630,17 +1624,17 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
   background: color-mix(in srgb, var(--c, var(--gold)) 6%, var(--card));
   border: 1px solid color-mix(in srgb, var(--c, var(--gold)) 24%, var(--line));
   border-left: 3px solid var(--c, var(--gold-hi));
-  border-radius: 6px;
+  border-radius:0 6px 6px 0;
 }
 
 .brief-head {
   display: block;
   margin-bottom: 0.7rem;
   font-family: var(--sans);
-  font-size: 0.68rem;
+  font-size:max(12px,0.68rem);
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   color: color-mix(in srgb, var(--c, var(--gold)) 58%, var(--ink));
 }
 
@@ -1681,10 +1675,10 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
 .drawer-deep > summary { font-weight: 500; gap: 0.7rem; }
 .drawer-kicker {
   font-family: var(--sans);
-  font-size: 0.6rem;
+  font-size:max(12px,0.6rem);
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   color: color-mix(in srgb, var(--c, var(--gold)) 54%, var(--ink));
   border: 1px solid color-mix(in srgb, var(--c, var(--gold)) 30%, var(--line));
   border-radius: 999px;
@@ -1731,12 +1725,12 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
   line-height: 1.45;
   color: var(--ink);
   border-radius: var(--r);
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition:background-color 0.18s var(--kit-ease,cubic-bezier(.23,1,.32,1)), color 0.18s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 
 .drawer > summary::-webkit-details-marker { display: none; }
 .drawer > summary::marker { content: ""; }
-.drawer > summary:hover { background: color-mix(in srgb, var(--c, var(--gold)) 9%, transparent); }
+@media (hover:hover) and (pointer:fine){.drawer > summary:hover{ background: color-mix(in srgb, var(--c, var(--gold)) 9%, transparent); }}
 .drawer > summary:focus-visible { outline: 2px solid var(--c, var(--gold)); outline-offset: 2px; }
 
 /* The plus. One pseudo-element, two background layers: the horizontal stroke stays, the
@@ -1754,9 +1748,7 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
   background-repeat: no-repeat, no-repeat;
   background-position: center, center;
   background-size: 9px 1.6px, 1.6px 9px;
-  transition: transform 0.26s cubic-bezier(.2, .7, .3, 1),
-              background-size 0.26s cubic-bezier(.2, .7, .3, 1),
-              border-color 0.18s ease;
+  transition:transform 0.26s var(--kit-ease,cubic-bezier(.23,1,.32,1)), background-size 0.26s var(--kit-ease,cubic-bezier(.23,1,.32,1)), border-color 0.18s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 
 .drawer[open] > summary::before {
@@ -1773,8 +1765,7 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
 .drawer::details-content {
   block-size: 0;
   overflow: hidden;
-  transition: block-size 0.34s cubic-bezier(.2, .7, .3, 1),
-              content-visibility 0.34s allow-discrete;
+  transition:block-size 0.34s var(--kit-ease,cubic-bezier(.23,1,.32,1)), content-visibility 0.34s allow-discrete var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 .drawer[open]::details-content { block-size: auto; }
 
@@ -1819,10 +1810,10 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
   display: block;
   margin-bottom: 0.3rem;
   font-family: var(--sans);
-  font-size: 0.66rem;
+  font-size:max(12px,0.66rem);
   font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   color: var(--ink-faint);
 }
 
@@ -1832,7 +1823,7 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
    looking at. The click still opens the passage around it — that is the part that adds
    something — so the link keeps looking like a link. */
 .ref-link[data-written] { border-bottom-style: dashed; }
-.ref-link[data-written]:hover { border-bottom-style: solid; }
+@media (hover:hover) and (pointer:fine){.ref-link[data-written]:hover{ border-bottom-style: solid; }}
 
 /* ==========================================================================
    THE PASSAGE DIALOG IS A READER
@@ -1857,8 +1848,7 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
 
 .context-passage {
   font-size: calc(1.06rem * var(--ctx-fs));
-  transition: font-size 260ms cubic-bezier(.2, .7, .3, 1),
-              line-height 260ms cubic-bezier(.2, .7, .3, 1);
+  transition:font-size 260ms var(--kit-ease,cubic-bezier(.23,1,.32,1)), line-height 260ms var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 
 .verse-context-dialog[data-ctx-lh="snug"] .context-passage { line-height: 1.72; }
@@ -1883,11 +1873,11 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
   background: var(--card);
   color: var(--ink-soft);
   cursor: pointer;
-  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  transition:color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1)), border-color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1)), background-color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 
 .ctxprefs-btn svg { width: 18px; height: 18px; }
-.ctxprefs-btn:hover { color: var(--ink); border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
+@media (hover:hover) and (pointer:fine){.ctxprefs-btn:hover{ color: var(--ink); border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }}
 .ctxprefs.open .ctxprefs-btn { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 60%, var(--line)); }
 
 .ctxprefs-menu {
@@ -1910,10 +1900,10 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
   display: block;
   margin: 0 0 6px;
   font-family: var(--sans);
-  font-size: 0.62rem;
+  font-size:max(12px,0.62rem);
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   color: var(--ink-faint);
 }
 
@@ -1937,16 +1927,16 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
   background: var(--paper-2);
   color: var(--ink-soft);
   cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  transition:border-color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1)), background-color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1)), color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 
 .ctxp-faces button b { font-size: 1.05rem; font-weight: 600; line-height: 1; }
 .ctxp-faces button i { font-size: 0.82rem; font-style: italic; line-height: 1.1; }
-.ctxp-faces button span { font-family: var(--sans); font-size: 0.56rem; letter-spacing: 0.04em; color: var(--ink-faint); }
+.ctxp-faces button span { font-family: var(--sans); font-size:max(12px,0.56rem); letter-spacing: 0.04em; color: var(--ink-faint); }
 .ctxp-faces button[data-v="text"] b, .ctxp-faces button[data-v="text"] i { font-family: var(--read-text); }
 .ctxp-faces button[data-v="display"] b, .ctxp-faces button[data-v="display"] i { font-family: var(--read-display); }
 .ctxp-faces button[data-v="sans"] b, .ctxp-faces button[data-v="sans"] i { font-family: var(--read-sans); }
-.ctxp-faces button:hover { color: var(--ink); border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+@media (hover:hover) and (pointer:fine){.ctxp-faces button:hover{ color: var(--ink); border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }}
 
 .ctxp-faces button[aria-pressed="true"] {
   color: var(--gold);
@@ -1973,15 +1963,15 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
   background: transparent;
   color: var(--ink-soft);
   font-family: var(--sans);
-  font-size: 0.66rem;
+  font-size:max(12px,0.66rem);
   font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition:background-color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1)), color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 
-.ctxp-seg button:hover, .ctxp-step button:hover:not(:disabled) { color: var(--ink); }
+@media (hover:hover) and (pointer:fine){.ctxp-seg button:hover,.ctxp-step button:hover:not(:disabled){ color: var(--ink); }}
 
 .ctxp-seg button[aria-pressed="true"] {
   color: var(--gold);
@@ -1997,7 +1987,7 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
   flex: 1 1 auto;
   text-align: center;
   font-family: var(--sans);
-  font-size: 0.66rem;
+  font-size:max(12px,0.66rem);
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--ink-soft);
@@ -2020,14 +2010,14 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
   background: var(--card-2);
   color: var(--ink-soft);
   font-family: var(--sans);
-  font-size: 0.62rem;
+  font-size:max(12px,0.62rem);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   cursor: pointer;
-  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  transition:color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1)), border-color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1)), background-color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
-.ctx-shows button:hover { color: var(--ink); border-color: var(--ink-faint); }
+@media (hover:hover) and (pointer:fine){.ctx-shows button:hover{ color: var(--ink); border-color: var(--ink-faint); }}
 /* Compound selector, never a bare `.is-on` — the estate's immunity pattern against a later
    variant clobbering the base declaration it was meant to vary. */
 .ctx-shows button[aria-pressed="true"] {
@@ -2048,19 +2038,19 @@ html[lang="ru"] .nav-links a::after { left: 0.4rem; right: 0.4rem; }
   background: var(--paper-2);
   color: var(--ink-soft);
   font-family: var(--sans);
-  font-size: 0.66rem;
+  font-size:max(12px,0.66rem);
   font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing:0.01em;
+  text-transform:none;
   cursor: pointer;
-  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  transition:color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1)), border-color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1)), background-color 0.16s var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
 
-.ctxp-reset:hover {
+@media (hover:hover) and (pointer:fine){.ctxp-reset:hover{
   color: var(--gold);
   border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
   background: color-mix(in srgb, var(--gold) 8%, var(--card));
-}
+}}
 
 /* On a phone the dialog's controls are tight; the panel takes the width it needs and opens
    from the right edge of the screen rather than off it. */
