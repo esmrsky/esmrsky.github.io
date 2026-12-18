@@ -5,9 +5,10 @@
   const CH = window.CH, LN = window.LN;
   const { NOW, T, esc, col, tiny, tf, MARKS, kids, alive, living, PY, peopleOf, READ, share, fmtSize, bins, BIN } = LN;
   const V = (LN.views = {});
+  const RU = LN.RU, RL = (en, ru) => (RU ? ru : en), pl = LN.pl;
   const f = n => Math.round(n * 10) / 10;
   const byStart = CH.traditions.slice().sort((a, b) => a.start - b.start);
-  const span = t => t.start + (t.end ? " to " + t.end : " to today");
+  const span = t => t.start + (t.end ? RL(" to ", " – ") + t.end : RL(" to today", " – наши дни"));
   const tipT = t => `${t.short} · ${span(t)}${LN.size[t.id] ? " · " + fmtSize(t.id) : ""}`;
   const btn = (open, label) => `data-open="${open}" tabindex="0" role="button" aria-label="${esc(label)}"`;
   const logw = v => (Math.log10(v) + 1.4) / 4.55; // 40 thousand maps to 0, 1.4 billion to 1
@@ -29,7 +30,7 @@
     axis += `<text class="yr" x="${R}" y="${base + 24}" text-anchor="middle">${NOW}</text><line class="base" x1="${L}" y1="${base + 8}" x2="${R}" y2="${base + 8}"/>`;
     MARKS.forEach(m => {
       const x = m === NOW ? R : X(m), n = alive(m);
-      grid += `<g class="pill" data-tip="${n} bodies on the map in ${m}"><rect x="${f(x - 17)}" y="34" width="34" height="20" rx="10"/><text x="${f(x)}" y="48" text-anchor="middle">${n}</text></g>`;
+      grid += `<g class="pill" data-tip="${RL(`${n} bodies on the map in ${m}`, `${n} ${pl(n, ["традиция", "традиции", "традиций"])} на карте в ${m} году`)}"><rect x="${f(x - 17)}" y="34" width="34" height="20" rx="10"/><text x="${f(x)}" y="48" text-anchor="middle">${n}</text></g>`;
     });
     if (MARKS.indexOf(NOW) >= 0) grid += `<line class="era" x1="${R}" y1="${top - 20}" x2="${R}" y2="${base + 8}"/>`;
 
@@ -68,9 +69,9 @@
       const x = X(c.year); let row = last.findIndex(v => x - v > 13); if (row < 0) row = 0; last[row] = x;
       dots += `<path class="cd" data-c="${c.id}" ${btn("c/" + c.id, c.name)} data-tip="${esc(c.name + " · " + c.when)}" d="${diamond(x, base + 42 + row * 12, 5)}" fill="${LN.councilColor[c.g]}"/>`;
     });
-    axis += `<text class="trk" x="${L}" y="${H - 4}">COUNCILS AND CONFESSIONS</text>`;
+    axis += `<text class="trk" x="${L}" y="${H - 4}">${RL("COUNCILS AND CONFESSIONS", "СОБОРЫ И ИСПОВЕДАНИЯ")}</text>`;
 
-    return `<div class="scroll"><svg class="vz flow" viewBox="0 0 ${W} ${H}" style="--mw:980px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="Flow view: every tradition as a stream from the year 30 to today"><defs>${defs}</defs><g class="grid">${grid}</g>${axis}<g class="links">${links}</g><g class="ribs">${ribs}</g>${caps}<g class="labels">${labels}</g><g class="hits">${hits}</g>${dots}</svg></div>`;
+    return `<div class="scroll"><svg class="vz flow" viewBox="0 0 ${W} ${H}" style="--mw:980px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="${RL("Flow view: every tradition as a stream from the year 30 to today", "Поток: каждая традиция как поток от 30 года до наших дней")}"><defs>${defs}</defs><g class="grid">${grid}</g>${axis}<g class="links">${links}</g><g class="ribs">${ribs}</g>${caps}<g class="labels">${labels}</g><g class="hits">${hits}</g>${dots}</svg></div>`;
   };
 
   /* ═════ RADIAL: the tree grown outward, people as dots ═════ */
@@ -139,7 +140,7 @@
       if (!t.end) { const e = pol(a, R1); ends += `<circle class="end" data-t="${t.id}" cx="${f(e[0])}" cy="${f(e[1])}" r="${f(LN.size[t.id] ? 2.6 + 4.4 * logw(LN.size[t.id]) : 3)}" fill="${c}"/>`; }
     });
 
-    return `<div class="scroll center"><svg class="vz radial" viewBox="0 0 ${W} ${H}" style="--mw:820px;--vmax:${Math.round(W * 1.05)}px" role="group" aria-label="Radial view: the family tree grown outward from the year 30, with people as dots">${rings}<g class="ribs">${lines}</g>${ends}<g class="hits">${hits}</g><g class="people">${ppl}</g><g class="labels">${labels}</g></svg></div>`;
+    return `<div class="scroll center"><svg class="vz radial" viewBox="0 0 ${W} ${H}" style="--mw:820px;--vmax:${Math.round(W * 1.05)}px" role="group" aria-label="${RL("Radial view: the family tree grown outward from the year 30, with people as dots", "Круг: родословное древо, растущее наружу от 30 года, люди показаны точками")}">${rings}<g class="ribs">${lines}</g>${ends}<g class="hits">${hits}</g><g class="people">${ppl}</g><g class="labels">${labels}</g></svg></div>`;
   };
 
   /* ═════ MATRIX: texts by traditions ═════ */
@@ -168,7 +169,7 @@
         y += P;
       });
     });
-    return `<div class="scroll"><svg class="vz matrix" viewBox="0 0 ${W} ${y + 8}" style="--mw:${Math.round(W * 0.86)}px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="Matrix view: 29 disputed texts by tradition, colored by the reading each one takes">${heads}${body}</svg></div>`;
+    return `<div class="scroll"><svg class="vz matrix" viewBox="0 0 ${W} ${y + 8}" style="--mw:${Math.round(W * 0.86)}px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="${RL("Matrix view: 29 disputed texts by tradition, colored by the reading each one takes", "Матрица: 29 спорных текстов по традициям, цвет показывает прочтение каждой")}">${heads}${body}</svg></div>`;
   };
   // Color the cells: by reading when nothing is picked, or by agreement with the picked tradition.
   V.paintMatrix = function (root, focus) {
@@ -216,13 +217,13 @@
       } else if (it.r >= 16 && !soft) text = `<text class="bv" x="${f(it.x)}" y="${f(it.y + 3.5)}" font-size="9.5" text-anchor="middle">${esc(num)}</text>`;
       circles += `<g class="bb${soft ? " soft" : ""}" data-t="${t.id}" ${btn("t/" + t.id, t.name)} data-tip="${esc(t.short + " · " + t.size)}"><circle cx="${f(it.x)}" cy="${f(it.y)}" r="${f(it.r)}" fill="url(#bg-${t.family})" stroke="${c}"/>${text}</g>`;
     });
-    const rank = items.map(it => `<a class="rk" href="#/scale/t/${it.t.id}" data-t="${it.t.id}"><span class="rk-n">${esc(tiny(it.t))}</span><span class="rk-b"><i style="width:${f(Math.max(2, logw(it.v) * 100))}%;background:${col(it.t)}"></i></span><span class="rk-v">${esc(LN.soft[it.t.id] ? "no figure" : fmtSize(it.t.id))}</span></a>`).join("");
+    const rank = items.map(it => `<a class="rk" href="#/scale/t/${it.t.id}" data-t="${it.t.id}"><span class="rk-n">${esc(tiny(it.t))}</span><span class="rk-b"><i style="width:${f(Math.max(2, logw(it.v) * 100))}%;background:${col(it.t)}"></i></span><span class="rk-v">${esc(LN.soft[it.t.id] ? RL("no figure", "нет цифры") : fmtSize(it.t.id))}</span></a>`).join("");
     const chip = t => `<a class="chip" href="#/scale/t/${t.id}" data-t="${t.id}" style="--c:${col(t)}"><i></i>${esc(tiny(t))}</a>`;
     const inside = living.filter(t => !LN.size[t.id]), gone = CH.traditions.filter(t => t.end);
-    return `<div class="scale-wrap"><div class="scroll"><svg class="vz scale" viewBox="0 0 ${W} ${H}" style="--mw:560px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="Scale view: living traditions as circles sized by their estimated membership today"><defs>${defs}</defs>${circles}</svg></div>
-      <div class="rank"><h3 class="mono">Ranked, log scale</h3>${rank}
-        <h3 class="mono">Counted inside another figure</h3><div class="chips">${inside.map(chip).join("")}</div>
-        <h3 class="mono">No longer a living body</h3><div class="chips">${gone.map(chip).join("")}</div></div></div>`;
+    return `<div class="scale-wrap"><div class="scroll"><svg class="vz scale" viewBox="0 0 ${W} ${H}" style="--mw:560px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="${RL("Scale view: living traditions as circles sized by their estimated membership today", "Масштаб: живые традиции как круги, размер по оценке числа членов сегодня")}"><defs>${defs}</defs>${circles}</svg></div>
+      <div class="rank"><h3 class="mono">${RL("Ranked, log scale", "По размеру, логарифмическая шкала")}</h3>${rank}
+        <h3 class="mono">${RL("Counted inside another figure", "Учтены в другой цифре")}</h3><div class="chips">${inside.map(chip).join("")}</div>
+        <h3 class="mono">${RL("No longer a living body", "Больше не существуют")}</h3><div class="chips">${gone.map(chip).join("")}</div></div></div>`;
   };
 
   /* ═════ PULSE: the record in 50-year steps ═════ */
@@ -242,7 +243,7 @@
         pp += `<circle class="pd" data-p="${p.id}" data-open="p/${p.id}" data-tip="${esc(p.n + " · " + p.d)}" cx="${f(px)}" cy="${py}" r="4.3" fill="${p.t && T[p.t] ? col(p.t) : "#9AA3B2"}"/>`;
       });
       const n = B.events.length + B.people.length + B.councils.length;
-      if (n) hit += `<rect class="bin" data-bin="${b}" ${btn("y/" + b, b + " to " + (b + BIN - 1))} data-tip="${b} to ${b + BIN - 1} · ${B.events.length} events · ${B.people.length} people · ${B.councils.length} councils" x="${f(X(b))}" y="30" width="${f(bw)}" height="${yC + 14 - 30}"/>`;
+      if (n) hit += `<rect class="bin" data-bin="${b}" ${btn("y/" + b, b + RL(" to ", "–") + (b + BIN - 1))} data-tip="${RL(`${b} to ${b + BIN - 1} · ${B.events.length} events · ${B.people.length} people · ${B.councils.length} councils`, `${b}–${b + BIN - 1} · ${B.events.length} ${pl(B.events.length, ["событие", "события", "событий"])} · ${B.people.length} ${pl(B.people.length, ["человек", "человека", "человек"])} · ${B.councils.length} ${pl(B.councils.length, ["собор", "собора", "соборов"])}`)}" x="${f(X(b))}" y="30" width="${f(bw)}" height="${yC + 14 - 30}"/>`;
     });
     const last = [-99, -99];
     CH.councils.slice().sort((a, b) => a.year - b.year).forEach(c => {
@@ -258,10 +259,11 @@
     MARKS.forEach(m => { const n = alive(m); marks += `<circle class="am" cx="${f(X(m))}" cy="${f(ya(n))}" r="3.4"/><text class="an" x="${f(X(m))}" y="${f(ya(n) - 9)}" text-anchor="middle">${n}</text>`; });
     for (let y = 250; y <= 2000; y += 250) axis += `<line class="tick" x1="${f(X(y))}" y1="${yA1}" x2="${f(X(y))}" y2="${yA1 + 6}"/><text class="yr" x="${f(X(y))}" y="${yA1 + 22}" text-anchor="middle">${y}</text>`;
     const trk = (y, s) => `<text class="trk" x="${L + 4}" y="${y}">${s}</text>`;
-    return `<div class="scroll"><svg class="vz pulse" viewBox="0 0 ${W} ${H}" style="--mw:940px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="Pulse view: events, people, councils and living bodies in 50-year steps">
+    return `<div class="scroll"><svg class="vz pulse" viewBox="0 0 ${W} ${H}" style="--mw:940px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="${RL("Pulse view: events, people, councils and living bodies in 50-year steps", "Пульс: события, люди, соборы и живые традиции по 50 лет")}">
       <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4D7CFE" stop-opacity=".42"/><stop offset="1" stop-color="#4D7CFE" stop-opacity="0"/></linearGradient></defs>
       ${bg}<line class="base" x1="${L}" y1="${yE}" x2="${R}" y2="${yE}"/><line class="base" x1="${L}" y1="${yP}" x2="${R}" y2="${yP}"/><line class="base" x1="${L}" y1="${yA1}" x2="${R}" y2="${yA1}"/>
-      ${trk(48, CH.events.length + " EVENTS")}${trk(yE + 22, CH.people.length + " PEOPLE")}${trk(yC - 20, CH.councils.length + " COUNCILS AND CONFESSIONS")}${trk(yA0 + 4, "BODIES ALIVE")}
+      ${RU ? trk(48, CH.events.length + " " + pl(CH.events.length, ["СОБЫТИЕ", "СОБЫТИЯ", "СОБЫТИЙ"])) + trk(yE + 22, CH.people.length + " " + pl(CH.people.length, ["ЧЕЛОВЕК", "ЧЕЛОВЕКА", "ЧЕЛОВЕК"])) + trk(yC - 20, CH.councils.length + " " + pl(CH.councils.length, ["СОБОР И ИСПОВЕДАНИЕ", "СОБОРА И ИСПОВЕДАНИЯ", "СОБОРОВ И ИСПОВЕДАНИЙ"])) + trk(yA0 + 4, "ЖИВЫЕ ТРАДИЦИИ")
+        : trk(48, CH.events.length + " EVENTS") + trk(yE + 22, CH.people.length + " PEOPLE") + trk(yC - 20, CH.councils.length + " COUNCILS AND CONFESSIONS") + trk(yA0 + 4, "BODIES ALIVE")}
       ${ev}<path class="area" d="${line}V${yA1}H${f(X(30))}Z" fill="url(#ag)"/><path class="aline" d="${line}"/>${marks}${axis}
       <g class="hits">${hit}</g><g class="people">${pp}</g>${cc}</svg></div>`;
   };

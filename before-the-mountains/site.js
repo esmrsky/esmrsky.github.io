@@ -61,7 +61,9 @@
   var VERS = ['NIV', 'NASB', 'NLT', 'ESV', 'AMP', 'KJV', 'TPT'];
   S.init({ key: 'before-the-mountains', scan: '#read', versions: VERS });
   var host = d.getElementById('pickerHost');
-  if (host) { host.innerHTML = S.pickerHtml('Bible translation'); S.wirePicker(host, 'Verses read in'); }
+  /* Russian pages (/before-the-mountains/ru/...) read НРП live; their verse slots carry no baked text. */
+  var RU = !!(S.isRu && S.isRu());
+  if (host) { host.innerHTML = S.pickerHtml(RU ? 'Перевод Библии' : 'Bible translation'); S.wirePicker(host, RU ? 'Стихи читаются в переводе' : 'Verses read in'); }
 
   var FAILED = /^(Reference not recognized|Verse not found|Could not retrieve)/;
   var strip = function (text) {
@@ -76,6 +78,7 @@
   var fill = function (el) {
     var v = S.getVersion(), g = gen, t = el._t, tag = tagFor(el);
     if (v === BAKED) { t.innerHTML = el._base; if (tag) tag.textContent = v; return; }
+    if (!el._base) t.textContent = RU ? 'Загружаю стих…' : 'Loading…';
     t.style.opacity = '.45';
     S.loadVerse(el.dataset.verse, v).then(function (raw) {
       if (g !== gen) return;
@@ -84,8 +87,8 @@
       var text = strip(String(raw).replace(/<[^>]+>/g, ''));
       t.style.opacity = '';
       if (!text || FAILED.test(text)) {
-        t.innerHTML = el._base;
-        if (tag) tag.textContent = BAKED + ', ' + v + ' unavailable';
+        if (el._base) { t.innerHTML = el._base; if (tag) tag.textContent = BAKED + ', ' + v + (RU ? ' недоступен' : ' unavailable'); }
+        else { t.textContent = RU ? 'Не удалось загрузить текст стиха.' : 'The verse could not be loaded.'; if (tag) tag.textContent = v + (RU ? ' недоступен' : ' unavailable'); }
         return;
       }
       t.textContent = text;

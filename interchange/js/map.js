@@ -3,7 +3,7 @@
    Drawn once as a still SVG; every later change is a class toggle or an overlay path. */
 (function () {
   "use strict";
-  const CH = window.CH, X = CH.x, T = X.T, esc = X.esc, END = X.END;
+  const CH = window.CH, X = CH.x, T = X.T, esc = X.esc, END = X.END, L_ = X.L;
   const LW = 7;                       // line width
   const f = n => (Math.round(n * 10) / 10).toString();
 
@@ -43,22 +43,22 @@
   };
   // The title block and key, drawn in the empty quarter below the medieval West.
   function poster(G) {
-    const x = G.PX(1078), y = G.LY(8.4), n = [[CH.traditions.length, "Lines"], [CH.events.length, "Stations"], [CH.debates.length, "Junctions"], [CH.people.length, "People"], [CH.councils.length, "Councils"]];
-    let s = `<g class="poster" aria-hidden="true"><text class="pk" x="${f(x)}" y="${f(y)}">SYSTEM MAP · THE YEAR 30 TO ${END}</text>`;
-    s += `<text class="ph" x="${f(x - 2)}" y="${f(y + 50)}">Church history,</text><text class="ph" x="${f(x - 2)}" y="${f(y + 95)}">drawn as a transit map.</text>`;
+    const x = G.PX(1078), y = G.LY(8.4), n = [[CH.traditions.length, L_("Lines")], [CH.events.length, L_("Stations")], [CH.debates.length, L_("Junctions")], [CH.people.length, L_("People")], [CH.councils.length, L_("Councils")]];
+    let s = `<g class="poster" aria-hidden="true"><text class="pk" x="${f(x)}" y="${f(y)}">${L_("SYSTEM MAP · THE YEAR 30 TO {0}", END)}</text>`;
+    s += `<text class="ph" x="${f(x - 2)}" y="${f(y + 50)}">${L_("Church history,")}</text><text class="ph" x="${f(x - 2)}" y="${f(y + 95)}">${L_("drawn as a transit map.")}</text>`;
     n.forEach((k, i) => (s += `<text class="pn" x="${f(x + i * 98)}" y="${f(y + 152)}">${k[0]}</text><text class="pl" x="${f(x + 1 + i * 98)}" y="${f(y + 168)}">${k[1].toUpperCase()}</text>`));
     const ky = y + 204, kx = [x, x + 172, x + 344];
     s += `<line class="rule" x1="${f(x)}" x2="${f(x + 490)}" y1="${f(y + 184)}" y2="${f(y + 184)}"/>`;
     // row 1
-    s += `<path class="ks" d="M${f(kx[0])},${f(ky)}h30"/><circle class="dot" cx="${f(kx[0] + 15)}" cy="${f(ky)}" r="5.4"/><text class="kt" x="${f(kx[0] + 38)}" y="${f(ky + 4)}">Key moment</text>`;
-    s += `<path class="ks" d="M${f(kx[1])},${f(ky - 5)}h30M${f(kx[1])},${f(ky + 7)}h30"/><path class="cn" d="M${f(kx[1] + 15)},${f(ky - 5)}v12"/><circle class="dot" cx="${f(kx[1] + 15)}" cy="${f(ky - 5)}" r="4.4"/><circle class="dot" cx="${f(kx[1] + 15)}" cy="${f(ky + 7)}" r="4.4"/><text class="kt" x="${f(kx[1] + 38)}" y="${f(ky + 4)}">Shared by lines</text>`;
-    s += `<path class="ks" d="M${f(kx[2])},${f(ky)}h30"/><circle class="pip" cx="${f(kx[2] + 15)}" cy="${f(ky)}" r="2.4"/><text class="kt" x="${f(kx[2] + 38)}" y="${f(ky + 4)}">Other stop</text>`;
+    s += `<path class="ks" d="M${f(kx[0])},${f(ky)}h30"/><circle class="dot" cx="${f(kx[0] + 15)}" cy="${f(ky)}" r="5.4"/><text class="kt" x="${f(kx[0] + 38)}" y="${f(ky + 4)}">${L_("Key moment")}</text>`;
+    s += `<path class="ks" d="M${f(kx[1])},${f(ky - 5)}h30M${f(kx[1])},${f(ky + 7)}h30"/><path class="cn" d="M${f(kx[1] + 15)},${f(ky - 5)}v12"/><circle class="dot" cx="${f(kx[1] + 15)}" cy="${f(ky - 5)}" r="4.4"/><circle class="dot" cx="${f(kx[1] + 15)}" cy="${f(ky + 7)}" r="4.4"/><text class="kt" x="${f(kx[1] + 38)}" y="${f(ky + 4)}">${L_("Shared by lines")}</text>`;
+    s += `<path class="ks" d="M${f(kx[2])},${f(ky)}h30"/><circle class="pip" cx="${f(kx[2] + 15)}" cy="${f(ky)}" r="2.4"/><text class="kt" x="${f(kx[2] + 38)}" y="${f(ky + 4)}">${L_("Other stop")}</text>`;
     // row 2
     const k2 = ky + 28;
-    s += `<path class="ks" d="M${f(kx[0])},${f(k2)}h24"/><path class="ke" d="M${f(kx[0] + 24)},${f(k2 - 8)}v16"/><text class="kt" x="${f(kx[0] + 38)}" y="${f(k2 + 4)}">End of a line</text>`;
-    s += `<g class="wk"><path d="M${f(kx[1] + 4)},${f(k2)}h22"/><circle cx="${f(kx[1] + 2)}" cy="${f(k2)}" r="3"/><circle cx="${f(kx[1] + 28)}" cy="${f(k2)}" r="3"/></g><text class="kt" x="${f(kx[1] + 38)}" y="${f(k2 + 4)}">Influence, not descent</text>`;
-    s += `<g class="zone-lb"><rect x="${f(kx[2] + 6)}" y="${f(k2 - 8.5)}" width="17" height="17" rx="2"/><text class="zn" x="${f(kx[2] + 14.5)}" y="${f(k2 + 4.5)}" text-anchor="middle">1</text></g><text class="kt" x="${f(kx[2] + 38)}" y="${f(k2 + 4)}">Era</text>`;
-    s += `<text class="pt" x="${f(x)}" y="${f(k2 + 34)}">Pick a line to trace it back to the year 30. Pick a station to see what happened there.</text></g>`;
+    s += `<path class="ks" d="M${f(kx[0])},${f(k2)}h24"/><path class="ke" d="M${f(kx[0] + 24)},${f(k2 - 8)}v16"/><text class="kt" x="${f(kx[0] + 38)}" y="${f(k2 + 4)}">${L_("End of a line")}</text>`;
+    s += `<g class="wk"><path d="M${f(kx[1] + 4)},${f(k2)}h22"/><circle cx="${f(kx[1] + 2)}" cy="${f(k2)}" r="3"/><circle cx="${f(kx[1] + 28)}" cy="${f(k2)}" r="3"/></g><text class="kt" x="${f(kx[1] + 38)}" y="${f(k2 + 4)}">${L_("Influence, not descent")}</text>`;
+    s += `<g class="zone-lb"><rect x="${f(kx[2] + 6)}" y="${f(k2 - 8.5)}" width="17" height="17" rx="2"/><text class="zn" x="${f(kx[2] + 14.5)}" y="${f(k2 + 4.5)}" text-anchor="middle">1</text></g><text class="kt" x="${f(kx[2] + 38)}" y="${f(k2 + 4)}">${L_("Era")}</text>`;
+    s += `<text class="pt" x="${f(x)}" y="${f(k2 + 34)}">${L_("Pick a line to trace it back to the year 30. Pick a station to see what happened there.")}</text></g>`;
     return s;
   }
   const yAt = (l, x) => (x < l.xs - 0.5 || x > l.xEnd + 0.5) ? null : x >= l.xe ? l.y : l.ys + (l.y - l.ys) * (x - l.xs) / (l.xe - l.xs);
@@ -180,7 +180,7 @@
     });
     // line names at the start of each line
     ids.forEach(id => {
-      const l = L[id], name = X.head(id), yr = id === "early" ? "c. 30" : String(l.t.start);
+      const l = L[id], name = X.head(id), yr = id === "early" ? L_("c. 30") : String(l.t.start);
       const w = tw(name, 12.5) + tw(yr, 11) + 6, x = l.bx[0] + 13;
       let best = null;
       [0, 26, 52, 84, 120, 165, 215].forEach((dx, n) => [-1, 1].forEach(side => {
@@ -254,8 +254,8 @@
     s += `<g class="lines">`;
     drawOrder.forEach(id => {
       const l = L[id], d = startPiece(l, l.xEnd), t = l.t, kc = X.ink(l.c);
-      const yrs = id === "early" ? "about 30 to 1054" : t.end ? `${t.start} to ${t.end}` : `${t.start} to today`;
-      s += `<g class="ln" data-id="${id}" style="--c:${l.c}" tabindex="0" role="button" aria-label="${esc(t.name)} line, ${yrs}">`;
+      const yrs = id === "early" ? L_("about 30 to 1054") : t.end ? L_("{0} to {1}", t.start, t.end) : L_("{0} to today", t.start);
+      s += `<g class="ln" data-id="${id}" style="--c:${l.c}" tabindex="0" role="button" aria-label="${L_("{0} line, {1}", esc(t.name), yrs)}">`;
       s += `<path class="hit" d="${d}"/><path class="tr" d="${d}"/>`;
       if (t.end) s += `<path class="cap" d="M${f(l.xEnd)},${f(l.y - 8)}V${f(l.y + 8)}"/>`;
       if (!t.parent) s += `<path class="cap" d="M${f(l.xs)},${f(l.y - 8)}V${f(l.y + 8)}"/>`;
@@ -289,11 +289,11 @@
       CH.eras.map((e, i) => `<rect class="zone z${i % 2}" x="${f(i ? PX(e.from) : 0)}" y="0" width="${f((i === CH.eras.length - 1 ? W : PX(e.to)) - (i ? PX(e.from) : 0))}" height="${H}"/>`).join("") +
       drawOrder.map(id => `<path d="${startPiece(L[id], L[id].xEnd)}" stroke="${L[id].c}"/>`).join("") + `</svg>`;
 
-    host.innerHTML = `<div class="map-scroll" tabindex="-1"><svg class="map-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="System map: every Christian tradition as a transit line, from the year 30 to today">${s}</svg><div class="map-pad"></div></div>
+    host.innerHTML = `<div class="map-scroll" tabindex="-1"><svg class="map-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${L_("System map: every Christian tradition as a transit line, from the year 30 to today")}">${s}</svg><div class="map-pad"></div></div>
       <div class="map-foot">
-        <div class="zones" role="group" aria-label="Jump to an era">${CH.eras.map((e, i) => `<button type="button" data-era="${i}" title="${esc(e.name)}, ${esc(e.label)}"><b>${i + 1}</b><span>${esc(e.name)}</span><i>${e.from === 30 ? "30" : e.from}</i></button>`).join("")}</div>
+        <div class="zones" role="group" aria-label="${L_("Jump to an era")}">${CH.eras.map((e, i) => `<button type="button" data-era="${i}" title="${esc(e.name)}, ${esc(e.label)}"><b>${i + 1}</b><span>${esc(e.name)}</span><i>${e.from === 30 ? "30" : e.from}</i></button>`).join("")}</div>
         <div class="mini" role="presentation">${mini}<span class="mini-view"></span></div>
-        <div class="zoom" role="group" aria-label="Zoom"><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="1" aria-label="Zoom in">+</button></div>
+        <div class="zoom" role="group" aria-label="${L_("Zoom")}"><button type="button" data-z="-1" aria-label="${L_("Zoom out")}">−</button><button type="button" data-z="1" aria-label="${L_("Zoom in")}">+</button></div>
       </div><div class="tip" aria-hidden="true"></div>`;
 
     const scroller = host.querySelector(".map-scroll"), svg = scroller.firstChild, routeG = svg.querySelector(".route");

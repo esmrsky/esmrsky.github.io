@@ -7,12 +7,26 @@ lines, every picture, every test and practice, and the insights. Each item
 carries a theme, which sets its hue and icon on the page.
 """
 import html
+import hashlib
 import json
 import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ITEMS = json.load(open(os.path.join(HERE, "audio.json")))
+
+RU_THEME = {"hearing": "Слышание", "testing": "Проверка голоса", "counterfeit": "Подделки", "silence": "Молчание",
+            "presence": "Присутствие", "calling": "Призвание", "gifts": "Дары", "work": "Работа", "body": "Тело и отдых"}
+RU_TAB = {"quotes": "Цитаты", "pictures": "Образы", "tests": "Проверки и практики", "insights": "Мысли"}
+RU_GRADE = {"contested": "Спорно", "teaching": "Учение"}
+
+
+def ru(en, tr):
+    """data-ru for tools/build-ru.py, fingerprinted on the English as smartquotes.py will leave it."""
+    en = en.replace("'", "\u2019")
+    return (f' data-ru="{html.escape(tr, quote=True)}"'
+            f' data-ru-src="{hashlib.sha256(" ".join(en.split()).encode("utf-8")).hexdigest()[:10]}"')
+
 
 THEMES = [  # key, label, hue, icon
     ("hearing", "Hearing", "channels", "ear"),
@@ -51,8 +65,9 @@ def parts_label(it):
     if not nums:
         return ""
     if len(ps) == 1 and ps[0].get("t"):
-        return f'Part {nums[0]} · {ps[0]["t"]}'
-    return ("Part " if len(nums) == 1 else "Parts ") + ", ".join(str(n) for n in nums)
+        return (f'Part {nums[0]} · {ps[0]["t"]}', f'Часть {nums[0]} · {ps[0]["t"]}')
+    joined = ", ".join(str(n) for n in nums)
+    return (("Part " if len(nums) == 1 else "Parts ") + joined, ("Часть " if len(nums) == 1 else "Части ") + joined)
 
 
 def order(items):
@@ -70,9 +85,14 @@ def wrap(it, inner, cls):
 
 
 def meta(*bits):
+    """Each bit is English text or an (English, Russian) pair."""
     bits = [b for b in bits if b]
+    def one(b):
+        if isinstance(b, tuple):
+            return f"<span{ru(b[0], b[1])}>{b[0]}</span>"
+        return f"<span>{b}</span>"
     return '<p class="ai-meta">' + '<span class="dot" aria-hidden="true">·</span>'.join(
-        f"<span>{b}</span>" for b in bits) + "</p>"
+        one(b) for b in bits) + "</p>"
 
 
 def quote(it):
@@ -87,7 +107,7 @@ def quote(it):
 
 def line(it):
     inner = (f'<figure class="aq host"><blockquote><p>{e(it.get("text"))}</p></blockquote>'
-             f'<figcaption>{ic("headphones")}The hosts</figcaption></figure>' + meta(parts_label(it)))
+             f'<figcaption{ru(ic("headphones") + "The hosts", ic("headphones") + "Ведущие")}>{ic("headphones")}The hosts</figcaption></figure>' + meta(parts_label(it)))
     return wrap(it, inner, "q-item")
 
 
@@ -97,7 +117,7 @@ def picture(it):
     inner = (f'<div class="ai-top">{ic(T[th][2])}<h4>{e(it.get("title"))}</h4></div>'
              f'<p>{e(it.get("picture"))}</p>'
              f'<p class="pt"><span class="arr" aria-hidden="true">→</span>{e(it.get("point"))}</p>'
-             + meta(("From " + frm) if frm.lower() != "the hosts" else "The hosts' picture", parts_label(it)))
+             + meta(("From " + frm, "Источник: " + frm) if frm.lower() != "the hosts" else ("The hosts' picture", "Образ ведущих"), parts_label(it)))
     return wrap(it, inner, "pc")
 
 
@@ -108,12 +128,13 @@ def test(it):
     if it.get("grade"):
         g = e(it["grade"])
         cls = "contested" if "contest" in g.lower() else "teaching"
-        grade = f'<p class="tc-grade"><span class="v {cls}">{g.capitalize()}</span> {e(it.get("caution"))}</p>'
+        grade = (f'<p class="tc-grade"><span class="v {cls}"{ru(g.capitalize(), RU_GRADE.get(g.lower(), g.capitalize()))}>{g.capitalize()}</span> '
+                 f'{e(it.get("caution"))}</p>')
     ex = it.get("example")
-    exh = f'<div class="ex"><span class="ex-l">Example</span><p>{e(ex)}</p></div>' if ex else ""
+    exh = f'<div class="ex"><span class="ex-l"{ru("Example", "Пример")}>Example</span><p>{e(ex)}</p></div>' if ex else ""
     inner = (f'<div class="ai-top">{ic(T[th][2])}<h4>{e(it.get("title"))}</h4></div>'
              f'<ol class="steps">{steps}</ol>{exh}{grade}'
-             + meta(("From " + e(it.get("from"))) if it.get("from") else "", parts_label(it)))
+             + meta(("From " + e(it.get("from")), "Источник: " + e(it.get("from"))) if it.get("from") else "", parts_label(it)))
     return wrap(it, inner, "tc")
 
 
@@ -146,9 +167,21 @@ def render_list(items, fn, cls, show, label):
     more = ""
     if len(items) > show:
         more = (f'<button type="button" class="more-btn" aria-expanded="false">'
-                f'<span class="m-open">Show all {len(items)} {label}</span>'
-                f'<span class="m-close">Show fewer</span>{ic("chev")}</button>')
+                f'<span class="m-open"{ru(f"Show all {len(items)} {label}", f"Показать все ({len(items)})")}>Show all {len(items)} {label}</span>'
+                f'<span class="m-close"{ru("Show fewer", "Свернуть")}>Show fewer</span>{ic("chev")}</button>')
     return f'<ol class="{cls}">' + "".join(lis) + "</ol>" + more
+
+
+POINT_EN = ("What the audio series found worth keeping: the best quotes, every picture the hosts used, "
+            "every test and practice with an example, and the insights that tie it together.")
+POINT_RU = ("То, что аудиосерия сочла достойным сохранить: лучшие цитаты, каждый образ, который использовали ведущие, "
+            "каждую проверку и практику с примером и мысли, которые всё связывают.")
+HOW_EN = ("Quotes from people and Scripture use the original wording, checked against the books and talks they come from. "
+          "Lines and pictures marked <b>the hosts</b> are the audio's own words. Anything the episodes got wrong is left out; "
+          "Part 14 lists the corrections.")
+HOW_RU = ("Цитаты людей и Писания приводятся в оригинальной формулировке, сверенной с книгами и выступлениями, откуда они взяты. "
+          "Строки и образы с пометкой <b>ведущие</b> — собственные слова аудио. Всё, в чём выпуски ошиблись, опущено; "
+          "часть 14 перечисляет исправления. Сами цитаты и пункты этого раздела пока даны на английском.")
 
 
 def main():
@@ -158,28 +191,29 @@ def main():
     out.append('''<section class="part" id="audio" data-hue="audio" data-icon="spark" aria-labelledby="h-audio">
   <header class="part-head">
     <span class="badge"><svg class="ic"><use href="#i-spark"/></svg></span>
-    <p class="kicker">Part 15 · From the audio</p>
-    <h2 id="h-audio">The best of the audio</h2>
+    <p class="kicker"''' + ru("Part 15 · From the audio", "Часть 15 · Из аудио") + '''>Part 15 · From the audio</p>
+    <h2 id="h-audio"''' + ru("The best of the audio", "Лучшее из аудио") + '''>The best of the audio</h2>
   </header>
-  <p class="point">What the audio series found worth keeping: the best quotes, every picture the hosts used, every test and practice with an example, and the insights that tie it together.</p>
+  <p class="point"''' + ru(POINT_EN, POINT_RU) + '''>What the audio series found worth keeping: the best quotes, every picture the hosts used, every test and practice with an example, and the insights that tie it together.</p>
   <div class="prose audio-how">
-    <p>Quotes from people and Scripture use the original wording, checked against the books and talks they come from. Lines and pictures marked <b>the hosts</b> are the audio's own words. Anything the episodes got wrong is left out; Part 14 lists the corrections.</p>
+    <p''' + ru(HOW_EN, HOW_RU) + '''>Quotes from people and Scripture use the original wording, checked against the books and talks they come from. Lines and pictures marked <b>the hosts</b> are the audio's own words. Anything the episodes got wrong is left out; Part 14 lists the corrections.</p>
   </div>''')
     # tabs
-    out.append('  <div class="a-tabs" role="tablist" aria-label="Kind of material">')
+    out.append('  <div class="a-tabs" role="tablist" aria-label="Kind of material" data-ru-aria-label="Вид материала">')
     for i, (pid, label, types, _, _) in enumerate(PANELS):
         on = "true" if i == 0 else "false"
         out.append(f'    <button type="button" role="tab" class="a-tab" id="tab-{pid}" aria-controls="ap-{pid}" '
-                   f'aria-selected="{on}" tabindex="{0 if i == 0 else -1}">{ic(TAB_ICON[pid])}{label}'
-                   f'<span class="n">{counts[pid]}</span></button>')
+                   f'aria-selected="{on}" tabindex="{0 if i == 0 else -1}"'
+                   + ru(f'{ic(TAB_ICON[pid])}{label}<span class="n">{counts[pid]}</span>', f'{ic(TAB_ICON[pid])}{RU_TAB[pid]}<span class="n">{counts[pid]}</span>')
+                   + f'>{ic(TAB_ICON[pid])}{label}<span class="n">{counts[pid]}</span></button>')
     out.append("  </div>")
     # theme filter
-    out.append('  <div class="picker a-themes" role="group" aria-label="Filter by theme">')
-    out.append('    <button type="button" class="chip on" data-theme-pick="all" aria-pressed="true">All themes</button>')
+    out.append('  <div class="picker a-themes" role="group" aria-label="Filter by theme" data-ru-aria-label="Фильтр по теме">')
+    out.append('    <button type="button" class="chip on" data-theme-pick="all" aria-pressed="true"' + ru("All themes", "Все темы") + '>All themes</button>')
     for k, label, hue, icon in THEMES:
-        out.append(f'    <button type="button" class="chip" data-hue="{hue}" data-theme-pick="{k}" aria-pressed="false">{ic(icon)}{label}</button>')
+        out.append(f'    <button type="button" class="chip" data-hue="{hue}" data-theme-pick="{k}" aria-pressed="false"{ru(ic(icon) + label, ic(icon) + RU_THEME[k])}>{ic(icon)}{label}</button>')
     out.append("  </div>")
-    out.append('  <p class="a-empty" hidden>Nothing in this theme here. Try another tab.</p>')
+    out.append('  <p class="a-empty" hidden' + ru("Nothing in this theme here. Try another tab.", "В этой теме здесь ничего нет. Попробуй другую вкладку.") + '>Nothing in this theme here. Try another tab.</p>')
     # panels
     for i, (pid, label, types, fn, cls) in enumerate(PANELS):
         hid = "" if i == 0 else " hidden"
@@ -187,9 +221,9 @@ def main():
         if pid == "quotes":
             q = panel_items(("quote",))
             l = panel_items(("line",))
-            out.append('    <h3 class="a-sub">From people and Scripture</h3>')
+            out.append('    <h3 class="a-sub"' + ru("From people and Scripture", "От людей и из Писания") + '>From people and Scripture</h3>')
             out.append("    " + render_list(q, quote, cls, SHOW["quote"], "quotes"))
-            out.append(f'    <h3 class="a-sub">{ic("headphones")}Said on the audio</h3>')
+            out.append(f'    <h3 class="a-sub"{ru(ic("headphones") + "Said on the audio", ic("headphones") + "Сказано в аудио")}>{ic("headphones")}Said on the audio</h3>')
             out.append("    " + render_list(l, line, cls + " host-list", SHOW["line"], "lines"))
         else:
             out.append("    " + render_list(panel_items(types), fn, cls, SHOW[types[0]], label.lower()))

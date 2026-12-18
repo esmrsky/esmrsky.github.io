@@ -37,11 +37,13 @@
   /* ───── people ───── */
   const eraMid = {}; CH.eras.forEach(e => (eraMid[e.id] = (e.from + e.to) / 2));
   // One working year per person, from the dates on their card: the middle of a life, or 20 years before a lone death date.
+  // The Russian page translates p.d and keeps the English date in p.d0, which is what this reads.
   const pyear = p => {
-    const n = (p.d.match(/\d+/g) || []).map(Number); let y;
-    if (/century/.test(p.d) && n.length) y = (n[0] - 1) * 100 + 50;
+    const pd = p.d0 || p.d;
+    const n = (pd.match(/\d+/g) || []).map(Number); let y;
+    if (/century/.test(pd) && n.length) y = (n[0] - 1) * 100 + 50;
     else if (n.length >= 2) y = (n[0] + n[1]) / 2;
-    else if (n.length === 1) y = /^d\./.test(p.d) ? n[0] - 20 : n[0];
+    else if (n.length === 1) y = /^d\./.test(pd) ? n[0] - 20 : n[0];
     else y = eraMid[p.e];
     return Math.max(30, Math.min(NOW, y));
   };
@@ -67,6 +69,11 @@
     const v = LN.size[id];
     if (v == null) return "";
     if (LN.soft[id]) return LN.soft[id];
+    if (LN.RU) {
+      if (LN.under[id]) return "<100 тыс.";
+      const dec = n => String(n).replace(".", ",");
+      return "~" + (v >= 1000 ? dec(r1(v / 1000)) + " млрд" : v >= 10 ? Math.round(v) + " млн" : v >= 1 ? dec(r1(v)) + " млн" : Math.round(v * 1000) + " тыс.");
+    }
     if (LN.under[id]) return "<100K";
     return "~" + (v >= 1000 ? r1(v / 1000) + "B" : v >= 10 ? Math.round(v) + "M" : v >= 1 ? r1(v) + "M" : Math.round(v * 1000) + "K");
   };
@@ -98,12 +105,15 @@
     const set = hi.src === lo ? "" : ` srcset="${esc(lo)} 500w, ${esc(hi.src)} ${hi.w}w" sizes="(max-width: 920px) min(100vw, 600px), 370px"`;
     return `<img src="${esc(lo)}"${set} alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()">`;
   };
-  const initials = n => n.replace(/\(.*?\)/g, "").split(/\s+/).filter(w => /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("");
+  const initials = n => n.replace(/\(.*?\)/g, "").split(/\s+/).filter(w => /^[A-ZА-ЯЁ]/.test(w)).slice(0, 2).map(w => w[0]).join("");
   const face = (p, px, cls) => {
     const im = CH.images[p.w], c = p.t && T[p.t] ? col(p.t) : "#9AA3B2";
     return `<span class="face ${cls || ""}" style="--c:${c}"><i>${esc(initials(p.n))}</i>${im ? `<img src="${esc(thumb(im.src, px || 120))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>`;
   };
 
-  Object.assign(LN, { NOW, T, P, D, C, esc, col, tiny, tf, MARKS, kids, ancestors, descendants, related, alive, living, PY, peopleOf,
+  // Russian plural: pl(5, ["событие", "события", "событий"]) -> "событий".
+  const pl = (n, f) => { const a = Math.abs(n) % 100, b = a % 10; return f[a > 10 && a < 20 ? 2 : b === 1 ? 0 : b >= 2 && b <= 4 ? 1 : 2]; };
+
+  Object.assign(LN, { pl, NOW, T, P, D, C, esc, col, tiny, tf, MARKS, kids, ancestors, descendants, related, alive, living, PY, peopleOf,
     READ, cover, share, overlap, matrixCols, fmtSize, BIN, bins, binOf, thumb, picture, face, eraStops: stops });
 })();

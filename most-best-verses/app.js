@@ -14,6 +14,15 @@
 (() => {
   'use strict';
 
+  /* ---------- the Russian page ----------
+     most-best-verses/ru/ is built from this page by tools/build-ru.py, which marks <html> with
+     data-lang="ru" and loads ru-data.js (the page's own words in Russian). The verse texts are
+     not translated here: they are read live in the НРП through the shared scripture client,
+     and the English translations are shown only as labelled English, for comparison. */
+  const RU = document.documentElement.getAttribute('data-lang') === 'ru';
+  const L = (en, ru) => (RU ? ru : en);
+  const RU_MODE = { light: 'светлое', warm: 'тёплое', dark: 'тёмное', shuffle: 'вперемешку' };
+
   // The drawer offers concrete typeface names; earlier builds stored generic
   // aliases. Map the old values forward so the drawer can show a selection.
   const FONT_ALIASES = {
@@ -248,7 +257,16 @@
   // INITIALIZATION
   // ==========================================================================
   function init() {
+    if (RU && window.EsmrskyScripture && window.EsmrskyScripture.init) {
+      try { window.EsmrskyScripture.init({ key: 'most-best-verses', lang: 'ru' }); } catch (e) { /* the verse face says so */ }
+    }
     initElements();
+    /* The drawer's translation picker chooses between the English six, which the Russian page
+       does not read the passage in, so it is not offered there. */
+    if (RU) {
+      const sec = document.getElementById('drawerSecVersion');
+      if (sec) sec.style.display = 'none';
+    }
     applyTheme(state.theme);
     applyFontStyle(state.fontStyle);
     applyLineHeight(state.lineHeight);
@@ -732,8 +750,9 @@
     }
     if (elements.storyModeBtn) {
       const name = SLIDE_MODE_ICON[state.appearance] || 'sun';
-      elements.storyModeBtn.title = 'Appearance: ' + state.appearance;
-      elements.storyModeBtn.setAttribute('aria-label', 'Appearance: ' + state.appearance);
+      const modeLabel = L('Appearance: ' + state.appearance, 'Оформление: ' + (RU_MODE[state.appearance] || state.appearance));
+      elements.storyModeBtn.title = modeLabel;
+      elements.storyModeBtn.setAttribute('aria-label', modeLabel);
       /* createIcons() replaces the <i> with an <svg>, so the live node is whatever is in
          there now — set the attribute on it and let refreshIcons() redraw. */
       const icon = elements.storyModeBtn.querySelector('svg, i');
@@ -807,9 +826,9 @@
   function setDeeperButton(deep) {
     const label = document.getElementById('storyDeeperBtnText');
     const btn = elements.btnStoryDeeper;
-    if (label) label.textContent = deep ? 'BACK' : 'GO DEEPER';
+    if (label) label.textContent = deep ? L('BACK', 'НАЗАД') : L('GO DEEPER', 'ГЛУБЖЕ');
     if (btn) {
-      btn.title = deep ? 'Back to the verse' : 'Study this verse';
+      btn.title = deep ? L('Back to the verse', 'Вернуться к стиху') : L('Study this verse', 'Изучить этот стих');
       btn.classList.toggle('is-back', deep);
       const icon = btn.querySelector('svg, i');
       if (icon) icon.setAttribute('data-lucide', deep ? 'chevron-left' : 'book-open');
@@ -884,6 +903,8 @@
     if (elements.readerChapterTitle) elements.readerChapterTitle.textContent = ctx.chapterTitle;
     if (elements.readerChapterSummary) elements.readerChapterSummary.textContent = ctx.chapterSummary;
 
+    if (RU) { renderRuContext(verse); return; }
+
     const verData = ctx.versions[ver] || ctx.versions['NIV'];
     let html = '';
 
@@ -907,6 +928,38 @@
     if (elements.readerInlinePassage) elements.readerInlinePassage.innerHTML = html;
   }
 
+  /* The context flow on the Russian page: the shared client's chapter, recut into the study's
+     own spans so it is styled exactly as the English one is. Newest request only paints. */
+  let ruCtxSeq = 0;
+  function renderRuContext(verse) {
+    const box = elements.readerInlinePassage;
+    if (!box) return;
+    const mine = ++ruCtxSeq;
+    box.innerHTML = '<span class="ctx-verse ctx-surrounding">Загружается отрывок…</span>';
+    if (!window.EsmrskyScripture || !window.EsmrskyScripture.loadContext) {
+      box.innerHTML = '<span class="ctx-verse ctx-surrounding">Для отрывка нужен общий модуль Писания, а он не загрузился.</span>';
+      return;
+    }
+    window.EsmrskyScripture.loadContext(verse.ref, 'НРП', 3).then(html => {
+      if (mine !== ruCtxSeq) return;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      const out = [];
+      tmp.querySelectorAll('.esv-ctx-verse').forEach(el => {
+        const num = el.querySelector('.esv-ctx-num');
+        const t = el.querySelector('.esv-ctx-t');
+        const on = el.classList.contains('is-selected');
+        out.push('<span class="ctx-verse ' + (on ? 'ctx-target' : 'ctx-surrounding') + '"' +
+          (on ? ' title="' + escapeHtml(verse.refRu || verse.ref) + ', НРП"' : '') + '>' +
+          '<sup class="ctx-num">' + (num ? num.innerHTML : '') + '</sup>' + (t ? t.innerHTML : '') + '</span>');
+      });
+      box.innerHTML = out.length ? out.join(' ') : '<span class="ctx-verse ctx-surrounding">Этот отрывок сейчас не удалось загрузить.</span>';
+    }).catch(() => {
+      if (mine !== ruCtxSeq) return;
+      box.innerHTML = '<span class="ctx-verse ctx-surrounding">Этот отрывок сейчас не удалось загрузить.</span>';
+    });
+  }
+
   function renderReaderTranslations(verse) {
     const trans = ['NIV', 'AMP', 'NKJV', 'TPT', 'NLT', 'NASB'];
     const names = {
@@ -919,7 +972,24 @@
     };
 
     if (elements.readerTranslationsGrid) {
-      elements.readerTranslationsGrid.innerHTML = trans.map(t => {
+      const ruCard = !RU ? '' : `
+          <div class="trans-card" data-ver="НРП">
+            <div class="trans-card-header">
+              <span class="trans-card-name">НРП</span>
+              <span class="trans-card-fullname">Новый русский перевод</span>
+            </div>
+            <p class="trans-card-text" data-ru-verse="${verse.id}">${verse.translations['НРП'] ? '«' + escapeHtml(verse.translations['НРП']) + '»' : 'Загружается…'}</p>
+          </div>`;
+      if (RU && !verse.translations['НРП']) {
+        loadRuVerse(verse).then(t => {
+          const el = elements.readerTranslationsGrid.querySelector('[data-ru-verse="' + verse.id + '"]');
+          if (el) el.textContent = '«' + t + '»';
+        }).catch(() => {
+          const el = elements.readerTranslationsGrid.querySelector('[data-ru-verse="' + verse.id + '"]');
+          if (el) el.textContent = 'Текст сейчас не удалось загрузить.';
+        });
+      }
+      elements.readerTranslationsGrid.innerHTML = ruCard + trans.map(t => {
         const text = verse.translations[t] || '';
         return `
           <div class="trans-card" data-ver="${t}">
@@ -1021,13 +1091,16 @@
     }
 
     // 1. Render Actual Verse with Highlighted Key Terms
+    if (RU) { renderRuInterlinear(verse); }
     const rawVerseText = verse.translations[ver] || verse.translations.NIV || '';
     let interlinearHtml = '';
 
     const template = lex.highlightedVerseTemplates?.[ver] || lex.highlightedVerseTemplates?.['NIV'] || '';
     const isPlaceholderTemplate = /^(reveals|unveils|declares|proclaims)\s+god'?s/i.test((template || '').trim());
 
-    if (template && !isPlaceholderTemplate) {
+    if (RU) {
+      /* painted by renderRuInterlinear */
+    } else if (template && !isPlaceholderTemplate) {
       let tIdx = 0;
       interlinearHtml = template.replace(/\[(.*?)\]\{.*?\}/g, (match, phrase) => {
         const curIdx = tIdx++;
@@ -1058,7 +1131,7 @@
       interlinearHtml = highlighted;
     }
 
-    if (elements.readerInterlinearText) {
+    if (elements.readerInterlinearText && !RU) {
       elements.readerInterlinearText.innerHTML = `"${interlinearHtml}"`;
     }
 
@@ -1078,7 +1151,7 @@
               <span class="lexicon-clean-name">${escapeHtml(cleanName)}</span>
               <span class="lexicon-dot">•</span>
               <span class="lexicon-phonetic">/${escapeHtml(cleanPron)}/</span>
-              <button class="lexicon-audio-btn" data-speak="${escapeHtml(cleanName)}" title="Listen to pronunciation of ${escapeHtml(cleanName)}">
+              <button class="lexicon-audio-btn" data-speak="${escapeHtml(cleanName)}" title="${L('Listen to pronunciation of ', 'Послушать произношение: ')}${escapeHtml(cleanName)}">
                 <i data-lucide="volume-2" style="width: 14px; height: 14px;"></i>
               </button>
             </div>
@@ -1087,19 +1160,19 @@
             
             <div class="lexicon-field">
               <i data-lucide="git-branch" class="lex-icon"></i>
-              <strong class="lex-label">Root:</strong>
+              <strong class="lex-label">${L('Root:', 'Корень:')}</strong>
               <span>${escapeHtml(term.root)}</span>
             </div>
             
             <div class="lexicon-field">
               <i data-lucide="book-open" class="lex-icon"></i>
-              <strong class="lex-label">Definition:</strong>
+              <strong class="lex-label">${L('Definition:', 'Значение:')}</strong>
               <span>${escapeHtml(term.definition)}</span>
             </div>
             
             <div class="lexicon-usage-field">
               <i data-lucide="sparkles" class="lex-icon"></i>
-              <strong class="lex-label">In this verse:</strong>
+              <strong class="lex-label">${L('In this verse:', 'В этом стихе:')}</strong>
               <span>${escapeHtml(term.usageInPassage)}</span>
             </div>
           </div>
@@ -1111,6 +1184,44 @@
 
     // 3. Theological Summary
     if (elements.readerLexiconSummary) elements.readerLexiconSummary.textContent = lex.theologicalSummary || '';
+  }
+
+  /* The verse on the Russian page, read in the НРП, with the lexicon's words marked. Each key
+     term carries a Russian stem (`matchRu`) and is found by prefix, in one pass, so a mark
+     already placed is never searched again. */
+  function renderRuInterlinear(verse) {
+    const box = elements.readerInterlinearText;
+    if (!box) return;
+    const paint = text => {
+      const terms = (verse.lexicon && verse.lexicon.keyTerms) || [];
+      const stems = [];
+      terms.forEach((t, idx) => {
+        String(t.matchRu || '').split(/[\/,;]/).forEach(c => {
+          c = c.trim().toLowerCase().replace(/ё/g, 'е');
+          if (c.length >= 3) stems.push({ stem: c, idx: idx, name: cleanTransliteration(t.transliteration) });
+        });
+      });
+      stems.sort((a, b) => b.stem.length - a.stem.length);
+      let html = escapeHtml(text);
+      if (stems.length) {
+        const re = new RegExp('(^|[^а-яёa-z])((?:' + stems.map(x => escapeRegExp(x.stem).replace(/е/g, '[её]')).join('|') + ')[а-яё]*)', 'gi');
+        html = html.replace(re, (all, pre, word) => {
+          const w = word.toLowerCase().replace(/ё/g, 'е');
+          const hit = stems.find(x => w.startsWith(x.stem));
+          if (!hit) return all;
+          return pre + '<mark class="lexicon-word-tag" data-term-idx="' + hit.idx + '" title="' +
+            escapeHtml(hit.name) + ': нажми, чтобы увидеть корень и значение">' + word + '</mark>';
+        });
+      }
+      box.innerHTML = '«' + html + '»';
+    };
+    if (verse.translations['НРП']) { paint(verse.translations['НРП']); return; }
+    box.textContent = 'Загружается текст стиха…';
+    loadRuVerse(verse).then(t => {
+      if (state.activeReaderVerseId === verse.id) paint(t);
+    }).catch(() => {
+      if (state.activeReaderVerseId === verse.id) box.textContent = 'Текст стиха сейчас не удалось загрузить.';
+    });
   }
 
   // --- 6. Conditional TPT Revelatory Notes (Hide if not available) ---
@@ -1140,12 +1251,27 @@
         <div class="cross-ref-card${linkable ? ' is-linkable' : ''}"${linkable ? ` data-linked-id="${cr.linkedVerseId}" role="button" tabindex="0"` : ''}>
           <div class="cross-ref-title">
             <i data-lucide="${linkable ? 'link-2' : 'book-open'}" style="width: 13px; height: 13px;"></i>
-            ${escapeHtml(cr.ref)}
+            ${escapeHtml(RU ? (cr.refRu || cr.ref) : cr.ref)}
           </div>
-          <p class="cross-ref-text">${escapeHtml(cr.text)}</p>
+          <p class="cross-ref-text"${RU ? ` data-ru-ref="${escapeHtml(cr.ref)}"` : ''}>${RU ? 'Загружается…' : escapeHtml(cr.text)}</p>
         </div>
       `;}).join('');
+      if (RU) fillRuCrossRefs(verse);
     }
+  }
+
+  function fillRuCrossRefs(verse) {
+    const grid = elements.readerCrossRefsGrid;
+    if (!grid || !window.EsmrskyScripture || !window.EsmrskyScripture.loadVerse) return;
+    grid.querySelectorAll('[data-ru-ref]').forEach(el => {
+      /* A citation of two places reads the first; the card's heading still names both. */
+      const ref = el.getAttribute('data-ru-ref').split(/[;,]\s*/)[0];
+      window.EsmrskyScripture.loadVerse(ref, 'НРП').then(html => {
+        if (state.activeReaderVerseId !== verse.id || !el.isConnected) return;
+        const t = ruPlain(html);
+        el.textContent = (!t || RU_FAIL.test(t)) ? 'Текст сейчас не удалось загрузить.' : '«' + t + '»';
+      }).catch(() => { if (el.isConnected) el.textContent = 'Текст сейчас не удалось загрузить.'; });
+    });
   }
 
   // ==========================================================================
@@ -1226,14 +1352,30 @@
     }
   };
 
+  /* Russian: the words that never carry emphasis, and a crude stem (the last two letters off a
+     long word) which is then matched as a prefix, because Russian moves its endings around. */
+  const RU_STOPWORDS = new Set([
+    'тебя','тебе','тобой','твой','твоя','твое','твои','твоего','твоей','твоих','меня','мене',
+    'мной','мною','своей','своих','свой','своя','свое','свои','себя','себе','нами','вами',
+    'наши','наша','наше','ваши','ваша','ваше','того','этого','этот','этой','этом','эти','всех',
+    'всем','всего','всей','весь','вся','все','чтобы','потому','когда','если','только','также',
+    'тоже','ибо','который','которая','которое','которые','которых','было','были','была','будет',
+    'будут','быть','есть','него','нему','него','ними','них','нему','перед','через','между',
+    'более','очень','даже','уже','ещё','еще','может','можно','нельзя','тогда','теперь','здесь',
+    'там','тут','где','куда','вот','этому','своим','твоим','моим','мои','моя','мое','мой','моей','пред','предо'
+  ]);
   const STEM_SUFFIXES = ['ness', 'ing', 'ed', 'es', 's'];
   function stemWord(w) {
+    if (RU) return w.length >= 6 ? w.slice(0, -2) : w;
     for (const suf of STEM_SUFFIXES) {
       if (w.length - suf.length >= 4 && w.endsWith(suf)) return w.slice(0, -suf.length);
     }
     return w;
   }
-  const cleanWord = w => w.toLowerCase().replace(/[^a-z]/g, '');
+  const cleanWord = RU
+    ? w => w.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я]/g, '')
+    : w => w.toLowerCase().replace(/[^a-z]/g, '');
+  const isStopword = c => (RU ? RU_STOPWORDS.has(c) : STOPWORDS.has(c));
 
   /* What this verse is actually about. `keyPhrase` is curated per verse — it is the line the
      verse is remembered by — and the lexicon's matched English is the word the original turns
@@ -1243,11 +1385,11 @@
     const keys = new Set();
     const add = txt => String(txt || '').split(/\s+/).forEach(w => {
       const c = cleanWord(w);
-      if (c.length >= 4 && !STOPWORDS.has(c)) { keys.add(c); keys.add(stemWord(c)); }
+      if (c.length >= 4 && !isStopword(c)) { keys.add(c); keys.add(stemWord(c)); }
     });
     add(verse && verse.keyPhrase);
     const terms = verse && verse.lexicon && verse.lexicon.keyTerms;
-    if (terms) terms.forEach(t => String(t.matchedEnglish || '').split(/[\/,;]/).forEach(add));
+    if (terms) terms.forEach(t => String((RU ? t.matchRu : t.matchedEnglish) || '').split(/[\/,;]/).forEach(add));
     return keys;
   }
 
@@ -1280,9 +1422,12 @@
     form = form || 'fx-accent';
     const words = rawText.split(/\s+/);
     const keys = emphasisKeys(verse);
+    const keyList = RU ? Array.from(keys).filter(k => k.length >= 4) : null;
     const hit = words.map(w => {
       const c = cleanWord(w);
-      return !!c && (keys.has(c) || keys.has(stemWord(c)));
+      if (!c) return false;
+      if (RU) return !isStopword(c) && keyList.some(k => c.startsWith(k));
+      return keys.has(c) || keys.has(stemWord(c));
     });
 
     const spans = [];
@@ -1300,7 +1445,7 @@
       let bi = -1, bl = 0;
       words.forEach((w, i) => {
         const c = cleanWord(w);
-        if (c.length > bl && !STOPWORDS.has(c)) { bl = c.length; bi = i; }
+        if (c.length > bl && !isStopword(c)) { bl = c.length; bi = i; }
       });
       if (bi >= 0) spans.push([bi, bi + 1]);
     }
@@ -1316,8 +1461,8 @@
        unit rather than several, which is also how it reads — the phrase lands as one gesture. */
     const esc = words.map(escapeHtml);
     if (esc.length) {
-      esc[0] = '"' + esc[0];
-      esc[esc.length - 1] = esc[esc.length - 1] + '"';
+      esc[0] = L('"', '«') + esc[0];
+      esc[esc.length - 1] = esc[esc.length - 1] + L('"', '»');
     }
     /* ---------- the unit of arrival is a CLAUSE, and the unit of a TAP is a STEP ----------
        Word by word, a passage arrives as ninety separate events, and ninety things asking for
@@ -1349,8 +1494,8 @@
     const STEP_WHOLE_UNDER = 26;   /* shorter than this and the verse arrives entire */
     const STEP_TARGET_WORDS = 15;
     const STEP_MAX = 5;
-    const closesClause = w => /[,;:.!?—–]["'”’)]?$/.test(w);
-    const endsSentence = w => /[.!?]["'”’)]?$/.test(w);
+    const closesClause = w => /[,;:.!?—–]["'”’)»]?$/.test(w);
+    const endsSentence = w => /[.!?]["'”’)»]?$/.test(w);
 
     /* One pass to lay the words out as cells, so the grouping below can look at the whole
        passage instead of deciding as it goes. An emphasised phrase is already one unit and
@@ -1693,13 +1838,13 @@
     }
     if (elements.readerFaceSub) {
       elements.readerFaceSub.textContent = (verse.dynamicContext && verse.dynamicContext.chapterTitle)
-        ? verse.dynamicContext.chapterTitle : 'The passage in its chapter';
+        ? verse.dynamicContext.chapterTitle : L('The passage in its chapter', 'Отрывок в своей главе');
     }
     if (elements.readerFaceVer) elements.readerFaceVer.textContent = ver;
 
     if (!readerAvailable()) {
       elements.readerFaceBody.innerHTML =
-        '<p class="reader-face-state">The chapter needs the shared scripture client, which did not load.</p>';
+        '<p class="reader-face-state">' + L('The chapter needs the shared scripture client, which did not load.', 'Для главы нужен общий модуль Писания, а он не загрузился.') + '</p>';
       return;
     }
 
@@ -1707,7 +1852,7 @@
        Turning the cube, tapping MORE CONTEXT and cycling the translation can all be in flight
        at once, and the slowest answer must not be the one that lands. */
     const mine = ++cube.seq;
-    elements.readerFaceBody.innerHTML = '<p class="reader-face-state">Loading the chapter…</p>';
+    elements.readerFaceBody.innerHTML = '<p class="reader-face-state">' + L('Loading the chapter…', 'Загружается глава…') + '</p>';
     window.EsmrskyScripture.loadContext(verse.ref, ver, cube.radius)
       .then(html => {
         if (mine !== cube.seq) return;
@@ -1718,7 +1863,7 @@
       .catch(() => {
         if (mine !== cube.seq) return;
         elements.readerFaceBody.innerHTML =
-          '<p class="reader-face-state">That chapter could not be fetched just now.</p>';
+          '<p class="reader-face-state">' + L('That chapter could not be fetched just now.', 'Эту главу сейчас не удалось загрузить.') + '</p>';
       });
   }
 
@@ -1727,7 +1872,7 @@
   function readerVersionFor(ver) {
     const ok = (window.EsmrskyScripture && window.EsmrskyScripture.versions)
       ? window.EsmrskyScripture.versions().map(v => v.code) : ['NIV'];
-    return ok.includes(ver) ? ver : 'NIV';
+    return ok.includes(ver) ? ver : (ok.includes('NIV') ? 'NIV' : ok[0]);
   }
 
   /* The category grounds. Only the ground reads these now — the passage sits on the
@@ -1817,7 +1962,54 @@
      Now the face belongs to the passage: it is chosen when the passage is, it stays for as long
      as the reader is on it, and it goes into the history with it, so walking back gives you the
      page you actually read. */
-  const STORY_VERSIONS = ['NIV', 'AMP', 'NKJV', 'TPT', 'NLT', 'NASB'];
+  const STORY_VERSIONS = RU ? ['НРП'] : ['NIV', 'AMP', 'NKJV', 'TPT', 'NLT', 'NASB'];
+
+  /* The Russian text of a verse, fetched once and kept on the verse itself. A failed fetch is not
+     kept, so the next time the verse comes round it is asked for again. */
+  const ruPending = new Map();
+  const RU_FAIL = /^(Ссылка не распознана|Стих не найден|Не удалось загрузить)/;
+  function ruPlain(html) {
+    const d = document.createElement('div');
+    d.innerHTML = html;
+    d.querySelectorAll('.esv-note').forEach(n => n.remove());
+    return d.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function loadRuVerse(verse) {
+    if (verse.translations['НРП']) return Promise.resolve(verse.translations['НРП']);
+    if (!ruPending.has(verse.id)) {
+      const client = window.EsmrskyScripture;
+      const p = (client && client.loadVerse) ? client.loadVerse(verse.ref, 'НРП') : Promise.reject(new Error('no client'));
+      ruPending.set(verse.id, p.then(html => {
+        const t = ruPlain(html);
+        if (!t || RU_FAIL.test(t)) throw new Error(t || 'empty');
+        verse.translations['НРП'] = t;
+        ruPending.delete(verse.id);
+        return t;
+      }).catch(e => { ruPending.delete(verse.id); throw e; }));
+    }
+    return ruPending.get(verse.id);
+  }
+
+  /* The passage cut into steps. On the Russian page a verse not yet read shows a line saying so
+     and repaints itself when the text arrives, if it is still the verse on screen. */
+  function passageSteps(item) {
+    const verse = item.verse;
+    const form = EFFECT_FORM[item.style] || 'fx-accent';
+    if (!RU) return splitPassage(verse.translations[item.ver] || verse.translations.NIV, verse, form);
+    if (verse.translations['НРП']) return splitPassage(verse.translations['НРП'], verse, form);
+    if (verse.ruFailed) {
+      verse.ruFailed = false;
+      return ['Текст стиха сейчас не удалось загрузить. Нажми справа, чтобы перейти дальше.'];
+    }
+    if (!verse.ruWatched) {
+      verse.ruWatched = true;
+      loadRuVerse(verse).catch(() => { verse.ruFailed = true; }).then(() => {
+        verse.ruWatched = false;
+        if (stage.item && stage.item.verse === verse) repaintVerse();
+      });
+    }
+    return ['Загружается текст стиха…'];
+  }
 
   const STORY_STYLES = [
     'story-style-swiss', 'story-style-neobrutalism', 'story-style-bricolage',
@@ -1922,6 +2114,11 @@
        trade: a face the reader has already seen beats one that changes shape under them. */
     const ready = STORY_STYLES.filter(styleIsReady);
     const pool = ready.length ? ready : STORY_STYLES;
+    /* Ask for the next two Russian verses now, so a tap rarely waits on the network. */
+    if (RU) {
+      loadRuVerse(verse).catch(() => {});
+      state.storyShufflePool.slice(-2).forEach(v => loadRuVerse(v).catch(() => {}));
+    }
     return {
       verse: verse,
       ver: STORY_VERSIONS[Math.floor(Math.random() * STORY_VERSIONS.length)],
@@ -2156,7 +2353,7 @@
     stage.item = item;
     state.storyCurrentVerse = verse;
     state.storyCurrentVer = item.ver;
-    if (elements.storyPassageRef) elements.storyPassageRef.textContent = verse.ref;
+    if (elements.storyPassageRef) elements.storyPassageRef.textContent = RU ? (verse.refRu || verse.ref) : verse.ref;
     if (elements.storyActiveVerBadge) elements.storyActiveVerBadge.textContent = item.ver;
 
     const dark = stageIsDark();
@@ -2186,8 +2383,7 @@
     const col = elements.verseColumn;
     if (!item || !item.verse || !col) return;
     const verse = item.verse;
-    const text = verse.translations[item.ver] || verse.translations.NIV;
-    stage.steps = splitPassage(text, verse, EFFECT_FORM[item.style] || 'fx-accent');
+    stage.steps = passageSteps(item);
     stage.shown = 0;
     stage.whole = !!opts.whole;
     col.textContent = '';
@@ -2275,8 +2471,7 @@
     const item = stage.item, col = elements.verseColumn;
     if (!item || !col) return;
     const was = stage.shown;
-    const text = item.verse.translations[item.ver] || item.verse.translations.NIV;
-    stage.steps = splitPassage(text, item.verse, EFFECT_FORM[item.style] || 'fx-accent');
+    stage.steps = passageSteps(item);
     stage.shown = 0;
     col.textContent = '';
     col.className = 'story-passage-text ' + item.style;
@@ -2793,7 +2988,7 @@
       elements.storyPassageRef.style.cursor = 'pointer';
       elements.storyPassageRef.setAttribute('role', 'button');
       elements.storyPassageRef.setAttribute('tabindex', '0');
-      elements.storyPassageRef.setAttribute('title', 'Read this passage in its chapter');
+      elements.storyPassageRef.setAttribute('title', L('Read this passage in its chapter', 'Прочитать этот отрывок в главе'));
       elements.storyPassageRef.addEventListener('click', (e) => { e.stopPropagation(); openCube(true); });
       elements.storyPassageRef.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openCube(true); }

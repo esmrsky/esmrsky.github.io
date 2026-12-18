@@ -5,6 +5,11 @@
   "use strict";
   const CH = window.CH;
   const END = 2026;
+  /* Russian: /interchange/ru/ loads data/ru-data.js first. It merges the Russian data into CH and leaves
+     the interface strings on CH.ru; L() returns the English unchanged everywhere else. */
+  const RU = document.documentElement.getAttribute("data-lang") === "ru" && CH.ru ? CH.ru : null;
+  const L = (en, ...a) => { const s = RU && RU.s[en] != null ? RU.s[en] : en; return a.length ? s.replace(/\{(\d)\}/g, (m, i) => a[i]) : s; };
+  const NN = (n, en, key) => (RU ? n + " " + RU.pl(n, key) : en);
 
   // [from, to, pixels per year]. Crowded decades get more room.
   const SEGS = [[30, 100, 2.2], [100, 300, 1.2], [300, 500, 1.6], [500, 1000, 1], [1000, 1500, 1.3], [1500, 1510, 6],
@@ -50,6 +55,11 @@
     101: "Azusa Street", 104: "Russian Revolution", 107: "Barmen", 113: "Vatican II", 116: "Lausanne", 119: "Joint Declaration"
   };
 
+  if (RU) {
+    Object.assign(code, RU.ic.code);
+    Object.assign(stationName, RU.ic.stationName);
+  }
+
   // Councils that already have a moment on the map, by position in CH.events.
   const councilEvent = {
     jerusalem: 2, "nicaea-1": 16, "constantinople-1": 19, ephesus: 23, chalcedon: 25, "lateran-4": 45, constance: 50,
@@ -64,6 +74,8 @@
     "thirty-nine": ["Thirty-Nine Articles", ["anglican"]], concord: ["Book of Concord", ["lutheran"]],
     "london-1689": ["London Confession", ["baptist"]]
   };
+
+  if (RU) Object.keys(councilStation).forEach(id => { councilStation[id][0] = RU.ic.councilStation[id] || councilStation[id][0]; });
 
   // The disputed text most tied to the moment a line left its parent.
   const splitText = {
@@ -89,11 +101,11 @@
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] > 0.3 ? "#111111" : "#ffffff";
   }
   // "Hussites → Moravians" is one line with two names: the first at its start, the second today.
-  const tail = id => id === "early" ? "Early church" : T[id].short;
+  const tail = id => id === "early" ? L("Early church") : T[id].short;
   const head = id => tail(id).replace(/ → .*$/, "");
   const dest = id => tail(id).replace(/^.*→ /, "");
-  const years = t => t.id === "early" ? "c. 30 to 1054" : t.end ? `${t.start} to ${t.end}` : `${t.start} to today`;
+  const years = t => t.id === "early" ? L("c. 30 to 1054") : t.end ? L("{0} to {1}", t.start, t.end) : L("{0} to today", t.start);
   const lineage = id => { const out = []; let n = T[id]; while (n) { out.push(n.id); n = T[n.parent]; } return out; };
 
-  CH.x = { END, SEGS, lanes, code, pal, stationName, councilEvent, councilStation, splitText, acceptLines, esc, smart, T, colorOf, ink, tail, head, dest, years, lineage };
+  CH.x = { RU, L, NN, END, SEGS, lanes, code, pal, stationName, councilEvent, councilStation, splitText, acceptLines, esc, smart, T, colorOf, ink, tail, head, dest, years, lineage };
 })();

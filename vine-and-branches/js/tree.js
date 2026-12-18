@@ -5,6 +5,8 @@
   const END = 2026;
   // [from, to, pixels per year]. The crowded centuries get more room.
   const SEGS = [[30, 1000, 1.15], [1000, 1500, 1.3], [1500, 1700, 5], [1700, 1900, 3.6], [1900, END, 5]];
+  // Russian build: data/ru-data.js leaves interface words in window.VB_RU; English is untouched.
+  const TL = s => (document.documentElement.lang === "ru" && window.VB_RU && window.VB_RU.ui[s] != null ? window.VB_RU.ui[s] : s);
   const MARKS = [[325, "Nicaea"], [451, "Chalcedon"], [1054, "East–West Schism"], [1517, "Ninety-five Theses"], [1648, "Peace of Westphalia"], [1906, "Azusa Street"]];
 
   function span(y, k) {
@@ -66,7 +68,7 @@
     if (!mini) MARKS.forEach(([y, label]) => {
       const x = X(y);
       s += `<line class="mark-line" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="22" y2="${H - bottom + 12}"/>`;
-      s += `<text class="mark-text" x="${(x + 5).toFixed(1)}" y="17">${y} · ${esc(label)}</text>`;
+      s += `<text class="mark-text" x="${(x + 5).toFixed(1)}" y="17">${y} · ${esc(TL(label))}</text>`;
     });
     // Dashed ties between branches
     nodes.forEach(n => (n.links || []).forEach(l => {
@@ -80,7 +82,7 @@
     nodes.forEach(n => {
       const a = L[n.id];
       const d = (n.parent ? curve(a.xs, a.py, a.xe, a.y) : `M${a.xs.toFixed(1)},${a.y}`) + `H${a.xEnd.toFixed(1)}`;
-      const yrs = n.id === "early" ? "c. 30" : n.end ? `${n.start}–${n.end}` : `${n.start}`;
+      const yrs = n.id === "early" ? TL("c. 30") : n.end ? `${n.start}–${n.end}` : `${n.start}`;
       s += `<g class="br k-${n.kind}" data-id="${n.id}" style="--c:${color(n)}"${mini ? "" : ` tabindex="0" role="button" aria-label="${esc(n.name)}, ${yrs}"`}>`;
       if (!mini) s += `<path class="hit" d="${d}"/>`;
       s += `<path class="ln" d="${d}"/>`;
@@ -96,7 +98,7 @@
       s += `</g>`;
     });
 
-    host.innerHTML = `<div class="tree-scroll${mini ? " mini" : ""}"><svg class="tree-svg" width="${W.toFixed(0)}" height="${H}" viewBox="0 0 ${W.toFixed(0)} ${H}" role="${mini ? "img" : "group"}" aria-label="Family tree of Christian traditions from the year 30 to today">${s}</svg></div>`;
+    host.innerHTML = `<div class="tree-scroll${mini ? " mini" : ""}"><svg class="tree-svg" width="${W.toFixed(0)}" height="${H}" viewBox="0 0 ${W.toFixed(0)} ${H}" role="${mini ? "img" : "group"}" aria-label="${esc(TL("Family tree of Christian traditions from the year 30 to today"))}">${s}</svg></div>`;
     const scroller = host.firstChild, svg = scroller.firstChild;
     if (mini) return {};
 

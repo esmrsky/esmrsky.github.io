@@ -8,6 +8,8 @@ window.LN.boot = function () {
   const VIEWS = ["flow", "radial", "matrix", "scale", "pulse"];
   const st = { view: "", kind: "", id: "", focus: null, fam: null };
   let pendingFocus = null, painted = false; const psel = {};
+  // The Russian page (lineage/ru/) runs this same file; L() picks its wording. The English is unchanged.
+  const RU = LN.RU, L = (en, ru) => (RU ? ru : en), pl = LN.pl, TRAD = ["традиция", "традиции", "традиций"];
 
 
   const META = {
@@ -22,6 +24,18 @@ window.LN.boot = function () {
       foot: "This counts the entries on this site. It shows where the record is thick, not how much happened. Brighter blocks are turning points." },
     sources: { name: "Sources", line: "Translations, method, how the views are counted, reading and image credits.", foot: "" }
   };
+  if (RU) Object.assign(META, {
+    flow: { name: "Поток", line: "Каждая традиция как поток. Время идет слева направо, и поток отходит от родителя там, где произошло разделение.",
+      foot: "Ширина следует оценке размера на карточке каждой традиции, в логарифмической шкале. Тонкие линии не имеют отдельной цифры или уже не существуют. Числа в кружках показывают, сколько традиций на карте в этом году. Пунктирные дуги означают влияние, а не разделение." },
+    radial: { name: "Круг", line: "То же древо, растущее наружу от 30 года. Каждая точка — человек, поставленный на традицию, с которой его связывает этот сайт.",
+      foot: "Кольца отмечают те же годы, что и в виде «Поток». Точка стоит на середине жизни человека." },
+    matrix: { name: "Матрица", line: "Спорные тексты идут сверху вниз слева, а традиции поперек сверху. Каждая ячейка — прочтение, которого держится эта традиция.", foot: "" },
+    scale: { name: "Масштаб", line: "Насколько велика каждая живая традиция сегодня. Площадь круга следует оценке размера на ее карточке.",
+      foot: "Каждая цифра — оценка, если на карточке не названа организация, которая ее сообщает. Где карточка дает диапазон, круг берет середину. Пунктирный край значит, что карточка дает слова, а не число. Самые маленькие круги нарисованы с наименьшим размером, чтобы их было видно." },
+    pulse: { name: "Пульс", line: "Что записано на этом сайте, шагами по 50 лет: события, люди, соборы и сколько традиций существовало.",
+      foot: "Здесь подсчитаны записи этого сайта. Видно, где записей много, а не сколько всего произошло. Более яркие блоки — поворотные моменты." },
+    sources: { name: "Источники", line: "Перевод Библии, метод, как считаются виды, литература и источники изображений.", foot: "" }
+  });
   const ICON = {
     flow: '<path d="M2 12h6c4 0 4-7 8-7h6M8 12c4 0 4 7 8 7h6"/>',
     radial: '<circle cx="12" cy="12" r="2"/><path d="M12 10V3M13.7 13l6 3.5M10.3 13l-6 3.5"/><circle cx="12" cy="12" r="9" opacity=".45"/>',
@@ -38,7 +52,7 @@ window.LN.boot = function () {
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
   let curTr = store.get("vb.tr");
   if (TR_HAVE.indexOf(curTr) < 0) curTr = TR_HAVE[0];
-  const prettyRef = r => esc(r.replace(/^Psalms /, "Psalm ").replace(/^Jude 1:/, "Jude ").replace(/-/g, "–"));
+  const prettyRef = r => RU ? esc(CH.ru.ref(r)) : esc(r.replace(/^Psalms /, "Psalm ").replace(/^Jude 1:/, "Jude ").replace(/-/g, "–"));
   function verseInner(fig) {
     const ref = fig.dataset.ref, t = fig.dataset.t || "", data = CH.verses[t ? ref + "|" + t : ref];
     if (!data) return `<figcaption><span class="ref">${prettyRef(ref)}</span></figcaption>`;
@@ -51,13 +65,28 @@ window.LN.boot = function () {
     fig.dataset.len = len > 420 ? "xl" : len > 220 ? "l" : "s";
     return `<figcaption><span class="ref">${prettyRef(ref)}</span>${tabs}</figcaption><blockquote>${rows.map(v => `${rows.length > 1 ? `<sup>${v[1]}</sup>` : ""}${esc(v[2])}`).join(" ")}</blockquote>`;
   }
-  const paintVerses = () => document.querySelectorAll("figure.vs").forEach(f => (f.innerHTML = verseInner(f)));
+  // Russian page: the verse comes live in the New Russian Translation (НРП) from the shared scripture layer.
+  // 2 Maccabees and the Luke 1:28 comparison are Douay-Rheims readings, given in a plain Russian rendering.
+  let spReady = false;
+  const scripture = () => { const S = window.EsmrskyScripture; if (S && !spReady) { S.init({ key: "lineage", lang: "ru" }); spReady = true; } return S; };
+  function verseInnerRu(fig) {
+    const ref = fig.dataset.ref, t = fig.dataset.t || "", dra = t ? CH.ru.dra[ref + "|" + t] : null;
+    const cap = (lab, title) => `<figcaption><span class="ref">${prettyRef(ref)}</span><span class="trs"><span class="only" title="${esc(title)}">${lab}</span></span></figcaption>`;
+    const en = CH.verses[t ? ref + "|" + t : ref], rows = en && (en.NIV || en[Object.keys(en)[0]]);
+    const len = rows ? rows.reduce((n, v) => n + v[2].length, 0) : 0;
+    fig.dataset.len = len > 420 ? "xl" : len > 220 ? "l" : "s";
+    if (dra) return cap("Douay-Rheims, пер.", "Перевод на русский с английского текста Douay-Rheims") + `<blockquote>${dra.map(v => `${dra.length > 1 ? `<sup>${v[1]}</sup>` : ""}${esc(v[2])}`).join(" ")}</blockquote>`;
+    const S = scripture();
+    if (S) S.loadVerse(ref, "НРП").then(html => { const q = fig.dataset.ref === ref && fig.querySelector("blockquote"); if (q) q.innerHTML = html; });
+    return cap("НРП", "Новый русский перевод") + `<blockquote>${S ? "Загрузка…" : "Не удалось загрузить текст Писания."}</blockquote>`;
+  }
+  const paintVerses = () => document.querySelectorAll("figure.vs").forEach(f => (f.innerHTML = RU ? verseInnerRu(f) : verseInner(f)));
 
   /* ───── small parts ───── */
   const href = tail => "#/" + st.view + (tail ? "/" + tail : "");
   const tchip = id => (T[id] ? `<a class="chip" href="${href("t/" + id)}" style="--c:${col(id)}"><i></i>${esc(tiny(T[id]))}</a>` : "");
   const pchip = id => (P[id] ? `<a class="pchip" href="${href("p/" + id)}">${face(P[id], 120)}<span><b>${esc(P[id].n)}</b><em>${esc(P[id].d)}</em></span></a>` : "");
-  const head = (kick, title, sub, c, noClose) => `<header class="ih">${noClose ? "" : `<a class="x" href="${href("")}" aria-label="Close and clear the selection"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>`}<p class="kick mono" style="color:${c || "var(--mut)"}">${kick}</p><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</header>`;
+  const head = (kick, title, sub, c, noClose) => `<header class="ih">${noClose ? "" : `<a class="x" href="${href("")}" aria-label="${L("Close and clear the selection", "Закрыть и снять выбор")}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>`}<p class="kick mono" style="color:${c || "var(--mut)"}">${kick}</p><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}</header>`;
   const sec = (label, inner, n) => `<section class="is"><h3 class="mono">${label}${n != null ? `<b>${n}</b>` : ""}</h3>${inner}</section>`;
   const more = (label, inner) => `<div class="more"><button type="button" class="tog" aria-expanded="false" data-more><span>${label}</span><i aria-hidden="true"></i></button><div class="ease"><div><div class="ease-in">${inner}</div></div></div></div>`;
   const tile = (label, big, small) => `<div><span class="mono">${label}</span><b>${big}</b><em>${small}</em></div>`;
@@ -65,6 +94,9 @@ window.LN.boot = function () {
   /* ───── inspector ───── */
   function inspHome() {
     const fams = Object.keys(CH.families).map(k => { const n = CH.traditions.filter(t => t.family === k).length; return `<button type="button" class="fam${st.fam === k ? " on" : ""}" data-fam="${k}" aria-pressed="${st.fam === k}"><i style="background:${LN.color[k]}"></i><span>${esc(CH.families[k].name)}</span><b class="mono">${n}</b></button>`; }).join("");
+    if (RU) return head("Один набор данных · пять видов", "Выбери что угодно на карте", "Каждый вид рисует одни и те же 40 традиций. Выбранное остается выбранным, когда меняешь вид.", null, true) +
+      sec("Семьи", `<div class="fams">${fams}</div>`, Object.keys(CH.families).length) +
+      sec("Начни с", `<div class="starts"><a href="${href("t/baptist")}"><span class="mono">Традиция</span>${esc(T.baptist.short)}</a><a href="${href("text/eucharist")}"><span class="mono">Текст</span>${esc(D.eucharist.title)}</a><a href="${href("p/augustine")}"><span class="mono">Человек</span>${esc(P.augustine.n)}</a></div>`);
     return head("One dataset · five views", "Pick anything on the map", "Every view draws the same 40 traditions. What you pick stays picked when you change views.", null, true) +
       sec("Families", `<div class="fams">${fams}</div>`, Object.keys(CH.families).length) +
       sec("Start with", `<div class="starts"><a href="${href("t/baptist")}"><span class="mono">Tradition</span>Baptist</a><a href="${href("text/eucharist")}"><span class="mono">Text</span>${esc(D.eucharist.title)}</a><a href="${href("p/augustine")}"><span class="mono">Person</span>Augustine</a></div>`);
@@ -73,35 +105,35 @@ window.LN.boot = function () {
   function inspT(t) {
     const c = col(t), im = CH.images[t.w], anc = ancestors(t.id).reverse(), ks = kids[t.id] || [], ppl = (t.people || []).filter(id => P[id]);
     const texts = CH.debates.filter(d => READ[d.id][t.id]), ov = overlap(t.id).slice(0, 6), v = LN.size[t.id];
-    const sizeBig = t.end ? "ended" : !v ? "n/a" : LN.soft[t.id] ? "no figure" : fmtSize(t.id);
+    const sizeBig = t.end ? L("ended", "в прошлом") : !v ? L("n/a", "н/д") : LN.soft[t.id] ? L("no figure", "нет цифры") : fmtSize(t.id);
     const row = d => `<a class="rdrow" href="${href("text/" + d.id)}"><b>${esc(d.title)}</b><span>${esc(READ[d.id][t.id].map(i => d.positions[i].name).join(" / "))}</span></a>`;
     const stance = t.stance ? `<dl class="st">${CH.stanceTopics.filter(s => t.stance[s[0]]).map(s => `<div><dt class="mono">${esc(s[1])}</dt><dd>${esc(t.stance[s[0]])}</dd></div>`).join("")}</dl>` : "";
     return head(esc(CH.families[t.family].name), esc(t.name), esc(t.blurb), c) +
-      (im ? `<figure class="ban">${LN.picture(im, "")}<figcaption>${esc(t.w)}</figcaption></figure>` : "") +
-      `<div class="tiles">${tile("Began", t.start, esc(t.founded))}${tile("Size today", sizeBig, esc(t.size || (t.end ? "Ended about " + t.end : "No separate figure")))}${tile("Readings listed", `${texts.length}<small>/${CH.debates.length}</small>`, "of the disputed texts")}</div>` +
-      sec("Lineage", `<div class="path">${anc.map(tchip).join('<span class="arr">→</span>')}${anc.length ? '<span class="arr">→</span>' : ""}<span class="chip here" style="--c:${c}"><i></i>${esc(tiny(t))}</span></div>${t.from ? `<p class="note">${esc(t.from)}</p>` : ""}` +
-        (ks.length ? `<p class="lbl mono">Branches from it</p><div class="chips">${ks.map(tchip).join("")}</div>` : "") +
-        ((t.links || []).length ? `<p class="lbl mono">Also shaped by</p>${t.links.map(l => `<p class="lk">${tchip(l.to)}<span>${esc(l.note)}</span></p>`).join("")}` : "")) +
-      (ppl.length ? sec("People", `<div class="pchips">${ppl.map(pchip).join("")}</div>`, ppl.length) : "") +
-      (texts.length ? sec("Its readings", texts.slice(0, 5).map(row).join("") + (texts.length > 5 ? more(`All ${texts.length} readings`, texts.slice(5).map(row).join("")) : ""), texts.length) : "") +
-      (ov.length ? sec("Shared readings", ov.map(o => `<a class="ovr" href="${href("t/" + o.t.id)}"><span>${esc(tiny(o.t))}</span><span class="bar"><i style="width:${Math.round(o.same / o.both * 100)}%;background:${col(o.t)}"></i></span><b class="mono">${o.same}/${o.both}</b></a>`).join("") + `<p class="note">Texts where both are listed, and how many they read the same way. A count from this site's ${CH.debates.length} texts, not a measure of how close two churches are.</p>`) : "") +
-      (stance ? more("Where it stands on 8 questions", stance) : "") +
-      more("Origins and marks", `<p>${esc(t.origins)}</p>${(t.marks || []).length ? `<ul>${t.marks.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}${t.bodies ? `<p class="note">${esc(t.bodies)}</p>` : ""}`);
+      (im ? `<figure class="ban">${LN.picture(im, "")}<figcaption>${esc(RU ? CH.ru.img(t.w) : t.w)}</figcaption></figure>` : "") +
+      `<div class="tiles">${tile(L("Began", "Начало"), t.start, esc(t.founded))}${tile(L("Size today", "Размер сегодня"), sizeBig, esc(t.size || (t.end ? L("Ended about " + t.end, "Закончилась около " + t.end + " года") : L("No separate figure", "Нет отдельной цифры"))))}${tile(L("Readings listed", "Прочтения"), `${texts.length}<small>/${CH.debates.length}</small>`, L("of the disputed texts", "из спорных текстов"))}</div>` +
+      sec(L("Lineage", "Родословная линия"), `<div class="path">${anc.map(tchip).join('<span class="arr">→</span>')}${anc.length ? '<span class="arr">→</span>' : ""}<span class="chip here" style="--c:${c}"><i></i>${esc(tiny(t))}</span></div>${t.from ? `<p class="note">${esc(t.from)}</p>` : ""}` +
+        (ks.length ? `<p class="lbl mono">${L("Branches from it", "Ветви от нее")}</p><div class="chips">${ks.map(tchip).join("")}</div>` : "") +
+        ((t.links || []).length ? `<p class="lbl mono">${L("Also shaped by", "Также повлияли")}</p>${t.links.map(l => `<p class="lk">${tchip(l.to)}<span>${esc(l.note)}</span></p>`).join("")}` : "")) +
+      (ppl.length ? sec(L("People", "Люди"), `<div class="pchips">${ppl.map(pchip).join("")}</div>`, ppl.length) : "") +
+      (texts.length ? sec(L("Its readings", "Ее прочтения"), texts.slice(0, 5).map(row).join("") + (texts.length > 5 ? more(L(`All ${texts.length} readings`, `Все ${texts.length} ${pl(texts.length, ["прочтение", "прочтения", "прочтений"])}`), texts.slice(5).map(row).join("")) : ""), texts.length) : "") +
+      (ov.length ? sec(L("Shared readings", "Общие прочтения"), ov.map(o => `<a class="ovr" href="${href("t/" + o.t.id)}"><span>${esc(tiny(o.t))}</span><span class="bar"><i style="width:${Math.round(o.same / o.both * 100)}%;background:${col(o.t)}"></i></span><b class="mono">${o.same}/${o.both}</b></a>`).join("") + `<p class="note">${L(`Texts where both are listed, and how many they read the same way. A count from this site's ${CH.debates.length} texts, not a measure of how close two churches are.`, `Тексты, где указаны обе традиции, и сколько из них они читают одинаково. Это подсчет по ${CH.debates.length} текстам этого сайта, а не мера близости двух церквей.`)}</p>`) : "") +
+      (stance ? more(L("Where it stands on 8 questions", "Позиция по 8 вопросам"), stance) : "") +
+      more(L("Origins and marks", "Происхождение и особенности"), `<p>${esc(t.origins)}</p>${(t.marks || []).length ? `<ul>${t.marks.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}${t.bodies ? `<p class="note">${esc(t.bodies)}</p>` : ""}`);
   }
 
   function inspD(d) {
     const cat = CH.debateCats.find(c => c.id === d.cat), i0 = Math.min(psel[d.id] || 0, d.passages.length - 1), p = d.passages[i0];
     const mine = st.focus && READ[d.id][st.focus], listed = Object.keys(READ[d.id]).length;
     const bar = d.positions.map((q, i) => ((q.held || []).length ? `<i style="flex:${q.held.length};background:${LN.readPal[i % 6]}" title="${esc(q.name)}"></i>` : "")).join("");
-    const reads = d.positions.map((q, i) => `<article class="rd${mine && mine.indexOf(i) >= 0 ? " mine" : ""}"><header><i style="background:${LN.readPal[i % 6]}"></i><h4>${esc(q.name)}</h4><b class="mono">${(q.held || []).length}</b></header>${mine && mine.indexOf(i) >= 0 ? `<p class="minel mono" style="color:${col(st.focus)}">${esc(tiny(T[st.focus]))} reads it this way</p>` : ""}${(q.held || []).length ? `<div class="chips">${q.held.map(tchip).join("")}</div>` : `<p class="note">No living tradition on this map is listed here.</p>`}${more("The case for it", `<p>${esc(q.text)}</p>`)}</article>`).join("");
-    return head(esc(cat.name) + " · disputed text", esc(d.title), esc(d.q), "#8FB0FF") +
+    const reads = d.positions.map((q, i) => `<article class="rd${mine && mine.indexOf(i) >= 0 ? " mine" : ""}"><header><i style="background:${LN.readPal[i % 6]}"></i><h4>${esc(q.name)}</h4><b class="mono">${(q.held || []).length}</b></header>${mine && mine.indexOf(i) >= 0 ? `<p class="minel mono" style="color:${col(st.focus)}">${L(esc(tiny(T[st.focus])) + " reads it this way", "Так читают: " + esc(tiny(T[st.focus])))}</p>` : ""}${(q.held || []).length ? `<div class="chips">${q.held.map(tchip).join("")}</div>` : `<p class="note">${L("No living tradition on this map is listed here.", "Ни одна живая традиция на этой карте здесь не указана.")}</p>`}${more(L("The case for it", "Доводы в пользу"), `<p>${esc(q.text)}</p>`)}</article>`).join("");
+    return head(esc(cat.name) + L(" · disputed text", " · спорный текст"), esc(d.title), esc(d.q), "#8FB0FF") +
       `<figure class="vs" data-ref="${esc(p.ref)}"${p.t ? ` data-t="${p.t}"` : ""}></figure>${p.note ? `<p class="pnote">${esc(p.note)}</p>` : ""}` +
-      `<div class="pcs" role="group" aria-label="Passages">${d.passages.map((q, i) => `<button type="button" class="pc${i === i0 ? " on" : ""}" data-pi="${i}" aria-pressed="${i === i0}">${prettyRef(q.ref)}</button>`).join("")}</div>` +
-      sec("Readings", `<div class="split" aria-hidden="true">${bar}</div><p class="note">${listed} traditions are listed. Bar segments show how they divide.</p>${reads}`, d.positions.length) +
-      sec("Where it turns", `<p>${esc(d.crux)}</p>`) +
-      (d.history ? more("How the argument ran", `<p>${esc(d.history)}</p>`) : "") +
-      ((d.people || []).filter(x => P[x]).length ? sec("People in it", `<div class="pchips">${d.people.map(pchip).join("")}</div>`) : "") +
-      ((d.councils || []).filter(x => C[x]).length ? sec("Councils and confessions", `<div class="chips">${d.councils.filter(x => C[x]).map(x => `<a class="chip sq" href="${href("c/" + x)}" style="--c:${LN.councilColor[C[x].g]}"><i></i>${esc(C[x].name)}</a>`).join("")}</div>`) : "");
+      `<div class="pcs" role="group" aria-label="${L("Passages", "Отрывки")}">${d.passages.map((q, i) => `<button type="button" class="pc${i === i0 ? " on" : ""}" data-pi="${i}" aria-pressed="${i === i0}">${prettyRef(q.ref)}</button>`).join("")}</div>` +
+      sec(L("Readings", "Прочтения"), `<div class="split" aria-hidden="true">${bar}</div><p class="note">${L(`${listed} traditions are listed. Bar segments show how they divide.`, `Всего указано традиций: ${listed}. Отрезки полосы показывают, как они делятся.`)}</p>${reads}`, d.positions.length) +
+      sec(L("Where it turns", "В чем суть"), `<p>${esc(d.crux)}</p>`) +
+      (d.history ? more(L("How the argument ran", "Как шел спор"), `<p>${esc(d.history)}</p>`) : "") +
+      ((d.people || []).filter(x => P[x]).length ? sec(L("People in it", "Участники"), `<div class="pchips">${d.people.map(pchip).join("")}</div>`) : "") +
+      ((d.councils || []).filter(x => C[x]).length ? sec(L("Councils and confessions", "Соборы и исповедания"), `<div class="chips">${d.councils.filter(x => C[x]).map(x => `<a class="chip sq" href="${href("c/" + x)}" style="--c:${LN.councilColor[C[x].g]}"><i></i>${esc(C[x].name)}</a>`).join("")}</div>`) : "");
   }
 
   function inspP(p) {
@@ -110,23 +142,24 @@ window.LN.boot = function () {
     return head(esc(era ? era.name : "") + (t ? " · " + esc(t.short) : ""), esc(p.n), esc(p.r + " · " + p.d), c) +
       (im ? `<figure class="por">${LN.picture(im, p.n)}</figure>` : "") +
       `<p class="bio">${esc(p.b)}</p>` + (t ? `<div class="chips">${tchip(t.id)}</div>` : "") +
-      (evs.length ? sec("On the record", evs.map(e => `<div class="evr"><span class="mono">${esc(e.d)}</span><b>${esc(e.t)}</b></div>`).join(""), evs.length) : "") +
-      (ds.length ? sec("Texts argued over", ds.map(d => `<a class="rdrow" href="${href("text/" + d.id)}"><b>${esc(d.title)}</b><span>${esc(d.q)}</span></a>`).join(""), ds.length) : "");
+      (evs.length ? sec(L("On the record", "В записях"), evs.map(e => `<div class="evr"><span class="mono">${esc(e.d)}</span><b>${esc(e.t)}</b></div>`).join(""), evs.length) : "") +
+      (ds.length ? sec(L("Texts argued over", "Спорные тексты"), ds.map(d => `<a class="rdrow" href="${href("text/" + d.id)}"><b>${esc(d.title)}</b><span>${esc(d.q)}</span></a>`).join(""), ds.length) : "");
   }
 
   function inspC(c) {
     const g = CH.councilGroups.find(x => x.id === c.g), ds = CH.debates.filter(d => (d.councils || []).indexOf(c.id) >= 0);
-    return head(esc(g ? g.name : "Council"), esc(c.name), esc(c.when + " · " + c.place), LN.councilColor[c.g]) +
-      sec("The question", `<p>${esc(c.issue)}</p>`) + sec("Decided", `<p>${esc(c.decided)}</p>`) + (c.after ? sec("Afterward", `<p>${esc(c.after)}</p>`) : "") +
-      (ds.length ? sec("Texts it bears on", ds.map(d => `<a class="rdrow" href="${href("text/" + d.id)}"><b>${esc(d.title)}</b><span>${esc(d.q)}</span></a>`).join(""), ds.length) : "");
+    return head(esc(g ? g.name : L("Council", "Собор")), esc(c.name), esc(c.when + " · " + c.place), LN.councilColor[c.g]) +
+      sec(L("The question", "Вопрос"), `<p>${esc(c.issue)}</p>`) + sec(L("Decided", "Решение"), `<p>${esc(c.decided)}</p>`) + (c.after ? sec(L("Afterward", "Что было потом"), `<p>${esc(c.after)}</p>`) : "") +
+      (ds.length ? sec(L("Texts it bears on", "Связанные тексты"), ds.map(d => `<a class="rdrow" href="${href("text/" + d.id)}"><b>${esc(d.title)}</b><span>${esc(d.q)}</span></a>`).join(""), ds.length) : "");
   }
 
   function inspY(b) {
     const B = bins[b];
-    return head("50 years", `${b} to ${b + BIN - 1}`, `${alive(Math.min(NOW, Math.max(30, b + BIN - 1)))} bodies on the map by the end of it.`, "#8FB0FF") +
-      (B.events.length ? sec("Events", B.events.map(e => `<div class="evr${e.k ? " key" : ""}"><span class="mono">${esc(e.d)}</span><b>${esc(e.t)}</b><p>${esc(e.x)}</p></div>`).join(""), B.events.length) : "") +
-      (B.people.length ? sec("People", `<div class="pchips">${B.people.map(p => pchip(p.id)).join("")}</div>`, B.people.length) : "") +
-      (B.councils.length ? sec("Councils and confessions", `<div class="chips">${B.councils.map(c => `<a class="chip sq" href="${href("c/" + c.id)}" style="--c:${LN.councilColor[c.g]}"><i></i>${esc(c.name)}</a>`).join("")}</div>`, B.councils.length) : "");
+    const nA = alive(Math.min(NOW, Math.max(30, b + BIN - 1)));
+    return head(L("50 years", "50 лет"), L(`${b} to ${b + BIN - 1}`, `${b}–${b + BIN - 1}`), L(`${nA} bodies on the map by the end of it.`, `К концу периода на карте ${nA} ${pl(nA, TRAD)}.`), "#8FB0FF") +
+      (B.events.length ? sec(L("Events", "События"), B.events.map(e => `<div class="evr${e.k ? " key" : ""}"><span class="mono">${esc(e.d)}</span><b>${esc(e.t)}</b><p>${esc(e.x)}</p></div>`).join(""), B.events.length) : "") +
+      (B.people.length ? sec(L("People", "Люди"), `<div class="pchips">${B.people.map(p => pchip(p.id)).join("")}</div>`, B.people.length) : "") +
+      (B.councils.length ? sec(L("Councils and confessions", "Соборы и исповедания"), `<div class="chips">${B.councils.map(c => `<a class="chip sq" href="${href("c/" + c.id)}" style="--c:${LN.councilColor[c.g]}"><i></i>${esc(c.name)}</a>`).join("")}</div>`, B.councils.length) : "");
   }
 
   function renderInsp() {
@@ -137,7 +170,7 @@ window.LN.boot = function () {
     else if (st.kind === "c" && C[st.id]) html = inspC(C[st.id]);
     else if (st.kind === "y" && bins[st.id]) html = inspY(+st.id);
     const picked = !!html;
-    el.innerHTML = (picked ? `<div class="sheetbar"><a href="${href("")}">Close</a></div>` : "") + `<div class="insp-in">${html || inspHome()}</div>`;
+    el.innerHTML = (picked ? `<div class="sheetbar"><a href="${href("")}">${L("Close", "Закрыть")}</a></div>` : "") + `<div class="insp-in">${html || inspHome()}</div>`;
     el.classList.toggle("picked", picked); document.body.classList.toggle("sheet-on", picked);
     el.scrollTop = 0; paintVerses();
   }
@@ -151,18 +184,19 @@ window.LN.boot = function () {
     for (let i = 0; i <= 40; i++) { const y = 30 + (NOW - 30) * i / 40; line += (i ? "L" : "M") + (LN.tf(y) * W).toFixed(1) + "," + (H - 2 - alive(y) / mx * (H - 4)).toFixed(1); }
     const cats = CH.debateCats.map((c, i) => `<i style="flex:${CH.debates.filter(d => d.cat === c.id).length};background:${LN.readPal[i % 6]}"></i>`).join("");
     const tiles = [
-      ["flow", CH.traditions.length, "Traditions", `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="ln" d="${line}"/></svg>`],
-      ["radial", CH.people.length, "People", bars(per(CH.people, p => PY[p.id]))],
-      ["pulse", CH.events.length, "Events", bars(per(CH.events, e => e.y))],
-      ["pulse", CH.councils.length, "Councils", bars(per(CH.councils, c => c.year))],
-      ["matrix", CH.debates.length, "Disputed texts", `<span class="seg">${cats}</span>`],
-      ["matrix", Object.keys(CH.verses).length, "Passages written out", `<span class="trl mono">${TR_HAVE.join(" ")}</span>`]
+      ["flow", CH.traditions.length, L("Traditions", "Традиции"), `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="ln" d="${line}"/></svg>`],
+      ["radial", CH.people.length, L("People", "Люди"), bars(per(CH.people, p => PY[p.id]))],
+      ["pulse", CH.events.length, L("Events", "События"), bars(per(CH.events, e => e.y))],
+      ["pulse", CH.councils.length, L("Councils", "Соборы"), bars(per(CH.councils, c => c.year))],
+      ["matrix", CH.debates.length, L("Disputed texts", "Спорные тексты"), `<span class="seg">${cats}</span>`],
+      ["matrix", Object.keys(CH.verses).length, L("Passages written out", "Отрывки с текстом"), `<span class="trl mono">${RU ? "НРП" : TR_HAVE.join(" ")}</span>`]
     ];
     $("#kpis").innerHTML = tiles.map(t => `<a class="kpi" href="#/${t[0]}"><span class="mono">${t[2]}</span><b>${t[1]}</b><span class="sp">${t[3]}</span></a>`).join("");
   }
 
   /* ───── sources ───── */
   function sources() {
+    if (RU) return sourcesRu();
     const notices = {
       NIV: "Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™ Used by permission. All rights reserved worldwide.",
       NASB: "Scripture quotations taken from the New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. All rights reserved. lockman.org",
@@ -199,10 +233,41 @@ window.LN.boot = function () {
     </div>`;
   }
 
+  // The Sources view on the Russian page. Book titles stay in English: these are English books.
+  function sourcesRu() {
+    const imgs = Object.keys(CH.images).map(k => [k, CH.ru.img(k)]).sort((a, b) => a[1].localeCompare(b[1], "ru"));
+    return `<div class="src">
+      <section><h3 class="mono">Перевод Библии</h3><dl>
+        <div><dt>НРП · Новый русский перевод</dt><dd>Стихи загружаются при открытии отрывка. Английские переводы (NIV, NASB, NLT, TPT, KJV) приведены на английской версии этой страницы.<br><span class="fine">Русский текст Писания приводится по Новому русскому переводу (НРП®) © Biblica, Inc.® Используется по разрешению правообладателя.</span></dd></div>
+        <div><dt>Douay-Rheims</dt><dd>2-я книга Маккавейская, которой нет в НРП, и одно сравнение в Лк. 1:28 даны в простом переводе на русский с английского текста Douay-Rheims. Это не изданный русский перевод. Английский оригинал является общественным достоянием.</dd></div></dl></section>
+      <section><h3 class="mono">Метод</h3>
+        <p>Каждая позиция изложена так, как ее излагают собственные исповедания и учителя этой традиции: Катехизис Католической церкви, православные соборы и отцы, Книга согласия, реформатские и вестминстерские стандарты, Тридцать девять статей, Шлайтхаймское и баптистские исповедания, проповеди Уэсли и вероучения пятидесятнических и адвентистских церквей и церквей Восстановления. Где в традиции больше одного взгляда, страница так и говорит.</p>
+        <p>Даты до 400 года часто приблизительны и отмечены «ок.». Числа членов округлены и помечены как оценки или называют организацию, которая их сообщает. Мировые итоги следуют Центру изучения глобального христианства и Исследовательскому центру Пью.</p></section>
+      <section><h3 class="mono">Как считаются виды</h3><ul>
+        <li>«Поток» и «Круг» растягивают ось времени, чтобы насыщенным векам досталось больше места. Каждая линия начинается с года, указанного на карточке традиции.</li>
+        <li>Ширина линии и площадь круга берут оценку размера с каждой карточки, по середине, если карточка дает диапазон. Две карточки дают слова вместо числа. Они нарисованы с пунктирным краем.</li>
+        <li>«Матрица» показывает только прочтения, которые указывает этот сайт. Пустая ячейка значит, что прочтение не указано, а не что у церкви нет мнения.</li>
+        <li>«Общие прочтения» — это подсчет по этим ${CH.debates.length} текстам. Это не мера близости двух церквей.</li>
+        <li>«Пульс» считает записи этого сайта. Видно, где записей много, а не сколько всего произошло.</li>
+        <li>Точка человека стоит на середине его жизни или за 20 лет до даты смерти, если известна только она.</li></ul></section>
+      <section><h3 class="mono">Литература (на английском)</h3><ul>
+        <li>Ярослав Пеликан, <i>The Christian Tradition: A History of the Development of Doctrine</i>, 5 томов (1971–1989)</li>
+        <li>Диармайд Маккалох, <i>Christianity: The First Three Thousand Years</i> (2009) и <i>The Reformation</i> (2003)</li>
+        <li>Хусто Гонсалес, <i>The Story of Christianity</i>, 2 тома</li>
+        <li>Генри Чедвик, <i>The Early Church</i> (1967)</li>
+        <li>Тимоти (Каллист) Уэр, <i>The Orthodox Church</i> (1963)</li>
+        <li>Филип Дженкинс, <i>The Lost History of Christianity</i> (2008), о церквах Азии и Африки</li>
+        <li>Марк Нолл, <i>Turning Points: Decisive Moments in the History of Christianity</i></li>
+        <li>Филип Шафф, <i>The Creeds of Christendom</i>, 3 тома (1877), тексты символов веры и исповеданий</li></ul></section>
+      <section class="wide"><h3 class="mono">Источники изображений</h3><p>Все изображения загружаются с Викисклада (Wikimedia Commons) по указанной лицензии. Нажми на название, чтобы открыть страницу файла.</p>
+        <ul class="credits">${imgs.map(([k, title]) => { const im = CH.images[k]; return `<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(im.file)}" target="_blank" rel="noopener">${esc(title)}</a> <span>${esc([im.by, im.lic].filter(Boolean).join(", ") || "Wikimedia Commons")}</span></li>`; }).join("")}</ul></section>
+    </div>`;
+  }
+
   /* ───── canvas ───── */
   function renderCanvas() {
     const m = META[st.view];
-    $("#cvh").innerHTML = `<div><h1><span class="mono">View ${st.view === "sources" ? "" : "0" + (VIEWS.indexOf(st.view) + 1) + " / 05"}</span>${m.name}</h1><p>${m.line}</p></div>`;
+    $("#cvh").innerHTML = `<div><h1><span class="mono">${L("View", "Вид")} ${st.view === "sources" ? "" : "0" + (VIEWS.indexOf(st.view) + 1) + " / 05"}</span>${m.name}</h1><p>${m.line}</p></div>`;
     const b = $("#cvb");
     b.className = "cv-b v-" + st.view;
     b.innerHTML = st.view === "sources" ? sources() : V[st.view]();
@@ -235,8 +300,10 @@ window.LN.boot = function () {
     if (st.view === "matrix") {
       const on = V.paintMatrix(root, me), key = (c, s) => `<span class="lg"><i style="background:${c}"></i>${s}</span>`;
       $("#mlegend").innerHTML = on
-        ? `Compared with <b style="color:${col(me)}">${esc(tiny(T[me]))}</b>: ${key("#F2F5FA", "its own reading")}${key("#4D7CFE", "same reading")}${key("#FF4D4D", "a different reading")}${key("#3A4558", "it has none listed")} A blank cell means this site lists no reading there.`
-        : `${LN.readPal.map((c, i) => key(c, ["1st", "2nd", "3rd", "4th", "5th", "6th"][i])).join("")} reading listed for that text. A color only groups the churches within its own row. Pick a tradition to see who reads with it. A blank cell means this site lists no reading there.`;
+        ? (RU ? `В сравнении с <b style="color:${col(me)}">${esc(tiny(T[me]))}</b>: ${key("#F2F5FA", "собственное прочтение")}${key("#4D7CFE", "то же прочтение")}${key("#FF4D4D", "другое прочтение")}${key("#3A4558", "прочтение не указано")} Пустая ячейка значит, что этот сайт не указывает здесь прочтения.`
+          : `Compared with <b style="color:${col(me)}">${esc(tiny(T[me]))}</b>: ${key("#F2F5FA", "its own reading")}${key("#4D7CFE", "same reading")}${key("#FF4D4D", "a different reading")}${key("#3A4558", "it has none listed")} A blank cell means this site lists no reading there.`)
+        : RU ? `${LN.readPal.map((c, i) => key(c, ["1-е", "2-е", "3-е", "4-е", "5-е", "6-е"][i])).join("")} прочтение, указанное для текста. Цвет группирует церкви только внутри своей строки. Выбери традицию, чтобы увидеть, кто читает так же. Пустая ячейка значит, что этот сайт не указывает здесь прочтения.`
+          : `${LN.readPal.map((c, i) => key(c, ["1st", "2nd", "3rd", "4th", "5th", "6th"][i])).join("")} reading listed for that text. A color only groups the churches within its own row. Pick a tradition to see who reads with it. A blank cell means this site lists no reading there.`;
     }
   }
 
@@ -254,7 +321,7 @@ window.LN.boot = function () {
     if (painted) $("#insp").classList.add("sw");
     painted = true;
     const name = kind === "t" && T[id] ? T[id].name : kind === "text" && D[id] ? D[id].title : kind === "p" && P[id] ? P[id].n : kind === "c" && C[id] ? C[id].name : "";
-    document.title = (name ? name + " · " : "") + META[view].name + " · Lineage";
+    document.title = (name ? name + " · " : "") + META[view].name + L(" · Lineage", " · Родословная");
   }
 
   // On a phone the sheet covers the lower part of the screen. A tap on the map then moves the page until the

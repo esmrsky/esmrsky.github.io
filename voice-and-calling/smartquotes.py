@@ -2,7 +2,7 @@
 """Curly quotes and apostrophes in text only (never inside tags, script or style)."""
 import re, sys
 src = open(sys.argv[1], encoding="utf-8").read()
-parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->|<[^>]+>)', src, flags=re.S)
+parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->|<(?:[^>"\']|"[^"]*"|\'[^\']*\')+>)', src, flags=re.S)
 OPENERS = set(' \n\t([{—–/“‘')
 prev = ' '
 out = []
