@@ -45,7 +45,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SNAP = "2026-12-17"
-SKIP_TOP = {".git", ".github", "tools", "old", "og", "node_modules", "scripture-api", "audit-out", "home"}
+SKIP_TOP = {".git", ".github", "tools", "old", "og", "node_modules", "scripture-api", "audit-out"}
+# page templates that generate a page, swept as that page
+TEMPLATES = {"tools/home-next-template.html": "index.html", "tools/home-template.html": "home/v2/index.html"}
 SKIP_NAME = re.compile(r"backup|index-old|\.bak", re.I)
 KIT_EASE = "var(--kit-ease,cubic-bezier(.23,1,.32,1))"
 HOVER_MEDIA = "@media (hover:hover) and (pointer:fine)"
@@ -621,11 +623,17 @@ def css_context(all_css: str, html: str):
 
 # ---------------------------------------------------------------- page fixes
 
+KIT_CYR = '<link rel="stylesheet" href="/assets/kit-cyrillic.css">\n'
 KIT_HEAD = ('<script>document.documentElement.classList.add("kit-js")</script>\n'
-            '<link rel="stylesheet" href="/assets/kit.css">\n'
+            '<link rel="stylesheet" href="/assets/kit.css">\n' + KIT_CYR +
             '<script src="/assets/kit.js" defer></script>\n')
 
 MONTHS_RU = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
+
+
+def fp(text):
+    import hashlib
+    return hashlib.sha256(" ".join(text.split()).encode("utf-8")).hexdigest()[:10]
 
 
 def site_slug(rel: str):
@@ -649,9 +657,9 @@ def versions_html(rel: str, is_ru: bool, old_exists: bool, old_ru_exists: bool =
         b = f'<a href="{changes}">Что изменилось</a>'
     else:
         ru_href = f' data-ru-href="/old/{SNAP}{url_path}ru/"' if old_ru_exists else ""
-        a = (f'<a href="{old}" data-ru="Прежняя версия, 17 декабря"{ru_href}>Earlier version, Dec 17</a>'
+        a = (f'<a href="{old}" data-ru="Прежняя версия, 17 декабря" data-ru-src="{fp("Earlier version, Dec 17")}"{ru_href}>Earlier version, Dec 17</a>'
              if old_exists else "")
-        b = f'<a href="{changes}" data-ru="Что изменилось">What changed</a>'
+        b = f'<a href="{changes}" data-ru="Что изменилось" data-ru-src="{fp("What changed")}">What changed</a>'
     label = "Версии страницы" if is_ru else "Page versions"
     return (f'<nav class="kit-versions" aria-label="{label}"' + ("" if is_ru else ' data-ru-aria-label="Версии страницы"') +
             f'>{a}{b}</nav>\n')
@@ -686,6 +694,9 @@ def process_page(path: str, rel: str, stats: Stats, dry: bool):
     if "/assets/kit.css" not in src and re.search(r"</head>", src, re.I):
         src = re.sub(r"</head>", KIT_HEAD + "</head>", src, count=1, flags=re.I)
         stats.bump("kit")
+    elif "/assets/kit-cyrillic.css" not in src and '<link rel="stylesheet" href="/assets/kit.css">' in src:
+        src = src.replace('<link rel="stylesheet" href="/assets/kit.css">\n', '<link rel="stylesheet" href="/assets/kit.css">\n' + KIT_CYR, 1)
+        stats.bump("kit_cyrillic")
 
     if 'class="kit-versions"' not in src and re.search(r"</body>", src, re.I):
         url_path = "/" + (rel[: -len("index.html")] if rel.endswith("index.html") else rel)
@@ -755,6 +766,11 @@ def main():
         st = per_site.setdefault(site_slug(rel), Stats())
         r = process_page(os.path.join(ROOT, rel), rel, st, a.dry)
         changed += bool(r)
+    if not a.site or a.site == "home":
+        for tpl, as_rel in TEMPLATES.items():
+            if os.path.exists(os.path.join(ROOT, tpl)):
+                st = per_site.setdefault("home", Stats())
+                changed += bool(process_page(os.path.join(ROOT, tpl), as_rel, st, a.dry))
     for rel in sheets:
         site = site_slug(rel) if not rel.startswith("assets/") else "assets"
         st = per_site.setdefault(site, Stats())
