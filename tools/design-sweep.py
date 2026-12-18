@@ -407,6 +407,14 @@ def fix_rule(sel: str, body: str, ats: list[str], ctx, stats: Stats):
             continue
         p = to_px(d.value)
         if p is None:
+            # clamp(min, fluid, max): lift a minimum under 12px
+            cm = re.match(r"\s*clamp\(\s*([\d.]+(?:px|rem|em))\s*,", strip_imp(d.value))
+            if cm and not svgish and not is_field:
+                lo = to_px(cm.group(1))
+                if lo is not None and 0 < lo < 12:
+                    d.set(d.value.replace(cm.group(1), f"max(12px,{cm.group(1)})", 1))
+                    stats.bump("tiny_clamp")
+                    dirty()
             continue
         imp = important(d.value)
         val = strip_imp(d.value)
