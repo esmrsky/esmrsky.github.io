@@ -18,7 +18,7 @@ window.TWELVE_DATA = [
     breakthrough: "Let someone remain disappointed with you and discover that God’s presence does not leave when their approval does.",
     journey: [
       "Worth is measured by whether everyone is fed, happy, and pleased with you.",
-      "God removes the audience and teaches you to receive love with nothing to produce.",
+      "Near him the audience stops mattering, and you learn to receive love with nothing to produce.",
       "Hospitality flows from fullness. You host the Presence without becoming hostage to the room."
     ],
     witnesses: [
@@ -266,7 +266,7 @@ window.TWELVE_DATA = [
     breakthrough: "Practice painful generosity at the exact moment fear says to hoard. Let open hands become the interruption.",
     journey: [
       "The ledger becomes master: provision is stockpiled and every relationship quietly receives a price.",
-      "God touches the barns and teaches provision daily, where hoarded manna cannot become security.",
+      "Provision gets learned one day at a time, like manna. The Father's enough-for-today slowly makes the barn unnecessary.",
       "Wealth becomes harbor rather than fortress—resources moving outward toward restitution and life."
     ],
     witnesses: [
@@ -325,7 +325,7 @@ window.TWELVE_DATA = [
     attack: "Pressure arrives at the decision point, when analysis should become action and one more round of research feels safer than obedience.",
     spiral: "Information becomes a fortress against risk. You remain the accurate observer in the stands and call delayed action wisdom.",
     firstMove: "Take one reversible action now. Send the imperfect email, speak the sentence, or begin before the picture feels complete.",
-    breakthrough: "Move at seventy percent information and discover that obedience—not one more variable—was the missing piece.",
+    breakthrough: "Move at seventy percent information and discover that trusting him with one step, not one more variable, was the missing piece.",
     journey: [
       "One more book, sign, or model promises certainty before the risk of obedience.",
       "God strips variables until the next faithful step must be taken without a complete map.",
