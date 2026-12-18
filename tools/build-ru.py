@@ -506,10 +506,19 @@ def ru_url(value: str, ru_dirs: set[str]) -> str:
     path, tail = m.group(1), m.group(2)
     if path == "/":
         return "/ru/" + tail if "" in ru_dirs else value
-    m = re.fullmatch(r"/([^/]+)/", path)
-    if m and m.group(1) in ru_dirs:
+    m = re.fullmatch(r"/([^/]+(?:/[^/]+)*)/", path)
+    if m and m.group(1) in ru_dirs and m.group(1).split("/")[-1] != "ru":
         return "/" + m.group(1) + "/ru/" + tail
+    # A page that isn't the folder's index (/faith/miracles.html,
+    # /something-in-the-air/compare.html) when it has a Russian copy too.
+    m = re.fullmatch(r"/((?:[^/]+/)+)([^/]+\.html)", path)
+    if m and (m.group(1) + m.group(2)) in RU_FILES:
+        return "/" + m.group(1) + "ru/" + m.group(2) + tail
     return value
+
+
+# Every built page as "dir/name.html", filled in by build().
+RU_FILES: set[str] = set()
 
 
 def rewrite_urls(src: str, ru_dirs: set[str], sibling_pages: set[str]) -> str:
@@ -897,8 +906,10 @@ KIT_NAV = re.compile(r'<nav class="kit-versions"[^>]*>.*?</nav>', re.S)
 def discover() -> list[str]:
     pages = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
+        # src/ holds parts that a site's own build script joins into a page
+        # (voice-and-calling); the joined page carries the translations.
         dirnames[:] = [d for d in dirnames
-                       if d not in {".git", "ru", "tools", "node_modules", "old"}]
+                       if d not in {".git", "ru", "tools", "node_modules", "old", "src"}]
         for name in sorted(filenames):
             if not name.endswith(".html"):
                 continue
@@ -937,6 +948,7 @@ def build(pages: list[str], check: bool, known: list[str] | None = None) -> int:
         d, name = os.path.split(rel)
         ru_dirs.add(d)
         by_dir.setdefault(d, set()).add(name)
+        RU_FILES.add(rel)
     ru_dirs |= EXTERNAL_RU
 
     changed = 0

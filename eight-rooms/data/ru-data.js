@@ -4371,11 +4371,11 @@
  },
  "alt": [
   [
-   "/vine-and-branches/",
+   "/vine-and-branches/ru/",
    "Лоза и ветви"
   ],
   [
-   "/rose-window/",
+   "/rose-window/ru/",
    "Окно-роза"
   ],
   [
@@ -4383,7 +4383,7 @@
    "Пересадка"
   ],
   [
-   "/lineage/",
+   "/lineage/ru/",
    "Родословная"
   ]
  ],
