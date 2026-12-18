@@ -292,9 +292,37 @@
       /prohibit|copyright|licen[cs]|removed|no longer/i.test(all);
   }
 
+  /* A page like Unveiled asks for thirty chapters at once, and bolls.life turns some of
+     them away when they all arrive together. So requests go out a few at a time, and a
+     refused or dropped one is tried twice more after a short wait. A notice is not
+     retried: asking again gets the same notice. */
+  var BOLLS_AT_ONCE = 4, bollsBusy = 0, bollsQueue = [];
+  function bollsSlot(job) {
+    return new Promise(function (resolve, reject) {
+      bollsQueue.push(function () {
+        bollsBusy++;
+        job().then(resolve, reject).then(function () {
+          bollsBusy--;
+          if (bollsQueue.length) bollsQueue.shift()();
+        });
+      });
+      if (bollsBusy < BOLLS_AT_ONCE) bollsQueue.shift()();
+    });
+  }
+  function bollsTry(url, triesLeft, wait) {
+    return fetch(url).then(function (r) {
+      if (r.ok) return r.json();
+      var e = new Error('API error'); e.retry = r.status === 429 || r.status >= 500; throw e;
+    }, function (err) { err.retry = true; throw err; })
+      .catch(function (err) {
+        if (!err.retry || triesLeft < 1) throw err;
+        return new Promise(function (go) { setTimeout(go, wait + Math.random() * 250); })
+          .then(function () { return bollsTry(url, triesLeft - 1, wait * 3); });
+      });
+  }
   function bollsFetch(version, bookId, chapter) {
-    return fetch('https://bolls.life/get-text/' + version + '/' + bookId + '/' + chapter + '/')
-      .then(function (r) { if (!r.ok) throw new Error('API error'); return r.json(); })
+    var url = 'https://bolls.life/get-text/' + version + '/' + bookId + '/' + chapter + '/';
+    return bollsSlot(function () { return bollsTry(url, 2, 500); })
       .then(function (verses) {
         if (isNotice(verses)) throw new Error('bolls.life sent a notice, not ' + version);
         return verses;
