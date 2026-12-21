@@ -74,7 +74,7 @@ ICONS = {
 ICON = {
     "the-whole": "rings", "throughline": "through", "what-held-up": "audit",
     "the-thread": "needle", "most-best-verses": "star", "the-word": "bubble", "faith": "ear",
-    "salvation": "door", "fear-of-god-ii": "sinai", "judgment": "scales", "spirit-soul-body": "orbit",
+    "salvation": "door", "fear-of-god-ii": "sinai", "judgment": "scales", "spirit-soul-body": "orbit", "downcast": "wind",
     "ecclesia": "gather", "given": "gift", "word-in-season": "sprig", "one-accord": "chord", "graded": "bars",
     "vine-and-branches": "vine", "rose-window": "rosette", "interchange": "transit", "eight-rooms": "rooms",
     "lineage": "lineage",

@@ -64,6 +64,9 @@ SHELVES = [
             ("hardened-and-tested", "Hardened. Tested.", "Word study",
              "Did God make Pharaoh refuse? Twenty hardening verses and one Hebrew word for test and tempt.",
              {"new": True}),
+            ("downcast", "Downcast", "Word study",
+             "The crushed spirit that dries the bones, fourteen people with their heads down, and the authority to stand.",
+             {"new": True}),
             ("most-best-verses", "The Most Best Verses", "Collection",
              "Ninety-four passages in six translations, with the Hebrew and Greek underneath.", {}),
             ("the-word", "The Word", "Interactive study",
@@ -732,6 +735,7 @@ def book(shelf_id, url, title, kind, blurb, art, k):
 # changes a lot; the row shows the first FRESH_SHOW. (slug, date, mark, note)
 # mark is "New" or "Updated"; note (optional) says what changed.
 FRESH = [
+    ("downcast", "2026-12-21", "New", "A crushed spirit, dry bones and a dim wick: what is mood, what is spirit, what is enemy, and how a head gets lifted."),
     ("father-inside-time", "2026-12-15", "Updated", "Guest session added: seven things the blood of Jesus does, and the blood that speaks a better word than Abel's."),
     ("unveiled", "2026-12-14", "New", "How to read the Bible with Jesus in the middle, fifteen common confusions about God, and where to start."),
     ("voice-and-calling", "2026-12-05", "New", "The master guide: hearing God, calling and purpose in one place, with every disputed claim graded."),
