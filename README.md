@@ -1,6 +1,6 @@
-# esmrsky.github.io
+# seeharder.com
 
-See Harder · Projects — local web project in `esmrsky.github.io`.
+See Harder · Projects — local web project in `seeharder.com`.
 
 ## Stack
 - Cloudflare Workers / Pages, Python
@@ -13,4 +13,4 @@ npm run dev
 ```
 
 ## Deployment
-Cloudflare Workers/Pages, GitHub Pages (`https://esmrsky.github.io`)
+Cloudflare Workers/Pages, GitHub Pages (`https://seeharder.com`)

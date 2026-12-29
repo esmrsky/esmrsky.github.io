@@ -1,6 +1,6 @@
 # The Thread — /audit report (second lap) — 2026-08-19
 
-**Scope.** https://esmrsky.github.io/the-thread/ · source `live-linked/the-thread/src` (→ `build.sh` → `index.html`) ·
+**Scope.** https://seeharder.com/the-thread/ · source `live-linked/the-thread/src` (→ `build.sh` → `index.html`) ·
 deployed hash = local (`5cac17b9…`, 296,833 b) · **second lap** (first lap 2026-08-18 was static+visual) · assessment only.
 Harness: 23 paths / 34 assertions → **10 pass, 24 fail** — every failure is a defect below; `paths.json` is the fix gate.
 
@@ -127,7 +127,7 @@ what `./build.sh` reproduces from `src/`, `.nojekyll` is untouched, and `compare
 larger than `f0a7683:index.html` — the inserted `robots noindex` meta and nothing else.
 
 **Not verified in this run.**
-- **The served bytes.** `esmrsky.github.io` is blocked by this environment's egress policy (403 on CONNECT), so
+- **The served bytes.** `seeharder.com` is blocked by this environment's egress policy (403 on CONNECT), so
   the live URL was never fetched and the gate was never re-run against it. The Pages build is confirmed green via
   the API; what it serves is not observed. Every measurement above is against a local server.
 - **iOS Safari.** Findings 1 and 2 are implemented as prescribed but need a device check — there is no iOS

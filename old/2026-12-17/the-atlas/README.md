@@ -6,4 +6,4 @@ A single self-contained `index.html`: no build step, no frameworks, no tracking.
 
 > These are archetypal patterns — diagnostic lenses, not destinies. Most people run multiple archetypes at once and cycle through them across seasons. The purpose of recognition is repentance, not self-labeling.
 
-Live: https://esmrsky.github.io/the-atlas/
+Live: https://seeharder.com/the-atlas/

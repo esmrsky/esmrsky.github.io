@@ -7,4 +7,4 @@ a layer-by-layer tooling map with real prices, a realistic loop for tiny shops â
 chapter on knowing when to stop. Hand-written HTML/CSS/JS, no build step, no frameworks,
 no tracking. Researched, written and shipped by a scheduled Claude Code cloud agent.
 
-Live: https://esmrsky.github.io/never-done/
+Live: https://seeharder.com/never-done/

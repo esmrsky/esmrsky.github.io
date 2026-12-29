@@ -1,7 +1,7 @@
 import { unjoinHtml, flatten } from './unjoin.js';
 
 const YOUVERSION_BASE_URL = 'https://api.youversion.com/v1';
-const DEFAULT_ORIGINS = ['https://esmrsky.github.io'];
+const DEFAULT_ORIGINS = ['https://seeharder.com'];
 const TARGET_TRANSLATIONS = /^(NIV|TPT|NASB2020)$/i;
 const REQUESTED_VERSION_IDS = [111, 2692, 1849];
 const PASSAGE_PATTERN = /^(?:[1-3][A-Z]{2}|[A-Z]{3})\.[1-9]\d{0,2}(?:\.[1-9]\d{0,2}(?:-[1-9]\d{0,2})?)?$/;

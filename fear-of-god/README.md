@@ -12,7 +12,7 @@ A beautiful, self-contained interactive theological deep-dive studying the Hebre
 ## Live Site
 
 This project is published on GitHub Pages:
-[https://esmrsky.github.io/fear-of-god/](https://esmrsky.github.io/fear-of-god/)
+[https://seeharder.com/fear-of-god/](https://seeharder.com/fear-of-god/)
 
 ## Files
 

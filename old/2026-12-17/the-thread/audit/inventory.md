@@ -1,6 +1,6 @@
 # The Thread — audit inventory (2026-08-19)
 
-Live: https://esmrsky.github.io/the-thread/ · standalone repo `live-linked/the-thread`, Pages serves `main:/`
+Live: https://seeharder.com/the-thread/ · standalone repo `live-linked/the-thread`, Pages serves `main:/`
 Source: `src/00-style.css`, `src/10-shell.html`, `src/2x-data-*.js`, `src/30-app.js` → `build.sh` → `index.html`
 Live hash = local hash (5cac17b9…, 296,833 b). Single page, 9 `<section class="section-block">` rendered by JS.
 

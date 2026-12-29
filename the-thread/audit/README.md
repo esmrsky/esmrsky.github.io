@@ -14,9 +14,9 @@ site; they are committed here so an unattended run has the punch list and the ga
 ## Running the gate
 
 ```sh
-node audit/harness.mjs paths https://esmrsky.github.io/the-thread/ --paths audit/paths.json --out /tmp/paths
-node audit/harness.mjs shots https://esmrsky.github.io/the-thread/ --widths 375,1024,1280 --themes light,dark --out /tmp/shots
-node audit/harness.mjs eval  https://esmrsky.github.io/the-thread/ --width 375 --js "getComputedStyle(document.querySelector('.nav-link')).fontSize"
+node audit/harness.mjs paths https://seeharder.com/the-thread/ --paths audit/paths.json --out /tmp/paths
+node audit/harness.mjs shots https://seeharder.com/the-thread/ --widths 375,1024,1280 --themes light,dark --out /tmp/shots
+node audit/harness.mjs eval  https://seeharder.com/the-thread/ --width 375 --js "getComputedStyle(document.querySelector('.nav-link')).fontSize"
 ```
 
 If no Chrome is on the box: `npx --yes @puppeteer/browsers install chrome@stable`, then pass `--chrome <path>`

@@ -43,7 +43,7 @@
   var start = function () { var p = A.play(); if (p && p.catch) p.catch(function () { show(); }); };
   var load = function () {
     if (!A) {
-      A = new Audio(); A.preload = 'metadata';
+      A = new Audio(); A.preload = 'metadata'; if (window.shHear) window.shHear(A);
       ['play', 'pause'].forEach(function (v) { A.addEventListener(v, show); });
       A.addEventListener('pause', keep); A.addEventListener('timeupdate', function () { paint(); if (Math.floor(A.currentTime) % 10 === 0) keep(); });
       A.addEventListener('loadedmetadata', function () { if (want) { A.currentTime = want; want = 0; } paint(); });
