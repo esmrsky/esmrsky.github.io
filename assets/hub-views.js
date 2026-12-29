@@ -54,7 +54,7 @@
     { id: 'tools', en: 'Tools & other work', ru: 'Инструменты и другое',
       den: 'Building, coding and design.', dru: 'Разработка, код и дизайн.',
       s: ['coding-agents-guide', 'app-playbook', 'code-school', 'never-done', 'specimens',
-          'soundlab-mixing-academy', 'quick-faraday'] },
+          'soundlab-mixing-academy'] },
     { id: 'earlier', en: 'Earlier versions', ru: 'Ранние версии',
       den: 'Kept as they stood before they were merged or rebuilt.',
       dru: 'Сохранены такими, какими были до слияния или переделки.',

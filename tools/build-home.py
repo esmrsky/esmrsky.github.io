@@ -282,7 +282,6 @@ ARCHIVE = [
         ("happy-heisenberg", "Metanoia", "early protocol"),
     ]),
     ("Elsewhere", [
-        ("quick-faraday", "Torac Champagne", "a landing page"),
         ("/classic/", "Old homepage", "the first grid, still here"),
         ("/ru/", "Русский", "the Russian hub"),
     ]),
