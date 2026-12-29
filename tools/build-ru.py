@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the Russian half of esmrsky.github.io from the English sources.
+"""Generate the Russian half of seeharder.com from the English sources.
 
 Every page keeps its English markup as the single source of truth. Russian
 lives in `data-ru` / `data-ru-<attr>` attributes on that same markup, exactly
@@ -55,7 +55,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://esmrsky.github.io"
+SITE = "https://seeharder.com"
 
 # Redirect stubs: they bounce before paint, so a Russian copy would be a URL
 # nobody can ever see. They follow whatever language the reader picked

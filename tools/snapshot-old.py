@@ -91,7 +91,7 @@ def main():
         live = "/" + re.sub(r"index\.html$", "", rel)
         msg, link = NICE[lang]
         msg = msg.format(date=date_en, date_ru=date_ru)
-        head = f'<meta name="robots" content="noindex"><link rel="canonical" href="https://esmrsky.github.io{live}">'
+        head = f'<meta name="robots" content="noindex"><link rel="canonical" href="https://seeharder.com{live}">'
         text = re.sub(r'<link rel="canonical"[^>]*>\s*', "", text)
         text = re.sub(r'<meta name="robots"[^>]*>\s*', "", text)
         text = re.sub(r"(<head[^>]*>)", r"\1" + head, text, count=1)

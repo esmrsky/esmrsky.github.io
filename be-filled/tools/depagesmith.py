@@ -44,7 +44,7 @@ FONTFACE = Path(__file__).resolve().parent / "fontface.css"
 POLISH = Path(__file__).resolve().parent / "polish-pack.html"
 POLISH_BLOCK = re.compile(r'<style id="polish-pack">.*?</style>', re.S)
 
-SOCIAL_IMAGE = "https://esmrsky.github.io/be-filled/assets/social-share.webp"
+SOCIAL_IMAGE = "https://seeharder.com/be-filled/assets/social-share.webp"
 
 # One contiguous run of @font-face rules pointing at /_pagesmith/fonts/.
 PAGESMITH_FONTFACE = re.compile(

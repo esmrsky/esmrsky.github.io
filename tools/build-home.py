@@ -789,16 +789,16 @@ def fresh_row(art, names):
             f'<ol class="fresh-list">{"".join(items)}</ol></div></section>')
 
 
-HEADMETA = """<link rel="canonical" href="https://esmrsky.github.io/">
-<link rel="alternate" hreflang="en" href="https://esmrsky.github.io/">
-<link rel="alternate" hreflang="ru" href="https://esmrsky.github.io/ru/">
-<link rel="alternate" hreflang="x-default" href="https://esmrsky.github.io/">
+HEADMETA = """<link rel="canonical" href="https://seeharder.com/">
+<link rel="alternate" hreflang="en" href="https://seeharder.com/">
+<link rel="alternate" hreflang="ru" href="https://seeharder.com/ru/">
+<link rel="alternate" hreflang="x-default" href="https://seeharder.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="esmrsky">
-<meta property="og:url" content="https://esmrsky.github.io/">
+<meta property="og:url" content="https://seeharder.com/">
 <meta property="og:title" content="esmrsky: field guides, Bible studies and visual essays">
 <meta property="og:description" content="Field guides, visual essays and Bible studies by esmrsky, shelved by what they are about.">
-<meta property="og:image" content="https://esmrsky.github.io/og/home.jpg">
+<meta property="og:image" content="https://seeharder.com/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">"""
@@ -809,11 +809,11 @@ REDIRECT = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <title>esmrsky</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://esmrsky.github.io/">
+<link rel="canonical" href="https://seeharder.com/">
 <meta http-equiv="refresh" content="0; url=/">
 <script>location.replace('/' + location.hash);</script>
 </head>
-<body><p>The home moved to <a href="/">esmrsky.github.io</a>.</p></body>
+<body><p>The home moved to <a href="/">seeharder.com</a>.</p></body>
 </html>
 """
 

@@ -2401,7 +2401,7 @@
     ['</svg>Provenance</h3>', '</svg>Происхождение</h3>'],
     ['Every profile string in this instrument is carried verbatim from the canonical source units (v8.4 atlas, the Convergence essay, the react atlas + scripture vault, the archive compendium). New copy exists only where the framework required content that did not exist — the diagnostic items (each tagged with its canonical source phrase in the data island), the secular translation layer (labeled inference), and connective UI labels. Source hashes: ',
      'Каждая строка профиля в этом инструменте перенесена дословно из канонических исходных модулей (атлас v8.4, эссе «Схождение», атлас React и хранилище Писания, архивный компендиум); здесь она дана в переводе. Новый текст появился только там, где схеме требовалось то, чего не существовало: пункты диагностики (каждый помечен своей канонической исходной фразой в блоке данных), слой светского перевода (помеченный вывод) и связующие подписи интерфейса. Хеши источников: '],
-    ['Convergence Atlas · v9.2 · rebuilt from canonical units v1.0–v8.4 · single-page edition · light &amp; dark<a class="home" href="https://esmrsky.github.io/">← All projects</a>',
+    ['Convergence Atlas · v9.2 · rebuilt from canonical units v1.0–v8.4 · single-page edition · light &amp; dark<a class="home" href="https://seeharder.com/">← All projects</a>',
      'Атлас схождения · v9.2 · пересобран из канонических модулей v1.0–v8.4 · одностраничное издание · светлая и тёмная тема<a class="home" href="/ru/">← Все проекты</a>'],
     /* quiz */
     ['<p class="eyebrow">Diagnostic complete</p>', '<p class="eyebrow">Диагностика пройдена</p>'],

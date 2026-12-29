@@ -983,7 +983,7 @@ def section_library() -> str:
 # ------------------------------------------------------------------------------------------
 LEARN = {
     "en": {
-        "page": "called", "title": "Called", "url": "https://esmrsky.github.io/called/",
+        "page": "called", "title": "Called", "url": "https://seeharder.com/called/",
         "checkpoints": [
             {"id": "called-1", "in": "#layers", "q": "Which two layers of a calling are the same for everyone, and why does that matter for anxiety?",
              "a": "Someone (the One who calls) and the common purpose (love God, love neighbour, be made like Jesus). They're already settled, so the anxious search is only ever about the lower layers, which were never meant to prove you matter."},
@@ -1014,7 +1014,7 @@ LEARN = {
         ]},
     },
     "ru": {
-        "page": "called", "title": "Призваны", "url": "https://esmrsky.github.io/called/ru/",
+        "page": "called", "title": "Призваны", "url": "https://seeharder.com/called/ru/",
         "checkpoints": [
             {"id": "called-1", "in": "#layers", "q": "Какие два слоя призвания одинаковы для всех и почему это важно для тревоги?",
              "a": "Тот, Кто зовёт, и общая цель (любить Бога, любить ближнего, становиться похожим на Иисуса). Они уже решены, поэтому тревожный поиск всегда касается только нижних слоёв, которые никогда не должны были доказывать, что ты что-то значишь."},

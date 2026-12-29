@@ -46,6 +46,6 @@
     <a class="home" href="/ru/">← Все проекты</a>`
     : `Built as a living guide — all content lives in <code>data/*.js</code>.
     Ask Claude Code to update it when the landscape shifts.<br />
-    <a class="home" href="https://esmrsky.github.io/">← All projects</a>`;
+    <a class="home" href="https://seeharder.com/">← All projects</a>`;
   document.body.append(footer);
 })();
