@@ -1,4 +1,4 @@
-/* The esmrsky kit, script half. See /assets/kit.css.
+/* The See Harder kit, script half. See /assets/kit.css.
    Watches for a light/dark switch (a site's own toggle changing a class or a
    data attribute on <html> or <body>, or the system setting changing) and
    cross-fades it, so every site changes theme the same soft way.

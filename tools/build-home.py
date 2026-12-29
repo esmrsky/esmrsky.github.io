@@ -250,7 +250,7 @@ SHELVES = [
         "intro": "Notes from building things: design, code, sound and shipping.",
         "cards": [
             ("brand-atlas", "Brand Atlas", "Design system",
-             "Every esmrsky site sorted into the eight looks it uses, with five new directions for the next ones.",
+             "Every See Harder site sorted into the eight looks it uses, with five new directions for the next ones.",
              {"new": True}),
             ("specimens", "Specimens", "Field guide",
              "Web design patterns as live, labelled demos. The vocabulary, not just the code.", {"lead": True}),
@@ -793,10 +793,10 @@ HEADMETA = """<link rel="canonical" href="https://seeharder.com/">
 <link rel="alternate" hreflang="ru" href="https://seeharder.com/ru/">
 <link rel="alternate" hreflang="x-default" href="https://seeharder.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="esmrsky">
+<meta property="og:site_name" content="See Harder">
 <meta property="og:url" content="https://seeharder.com/">
-<meta property="og:title" content="esmrsky: field guides, Bible studies and visual essays">
-<meta property="og:description" content="Field guides, visual essays and Bible studies by esmrsky, shelved by what they are about.">
+<meta property="og:title" content="See Harder: field guides, Bible studies and visual essays">
+<meta property="og:description" content="Field guides, visual essays and Bible studies from See Harder, shelved by what they are about.">
 <meta property="og:image" content="https://seeharder.com/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -806,13 +806,13 @@ REDIRECT = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>esmrsky</title>
+<title>See Harder</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://seeharder.com/">
 <meta http-equiv="refresh" content="0; url=/">
 <script>location.replace('/' + location.hash);</script>
 </head>
-<body><p>The home moved to <a href="/">seeharder.com</a>.</p></body>
+<body><p>The home moved to <a href="/">See Harder</a>.</p></body>
 </html>
 """
 

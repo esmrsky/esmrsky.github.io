@@ -1,6 +1,6 @@
 # esmrsky.github.io
 
-esmrsky · Projects — local web project in `esmrsky.github.io`.
+See Harder · Projects — local web project in `esmrsky.github.io`.
 
 ## Stack
 - Cloudflare Workers / Pages, Python

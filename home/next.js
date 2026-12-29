@@ -1,4 +1,4 @@
-/* esmrsky · Home (next): theme, the bookcase and its previews, search, the shelf index, audio. */
+/* See Harder · Home (next): theme, the bookcase and its previews, search, the shelf index, audio. */
 (function () {
   var root = document.documentElement;
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -226,7 +226,7 @@
       player.hidden = false;
       document.body.classList.add('has-player');
       if ('mediaSession' in navigator) {
-        try { navigator.mediaSession.metadata = new MediaMetadata({ title: b.dataset.name, artist: b.dataset.from, album: 'esmrsky' }); } catch (e) {}
+        try { navigator.mediaSession.metadata = new MediaMetadata({ title: b.dataset.name, artist: b.dataset.from, album: 'See Harder' }); } catch (e) {}
       }
       paint();
       audio.play().catch(function () {});

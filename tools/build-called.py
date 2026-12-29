@@ -1081,7 +1081,7 @@ TOC = [("layers", "Layers", "Слои"), ("approaches", "Approaches", "Подх�
 
 def topbar() -> str:
     toc = "".join(f'<a href="#{i}" data-ru="{A(r)}">{e}</a>' for i, e, r in TOC)
-    return ('<header class="topbar"><a class="brand" href="/home/" data-ru-href="/ru/"><span class="brand-home">esmrsky / </span>'
+    return ('<header class="topbar"><a class="brand" href="/home/" data-ru-href="/ru/"><span class="brand-home">See Harder / </span>'
             + el("b", "Called", "Призваны") + "</a>"
             + f'<nav aria-label="Sections" data-ru-aria-label="Разделы"><div class="toc">{toc}</div>'
             + '<span id="toggle-slot"></span>'
@@ -1106,8 +1106,8 @@ def hero() -> str:
     return ('<section class="hero"><div class="hero-in">'
             + el("p", "Purpose · calling · gifts · the voice of God", "Цель · призвание · дары · голос Бога", 'class="eyebrow" style="grid-column:1/-1"')
             + el("h1", 'Called<span class="dot">.</span>', 'Призваны<span class="dot">.</span>')
-            + el("p", "Everything esmrsky has explored about purpose, calling, gifts, bloodlines and hearing God, brought into one place: the different approaches side by side, what research actually measured, what is only someone’s reading, and practices you can start this week.",
-                 "Всё, что esmrsky исследовал о цели, призвании, дарах, роде и слышании Бога, в одном месте: разные подходы рядом, что исследования действительно измерили, что лишь чьё-то толкование, и практики, которые можно начать на этой неделе.",
+            + el("p", "Everything See Harder has explored about purpose, calling, gifts, bloodlines and hearing God, brought into one place: the different approaches side by side, what research actually measured, what is only someone’s reading, and practices you can start this week.",
+                 "Всё, что собрано на See Harder о цели, призвании, дарах, роде и слышании Бога, в одном месте: разные подходы рядом, что исследования действительно измерили, что лишь чьё-то толкование, и практики, которые можно начать на этой неделе.",
                  'class="standfirst" id="standfirst"')
             + '<div class="etym">' + el("span", "One root", "Один корень", 'class="k"')
             + "<dl><dt>vox</dt>" + el("dd", "a voice", "голос") + "<dt>vocare</dt>" + el("dd", "to call", "звать")
@@ -1121,8 +1121,8 @@ def hero() -> str:
 
 def footer() -> str:
     return ('<footer class="foot"><div class="wrap">'
-            + el("p", 'Part of <a href="/home/">esmrsky</a>. Gathered from Given, Rendered, Twelve, the Convergence Atlases, The Same Fire, Firsthand, Spirit·Soul·Body, The Word, A Word in Season, Draw Near and The Thread, plus new research checked in December 2026. Each research card links the page it was checked against. Your answers in the weigher stay in this browser.',
-                 'Часть <a href="/ru/">esmrsky</a>. Собрано из «Дано», «Проявлено», «Двенадцати», атласов схождения, «Того же огня», «Из первых уст», «Дух·душа·тело», «Слова», «Слова вовремя», «Приблизьтесь» и «Нити», а также из нового исследования, проверенного в декабре 2026 года. Каждая карточка исследования ведёт на страницу, по которой её проверяли. Твои ответы на весах остаются в этом браузере.')
+            + el("p", 'Part of <a href="/home/">See Harder</a>. Gathered from Given, Rendered, Twelve, the Convergence Atlases, The Same Fire, Firsthand, Spirit·Soul·Body, The Word, A Word in Season, Draw Near and The Thread, plus new research checked in December 2026. Each research card links the page it was checked against. Your answers in the weigher stay in this browser.',
+                 'Часть <a href="/ru/">See Harder</a>. Собрано из «Дано», «Проявлено», «Двенадцати», атласов схождения, «Того же огня», «Из первых уст», «Дух·душа·тело», «Слова», «Слова вовремя», «Приблизьтесь» и «Нити», а также из нового исследования, проверенного в декабре 2026 года. Каждая карточка исследования ведёт на страницу, по которой её проверяли. Твои ответы на весах остаются в этом браузере.')
             + el("p", 'Scripture quotations marked NIV are taken from the Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by <a href="https://www.biblica.com/permissions/" target="_blank" rel="noopener">Biblica, Inc.</a> Used by permission. All rights reserved worldwide.',
                  'Цитаты из Писания с пометкой NIV взяты из Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 <a href="https://www.biblica.com/permissions/" target="_blank" rel="noopener">Biblica, Inc.</a> Используется с разрешения. Все права защищены во всём мире. Русский текст Писания приводится по Новому русскому переводу (НРП®) © Biblica, Inc.® Используется по разрешению правообладателя.')
             + "</div></footer>")

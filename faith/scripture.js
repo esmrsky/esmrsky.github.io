@@ -1,6 +1,6 @@
 /* ============================================================
    FAITH — scripture system
-   Ported from the-thread (esmrsky): the esmrsky scripture worker
+   Ported from the-thread (See Harder): the esmrsky scripture worker
    (YouVersion) for NIV and TPT, bolls.life for NASB/NKJV/NLT,
    hover verse pop-ups, a click-to-open passage dialog, and a
    translation picker. Default version: NIV.
