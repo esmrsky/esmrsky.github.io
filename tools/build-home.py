@@ -328,19 +328,23 @@ def layout(mode, n):
 
 def mins(sec):
     m = round(sec / 60)
-    return f"{m // 60} h {m % 60} min" if m >= 60 else f"{m} min"
+    return f"{m // 60} h" + (f" {m % 60} min" if m % 60 else "") if m >= 60 else f"{m} min"
 
 
 PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'
 
 
+def count(eps):
+    return f"{len(eps)} parts · " if len(eps) > 1 else ""
+
+
 def listen(slug, title, eps):
     total = sum(d for *_, d in eps)
     out = [f'<div class="listen"><span class="also-l">Audio overview <span class="listen-total">'
-           f'{len(eps)} parts · {mins(total)}</span></span><ol>']
+           f'{count(eps)}{mins(total)}</span></span><ol>']
     for src, part, name, dur in eps:
         out.append(
-            f'<li><button class="ep" type="button" data-src="{e(src)}" data-from="{e(title)} · {e(part)}" '
+            f'<li><button class="ep" type="button" data-src="{e(src)}" data-from="{e(title)}{" · " + e(part) if part else ""}" '
             f'data-name="{e(name)}" data-page="{href(slug)}" data-dur="{dur}">'
             f'<span class="ep-ic">{PLAY}</span><span class="ep-t">{e(name)}</span>'
             f'<span class="ep-d">{mins(dur)}</span></button></li>')
@@ -460,6 +464,16 @@ def build():
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from home_icons import ICON, SHELF_ICON, sprite  # noqa: E402
+
+# Every live English episode in tools/audio.json also plays from its page's home card
+# (Received keeps its own list above; its episodes live in /received/audio/).
+AUDIO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "audio.json"), encoding="utf-8"))
+for _shelf in SHELVES:
+    for _c in _shelf["cards"]:
+        _p = AUDIO["pages"].get(_c[0])
+        _eps = [x for x in _p["episodes"] if x.get("live") and not x.get("r")] if _p else []
+        if _eps and "audio" not in _c[4]:
+            _c[4]["audio"] = [(f'{AUDIO["host"]}{x["s"]}.m4a', "", x["t"], x["d"]) for x in _eps]
 
 # While False the redesign builds to /home/next/ as a preview, marked noindex,
 # and the shelved home above stays at /home/. Set True to make it the home.
@@ -668,7 +682,7 @@ def listen_next(slug, title, eps):
     body = listen(slug, title, eps)
     body = body[body.index("<ol>"):body.rindex("</div>")]
     return (f'<details class="listen"><summary><span class="ep-ic">{PLAY}</span>'
-            f'<span>Listen to the audio overview</span><span class="listen-total">{len(eps)} parts · {mins(total)}</span>'
+            f'<span>Listen to the audio overview</span><span class="listen-total">{count(eps)}{mins(total)}</span>'
             f'</summary>{body}</details>')
 
 

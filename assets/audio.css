@@ -1,0 +1,48 @@
+/* See Harder audio: the player under a page's opening. It borrows the page's own
+   text color and typeface, so it sits in light, dark and colored pages alike. */
+.sh-audio { box-sizing: border-box; width: min(100% - 2 * var(--sha-gut, 20px), var(--sha-max, 760px)); margin: var(--sha-top, 28px) auto var(--sha-bottom, 36px); padding: 0; font-size: 16px; line-height: 1.4; text-align: left; --sha-line: color-mix(in srgb, currentColor 18%, transparent); --sha-soft: color-mix(in srgb, currentColor 7%, transparent); }
+.sh-audio *, .sh-audio *::before, .sh-audio *::after { box-sizing: border-box; }
+.sh-audio .sha-box, .sh-audio .sha-about { max-width: 760px; }
+.sh-audio:not([style]) .sha-box { max-width: none; }
+.sh-audio .sha-box { border: 1px solid var(--sha-line); border-radius: 14px; overflow: hidden; }
+.sh-audio .sha-now { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 14px 16px; }
+.sh-audio button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; letter-spacing: inherit; text-transform: none; box-shadow: none; }
+.sh-audio button:focus-visible, .sh-audio input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.sh-audio .sha-play { width: 52px; height: 52px; border: 1.5px solid currentColor; border-radius: 50%; display: grid; place-items: center; transition: background-color .2s cubic-bezier(.23,1,.32,1), transform .16s cubic-bezier(.23,1,.32,1); }
+.sh-audio .sha-play:active { transform: scale(.96); }
+.sh-audio svg { display: block; width: 20px; height: 20px; fill: currentColor; stroke: none; }
+.sh-audio .sha-i-pause { display: none; }
+.sh-audio .is-on .sha-i-play { display: none; }
+.sh-audio .is-on .sha-i-pause { display: block; }
+.sh-audio .sha-k { display: block; font-size: 13px; opacity: .78; font-variant-numeric: tabular-nums; }
+.sh-audio .sha-t { display: block; font-size: 17px; font-weight: 600; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+.sh-audio .sha-rate { min-width: 48px; min-height: 44px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; border-radius: 10px; }
+.sh-audio .sha-bar { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.sh-audio .sha-time { font-size: 13px; opacity: .78; font-variant-numeric: tabular-nums; min-width: 13ch; text-align: right; }
+.sh-audio .sha-seek { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 0; padding: 0; background: transparent; border: 0; cursor: pointer; touch-action: pan-y; --p: 0%; }
+.sh-audio .sha-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, currentColor var(--p), var(--sha-line) var(--p)); }
+.sh-audio .sha-seek::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, currentColor var(--p), var(--sha-line) var(--p)); }
+.sh-audio .sha-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border: 0; border-radius: 50%; background: currentColor; }
+.sh-audio .sha-seek::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: currentColor; }
+.sh-audio .sha-more { border-top: 1px solid var(--sha-line); }
+.sh-audio .sha-toggle { width: 100%; min-height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 600; text-align: left; }
+.sh-audio .sha-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .28s cubic-bezier(.23,1,.32,1); }
+.sh-audio .sha-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.sh-audio .sha-fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .32s cubic-bezier(.23,1,.32,1), visibility 0s linear .32s; }
+.sh-audio .sha-fold.open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .32s cubic-bezier(.23,1,.32,1), visibility 0s; }
+.sh-audio .sha-fold > div { overflow: hidden; min-height: 0; }
+.sh-audio ol { list-style: none; margin: 0; padding: 0 0 6px; }
+.sh-audio li { margin: 0; padding: 0; list-style: none; }
+.sh-audio li::before, .sh-audio li::marker { content: none; }
+.sh-audio .sha-ep { width: 100%; min-height: 48px; padding: 8px 16px; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 14px; align-items: center; text-align: left; font-size: 16px; line-height: 1.3; transition: background-color .2s cubic-bezier(.23,1,.32,1); }
+.sh-audio .sha-ep svg { width: 16px; height: 16px; }
+.sh-audio .sha-ep .sha-d { font-size: 13px; opacity: .78; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sh-audio .sha-ep.is-current { background: var(--sha-soft); font-weight: 600; }
+.sh-audio .sha-note { display: block; font-size: 13.5px; font-weight: 400; opacity: .82; margin-top: 2px; text-wrap: pretty; }
+.sh-audio .sha-about { margin: 10px 2px 0; padding: 0; font-size: 13.5px; line-height: 1.45; opacity: .82; text-wrap: pretty; text-align: left; }
+@media (hover: hover) and (pointer: fine) {
+  .sh-audio .sha-play:hover, .sh-audio .sha-rate:hover, .sh-audio .sha-toggle:hover, .sh-audio .sha-ep:hover { background: var(--sha-soft); }
+}
+@media (max-width: 480px) { .sh-audio .sha-now { padding: 12px; gap: 4px 12px; } .sh-audio .sha-toggle, .sh-audio .sha-ep { padding-inline: 12px; } .sh-audio .sha-t { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .sh-audio *, .sh-audio .sha-fold { transition: none !important; } }
+@media print { .sh-audio { display: none; } }
