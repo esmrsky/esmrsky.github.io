@@ -78,7 +78,7 @@ const USFM = 'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH ES
    "Lordfrom"). The Worker repairs that before anything reaches here, one list for every
    reader: see scripture-api/src/unjoin.js. */
 async function youVersionChapter(id, ch) {
-  const r = await fetch(`https://esmrsky-scripture-api.esmrsky.workers.dev/passage?version=111&passage=${USFM[id - 1]}.${ch}&format=html`,
+  const r = await fetch(`https://verses.seeharder.com/passage?version=111&passage=${USFM[id - 1]}.${ch}&format=html`,
     { headers: { Origin: 'https://seeharder.com', Accept: 'application/json' } });
   const b = await r.json().catch(() => ({}));
   if (!r.ok || !b.content) throw new Error(`${r.status} for NIV ${USFM[id - 1]}.${ch}`);

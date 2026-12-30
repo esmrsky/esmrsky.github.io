@@ -38,7 +38,7 @@ Live hash = local hash (5cac17b9…, 296,833 b). Single page, 9 `<section class=
 
 ## Data paths
 - `https://bolls.life/get-text/<VER>/<book>/<chapter>/` → JSON `[{verse, text}]`; text carries `<br>`, `<br/>`, `<S>` Strong's, `<sup>` notes (KJV), `<i>` (AMP), inline headings (NIV). Cleaned by `cleanBollsText` (1343): tags → ''.
-- `https://esmrsky-scripture-api.esmrsky.workers.dev/passage?version=1849&passage=BOOK.c.v[-v]` (Origin-checked) → `{content, reference}`; ranges come as one blob; 404 for EXO/LEV/NUM/DEU (and others?).
+- `https://verses.seeharder.com/passage?version=1849&passage=BOOK.c.v[-v]` (Origin-checked) → `{content, reference}`; ranges come as one blob; 404 for EXO/LEV/NUM/DEU (and others?).
 - 486 unique abbreviated refs in content (all parse); ~20 spelled-out refs the linker misses.
 
 ## Motion

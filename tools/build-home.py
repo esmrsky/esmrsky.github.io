@@ -178,7 +178,7 @@ SHELVES = [
     },
     {
         "id": "loops", "mode": "pairs", "name": "Desire & loops", "short": "Loops",
-        "intro": "Why you do the thing you hate, and the way out. Thirteen pieces behind four doors.",
+        "intro": "Why you do the thing you hate, and the way out. Sixteen pieces behind four doors.",
         "cards": [
             ("the-loop", "The Loop", "Core theory",
              "The shame engine, the desire loop and the one structural exit.",
@@ -234,9 +234,9 @@ SHELVES = [
 ARCHIVE = [
     ("Four builds", [
         ("twelve", "Twelve", "the simple doorway"),
-        ("atlas-v3", "The Mirror", "Atlas III"),
-        ("atlas-v2", "Atlas V2", "legacy experiment"),
-        ("the-atlas", "Convergence Atlas", "the original"),
+        ("atlas-v3", "The Mirror", "true and counterfeit"),
+        ("atlas-v2", "Callings & Testimonies", "tribes, attacks, stories"),
+        ("the-atlas", "Convergence Atlas", "the full map"),
     ]),
 ]
 
@@ -555,10 +555,11 @@ def book(shelf_id, url, title, kind, blurb, art, k):
 # changes a lot; the row shows the first FRESH_SHOW. (slug, date, mark, note)
 # mark is "New" or "Updated"; note (optional) says what changed.
 FRESH = [
+    ("judgment", "2026-12-30", "Updated", "The widow who wanted a judge: why, for someone with no one to speak for her, a judgment is a rescue."),
+    ("voice-and-calling", "2026-12-30", "Updated", "When your body says it's God, seeing is not an assignment, and what an old hurt can do."),
     ("downcast", "2026-12-21", "New", "A crushed spirit, dry bones and a dim wick: what is mood, what is spirit, what is enemy, and how a head gets lifted."),
     ("father-inside-time", "2026-12-15", "Updated", "Guest session added: seven things the blood of Jesus does, and the blood that speaks a better word than Abel's."),
     ("unveiled", "2026-12-14", "New", "How to read the Bible with Jesus in the middle, fifteen common confusions about God, and where to start."),
-    ("voice-and-calling", "2026-12-05", "New", "The master guide: hearing God, calling and purpose in one place, with every disputed claim graded."),
     ("what-held-up", "2026-12-04", "New", None),
     ("called", "2026-12-04", "New", None),
     ("received", "2026-11-29", "Updated", "Five short steps up top, and a five-part audio series."),

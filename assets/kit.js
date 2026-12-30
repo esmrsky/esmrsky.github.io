@@ -51,7 +51,7 @@
 (function () {
   "use strict";
   if (location.hostname !== "seeharder.com" || window.top !== window.self) return;
-  var URL_ = "https://seeharder-visits.esmrsky.workers.dev/";
+  var URL_ = "https://visits.seeharder.com/";
   var set = /[?&]count=(on|off)\b/.exec(location.search), off = false;
   try {
     if (set) { if (set[1] === "off") localStorage.setItem("sh-count", "off"); else localStorage.removeItem("sh-count"); }
@@ -112,7 +112,7 @@
     var name = function () { try { return navigator.mediaSession.metadata.title; } catch (e) { return ""; } };
     var tell = function () { if (pid && heard - told >= 1) { told = heard; send({ k: "play", id: pid, e: ep, t: name(), p: location.pathname, s: heard }); } };
     var on = function () {
-      var m = /seeharder-audio[^/]*\/(.+)\.m4a/.exec(el.currentSrc || el.src); if (!m) return;
+      var m = /audio\.seeharder\.com\/(.+)\.m4a/.exec(el.currentSrc || el.src); if (!m) return;
       if (m[1] !== ep) { tell(); ep = m[1]; pid = newId(); heard = told = 0; }
       last = el.currentTime; sound = 1;
     };

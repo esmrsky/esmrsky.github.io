@@ -21,7 +21,7 @@
 (function () {
   'use strict';
 
-  var WORKER = 'https://esmrsky-scripture-api.esmrsky.workers.dev';
+  var WORKER = 'https://verses.seeharder.com';
   var TPT_ID = 1849;
   var NIV_ID = 111;
 

@@ -448,7 +448,7 @@
   }
 
   /* ---------- translation APIs ---------- */
-  var SCRIPTURE_API_BASE = 'https://esmrsky-scripture-api.esmrsky.workers.dev';
+  var SCRIPTURE_API_BASE = 'https://verses.seeharder.com';
   var TPT_VERSION_ID = 1849;
   var YOUVERSION_USFM_BOOKS = {
     1: 'GEN', 2: 'EXO', 3: 'LEV', 4: 'NUM', 5: 'DEU', 6: 'JOS', 7: 'JDG', 8: 'RUT',

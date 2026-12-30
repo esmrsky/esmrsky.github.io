@@ -2202,7 +2202,7 @@ function initVersionPicker() {
 }
 
 /* ================= hover scripture tooltips & translation APIs ================= */
-const SCRIPTURE_API_BASE = 'https://esmrsky-scripture-api.esmrsky.workers.dev';
+const SCRIPTURE_API_BASE = 'https://verses.seeharder.com';
 const TPT_VERSION_ID = 1849;
 const YOUVERSION_USFM_BOOKS = {
   1: 'GEN', 2: 'EXO', 3: 'LEV', 4: 'NUM', 5: 'DEU', 6: 'JOS', 7: 'JDG', 8: 'RUT',
