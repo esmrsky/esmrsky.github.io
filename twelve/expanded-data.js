@@ -121,10 +121,10 @@
         },
         {
           name: "The man at Bethesda", ref: "John 5:2–9", type: "resonance",
-          basis: "His tribe is unstated. The resonance is a wound held for thirty-eight years until Jesus asks whether healing is actually desired beyond the familiar explanation.",
-          story: "When Jesus asks, ‘Wilt thou be made whole?’ the man answers with the system that has kept him stuck: no helper, somebody else always arriving first.",
-          turn: "Jesus bypasses the old route and commands movement. The man must stand before his explanatory framework changes—the unfamiliar freedom begins with one embodied act.",
-          strengths: ["Endurance"], shadows: ["Victim identity", "Excuses", "Passivity"]
+          basis: "His tribe is unstated. The resonance is thirty-eight years of waiting with no one to help, and a freedom that arrives when Jesus does.",
+          story: "When Jesus asks, ‘Wilt thou be made whole?’ the man tells him the plain truth: he has no one to help, and someone else always gets there first.",
+          turn: "Jesus does not scold him or send him back to the pool. He says, ‘Rise, take up thy bed, and walk,’ and the man is made whole at once.",
+          strengths: ["Endurance"], shadows: ["Worn down", "Alone", "Passed over"]
         }
       ]
     },
