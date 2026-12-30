@@ -24,7 +24,9 @@ RU_GRADE = {"contested": "Спорно", "teaching": "Учение"}
 def ru(en, tr):
     """data-ru for tools/build-ru.py, fingerprinted on the English as smartquotes.py will leave it."""
     en = en.replace("'", "\u2019")
-    return (f' data-ru="{html.escape(tr, quote=True)}"'
+    # build-ru.py reads the attribute as markup, so only quotes and ampersands are escaped
+    val = html.escape(tr, quote=True).replace("&lt;", "<").replace("&gt;", ">")
+    return (f' data-ru="{val}"'
             f' data-ru-src="{hashlib.sha256(" ".join(en.split()).encode("utf-8")).hexdigest()[:10]}"')
 
 
