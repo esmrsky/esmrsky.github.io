@@ -120,6 +120,8 @@
         body { scroll-behavior: auto; }
         .t-soft, .drawer-fade, .transition-colors, .transition-transform, .transition-opacity { transition: none !important; }
     }
+    /* The audio player waits here until the page has rendered and moved it into place, so it never shows at the top first. */
+    body > .sh-audio { display: none; }
   </style>
 <style id="scripture-layer">/* THE SCRIPTURE LAYER. Behavior from /assets/scripture-popover.js, which ships no colors; these are this page's clothes for it. */
 .esv-ref{position:relative;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:color-mix(in srgb,var(--e-accent) 70%,transparent);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s var(--ease),text-decoration-color .2s var(--ease)}
@@ -266,7 +268,8 @@ p,li,dd,figcaption{text-wrap:pretty}
     <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-purple-600/10 dark:bg-purple-600/5 blur-[120px]"></div>
   </div>
 
-  <div id="app-container" class="relative z-10 max-w-[90rem] mx-auto px-6 lg:px-12 pt-10 lg:pt-16">
+  
+<!-- sh-audio:start --><link rel="stylesheet" href="/assets/audio.css?v=677001db"><div class="sh-audio" data-audio="atlas-v2" style="--sha-max:calc(90rem - 96px);--sha-gut:0px;--sha-top:0px;--sha-bottom:64px"></div><script src="/assets/audio.js?v=1042c75d"></script><!-- sh-audio:end --><div id="app-container" class="relative z-10 max-w-[90rem] mx-auto px-6 lg:px-12 pt-10 lg:pt-16">
     <!-- Rendered via JS -->
   </div>
 
@@ -1961,6 +1964,10 @@ p,li,dd,figcaption{text-wrap:pretty}
         </footer>
       `;
       container.innerHTML = tr(html);
+
+      // The audio player's HTML sits outside this template (a script tag can't go inside it); move it under the opening.
+      const player = document.querySelector('.sh-audio');
+      if (player) container.querySelector('header.mb-16').after(player);
       window.linkScripture(container);
     }
 
