@@ -470,8 +470,9 @@ from home_icons import ICON, SHELF_ICON, sprite  # noqa: E402
 AUDIO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "audio.json"), encoding="utf-8"))
 for _shelf in SHELVES:
     for _c in _shelf["cards"]:
-        _p = AUDIO["pages"].get(_c[0])
-        _eps = [x for x in _p["episodes"] if x.get("live") and not x.get("r")] if _p else []
+        # A card also carries the episodes of its sub-pages (father-inside-time/lesson-6, ...).
+        _eps = [x for k, p in AUDIO["pages"].items() if k == _c[0] or k.startswith(_c[0] + "/")
+                for x in p["episodes"] if x.get("live") and not x.get("r")]
         if _eps and "audio" not in _c[4]:
             _c[4]["audio"] = [(f'{AUDIO["host"]}{x["s"]}.m4a', "", x["t"], x["d"]) for x in _eps]
 
