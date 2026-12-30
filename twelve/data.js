@@ -104,14 +104,14 @@ window.TWELVE_DATA = [
     frequency: "Liberation that learns to stay",
     calling: "Active liberation: deep sensitivity and empathy deployed to heal and free others inside committed, sustainable structures.",
     strengths: ["Joyful", "Creative", "Liberating", "Empathetic"],
-    pressures: ["Escapism", "Victimhood", "Isolation"],
+    pressures: ["Escapism", "Hopelessness", "Isolation"],
     attack: "Pressure appears when real accountability arrives—the hard conversation, deadline, boundary, or commitment that suddenly feels like a cage.",
     spiral: "A new place, person, or idea promises freedom from necessary friction. You leave before discomfort can become healing and call the exit discernment.",
     firstMove: "Do not pack, quit, or send the exit text. Sit with the discomfort long enough to name the precise fear underneath it.",
     breakthrough: "Stay until the apparent cage becomes a doorway. Freedom becomes the ability to remain present, not merely the ability to leave.",
     journey: [
-      "The wound becomes identity, and every structure that could help is renamed confinement.",
-      "God applies loving limits until familiar pain is less appealing than unfamiliar freedom.",
+      "The wound starts to feel like the whole self, and every structure that could help looks like confinement.",
+      "God applies loving limits until unfamiliar freedom is no longer so frightening.",
       "Sensitivity becomes testimony—good words that unlock other prisoners rather than another escape route."
     ],
     witnesses: [

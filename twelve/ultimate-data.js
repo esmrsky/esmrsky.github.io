@@ -30,7 +30,7 @@
       core: "Joy",
       inverse: "Heaviness",
       tribes: ["naphtali"],
-      principle: "The calling translates suffering into liberation. The pressure makes escape—or the wound itself—feel safer than durable healing.",
+      principle: "The calling translates suffering into liberation. The pressure is a weight that makes hope hard to feel and escape look like relief. If it stays, talk to a doctor or counselor too.",
       icon: "deer",
       today: "A gifted storyteller can turn pain into freedom for others while privately avoiding the structure that would make their own healing durable.",
       practice: "Is this movement genuine freedom, or a graceful-looking exit from necessary formation?",

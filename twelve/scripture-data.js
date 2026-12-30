@@ -287,7 +287,7 @@
       ]
     },
     {
-      "label": "Fall",
+      "label": "Wound",
       "ref": "John 5:6",
       "verses": [
         {
