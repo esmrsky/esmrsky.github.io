@@ -894,6 +894,11 @@
       link.rel = 'stylesheet';
       link.href = FACES_CSS;
       (document.head || document.documentElement).appendChild(link);
+      /* Figtree and Atkinson have no Cyrillic: their partner faces, from tools/cyrillic-pairs.py */
+      var cyr = link.cloneNode();
+      cyr.id = 'esv-faces-cyr';
+      cyr.href = '/assets/kit-cyrillic.css';
+      (document.head || document.documentElement).appendChild(cyr);
     }
   }
 

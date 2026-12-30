@@ -635,9 +635,10 @@ def css_context(all_css: str, html: str):
 
 # ---------------------------------------------------------------- page fixes
 
-KIT_CYR = '<link rel="stylesheet" href="/assets/kit-cyrillic.css">\n'
+# Cyrillic partner fonts are not part of the kit: they depend on each page's own font
+# links, so run tools/cyrillic-pairs.py after this on any new page.
 KIT_HEAD = ('<script>document.documentElement.classList.add("kit-js")</script>\n'
-            '<link rel="stylesheet" href="/assets/kit.css">\n' + KIT_CYR +
+            '<link rel="stylesheet" href="/assets/kit.css">\n'
             '<script src="/assets/kit.js" defer></script>\n')
 
 MONTHS_RU = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
@@ -683,9 +684,6 @@ def process_page(path: str, rel: str, stats: Stats, dry: bool):
     if "/assets/kit.css" not in src and re.search(r"</head>", src, re.I):
         src = re.sub(r"</head>", KIT_HEAD + "</head>", src, count=1, flags=re.I)
         stats.bump("kit")
-    elif "/assets/kit-cyrillic.css" not in src and '<link rel="stylesheet" href="/assets/kit.css">' in src:
-        src = src.replace('<link rel="stylesheet" href="/assets/kit.css">\n', '<link rel="stylesheet" href="/assets/kit.css">\n' + KIT_CYR, 1)
-        stats.bump("kit_cyrillic")
 
     if re.search(r"</body>", src, re.I):
         with_foot = site_foot.apply(src, rel)
