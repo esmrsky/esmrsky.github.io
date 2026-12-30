@@ -605,6 +605,7 @@ footer p{max-width:64ch}
 .deep.s-luke{--sec:#7A4E96}
 .deep.s-fences{--sec:#8C2B22}
 .deep.s-hebrew{--sec:#8A6212}
+.deep.s-widow,.toward{--sec:#96480F}
 .deep.s-russian{--sec:#2F6FA8}
 .deep.s-mirror{--sec:#A8483C}
 .deep.s-missed{--sec:#6B4C96}
@@ -618,6 +619,7 @@ footer p{max-width:64ch}
   .deep.s-luke{--sec:#C39BD8}
   .deep.s-fences{--sec:#E0705C}
   .deep.s-hebrew{--sec:#E8B54A}
+  .deep.s-widow,.toward{--sec:#F0A163}
   .deep.s-russian{--sec:#74B3E8}
   .deep.s-mirror{--sec:#E88C7D}
   .deep.s-missed{--sec:#B79BE0}
@@ -632,6 +634,7 @@ footer p{max-width:64ch}
   .deep.s-luke{--sec:#C39BD8}
   .deep.s-fences{--sec:#E0705C}
   .deep.s-hebrew{--sec:#E8B54A}
+  .deep.s-widow,.toward{--sec:#F0A163}
   .deep.s-russian{--sec:#74B3E8}
   .deep.s-mirror{--sec:#E88C7D}
   .deep.s-missed{--sec:#B79BE0}
@@ -1034,6 +1037,70 @@ button,summary,a{-webkit-touch-callout:none}
   .sdt .hd:first-child{display:none}
 }
 /* ==========================================================================
+   THE WIDOW: Luke 18:2–5 set in type. The passage runs in order and word for
+   word; only her line repeats, because the Greek verb says she kept coming.
+   Each return is larger, up to the full width of the panel, and the ruling
+   answers in gold with her own verb. Sizes are in cqi so the last line fills
+   the panel at any width: --full is the size at which it does.
+   The motion only inks in lines that are already there as ghosts, so the
+   panel never sits empty, and without .js-reveal it is simply complete.
+   ========================================================================== */
+#widow,#hebrew{scroll-margin-top:64px}
+.toward{
+  display:flex;align-items:center;min-height:44px;margin-top:.9em;padding:.3em 0 .3em .9em;
+  border-left:3px solid var(--sec);max-width:54ch;
+  font-size:clamp(1rem,.96rem + .3vw,1.14rem);font-weight:600;line-height:1.42;
+  color:var(--ink);text-decoration:none;text-wrap:pretty;
+}
+.toward u{text-decoration:underline;text-decoration-color:var(--sec);text-decoration-thickness:2px;text-underline-offset:.2em;
+  transition:color .18s var(--ease)}
+.card .toward{font-size:.98rem}
+@media (hover:hover) and (pointer:fine){.toward:hover u{color:var(--sec)}}
+
+.plea{container-type:inline-size;padding-block:clamp(26px,4vw,54px)}
+.plea p{max-width:none;margin:0}
+.plea .pl-set{
+  font-size:clamp(1.04rem,.98rem + .4vw,1.28rem);line-height:1.5;max-width:46ch;color:var(--ink-panel-dim);
+}
+.plea .pl-asks{margin-block:clamp(18px,2.6vw,30px);--min:15px;--full:7.8cqi}
+.plea .pl-ask,.plea .pl-rule{
+  font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;letter-spacing:.004em;
+  line-height:.98;color:var(--ink-panel-text);
+}
+.plea .pl-ask{
+  font-size:calc(var(--min) + var(--k) * (var(--full) - var(--min)));
+  padding-block:calc(.16em + 3px) calc(.12em + 3px);border-top:1px solid var(--ink-panel-hair);
+}
+.plea .pl-ask:last-child{border-bottom:1px solid var(--ink-panel-hair)}
+.plea .pl-ask span,.plea .pl-rule span{white-space:nowrap}
+.plea .pl-rule{
+  font-size:12.4cqi;line-height:.9;color:var(--sift-on-ink);margin-block:clamp(12px,1.8vw,20px) clamp(14px,2vw,22px);
+}
+.plea .pl-src{
+  margin-top:clamp(20px,2.8vw,32px);padding-top:clamp(12px,1.6vw,18px);border-top:1px solid var(--ink-panel-hair);
+  font-size:.92rem;line-height:1.5;max-width:62ch;color:var(--ink-panel-dim);
+}
+/* Cyrillic comes from a wider face, so the last lines break in two there */
+html[lang="ru"] .plea .pl-asks{--min:clamp(12.5px,1.4cqi,15px);--full:7cqi}
+html[lang="ru"] .plea .pl-rule{font-size:13cqi}
+@media (prefers-reduced-motion:no-preference){
+  .js-reveal .plea .pl-ink{opacity:.13}
+  .js-reveal .plea.go .pl-ink{opacity:1;transition:opacity .5s var(--ease);transition-delay:calc(var(--t) * 1s)}
+}
+@media print{.plea .pl-ink{opacity:1 !important}}
+
+.s-widow .wd>h3{margin-bottom:.5em}
+.s-widow .wd>*+.roots,.s-widow .wd>*+.vb,.s-widow .wd>*+.grid{margin-top:clamp(16px,2.2vw,26px)}
+.s-widow .plea+.wd,.s-widow .wd+.wd{margin-top:clamp(30px,4.2vw,52px)}
+.s-widow .rootc .means,.s-widow .rootc .pfx{color:var(--sec)}
+.s-widow .rootc p{margin-bottom:0}
+.s-widow .rootc .root-w{font-size:clamp(1.8rem,4.2vw,2.8rem);line-height:1.1;margin-bottom:.1em}
+.s-widow .wd .grid .vb{margin-block:0}
+.s-widow a[href="#hebrew"]{text-decoration-color:var(--sec);text-decoration-thickness:2px;text-underline-offset:.2em;
+  position:relative;white-space:nowrap}
+.s-widow a[href="#hebrew"]::after{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}
+@media (max-width:940px){.s-widow .grid.is-3{grid-template-columns:1fr}}
+/* ==========================================================================
    RESPONSIVE — declared AFTER what it overrides. Media queries add no
    specificity, so one placed above its target does nothing.
    ========================================================================== */
@@ -1187,6 +1254,7 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
           <h3 class="mid">И это значит — спасать</h3>
           <p>На иврите судить — значит <em>исправить положение</em>. Судьи Израиля
           спасали людей. Поэтому в псалме деревья поют, когда приходит Судья.</p>
+          <a class="toward" href="#widow"><span>Иисус рассказал о <u>вдове, которая снова и снова шла к судье</u>, потому что его решение стало бы для неё спасением.</span></a>
         </div>
       </div>
     </div>
@@ -1307,6 +1375,7 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
         <h4 class="small">Судья — это спаситель</h4>
         <p><b>Суд. 2:16</b> описывает главное дело судей глаголом <span class="he">יָשַׁע</span>,
         <em>спасать</em>. Поэтому в Пс. 95 деревья поют оттого, что идёт Судья.</p>
+        <a class="toward" href="#widow"><span><u>Вдова из Лк. 18</u> это знала: она просила судью о защите и не отступала.</span></a>
       </div>
     </div>
 
@@ -1955,9 +2024,146 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
         </div>
       </details>
 
-      <details class="deep rise s-russian" id="russian">
+      <details class="deep rise s-widow" id="widow">
         <summary>
           <span class="dn">07</span>
+          <span class="sec-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 8l4 4-4 4M10.5 8l4 4-4 4M20 4v16" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="dt">Вдова, которой был нужен судья
+            <span class="dsub">Большинство из нас, услышав слово «судья», делает шаг назад. Она раз за разом шла к нему.</span>
+          </span>
+          <span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path d="M1 7h12"/><path class="v" d="M7 1v12"/></svg></span>
+        </summary>
+        <div class="deep-body">
+          <p class="lede">Иисус рассказывает о вдове, у которой есть соперник. В том мире за вдову часто
+          некому было вступиться, и в этой истории за неё не вступается никто. Поэтому она сама идёт
+          к судье, снова и снова, с одной и той же просьбой.</p>
+
+          <div class="inkpanel plea" id="plea">
+            <p class="pl-set">«В одном городе был судья, который Бога не боялся и людей не стыдился. В том же городе
+            была одна вдова, и она, приходя к нему, говорила:</p>
+            <div class="pl-asks">
+              <p class="pl-ask" style="--k:0;--t:0.0"><span>защити меня</span> <span>от соперника моего.</span></p>
+              <p class="pl-ask pl-ink" aria-hidden="true" style="--k:0.09;--t:0.42"><span>защити меня</span> <span>от соперника моего.</span></p>
+              <p class="pl-ask pl-ink" aria-hidden="true" style="--k:0.22;--t:0.84"><span>защити меня</span> <span>от соперника моего.</span></p>
+              <p class="pl-ask pl-ink" aria-hidden="true" style="--k:0.4;--t:1.26"><span>защити меня</span> <span>от соперника моего.</span></p>
+              <p class="pl-ask pl-ink" aria-hidden="true" style="--k:0.66;--t:1.68"><span>защити меня</span> <span>от соперника моего.</span></p>
+              <p class="pl-ask pl-ink" aria-hidden="true" style="--k:1;--t:2.1"><span>защити меня</span> <span>от соперника моего.</span></p>
+            </div>
+            <p class="pl-set pl-ink" style="--t:2.9">Но он долгое время не хотел. А после сказал сам в себе: хотя я и Бога не боюсь и людей
+            не стыжусь, но, как эта вдова не дает мне покоя,</p>
+            <p class="pl-rule pl-ink" style="--t:3.5">защищу ее,</p>
+            <p class="pl-set pl-ink" style="--t:3.9">чтобы она не приходила больше докучать мне».</p>
+            <p class="pl-src">Лк. 18:2–5, Синодальный перевод. Лука записал её просьбу один раз. Но его глагол
+            <span class="gk">ἤρχετο</span> означает, что она приходила постоянно. Так она приходит и здесь.</p>
+          </div>
+
+          <div class="wd">
+            <h3 class="mid">Суда она не боится.</h3>
+            <p>Она боится, что её дело никто не станет слушать. Сказать ей «не судите» было бы вовсе
+            не добротой: это значило бы отправить её домой ни с чем. Для неё <b>суд и есть спасение</b>.</p>
+          </div>
+
+          <div class="wd">
+            <h3 class="mid">Одна просьба, один корень.</h3>
+            <p>Она не говорит <span class="gk">κρίνω</span>. Её глагол <span class="gk">ἐκδικέω</span>,
+            <em>ekdikeō</em>, происходит от <span class="gk">δίκη</span>, «справедливость». А вот судья назван
+            <span class="gk">κριτής</span>, <em>kritēs</em>, и это слово уже от <span class="gk">κρίνω</span>.
+            Она просит судью о том, для чего судьи и нужны, как показал <a href="#hebrew">еврейский раздел</a>:
+            исправить положение того, кто сам этого сделать не может.</p>
+            <div class="roots">
+              <div class="rootc">
+                <div class="lang">О чём она просит</div>
+                <div class="root-w gk"><span class="pfx">ἐκ</span>δίκησον</div>
+                <div class="say">ekdikēson</div>
+                <div class="means">Защити меня</div>
+                <p>«Защити» стоит и в Синодальном, и в НРП. Английские Библии расходятся: «дай мне справедливость», «защити», «отомсти».</p>
+              </div>
+              <div class="rootc">
+                <div class="lang">С кем она судится</div>
+                <div class="root-w gk"><span class="pfx">ἀντί</span>δικος</div>
+                <div class="say">antidikos</div>
+                <div class="means">Соперник</div>
+                <p>Противная сторона в судебном деле.</p>
+              </div>
+              <div class="rootc">
+                <div class="lang">Кого ей приходится просить</div>
+                <div class="root-w gk"><span class="pfx">ἀ</span>δικία</div>
+                <div class="say">adikia</div>
+                <div class="means">Неправда</div>
+                <p>Дословно Иисус называет его «судьёй неправды» (ст. 6).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wd">
+            <h3 class="mid">А теперь поворот: это плохой судья.</h3>
+            <p>Он помогает, лишь бы она перестала приходить. То, чего он боится, названо словом
+            <span class="gk">ὑπωπιάζω</span>: буквально это удар под глаз. В Синодальном здесь «докучать мне»,
+            в НРП «замучит меня своими просьбами».</p>
+            <p><b>Значит, это не портрет Бога. Это контраст.</b> Иисус ведёт мысль от меньшего к
+            большему: если даже такой человек в конце концов её защитил, то насколько вернее защитит Бог,
+            который совсем на него не похож?</p>
+            <div class="vb esv-skip" data-verse="Luke 18:6-8">
+              <p class="vtext">И Господь сказал: — Слышите, что сказал несправедливый судья? Так неужели Бог не защитит Своих избранных, которые взывают к Нему день и ночь? Неужели Он будет медлить с помощью? Говорю вам: Он без промедления защитит их. Но когда Сын Человеческий придет, то найдет ли Он веру на земле?</p>
+              <div class="vmeta"><span class="vref">Лк. 18:6–8</span><span class="vver">НРП</span></div>
+            </div>
+            <div class="grid is-2">
+              <div class="card edge is-cond">
+                <h4 class="small">Чему эта история не учит</h4>
+                <p>Что Бог помогает неохотно. Что Его надо брать измором. Что молитва осталась без ответа, потому что ты мало просил.</p>
+              </div>
+              <div class="card edge is-sift">
+                <h4 class="small">Зачем она рассказана</h4>
+                <p>Лука отвечает сразу: «должно всегда молиться и не унывать» <span class="ref">Лк. 18:1</span>,
+                Синодальный. Просить снова и снова стоит потому, что Бог добр. А в конце Иисус спрашивает сам: когда
+                придёт Сын Человеческий, найдёт ли Он веру на земле?</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wd">
+            <h3 class="mid">Судья, на которого надеется вдова.</h3>
+            <p>Бог взял это дело на Себя задолго до притчи. По Второзаконию, Он творит <em>мишпат</em> сироте и
+            вдове. В Пс. 67 Он назван <em>даян</em> вдов, то есть их судья, и это слово от знакомого нам <em>дин</em>.
+            В Синодальном так и стоит «судья вдов», а в НРП «защитник». В греческом Ветхом Завете здесь <span class="gk">κριτής</span>, то
+            же слово, что и о человеке из притчи. А Исаия поручает это дело нам.</p>
+            <div class="grid is-3">
+            <div class="vb gkfirst esv-skip" data-verse="Deuteronomy 10:18">
+              <span class="gkline"><span class="he" lang="he">עֹשֶׂה מִשְׁפַּט יָתוֹם וְאַלְמָנָה</span></span>
+              <p class="vtext">Он защищает дело сироты и вдовы, любит чужеземца, кормит и одевает его.</p>
+              <div class="vmeta"><span class="vref">Втор. 10:18</span><span class="vver">НРП</span></div>
+            </div>
+            <div class="vb gkfirst esv-skip" data-verse="Пс. 67:6">
+              <span class="gkline"><span class="he" lang="he">אֲבִי יְתוֹמִים וְדַיַּן אַלְמָנוֹת</span></span>
+              <p class="vtext">Отец сирот и защитник вдов — Бог в святом жилище Своем.</p>
+              <div class="vmeta"><span class="vref">Пс. 67:6</span><span class="vver">НРП</span></div>
+            </div>
+            <div class="vb gkfirst esv-skip" data-verse="Isaiah 1:17">
+              <span class="gkline"><span class="he" lang="he">שִׁפְטוּ יָתוֹם רִיבוּ אַלְמָנָה</span></span>
+              <p class="vtext">научитесь делать добро! Ищите справедливости, обличайте угнетателя, защищайте сироту, заступайтесь за вдову.</p>
+              <div class="vmeta"><span class="vref">Ис. 1:17</span><span class="vver">НРП</span></div>
+            </div>
+            </div>
+          </div>
+
+          <div class="wd">
+            <h3 class="mid">А как же ожидание?</h3>
+            <p>Иисус говорит «вскоре» (ст. 8, Синодальный). Многие молятся её молитвой и всё ещё ждут, и лёгкого ответа
+            на это здесь нет.</p>
+            <p>Но этот Судья пришёл Сам. Иисус тоже назван <span class="gk">κριτής</span>
+            <span class="ref">Деян. 10:42</span>. У ворот Наина Он встретил вдову, которая хоронила единственного сына.
+            Лука не пишет, чтобы она о чём-то просила. Иисус сжалился над ней, поднял юношу и вернул его матери
+            <span class="ref">Лк. 7:12-15</span>.</p>
+          </div>
+
+          <p class="note">Когда ты судишь справедливо, помощь получает тот, у кого нет никаких рычагов. <b>Кто снова и снова
+          приходит к тебе с одной и той же бедой, и какое твоё решение на этой неделе могло бы ему помочь?</b></p>
+        </div>
+      </details>
+
+      <details class="deep rise s-russian" id="russian">
+        <summary>
+          <span class="dn">08</span>
           <span class="sec-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 4v16M17 4v16M7 8h10M7 12h10M7 16h10" stroke-linecap="round"/></svg></span>
           <span class="dt">Русская лестница
             <span class="dsub">Один корень и живая система приставок — поэтому по-русски невозможно сказать «судить» двусмысленно.</span>
@@ -2039,7 +2245,7 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
 
       <details class="deep rise s-mirror" id="mirror">
         <summary>
-          <span class="dn">08</span>
+          <span class="dn">09</span>
           <span class="sec-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="12" rx="6" ry="8.2"/><path d="M12 3.8v16.4" stroke-dasharray="2 2.4"/><path d="M9 9.5c.8-1.2 2-1.8 3-1.8" stroke-linecap="round"/></svg></span>
           <span class="dt">«Не суди» — это приговор
             <span class="dsub">Часть, которая жалит, — и причина, по которой Писание упорядочивает суд, а не запрещает его.</span>
@@ -2090,7 +2296,7 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
 
       <details class="deep rise s-missed" id="missed">
         <summary>
-          <span class="dn">09</span>
+          <span class="dn">10</span>
           <span class="sec-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6.5h10M4 12h10M4 17.5h10" stroke-linecap="round"/><path d="M17.5 5.6l1.8 1.8 3-3.4M17.5 11.1l1.8 1.8 3-3.4M17.5 16.6l1.8 1.8 3-3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="dt">Девять пропавших вещей
             <span class="dsub">Ничего из этого не тайное знание. Оно пропало потому, что одному английскому слову пришлось нести девять греческих.</span>
@@ -2131,7 +2337,7 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
             </div></div>
             <div class="miss"><div>
               <h4 class="small">На иврите судить — значит спасать</h4>
-              <p>Судьи спасали людей. <em>Dîn</em> — значит вступиться за того, у кого нет защитника. Иеремия отождествляет это с познанием Бога.</p>
+              <p>Судьи спасали людей. <em>Dîn</em> — значит вступиться за того, у кого нет защитника. Иеремия отождествляет это с познанием Бога. А в притче Иисуса вдова умоляет плохого судью вынести решение, потому что для неё это решение и есть спасение.</p>
               <p class="ev"><span class="he">וַיָּקֶם יְהוָה שֹׁפְטִים וַיּוֹשִׁיעוּם</span> — «Господь ставил им судей, которые спасали их». <span class="ref">Суд. 2:16</span></p>
             </div></div>
             <div class="miss"><div>
@@ -2150,7 +2356,7 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
 
       <details class="deep rise s-test" id="test">
         <summary>
-          <span class="dn">10</span>
+          <span class="dn">11</span>
           <span class="sec-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.6v3M12 17.4v3M3.6 12h3M17.4 12h3"/><circle cx="12" cy="12" r="5.4"/><path d="M12 9.2v3l2 1.6" stroke-linecap="round"/></svg></span>
           <span class="dt">Проверка
             <span class="dsub">Шесть вопросов. Держи в голове одну реальную ситуацию — и узнай, какое из девяти слов ты сейчас делаешь.</span>
@@ -2228,7 +2434,7 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
 
       <details class="deep rise s-brain" id="brain">
         <summary>
-          <span class="dn">11</span>
+          <span class="dn">12</span>
           <span class="sec-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4.2A3.2 3.2 0 0 0 5.8 7.4 3 3 0 0 0 4 10.2c0 1.1.6 2.1 1.5 2.6-.3.5-.5 1-.5 1.6a3 3 0 0 0 3 3c.2 1.4 1.5 2.4 3 2.4V4.2H9zM15 4.2a3.2 3.2 0 0 1 3.2 3.2 3 3 0 0 1 1.8 2.8c0 1.1-.6 2.1-1.5 2.6.3.5.5 1 .5 1.6a3 3 0 0 1-3 3c-.2 1.4-1.5 2.4-3 2.4V4.2h2z"/></svg></span>
           <span class="dt">Что на самом деле делает мозг
             <span class="dsub">«Не судите» невозможно исполнить как запрет. Механизм срабатывает за десятую долю секунды — раньше, чем спросят тебя.</span>
@@ -2328,10 +2534,10 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
 
       <details class="deep rise s-sources" id="sources">
         <summary>
-          <span class="dn">12</span>
+          <span class="dn">13</span>
           <span class="sec-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4.5h9.5L19 9v10.5H5z"/><path d="M14 4.5V9h5" /><path d="M8 13h8M8 16.5h5" stroke-linecap="round"/></svg></span>
           <span class="dt">Источники и спорные места
-            <span class="dsub">Из каких текстов взяты цитаты — и два места, где с доводом можно поспорить.</span>
+            <span class="dsub">Из каких текстов взяты цитаты — и три места, где с доводом можно поспорить.</span>
           </span>
           <span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path d="M1 7h12"/><path class="v" d="M7 1v12"/></svg></span>
         </summary>
@@ -2340,9 +2546,11 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
             <div class="src"><h4>Греческий текст</h4><p>Tischendorf, <em>Novum Testamentum Graece</em>, 8-е изд. (1869–72), с нумерацией Стронга. Там, где у него напечатано <span class="gk">συνκρίνω</span>, поздние критические издания печатают <span class="gk">συγκρίνω</span>; в списке слов использовано стандартное написание леммы.</p></div>
             <div class="src"><h4>Еврейский текст</h4><p>Westminster Leningrad Codex (Вестминстерский Ленинградский кодекс), с огласовками и номерами Стронга. Книга Притчей цитируется по <em>еврейской</em> нумерации стихов, которая в главах 17–18 расходится с Синодальной, — поэтому Синодальный текст для этих стихов не приводится.</p></div>
             <div class="src"><h4>Русский и церковнославянский</h4><p>Синодальный перевод; Новый русский перевод (НРП); церковнославянская Библия 1900 года. Церковнославянский текст приводится потому, что это древнейший сохранившийся в этой семье свидетель того, как была решена проблема приставки.</p></div>
-            <div class="src"><h4>Септуагинта</h4><p>Соответствия между еврейским и греческим — <span class="he">שָׁפַט</span> → κρίνω, <span class="he">מִשְׁפָּט</span> → κρίσις/κρίμα, <span class="he">שֹׁפְטִים</span> → κριταί — взяты из лемматизированной Септуагинты в указанных стихах, а не из вторичного списка. Этот текст лемматизирован, поэтому здесь он никогда не цитируется как связная проза.</p></div>
+            <div class="src"><h4>Септуагинта</h4><p>Соответствия между еврейским и греческим — <span class="he">שָׁפַט</span> → κρίνω, <span class="he">מִשְׁפָּט</span> → κρίσις/κρίμα, <span class="he">שֹׁפְטִים</span> → κριταί, <span class="he">דַּיָּן</span> → κριτής — взяты из лемматизированной Септуагинты в указанных стихах, а не из вторичного списка. Этот текст лемматизирован, поэтому здесь он никогда не цитируется как связная проза.</p></div>
             <div class="src"><h4>Этимология</h4><p>Праиндоевр. <em>*krey-</em> «просеивать» — и для κρίνω, и для латинского <em>cernō</em>; праславянское <em>*sǫdъ</em> от <em>*som-dʰh₁-os</em>, «то, что положено вместе»; <span class="gk">ὑποκριτής</span> от <span class="gk">ὑποκρίνομαι</span>, в аттическом значении <em>актёр</em>.</p></div>
-            <div class="src"><h4>Что оспаривается</h4><p>Две вещи. Запрещает ли Мф. 7:1 именно <em>осуждение</em> или придирчивое суждение в более широком смысле: параллель у Луки — сильное свидетельство, но не доказательство, и внимательные комментаторы расходятся. И <span class="ru">сосуд</span>: оно построено на том же элементе <em>*sǫdъ</em>, хотя не каждый словарь считает «сосуд» и «суд» одним словом. Ни один из пунктов не меняет довода, который держится на приставках.</p></div>
+            <div class="src"><h4>Слова вдовы</h4><p>Стихи, набранные крупно в разделе 07, взяты из Синодального перевода (общественное достояние). Греческо-английский словарь Тэйера (<em>Thayer</em>) объясняет <span class="gk">ἐκδικέω</span> в Лк. 18:3 как «защитить одного человека от другого», <span class="gk">ἀντίδικος</span> как «противник в судебном деле», а <span class="gk">ὑπωπιάζω</span> как удар под глаз до синяка, здесь в значении «измучить». Переводчики расходятся и в конце 7-го стиха: «хотя и медлит защищать их» (Синодальный) или «Неужели Он будет медлить с помощью?» (НРП).</p></div>
+            <div class="src"><h4>Вдовы и суд</h4><p>О том, что за вдову часто некому было вступиться, говорит сама Библия, обличая продажных правителей: «дело вдовы не доходит до них» (Ис. 1:23, Синодальный). По той же причине вдов защищают Исх. 22:22 и Втор. 27:19. Не каждая вдова была бедной: Иудифи муж оставил золото, серебро, слуг и земли (Иудифь 8:7).</p></div>
+            <div class="src"><h4>Что оспаривается</h4><p>Три вещи. Запрещает ли Мф. 7:1 именно <em>осуждение</em> или придирчивое суждение в более широком смысле: параллель у Луки — сильное свидетельство, но не доказательство, и внимательные комментаторы расходятся. И <span class="ru">сосуд</span>: оно построено на том же элементе <em>*sǫdъ</em>, хотя не каждый словарь считает «сосуд» и «суд» одним словом. И чего хочет вдова: <span class="gk">ἐκδικέω</span> может значить и «защитить», и «отомстить», а в Библии короля Якова она говорит «отомсти». Ни один из пунктов не меняет довода, который держится на приставках.</p></div>
           </div>
 
           <p class="note">Ничто здесь не даёт права быть жёстким. Те же послания, что велят различать,
@@ -2625,7 +2833,7 @@ function quote(t){
    full. It ships no colours; this page's .esv-* rules dress it. */
 var S = window.EsmrskyScripture;
 if (S){
-  S.init({ key:"judgment", scan:".fence .cite, .miss .ev, .vpoint, .bcard .cite" });
+  S.init({ key:"judgment", scan:".fence .cite, .miss .ev, .vpoint, .bcard .cite, .s-widow .ref, .pl-src" });
 
   var host = document.getElementById("pickerHost");
   if (host){ host.innerHTML = S.pickerHtml(RU ? "Перевод Библии" : "Bible translation"); S.wirePicker(host, RU ? "Стихи читаются в переводе" : "Verses read in"); }
@@ -2762,6 +2970,21 @@ function wireAccordion(d){
 }
 document.querySelectorAll("details.deep").forEach(wireAccordion);
 
+/* ---- the widow ---------------------------------------------------------- */
+/* Her lines ink in once, when the panel is actually on screen. The timer is for
+   a tab that never composites: nothing may be left ghosted. */
+var plea = document.getElementById("plea"), widow = document.getElementById("widow");
+if (plea && widow){
+  var play = function(){ plea.classList.add("go"); };
+  if ("IntersectionObserver" in window){
+    var po = new IntersectionObserver(function(es){
+      if (es.some(function(e){ return e.isIntersecting; })){ play(); po.disconnect(); }
+    }, {threshold:0, rootMargin:"0px 0px -45% 0px"});
+    po.observe(plea);
+    widow.addEventListener("toggle", function(){ if (widow.open) setTimeout(play, 12000); });
+  } else play();
+}
+
 /* ---- the reader dials --------------------------------------------------- */
 /* Scoped to scripture only. --read-scale and --read-lh are registered with
    @property, so the browser interpolates them and the words ease up instead of
@@ -2887,14 +3110,22 @@ function openHash(){
 }
 addEventListener("hashchange", openHash);
 openHash();
+/* A link inside the page opens its section before the browser jumps, so it still
+   works the second time, when the hash is already there and nothing "changes". */
+document.querySelectorAll('a[href="#widow"],a[href="#hebrew"]').forEach(function(a){
+  a.addEventListener("click", function(){
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el && !el.open) el.open = true;
+  });
+});
 })();
 </script>
+<nav class="kit-versions" aria-label="Версии страницы"><a href="/old/2026-12-17/judgment/ru/">Прежняя версия, 17 декабря</a><a href="/changes/#judgment">Что изменилось</a></nav>
 <script>
 /* Static Russian page. The old EN/RU toggle is gone; this only tells a
    page's own JS which language it is rendering into. */
 window.esmrskyLang = 'ru';
 document.dispatchEvent(new CustomEvent('esmrsky:lang', { detail: { lang: 'ru' } }));
 </script>
-<nav class="kit-versions" aria-label="Версии страницы"><a href="/old/2026-12-17/judgment/ru/">Прежняя версия, 17 декабря</a><a href="/changes/#judgment">Что изменилось</a></nav>
 </body>
 </html>
