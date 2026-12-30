@@ -17,7 +17,6 @@ A single-file website that maps the Bible's threads, patterns, and codes — all
   - `26-data-triune.js` — Father, Son, and Spirit anchors + story-pattern echoes
   - `30-app.js` — renderers, hero/journey charts, search, router, theme toggle
 - **research/** (moved to archive/hub-private_09Dec26/the-thread/research/, outside the served repo) — the sourced research dossiers behind the content (grace theology, mind/body/spirit, bible threads), with confidence labels and URLs.
-- **build/artifact.html** — the same site without the document wrapper (used for Claude artifact previews).
 
 ## Russian (`/ru/`)
 

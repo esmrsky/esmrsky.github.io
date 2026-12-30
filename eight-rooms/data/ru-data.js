@@ -4596,9 +4596,7 @@
       '</div>' +
       h.more("Авторы изображений: " + h.imgs.length, '<ul class="imgs">' + imgs + '</ul>', "cr-more") +
       '<footer class="foot">' +
-        '<p class="mono">Другие версии</p>' +
-        '<p class="foot-v">' + UI.alt.map(function (a) { return '<a href="' + a[0] + '">' + esc(a[1]) + '</a>'; }).join("") + '</p>' +
-        '<p class="foot-h"><a href="/ru/">Все проекты</a><a href="#/room/apostolic">Вернуться в зал 1</a></p>' +
+        '<p class="foot-h"><a href="#/room/apostolic">Вернуться в зал 1</a></p>' +
       '</footer>' +
     '</section>';
   }

@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""Builds the home at / (and the shelved V2 at /home/v2/) from the list below.
-
-The classic hub at / is left as it is. To add a site to the new home, add an
-entry to its shelf here and run:
+"""Builds the home at / from the list below. To add a study, add an entry to
+its shelf here and run:
 
     python3 tools/build-home.py
 
@@ -10,9 +8,8 @@ Each entry is (slug_or_href, title, kind, blurb, extras) where extras may hold
 "also" (companion links shown inside the card), "lead" (the shelf's big card)
 and "new" (a small New mark).
 
-The same list also builds the redesigned home at /home/next/ (cards that show
-each piece's own hero, colours and icon; a bookcase whose spines open into a
-preview). Its art comes from tools/hero-art.py; a piece with no art yet gets
+The cards show each piece's own hero, colours and icon, and the bookcase spines
+open into a preview. The art comes from tools/hero-art.py; a piece with no art yet gets
 its shelf's colours and icon until that is rerun.
 """
 import html, json, os, sys
@@ -129,7 +126,7 @@ SHELVES = [
              "Two people sing the same song. One rests. One is running a song ahead of guilt.", {}),
             ("same-fire", "The Same Fire", "Bible study",
              "Three talks on favor, trauma and real change, checked against Scripture and research.", {}),
-            ("/something-in-the-air/compare.html?view=new", "Something in the Air", "Field guide",
+            ("something-in-the-air", "Something in the Air", "Field guide",
              "A feeling can be real while its first explanation is wrong.", {}),
         ],
     },
@@ -208,8 +205,8 @@ SHELVES = [
         ],
     },
     {
-        "id": "mind", "mode": "L8", "name": "Mind & body", "short": "Mind & body",
-        "intro": "The brain and body that carry everything else: sleep, food, feelings and age.",
+        "id": "mind", "mode": "L8", "name": "Rest", "short": "Rest",
+        "intro": "Sleep, stillness and how to actually stop.",
         "cards": [
             ("sleep-rest-peace", "Sleep, Rest, Peace", "Master guide",
              "Why you can't fall asleep, why eight hours can still leave you empty, and the older wisdom about stopping.",
@@ -220,110 +217,30 @@ SHELVES = [
                  ("the-watches-of-the-night", "The Watches of the Night", "21:00 to dawn"),
                  ("the-weight-of-rest", "The Weight of Rest", "three strands"),
              ]}),
-            ("predicting-mind", "The Predicting Mind", "Interactive guide",
-             "How your brain predicts, why feelings happen, and what to do when you feel weird.", {}),
-            ("huberman", "Brain & Body", "Protocols",
-             "Huberman's daily protocols made practical, with the shaky claims flagged.", {}),
-            ("how-not-eating-works", "How Not Eating Works", "Field guide",
-             "Fasting as one loop of insulin, sodium and water, with every claim tiered.", {}),
-            ("the-curves-under-the-stages", "The Curves Under the Stages", "Visual essay",
-             "Seven gradients charted from ten to eighty, peaking and crossing.", {}),
-            ("colour-of-middle-c", "The Colour of Middle C", "Interactive essay",
-             "Why the rainbow has seven colours: a decision about music made in 1704.", {}),
         ],
     },
     {
         "id": "learning", "mode": "L8", "name": "Learning", "short": "Learning",
-        "intro": "How things actually stick, how to teach so they do, and how to keep your mind where you put it.",
+        "intro": "How to teach so it sticks, and how to keep your mind where you put it.",
         "cards": [
-            ("feels-like-learning", "Feels Like Learning", "Interactive lab",
-             "Rereading feels like learning. Pulling it back out of your head is what works. Test it on yourself.",
-             {"lead": True}),
             ("how-to-teach", "The Reconstruction Method", "Teaching",
              "Active recall, spacing and the point where experts need the opposite.", {}),
             ("focus", "The Stayed Mind", "Field guide",
              "Focus is noticing you left and coming back. Which focus numbers are myths, and Isaiah's stayed mind.", {}),
         ],
     },
-    {
-        "id": "making", "mode": "L8", "name": "Making", "short": "Making",
-        "intro": "Notes from building things: design, code, sound and shipping.",
-        "cards": [
-            ("brand-atlas", "Brand Atlas", "Design system",
-             "Every See Harder site sorted into the eight looks it uses, with five new directions for the next ones.",
-             {"new": True}),
-            ("specimens", "Specimens", "Field guide",
-             "Web design patterns as live, labelled demos. The vocabulary, not just the code.", {"lead": True}),
-            ("never-done", "Never Done", "Long read",
-             "The build, ship, measure, learn loop, and how to know when to stop.", {}),
-            ("app-playbook", "App Founder Playbook", "Playbook",
-             "Six case files and 36 tips for shipping on your own.", {}),
-            ("coding-agents-guide", "Coding Agents Guide", "Playbook",
-             "Claude Code, Codex, effort levels and the skills worth building next.", {}),
-            ("code-school", "Code School", "Essay",
-             "What is still worth learning when models write the code.", {}),
-            ("soundlab-mixing-academy", "SoundLab Academy", "Interactive",
-             "Vocal mixing, EQ and compression in a studio that runs in the browser.", {}),
-        ],
-    },
 ]
 
 ARCHIVE = [
-    ("Twelve tribes, four builds", [
+    ("Four builds", [
         ("twelve", "Twelve", "the simple doorway"),
         ("atlas-v3", "The Mirror", "Atlas III"),
         ("atlas-v2", "Atlas V2", "legacy experiment"),
         ("the-atlas", "Convergence Atlas", "the original"),
     ]),
-    ("Earlier editions", [
-        ("best-verses-v0", "Best Verses v0", "first build"),
-        ("fear-of-god", "Fear of God", "first edition"),
-        ("the-return", "The Return", "before Out of the Spiral"),
-        ("happy-heisenberg", "Metanoia", "early protocol"),
-    ]),
-    ("Elsewhere", [
-        ("/classic/", "Old homepage", "the first grid, still here"),
-        ("/ru/", "Русский", "the Russian hub"),
-    ]),
 ]
 
 e = lambda s: html.escape(s, quote=True)
-
-
-def lead_lenses(lenses):
-    out = ['<ul class="lenses">']
-    for i, (slug, title, note) in enumerate(lenses):
-        out.append(
-            f'<li><a class="lens lens-{i+1}" href="{href(slug)}">'
-            f'<span class="lens-art" aria-hidden="true"></span>'
-            f'<span class="lens-t">{e(title)}</span><span class="lens-n">{e(note)}</span></a></li>')
-    out.append("</ul>")
-    return "".join(out)
-
-
-def fill(rem, per=3):
-    """Spans for the cards after the lead, so no row is left half empty."""
-    if rem <= 0:
-        return []
-    if per == 4 and rem % 4 == 0:
-        return ["s3"] * rem
-    out = []
-    while rem > 3 or rem == 3:
-        out += ["s4"] * 3
-        rem -= 3
-    return out + {0: [], 1: ["s12"], 2: ["s6", "s6"]}[rem]
-
-
-def layout(mode, n):
-    if mode == "pairs":
-        return ["s6"] * (n - 1) + (["s12"] if n % 2 else ["s6"])
-    if mode == "wide":
-        return ["s12"] * n
-    if mode == "L6":
-        beside = min(4, n - 1)
-        return ["L6"] + ["s3"] * beside + fill(n - 1 - beside, 4)
-    beside = min(2, n - 1)
-    return ["L8"] + ["s4"] * beside + fill(n - 1 - beside)
 
 
 def mins(sec):
@@ -352,111 +269,6 @@ def listen(slug, title, eps):
     return "".join(out)
 
 
-def card(shelf, n, slug, title, kind, blurb, x, span="s4"):
-    cls = ["card", span]
-    if x.get("lead"):
-        cls.append("lead")
-    if x.get("lenses"):
-        cls.append("wide")
-    words = " ".join([title, kind, blurb] + [a[1] + " " + a[2] for a in x.get("also", []) + x.get("lenses", [])]
-                     + (["audio listen podcast overview"] + [a[2] for a in x["audio"]] if x.get("audio") else []))
-    num = f"{shelf['num']:02d}.{n:02d}"
-    new = '<span class="new">New</span>' if x.get("new") else ""
-    if x.get("audio"):
-        new += '<span class="has-audio">Audio</span>'
-        cls.append("with-audio")
-    h = [f'<article class="{" ".join(cls)}" data-words="{e(words.lower())}">']
-    h.append(f'<div class="card-top"><span class="kind">{e(kind)}</span>{new}<span class="num">{num}</span></div>')
-    h.append(f'<h3 class="card-title"><a class="main" href="{href(slug)}">{e(title)}</a></h3>')
-    h.append(f'<p class="blurb">{e(blurb)}</p>')
-    if x.get("lenses"):
-        h.append(lead_lenses(x["lenses"]))
-    if x.get("audio"):
-        h.append(listen(slug, title, x["audio"]))
-    if x.get("also"):
-        h.append('<div class="also"><span class="also-l">Also</span><ul>')
-        for s, t, note in x["also"]:
-            h.append(f'<li><a href="{href(s)}">{e(t)}<span class="also-n">{e(note)}</span></a></li>')
-        h.append("</ul></div>")
-    h.append('<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>')
-    h.append("</article>")
-    return "".join(h)
-
-
-def build():
-    spines, sections, nav = [], [], []
-    total = 0
-    for i, s in enumerate(SHELVES):
-        s["num"] = i
-        nav.append(f'<a href="#{s["id"]}" data-shelf="{s["id"]}"><span class="dot"></span>{e(s["short"])}</a>')
-        cards = []
-        count = 0
-        spans = layout(s["mode"], len(s["cards"]))
-        for n, (slug, title, kind, blurb, x) in enumerate(s["cards"], 1):
-            cards.append(card(s, n, slug, title, kind, blurb, x, spans[n - 1]))
-            spines.append((s["id"], href(slug), title))
-            for ls, lt, _ in x.get("lenses", []):
-                spines.append((s["id"], href(ls), lt))
-            count += 1 + len([a for a in x.get("also", []) if "#" not in a[0]]) + len(x.get("lenses", []))  # a link into a page is not a piece
-        total += count
-        piece = "piece" if count == 1 else "pieces"
-        sections.append(
-            f'<section class="shelf" id="{s["id"]}" data-shelf="{s["id"]}" aria-labelledby="h-{s["id"]}">'
-            f'<header class="shelf-head"><span class="shelf-num">{i:02d}</span>'
-            f'<h2 id="h-{s["id"]}">{e(s["name"])}</h2>'
-            f'<p class="shelf-intro">{e(s["intro"])}</p>'
-            f'<span class="shelf-count">{count} {piece}</span></header>'
-            f'<div class="cards">{"".join(cards)}</div></section>')
-
-    arch_count = sum(len(g[1]) for g in ARCHIVE) - 2
-    arch = ['<section class="shelf archive" id="archive" data-shelf="archive" aria-labelledby="h-archive">',
-            f'<header class="shelf-head"><span class="shelf-num">{len(SHELVES):02d}</span><h2 id="h-archive">Archive</h2>'
-            '<p class="shelf-intro">Earlier versions and side roads, kept as they were.</p>'
-            f'<span class="shelf-count">{arch_count} pieces</span></header><div class="arch-grid">']
-    for gname, items in ARCHIVE:
-        arch.append(f'<div class="arch-col" data-words="{e(gname.lower())}"><h3>{e(gname)}</h3><ul>')
-        for slug, title, note in items:
-            arch.append(f'<li data-words="{e((title + " " + note).lower())}"><a href="{href(slug)}"><span class="arch-t">{e(title)}</span><span class="arch-n">{e(note)}</span></a></li>')
-            if slug not in ("/", "/ru/"):
-                spines.append(("archive", href(slug), title))
-        arch.append("</ul></div>")
-    arch.append("</div></section>")
-    nav.append('<a href="#archive" data-shelf="archive"><span class="dot"></span>Archive</a>')
-    total += arch_count
-
-    sp = []
-    for k, (shelf, url, title) in enumerate(spines):
-        hsh = sum(ord(c) * (j + 7) for j, c in enumerate(title))
-        w = 11 + hsh % 7
-        hgt = 62 + (hsh // 7) % 38
-        tone = (hsh // 3) % 4
-        band = (hsh // 11) % 3
-        lean = " first" if k == 0 or spines[k - 1][0] != shelf else ""
-        if shelf == "archive" and k == len(spines) - 1:
-            lean += " lean"
-        sp.append(f'<a class="spine t{tone} b{band}{lean}" data-shelf="{shelf}" href="{url}" '
-                  f'style="--w:{w}px;--h:{hgt}%" aria-label="{e(title)}" data-title="{e(title)}"></a>')
-
-    def asset_version(name):
-        """Short content hash, so a changed stylesheet or script is never served stale."""
-        import hashlib
-        data = open(os.path.join(ROOT, "home", name), "rb").read()
-        return hashlib.sha1(data).hexdigest()[:8]
-    tpl = open(os.path.join(ROOT, "tools", "home-template.html"), encoding="utf-8").read()
-    out = (tpl.replace("{{NAV}}", "".join(nav))
-              .replace("{{SPINES}}", "".join(sp))
-              .replace("{{SHELVES}}", "".join(sections) + "".join(arch))
-              .replace("{{TOTAL}}", str(total))
-              .replace("{{SHELFCOUNT}}", str(len(SHELVES) + 1))
-              .replace("{{CSSV}}", asset_version("home.css"))
-              .replace("{{JSV}}", asset_version("home.js")))
-    v2 = os.path.join(ROOT, "home", "v2", "index.html") if NEXT_IS_HOME else os.path.join(ROOT, "home", "index.html")
-    os.makedirs(os.path.dirname(v2), exist_ok=True)
-    open(v2, "w", encoding="utf-8").write(out)
-    print(f"{os.path.relpath(v2, ROOT)}: {total} pieces, {len(spines)} spines")
-    build_next(total)
-
-
 # ---- the redesigned home (/home/next/) ---------------------------------------
 # Every card carries its own page: a slice of that page's hero, its colours
 # and an icon. The bookcase up top shows every piece as a spine in its page's
@@ -476,15 +288,14 @@ for _shelf in SHELVES:
         if _eps and "audio" not in _c[4]:
             _c[4]["audio"] = [(f'{AUDIO["host"]}{x["s"]}.m4a', "", x["t"], x["d"]) for x in _eps]
 
-# While False the redesign builds to /home/next/ as a preview, marked noindex,
-# and the shelved home above stays at /home/. Set True to make it the home.
+# While False the home builds to /home/next/ as a preview, marked noindex.
 NEXT_IS_HOME = True
 
 SHELF_TONE = {  # fallback colours for a piece with no art yet: (accent, ink on it)
     "start": ("#3352D8", "#FFFFFF"), "scripture": ("#8C2A2A", "#FFFFFF"), "church": ("#E3AB3E", "#21170A"),
     "where": ("#0F6872", "#FFFFFF"), "calling": ("#1F2E8F", "#FFFFFF"), "heart": ("#B03D55", "#FFFFFF"),
     "loops": ("#17180F", "#CBE54B"), "mind": ("#2C6A46", "#FFFFFF"), "learning": ("#C2531B", "#FFFFFF"),
-    "making": ("#2B2E35", "#F1F2F5"), "archive": ("#A39C8F", "#17150F"),
+    "archive": ("#A39C8F", "#17150F"),
 }
 
 
@@ -610,21 +421,15 @@ def art_img(slug, art, sizes, eager=False):
 
 
 RELATED = {  # other shelves a piece belongs next to; drawn as badges on its card
-    "the-whole": ["loops", "mind"], "throughline": ["scripture", "mind"], "what-held-up": ["mind", "learning"],
-    "the-thread": ["church"], "most-best-verses": ["where"], "the-word": ["mind"], "faith": ["where"],
-    "salvation": ["where"], "fear-of-god-ii": ["heart"], "judgment": ["church"], "spirit-soul-body": ["mind"],
-    "ecclesia": ["church"], "given": ["calling"], "word-in-season": ["calling"], "one-accord": ["church"],
-    "graded": ["learning"], "vine-and-branches": ["scripture"], "soundings": ["scripture"],
-    "three-territories": ["scripture"], "draw-near": ["heart"], "father-inside-time": ["heart"],
-    "firsthand": ["calling"], "inner-room": ["mind"], "same-fire": ["heart"], "something-in-the-air": ["mind"],
-    "called": ["scripture", "where"], "voice-and-calling": ["scripture", "heart"], "received": ["loops"], "hurt-for": ["where"], "pursue-or-wait": ["where"],
-    "the-gap": ["mind"], "tuned": ["mind"], "two-hundred-milliseconds": ["mind"], "the-loop": ["heart", "mind"],
-    "one-shape": ["scripture"], "architecture-of-desire": ["mind"], "bait-constellation": ["heart"],
-    "sleep-rest-peace": ["scripture"], "predicting-mind": ["heart"], "huberman": ["learning"],
-    "the-curves-under-the-stages": ["learning"], "colour-of-middle-c": ["making"], "feels-like-learning": ["mind"],
-    "how-to-teach": ["mind"], "focus": ["mind"], "specimens": ["learning"], "never-done": ["loops"],
-    "app-playbook": ["learning"], "coding-agents-guide": ["learning"], "code-school": ["learning"],
-    "soundlab-mixing-academy": ["learning"],
+    "the-whole": ["loops"], "throughline": ["scripture"], "what-held-up": ["learning"], "the-thread": ["church"],
+    "most-best-verses": ["where"], "faith": ["where"], "salvation": ["where"], "fear-of-god-ii": ["heart"],
+    "judgment": ["church"], "ecclesia": ["church"], "given": ["calling"], "word-in-season": ["calling"],
+    "one-accord": ["church"], "graded": ["learning"], "vine-and-branches": ["scripture"],
+    "soundings": ["scripture"], "three-territories": ["scripture"], "draw-near": ["heart"],
+    "father-inside-time": ["heart"], "firsthand": ["calling"], "same-fire": ["heart"],
+    "called": ["scripture", "where"], "voice-and-calling": ["scripture", "heart"], "received": ["loops"],
+    "hurt-for": ["where"], "pursue-or-wait": ["where"], "the-loop": ["heart"], "one-shape": ["scripture"],
+    "bait-constellation": ["heart"], "sleep-rest-peace": ["scripture"],
 }
 
 
@@ -634,7 +439,8 @@ def plan_next(cards):
     stretches the cards next to it. The rest run three across; a short last row splits into halves,
     and when the shelf drops to two across an odd one out lies wide."""
     if len(cards) == 1:
-        return [(cards[0], "feature")]
+        # a long companion list needs the whole row under it, or half the card stays blank
+        return [(cards[0], "rich" if len(cards[0][4].get("also", [])) >= 3 else "feature")]
     rich = [c for c in cards if len(c[4].get("also", [])) >= 3]
     plain = [c for c in cards if len(c[4].get("also", [])) < 3]
     out = [(c, "rich") for c in rich]
@@ -810,8 +616,8 @@ HEADMETA = """<link rel="canonical" href="https://seeharder.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="See Harder">
 <meta property="og:url" content="https://seeharder.com/">
-<meta property="og:title" content="See Harder: field guides, Bible studies and visual essays">
-<meta property="og:description" content="Field guides, visual essays and Bible studies from See Harder, shelved by what they are about.">
+<meta property="og:title" content="See Harder: Bible studies and faith field guides">
+<meta property="og:description" content="Bible studies and faith field guides from See Harder, shelved by what they are about.">
 <meta property="og:image" content="https://seeharder.com/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -845,10 +651,19 @@ def all_slugs():
     return sorted(slug_of(href(s)) for s in out if slug_of(href(s)))
 
 
+def total_pieces():
+    n = sum(len(g[1]) for g in ARCHIVE)
+    for s in SHELVES:
+        for c in s["cards"]:  # a link into a page is not a piece
+            x = c[4]
+            n += 1 + len([a for a in x.get("also", []) if "#" not in a[0]]) + len(x.get("lenses", []))
+    return n
+
+
 def build_next(total):
     art = load_art()
     names = {s["id"]: s["short"] for s in SHELVES}
-    names["archive"] = "Archive"
+    names["archive"] = "Twelve tribes"
     bays, sections, nav = [], [], []
     for i, s in enumerate(SHELVES):
         s["num"] = i
@@ -871,27 +686,27 @@ def build_next(total):
             f'<span class="shelf-count">{count} {piece}</span></header>'
             f'<div class="cards">{"".join(cards)}</div></div></section>')
 
-    arch_count = sum(len(g[1]) for g in ARCHIVE) - 2
+    arch_count = sum(len(g[1]) for g in ARCHIVE)
     arch = ['<section class="shelf archive" id="archive" data-shelf="archive" aria-labelledby="h-archive"><div class="shelf-in">',
-            f'<header class="shelf-head"><span class="shelf-num">{len(SHELVES):02d}</span><h2 id="h-archive">Archive</h2>'
-            '<p class="shelf-intro">Earlier versions and side roads, kept as they were.</p>'
+            f'<header class="shelf-head"><span class="shelf-num">{len(SHELVES):02d}</span><h2 id="h-archive">Twelve tribes</h2>'
+            '<p class="shelf-intro">One map of the twelve tribes, drawn four ways.</p>'
             f'<span class="shelf-count">{arch_count} pieces</span></header><div class="arch-grid">']
     abooks = []
     for gname, items in ARCHIVE:
         arch.append(f'<div class="arch-col" data-words="{e(gname.lower())}"><h3>{e(gname)}</h3><ul>')
         for slug, title, note in items:
-            s_ = slug_of(href(slug)) if slug not in ("/", "/ru/", "/classic/") else ""
+            s_ = slug_of(href(slug))
             thumb = (f'<span class="arch-art" style="--ac:{tone(s_, "archive", art)[0]}">'
                      f'{art_img(s_, art, "56px") or use(icon_for(s_, "archive"))}</span>') if s_ else ""
-            arch.append(f'<li data-words="{e((title + " " + note).lower())}"><a href="{href(slug)}">{thumb}'
+            arch.append(f'<li data-words="{e((title + " " + note + " twelve tribes").lower())}"><a href="{href(slug)}">{thumb}'
                         f'<span class="arch-t">{e(title)}</span><span class="arch-n">{e(note)}</span></a></li>')
             if s_:
-                abooks.append(book("archive", href(slug), title, "Archive · " + note, gname, art, len(abooks)))
+                abooks.append(book("archive", href(slug), title, "Twelve tribes · " + note, gname, art, len(abooks)))
         arch.append("</ul></div>")
     arch.append("</div></div></section>")
-    nav.append('<a href="#archive" data-shelf="archive"><span class="dot"></span>Archive</a>')
+    nav.append('<a href="#archive" data-shelf="archive"><span class="dot"></span>Twelve tribes</a>')
     bays.append(f'<div class="bay" data-shelf="archive"><div class="bay-books">{"".join(abooks)}</div>'
-                f'<a class="bay-label" href="#archive"><b>{len(SHELVES):02d}</b>Archive</a></div>')
+                f'<a class="bay-label" href="#archive"><b>{len(SHELVES):02d}</b>Twelve tribes</a></div>')
 
     def asset_version(name):
         import hashlib
@@ -927,4 +742,4 @@ def build_next(total):
 
 
 if __name__ == "__main__":
-    build()
+    build_next(total_pieces())

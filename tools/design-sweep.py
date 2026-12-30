@@ -28,7 +28,7 @@ CSS fixes, rule by rule (each one is the fix the Dec 17 audit names):
   select   a styled <select> drops the native arrow for a drawn one.
 Page fixes:
   kit      links /assets/kit.css and /assets/kit.js, and a one-line head script.
-  versions the "Earlier version / What changed" links at the foot of the page.
+  footer   the shared footer at the foot of the page (tools/site-foot.py).
 
 Usage:
   python3 tools/design-sweep.py            # every page, writes files
@@ -44,10 +44,14 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SNAP = "2026-12-17"
+
+import importlib.util  # noqa: E402
+_spec = importlib.util.spec_from_file_location("site_foot", os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-foot.py"))
+site_foot = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(site_foot)
 SKIP_TOP = {".git", ".github", "tools", "old", "og", "node_modules", "scripture-api", "audit-out"}
 # page templates that generate a page, swept as that page
-TEMPLATES = {"tools/home-next-template.html": "index.html", "tools/home-template.html": "home/v2/index.html"}
+TEMPLATES = {"tools/home-next-template.html": "index.html"}
 SKIP_NAME = re.compile(r"backup|index-old|\.bak", re.I)
 KIT_EASE = "var(--kit-ease,cubic-bezier(.23,1,.32,1))"
 HOVER_MEDIA = "@media (hover:hover) and (pointer:fine)"
@@ -639,11 +643,6 @@ KIT_HEAD = ('<script>document.documentElement.classList.add("kit-js")</script>\n
 MONTHS_RU = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
 
 
-def fp(text):
-    import hashlib
-    return hashlib.sha256(" ".join(text.split()).encode("utf-8")).hexdigest()[:10]
-
-
 def site_slug(rel: str):
     parts = rel.split("/")
     if rel in ("index.html", "ru/index.html"):
@@ -653,24 +652,6 @@ def site_slug(rel: str):
     if parts[0] == "ru":
         return "home"
     return parts[0]
-
-
-def versions_html(rel: str, is_ru: bool, old_exists: bool, old_ru_exists: bool = False):
-    url_path = "/" + (rel[: -len("index.html")] if rel.endswith("index.html") else rel)
-    slug = site_slug(rel)
-    old = f"/old/{SNAP}{url_path}"
-    changes = f"/changes/#{slug}" if not is_ru else f"/changes/#{slug}"
-    if is_ru:
-        a = f'<a href="{old}">Прежняя версия, 17 декабря</a>' if old_exists else ""
-        b = f'<a href="{changes}">Что изменилось</a>'
-    else:
-        ru_href = f' data-ru-href="/old/{SNAP}{url_path}ru/"' if old_ru_exists else ""
-        a = (f'<a href="{old}" data-ru="Прежняя версия, 17 декабря" data-ru-src="{fp("Earlier version, Dec 17")}"{ru_href}>Earlier version, Dec 17</a>'
-             if old_exists else "")
-        b = f'<a href="{changes}" data-ru="Что изменилось" data-ru-src="{fp("What changed")}">What changed</a>'
-    label = "Версии страницы" if is_ru else "Page versions"
-    return (f'<nav class="kit-versions" aria-label="{label}"' + ("" if is_ru else ' data-ru-aria-label="Версии страницы"') +
-            f'>{a}{b}</nav>\n')
 
 
 def process_page(path: str, rel: str, stats: Stats, dry: bool):
@@ -706,15 +687,11 @@ def process_page(path: str, rel: str, stats: Stats, dry: bool):
         src = src.replace('<link rel="stylesheet" href="/assets/kit.css">\n', '<link rel="stylesheet" href="/assets/kit.css">\n' + KIT_CYR, 1)
         stats.bump("kit_cyrillic")
 
-    if 'class="kit-versions"' not in src and re.search(r"</body>", src, re.I):
-        url_path = "/" + (rel[: -len("index.html")] if rel.endswith("index.html") else rel)
-        old_exists = os.path.exists(os.path.join(ROOT, "old", SNAP, rel))
-        ru_rel = (rel[: -len("index.html")] + "ru/index.html") if rel.endswith("index.html") else ""
-        old_ru = bool(ru_rel) and os.path.exists(os.path.join(ROOT, "old", SNAP, ru_rel))
-        block = versions_html(rel, is_ru, old_exists, old_ru)
-        idx = src.lower().rfind("</body>")
-        src = src[:idx] + block + src[idx:]
-        stats.bump("versions")
+    if re.search(r"</body>", src, re.I):
+        with_foot = site_foot.apply(src, rel)
+        if with_foot != src:
+            src = with_foot
+            stats.bump("footer")
 
     if src != orig:
         if not dry:

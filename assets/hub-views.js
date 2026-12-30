@@ -38,28 +38,18 @@
       dru: 'Путеводители о том, где вы сейчас и как растёте.',
       s: ['soundings', 'where-are-you', 'three-territories', 'received', 'firsthand', 'pursue-or-wait', 'focus', 'tuned',
           'measured', 'the-fixed-point', 'the-gap', 'something-in-the-air', 'graded',
-          'broken-cistern', 'be-filled', 'the-return-new', 'twelve', 'atlas-v3'] },
+          'broken-cistern', 'be-filled', 'the-return-new', 'twelve', 'atlas-v3', 'atlas-v2', 'the-atlas'] },
     { id: 'mind', en: 'Mind & body', ru: 'Ум и тело',
       den: 'How the brain, the body and learning actually work.',
       dru: 'Как на самом деле работают мозг, тело и учёба.',
-      s: ['feels-like-learning', 'how-to-teach', 'predicting-mind', 'the-seeking-machine',
-          'sleep-rest-peace', 'huberman', 'how-not-eating-works', 'the-curves-under-the-stages',
-          'colour-of-middle-c', 'two-hundred-milliseconds', 'everything-mid'] },
+      s: ['how-to-teach', 'the-seeking-machine', 'sleep-rest-peace', 'still-awake', 'anatomy-of-rest',
+          'the-watches-of-the-night', 'the-weight-of-rest', 'two-hundred-milliseconds', 'everything-mid'] },
     { id: 'loops', en: 'Loops & desire', ru: 'Петли и желания',
       den: 'Why we want what we want, and the way out of the loop.',
       dru: 'Почему мы хотим того, чего хотим, и как выйти из петли.',
       s: ['architecture-of-desire', 'desire-master', 'one-shape', 'the-loop', 'uncooked',
-          'happy-heisenberg', 'combo-stern-loop-love', 'combo-stern', 'loop-atlas',
-          'feedback-loops', 'Fake-Love', 'bait-constellation'] },
-    { id: 'tools', en: 'Tools & other work', ru: 'Инструменты и другое',
-      den: 'Building, coding and design.', dru: 'Разработка, код и дизайн.',
-      s: ['coding-agents-guide', 'app-playbook', 'code-school', 'never-done', 'specimens',
-          'soundlab-mixing-academy'] },
-    { id: 'earlier', en: 'Earlier versions', ru: 'Ранние версии',
-      den: 'Kept as they stood before they were merged or rebuilt.',
-      dru: 'Сохранены такими, какими были до слияния или переделки.',
-      s: ['still-awake', 'anatomy-of-rest', 'the-watches-of-the-night', 'the-weight-of-rest',
-          'the-atlas', 'atlas-v2', 'best-verses-v0'] }
+          'combo-stern-loop-love', 'combo-stern', 'loop-atlas',
+          'feedback-loops', 'Fake-Love', 'bait-constellation'] }
   ];
   var MORE = { id: 'more', en: 'More', ru: 'Ещё', den: '', dru: '', s: [] };
 
@@ -75,8 +65,8 @@
           'most-best-verses', 'spirit-soul-body', 'one-accord', 'same-fire'] },
     { n: 2, pin: 'Meaning', en: 'The signal is real before the story is true.', ru: 'Сигнал реален раньше, чем история верна.',
       sen: 'Signal before story', sru: 'Сигнал раньше истории',
-      s: ['predicting-mind', 'the-gap', 'the-word', 'graded', 'atlas-v3', 'two-hundred-milliseconds',
-          'colour-of-middle-c', 'tuned', 'word-in-season'] },
+      s: ['the-gap', 'the-word', 'graded', 'atlas-v3', 'two-hundred-milliseconds',
+          'tuned', 'word-in-season'] },
     { n: 3, pin: 'Meaning', en: 'No instrument can read itself.', ru: 'Ни один прибор не может измерить сам себя.',
       sen: 'No instrument reads itself', sru: 'Прибор не измерит себя',
       s: ['the-fixed-point', 'the-seeking-machine', 'architecture-of-desire', 'everything-mid'] },
@@ -89,39 +79,36 @@
       s: ['the-loop', 'uncooked', 'measured', 'loop-atlas', 'bait-constellation', 'Fake-Love', 'same-fire'] },
     { n: 6, pin: 'Repetition', en: 'You leave by replacing, not by pushing.', ru: 'Выходят, заменяя, а не отталкивая.',
       sen: 'Replace, don’t push', sru: 'Заменять, а не давить',
-      s: ['the-return-new', 'one-shape', 'desire-master', 'happy-heisenberg', 'faith', 'be-filled',
+      s: ['the-return-new', 'one-shape', 'desire-master', 'faith', 'be-filled',
           'inner-room', 'salvation'] },
     { n: 7, pin: 'every', en: 'The body sets the gain on everything above it.', ru: 'Тело задаёт громкость всему, что над ним.',
       sen: 'The body sets the gain', sru: 'Тело задаёт громкость',
       s: ['sleep-rest-peace', 'still-awake', 'anatomy-of-rest', 'the-watches-of-the-night',
-          'the-weight-of-rest', 'spirit-soul-body', 'huberman', 'how-not-eating-works'] },
+          'the-weight-of-rest', 'spirit-soul-body'] },
     { n: 8, pin: 'Formation', en: 'Difficulty forms you; ease only feels like learning.', ru: 'Трудность формирует; лёгкость лишь кажется учёбой.',
       sen: 'Difficulty forms you', sru: 'Трудность формирует',
       s: ['how-to-teach', 'soundings', 'where-are-you', 'three-territories', 'twelve', 'everything-mid',
-          'feels-like-learning', 'draw-near', 'father-inside-time', 'the-curves-under-the-stages'] }
+          'draw-near', 'father-inside-time'] }
   ];
 
   /* Family ties between sites: [from, to, kind]. Labels read from each side. */
   var FAMILY = [
-    ['the-atlas', 'atlas-v2', 'earlier'], ['atlas-v2', 'atlas-v3', 'earlier'], ['atlas-v3', 'twelve', 'sibling'],
-    ['best-verses-v0', 'most-best-verses', 'earlier'],
-    ['still-awake', 'sleep-rest-peace', 'merged'], ['anatomy-of-rest', 'sleep-rest-peace', 'merged'],
-    ['the-watches-of-the-night', 'sleep-rest-peace', 'merged'], ['the-weight-of-rest', 'sleep-rest-peace', 'merged'],
+    ['the-atlas', 'atlas-v2', 'sibling'], ['atlas-v2', 'atlas-v3', 'sibling'], ['atlas-v3', 'twelve', 'sibling'],
+    ['still-awake', 'sleep-rest-peace', 'sibling'], ['anatomy-of-rest', 'sleep-rest-peace', 'sibling'],
+    ['the-watches-of-the-night', 'sleep-rest-peace', 'sibling'], ['the-weight-of-rest', 'sleep-rest-peace', 'sibling'],
     ['soundings', 'where-are-you', 'sibling'], ['word-in-season', 'word-in-season-talk', 'sequel'],
     ['father-inside-time', 'before-the-mountains', 'sibling'], ['faith', 'salvation', 'sibling'],
     ['anatomy-of-rest', 'measured', 'sibling'], ['measured', 'the-fixed-point', 'sibling'],
     ['combo-stern', 'combo-stern-loop-love', 'sequel'], ['Fake-Love', 'combo-stern-loop-love', 'sibling'],
-    ['uncooked', 'happy-heisenberg', 'sibling'], ['broken-cistern', 'be-filled', 'sibling'],
+    ['broken-cistern', 'be-filled', 'sibling'],
     ['broken-cistern', 'one-shape', 'sibling'], ['desire-master', 'architecture-of-desire', 'sibling'],
-    ['feels-like-learning', 'how-to-teach', 'sibling'], ['the-whole', 'throughline', 'sibling'],
+    ['the-whole', 'throughline', 'sibling'],
     ['firsthand', 'pursue-or-wait', 'sibling'], ['given', 'rendered', 'sibling'],
     ['rose-window', 'interchange', 'sibling'], ['interchange', 'eight-rooms', 'sibling'],
     ['eight-rooms', 'vine-and-branches', 'sibling'], ['vine-and-branches', 'lineage', 'sibling'],
     ['lineage', 'rose-window', 'sibling']
   ];
   var REL = {
-    earlier: { a: ['Earlier version of', 'Ранняя версия'], b: ['Rebuilt from', 'Переделка'] },
-    merged: { a: ['Merged into', 'Вошла в'], b: ['Brings together', 'Объединяет'] },
     sequel: { a: ['Continued in', 'Продолжение'], b: ['Companion to', 'Спутник'] },
     sibling: { a: ['Sibling', 'Родственная'], b: ['Sibling', 'Родственная'] }
   };
@@ -496,8 +483,7 @@
 
     var legend = '<div class="mv-legend">' +
       '<span><svg viewBox="0 0 26 8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" style="stroke:var(--hair-hover)"/></svg>' + esc(T('argues a shared claim', 'разбирает общее утверждение')) + '</span>' +
-      '<span><svg viewBox="0 0 26 8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" style="stroke:var(--cobalt-soft)"/></svg>' + esc(T('sibling or companion', 'родственный или спутник')) + '</span>' +
-      '<span><svg viewBox="0 0 26 8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" style="stroke:var(--cobalt-soft);stroke-dasharray:4 4"/></svg>' + esc(T('earlier version, or merged in', 'ранняя версия или вошла в другой')) + '</span>' +
+      '<span><svg viewBox="0 0 26 8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" style="stroke:var(--cobalt-soft)"/></svg>' + esc(T('sibling or companion', 'родственный или спутник')) + '</span>'
       '</div>';
 
     p.innerHTML = '<div class="mv"><div class="mv-board">' + svg + legend + '</div>' +

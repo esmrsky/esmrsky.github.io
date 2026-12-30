@@ -1081,7 +1081,7 @@ TOC = [("layers", "Layers", "Слои"), ("approaches", "Approaches", "Подх�
 
 def topbar() -> str:
     toc = "".join(f'<a href="#{i}" data-ru="{A(r)}">{e}</a>' for i, e, r in TOC)
-    return ('<header class="topbar"><a class="brand" href="/home/" data-ru-href="/ru/"><span class="brand-home">See Harder / </span>'
+    return ('<header class="topbar"><a class="brand" href="/" data-ru-href="/ru/"><span class="brand-home">See Harder / </span>'
             + el("b", "Called", "Призваны") + "</a>"
             + f'<nav aria-label="Sections" data-ru-aria-label="Разделы"><div class="toc">{toc}</div>'
             + '<span id="toggle-slot"></span>'
@@ -1121,7 +1121,7 @@ def hero() -> str:
 
 def footer() -> str:
     return ('<footer class="foot"><div class="wrap">'
-            + el("p", 'Part of <a href="/home/">See Harder</a>. Gathered from Given, Rendered, Twelve, the Convergence Atlases, The Same Fire, Firsthand, Spirit·Soul·Body, The Word, A Word in Season, Draw Near and The Thread, plus new research checked in December 2026. Each research card links the page it was checked against. Your answers in the weigher stay in this browser.',
+            + el("p", 'Part of <a href="/">See Harder</a>. Gathered from Given, Rendered, Twelve, the Convergence Atlases, The Same Fire, Firsthand, Spirit·Soul·Body, The Word, A Word in Season, Draw Near and The Thread, plus new research checked in December 2026. Each research card links the page it was checked against. Your answers in the weigher stay in this browser.',
                  'Часть <a href="/ru/">See Harder</a>. Собрано из «Дано», «Проявлено», «Двенадцати», атласов схождения, «Того же огня», «Из первых уст», «Дух·душа·тело», «Слова», «Слова вовремя», «Приблизьтесь» и «Нити», а также из нового исследования, проверенного в декабре 2026 года. Каждая карточка исследования ведёт на страницу, по которой её проверяли. Твои ответы на весах остаются в этом браузере.')
             + el("p", 'Scripture quotations marked NIV are taken from the Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by <a href="https://www.biblica.com/permissions/" target="_blank" rel="noopener">Biblica, Inc.</a> Used by permission. All rights reserved worldwide.',
                  'Цитаты из Писания с пометкой NIV взяты из Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 <a href="https://www.biblica.com/permissions/" target="_blank" rel="noopener">Biblica, Inc.</a> Используется с разрешения. Все права защищены во всём мире. Русский текст Писания приводится по Новому русскому переводу (НРП®) © Biblica, Inc.® Используется по разрешению правообладателя.')

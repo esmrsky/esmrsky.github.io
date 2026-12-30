@@ -413,13 +413,6 @@ body.searching .shelf { padding: 40px 0; }
 .foot p { margin: 0; }
 .foot a { color: var(--ink-2); text-underline-offset: 3px; }
 /* the way back to the first home, for anyone who prefers it */
-.foot-old {
-  display: inline-flex; align-items: baseline; gap: 10px; padding: 10px 16px; border-radius: 999px;
-  text-decoration: none; color: var(--ink) !important; font: 620 15px/1.2 var(--display);
-  box-shadow: inset 0 0 0 1px var(--rule-2); transition:background-color .2s var(--kit-ease,cubic-bezier(.23,1,.32,1)), box-shadow .2s var(--kit-ease,cubic-bezier(.23,1,.32,1));
-}
-.foot-old span { font: 400 14px/1.2 var(--serif, inherit); color: var(--ink-3); }
-@media (hover:hover) and (pointer:fine){.foot-old:hover{ background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--ink-3); }}
 .toast {
   position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 60;
   transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
@@ -799,3 +792,15 @@ body.searching .card > .shot { align-self: stretch; }
   @media (hover:hover) and (pointer:fine){.cards > .card:hover,.cards > .card.rv.in:hover,.fresh-card > a:hover{ transform: none; }}
   @media (hover:hover) and (pointer:fine){.card:hover .shot img,.fresh-card > a:hover .fresh-art img,.card:hover .card-ic,.fresh-card > a:hover .card-ic{ transform: none; }}
 }
+
+/* one group on the last shelf: it takes the whole row */
+.arch-col:only-child { grid-column: 1 / -1; }
+.arch-col:only-child ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(18px, 3vw, 40px); }
+@media (max-width: 1080px) { .arch-col:only-child ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .arch-col:only-child ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* the shared footer follows the home's own, and clears the audio player */
+.foot { padding-bottom: 14px; }
+body.has-player .foot { padding-bottom: 14px; }
+.kit-foot { color: var(--ink-2); }
+body.has-player .kit-foot { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }

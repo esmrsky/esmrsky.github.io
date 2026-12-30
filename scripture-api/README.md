@@ -1,6 +1,6 @@
-# ESMR Sky Scripture API
+# See Harder Scripture API
 
-This shared Cloudflare Worker keeps the YouVersion app key out of every public ESMR Sky site. It exposes the licensed versions available to the app key and returns passages by YouVersion Bible ID and USFM reference.
+This shared Cloudflare Worker keeps the YouVersion app key out of every public See Harder site. It exposes the licensed versions available to the app key and returns passages by YouVersion Bible ID and USFM reference.
 
 ## Local setup
 

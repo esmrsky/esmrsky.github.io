@@ -69,43 +69,71 @@ html.kit-theming *::after {
   :where(html) { scroll-behavior: smooth; }
 }
 
-/* The version links at the very end of each page. Plain, small, in the
-   page's own type and color, so it sits under any design. */
-.kit-versions {
+/* The footer at the very end of each page (tools/site-foot.py). Plain and
+   quiet, in the page's own type and color, so it sits under any design. The
+   resets keep a site's own `nav` and `a` rules from restyling or pinning it. */
+.kit-foot {
   box-sizing: border-box;
-  inline-size: 100%;
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  display: flex;
+  flex-flow: row wrap;
   flex-basis: 100%;
   grid-column: 1 / -1;
   clear: both;
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 18px;
+  align-items: center;
+  gap: 0 26px;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: auto;
+  min-block-size: 0;
   margin: 0;
-  padding: 22px 20px calc(26px + env(safe-area-inset-bottom));
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+  background: none;
+  border: 0;
   border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+  opacity: 1;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
   letter-spacing: normal;
   text-transform: none;
   text-align: center;
+  text-wrap: balance;
 }
-.kit-versions a {
+.kit-foot a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   color: inherit;
-  opacity: .72;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: balance;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  transition: opacity var(--kit-tap) var(--kit-ease), text-decoration-color var(--kit-tap) var(--kit-ease);
+  transition: text-decoration-color var(--kit-tap) var(--kit-ease);
 }
 @media (hover: hover) and (pointer: fine) {
-  .kit-versions a:hover { opacity: 1; text-decoration-color: currentColor; }
+  .kit-foot a:hover { color: inherit; text-decoration-color: currentColor; }
 }
-@media print { .kit-versions { display: none; } }
+@media print { .kit-foot { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html.kit-theming, html.kit-theming *, html.kit-theming *::before, html.kit-theming *::after { transition: none !important; }

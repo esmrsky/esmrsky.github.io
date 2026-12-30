@@ -50,6 +50,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import os
 import re
 import sys
@@ -900,7 +901,13 @@ def set_alt_block(src: str, block: str) -> str:
 # Driver
 # --------------------------------------------------------------------------
 
-KIT_NAV = re.compile(r'<nav class="kit-versions"[^>]*>.*?</nav>', re.S)
+KIT_NAV = re.compile(r'<nav class="kit-(?:versions|foot)"[^>]*>.*?</nav>', re.S)
+
+# The shared footer, from the one script that writes it.
+_spec = importlib.util.spec_from_file_location(
+    "site_foot", os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-foot.py"))
+site_foot = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(site_foot)
 
 
 def discover() -> list[str]:
@@ -917,7 +924,7 @@ def discover() -> list[str]:
             if rel in SKIP:
                 continue
             with open(os.path.join(dirpath, name), encoding="utf-8") as fh:
-                # The kit's footer nav ("Earlier version / What changed") carries
+                # The shared footer nav (tools/site-foot.py) carries
                 # data-ru on every page; it alone doesn't make a site Russian.
                 body = KIT_NAV.sub("", fh.read())
                 if "data-ru" in body:
@@ -962,6 +969,7 @@ def build(pages: list[str], check: bool, known: list[str] | None = None) -> int:
             src = fh.read()
 
         patched = set_alt_block(src, alt_block(en_url, ru_url_))
+        patched = site_foot.apply(patched, rel)
         if patched != src and not check:
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(patched)
@@ -989,6 +997,7 @@ def build(pages: list[str], check: bool, known: list[str] | None = None) -> int:
         doc = set_html_lang(doc)
         doc = rewrite_urls(doc, ru_dirs, by_dir.get(d, set()))
         doc = set_canonical(doc, ru_url_)
+        doc = site_foot.apply(doc, out.replace(os.sep, "/"))
 
         out_path = os.path.join(ROOT, out)
         old = None

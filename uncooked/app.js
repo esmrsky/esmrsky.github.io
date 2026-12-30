@@ -111,7 +111,6 @@ function renderFooter() {
         <p>${TXT('<strong>Get <span style="color:var(--cool)">Uncooked</span></strong> — six loops, the mechanics behind each, and the way out.')}</p>
         <p>${TXT("This site is education and encouragement, not therapy, diagnosis, or a substitute for professional care.")}</p>
         <p><a href="why.html">${TXT("Curious about the Bible overlap? The full argument →")}</a></p>
-        <p><a class="home" href="${IS_RU ? "https://seeharder.com/ru/" : "https://seeharder.com/"}">${TXT("← All projects")}</a></p>
         ${IS_RU ? NRT_NOTE_RU : ""}
       </div>
       <div>
