@@ -1233,7 +1233,7 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
     </p>
   </div>
 </section>
-<!-- sh-audio:start --><link rel="stylesheet" href="/assets/audio.css?v=677001db"><div class="sh-audio" data-audio="judgment" style="--sha-max:var(--shell);--sha-gut:0px;--sha-top:clamp(56px,8vw,110px);--sha-bottom:0px"></div><script src="/assets/audio.js?v=9b19f15b"></script><!-- sh-audio:end -->
+<!-- sh-audio:start --><link rel="stylesheet" href="/assets/audio.css?v=677001db"><div class="sh-audio" data-audio="judgment" style="--sha-max:var(--shell);--sha-gut:0px;--sha-top:clamp(56px,8vw,110px);--sha-bottom:0px"></div><script src="/assets/audio.js?v=738b60e2"></script><!-- sh-audio:end -->
 
 <section class="band" id="short">
   <div class="shell">
@@ -3249,6 +3249,14 @@ function decodeEntities(t){
   return ta.value;
 }
 
+/* loadVerse() answers in HTML. When the chosen translation can't load, it gives another one and
+   adds a note saying so. Keep the words, and hand back the name of the translation really shown. */
+function readVerse(html, asked){
+  var box = document.createElement("template"); box.innerHTML = html;
+  var note = box.content.querySelector(".esv-note"), shown = asked;
+  if (note){ var m = /(?:shows|показан)\s+(.+?)\.?\s*$/.exec(note.textContent); if (m) shown = m[1]; note.remove(); }
+  return { text: stripHeading(box.content.textContent), shown: shown };
+}
 function stripHeading(text){
   var parts = decodeEntities(text).split("\n");
   if (parts.length > 1) {
@@ -3289,10 +3297,11 @@ if (S){
       t.classList.add("is-loading");
       S.loadVerse(b.dataset.verse, v).then(function(text){
         if (gen !== enGen) return;        /* a newer translation was chosen mid-flight */
-        t.textContent = stripHeading(text);
+        var got = readVerse(text, v);
+        t.textContent = got.text;
         t.classList.remove("is-loading");
         t.classList.remove("swap-in"); void t.offsetWidth; t.classList.add("swap-in");
-        if (tag) tag.textContent = v;
+        if (tag) tag.textContent = got.shown;
       });
     });
   }
@@ -3497,9 +3506,10 @@ if (S){
       S.loadVerse(el.dataset.verse, v).then(function(text){
         /* the Russian page ships these two verses already written out in НРП: keep them */
         if (RU && text === RU_FAIL){ el.classList.remove("is-loading"); return; }
-        el.textContent = quote(stripHeading(text).replace(/\s+/g," ").trim()) + " ";
+        var got = readVerse(text, v);
+        el.textContent = quote(got.text.replace(/\s+/g," ").trim()) + " ";
         el.appendChild(tag);
-        el.querySelector(".hv-ver").textContent = v;
+        el.querySelector(".hv-ver").textContent = got.shown;
         el.classList.remove("is-loading");
       });
     });
@@ -3524,7 +3534,8 @@ if (S){
         S.loadVerse(o.dataset.verse, v).then(function(text){
           if (gen !== occGen) return;
           if (RU && text === RU_FAIL && tries < 2){ setTimeout(function(){ load(tries + 1); }, 1500 * (tries + 1)); return; }
-          t.textContent = stripHeading(text);
+          var got = readVerse(text, v);
+          t.textContent = got.text + (got.shown === v ? "" : " (" + got.shown + ")");
           t.classList.remove("is-loading");
         });
       }

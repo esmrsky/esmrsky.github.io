@@ -21,7 +21,7 @@
     "jealous-god": ["jealous-god", "Jealous", "Ревнитель"],
     "vengeance": ["vengeance", "Vengeance", "Отмщение"],
     "hardened-and-tested": ["hardened-and-tested", "Hardened. Tested.", "Ожесточён. Испытан."],
-    "downcast": ["downcast", "Downcast", "Поникшие", 1],   // 1: no Russian page yet
+    "downcast": ["downcast", "Downcast", "Поникшие"],   // a 1 at the end would mean: no Russian page yet
     "firsthand": ["firsthand", "Firsthand", "Из первых уст"],
     "hurt-for": ["hurt-for", "Hurt For", "Больно за тебя"],
     "draw-near": ["draw-near", "Draw Near", "Приблизься"],

@@ -54,10 +54,14 @@
     --panel:     #17151140;
     --panel-solid:#161410;
     --fg:        #F2EBDC;
-    --fg-dim:    rgba(242,235,220,.60);
-    --fg-faint:  rgba(242,235,220,.38);
+    --fg-dim:    rgba(242,235,220,.68);
+    --fg-faint:  rgba(242,235,220,.58);
     --nsdr-ink:  var(--nsdr);
     --sleep-ink: #7F98FF;
+    --scripture-ink: var(--scripture);
+    --real-ink: var(--real);
+    --ember-ink: var(--ember);
+    --counterfeit-ink: var(--counterfeit);
     --hair:      rgba(242,235,220,.13);
     --hair-strong: rgba(242,235,220,.22);
     --glow:      .55;
@@ -68,10 +72,14 @@
     --panel:     #F8F2E650;
     --panel-solid:#F7F1E4;
     --fg:        #100F0C;
-    --fg-dim:    rgba(16,15,12,.62);
-    --fg-faint:  rgba(16,15,12,.40);
+    --fg-dim:    rgba(16,15,12,.72);
+    --fg-faint:  rgba(16,15,12,.64);
     --nsdr-ink:  #7A48DB;
     --sleep-ink: #3557DF;
+    --scripture-ink: #8F5E0B;  /* text on cream; the bright hues stay for lines and dots */
+    --real-ink: #1C7354;
+    --ember-ink: #BF3900;
+    --counterfeit-ink: #C2290E;
     --hair:      rgba(16,15,12,.14);
     --hair-strong: rgba(16,15,12,.24);
     --glow:      0;
@@ -97,7 +105,7 @@
   h1, h2, h3 { font-family: var(--disp); font-weight: 700; line-height: 1.0; letter-spacing: -0.025em; }
   .eyebrow {
     font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
-    font-size:max(12px,.72rem); font-weight: 500; letter-spacing:0.01em;
+    font-size:0.875rem; font-weight: 500; letter-spacing:0.01em;
     text-transform:none; color: var(--fg-dim);
   }
   .mono { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; }
@@ -119,9 +127,9 @@
     box-shadow: 0 0 calc(20px * var(--glow)) color-mix(in srgb, var(--accent, var(--ember)) 55%, transparent);
   }
   .movement__num {
-    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.74rem); font-weight: 600;
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; font-weight: 600;
     letter-spacing:0.01em; text-transform:none;
-    color: var(--accent, var(--ember)); display: inline-flex; gap: .7ch; align-items: center;
+    color: var(--accent-ink, var(--ember-ink)); display: inline-flex; gap: .7ch; align-items: center;
   }
   .movement__num::before { content: ""; width: 26px; height: 2px; background: var(--accent, var(--ember)); display: inline-block; }
   h2 { font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4.4rem); font-weight: 800; margin-top: .7rem; max-width: 18ch; }
@@ -134,7 +142,7 @@
   /* reading comfort: balance display text, no orphan words in prose */
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
-  .ref-inline { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.74em); color: var(--fg-faint); letter-spacing: .02em; white-space: nowrap; }
+  .ref-inline { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(13px, .74em); color: var(--fg-faint); letter-spacing: .02em; white-space: nowrap; }
 
   .pull {
     font-family: var(--disp); font-style: italic; font-weight: 400;
@@ -148,10 +156,12 @@
      ============================================================ */
   .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; transform: scaleX(0); transform-origin: 0 50%; background: var(--ember); z-index: 90; box-shadow: 0 0 8px color-mix(in srgb, var(--ember) 60%, transparent); }
 
-  .top-ctl { position: fixed; top: 1.1rem; right: 1.1rem; z-index: 100; display: flex; align-items: center; gap: .5rem; }
+  /* a slim bar, so the two buttons never sit on the words */
+  .top-ctl { position: fixed; top: 0; left: 0; right: 0; z-index: 88; display: flex; align-items: center; justify-content: flex-end; gap: .5rem; padding: .35rem max(1.1rem, env(safe-area-inset-right)) .35rem 1.1rem; background: var(--bg); border-bottom: 1px solid var(--hair); }
+  html { scroll-padding-top: 4.5rem; }
   .lang-switch { position: relative; display: inline-flex; align-items: center; height: 44px; border-radius: 100px; overflow: hidden; background: var(--panel-solid); backdrop-filter: blur(8px); flex: 0 0 auto; }
   .lang-switch::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--hair-strong); border-radius: inherit; pointer-events: none; }
-  .lang-opt { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 .75rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.68rem); letter-spacing: .12em; text-decoration: none; color: var(--fg-dim); transition: color var(--t1) var(--ease), background-color var(--t1) var(--ease); }
+  .lang-opt { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 .75rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing: .12em; text-decoration: none; color: var(--fg-dim); transition: color var(--t1) var(--ease), background-color var(--t1) var(--ease); }
   @media (hover:hover) and (pointer:fine){.lang-opt:hover{ color: var(--fg); }}
   .lang-opt[aria-current="page"] { background: color-mix(in srgb, var(--ember) 16%, transparent); color: var(--fg); pointer-events: none; }
   .lang-opt:focus-visible { outline: 2px solid var(--ember); outline-offset: -3px; }
@@ -160,7 +170,7 @@
     display: inline-flex; align-items: center; gap: .55rem;
     background: var(--panel-solid); border: 1px solid var(--hair-strong);
     color: var(--fg); padding: .5rem .8rem; border-radius: 100px;
-    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.68rem); letter-spacing: .12em;
+    font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing: .12em;
     cursor: pointer; min-height: 44px; backdrop-filter: blur(8px); transition: border-color var(--t1) var(--ease), transform var(--t1) var(--ease);
   }
   @media (hover:hover) and (pointer:fine){.toggle:hover{ border-color: var(--ember); transform: translateY(-1px); }}
@@ -201,11 +211,11 @@
   .hero__meta { margin-top: 2.6rem; display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
   .chip {
     display: inline-flex; align-items: center; gap: .5rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
-    font-size:max(12px,.68rem); letter-spacing: .1em; color: var(--fg-dim);
+    font-size:0.8125rem; letter-spacing: .1em; color: var(--fg-dim);
     border: 1px solid var(--hair-strong); padding: .35rem .7rem; border-radius: 100px;
   }
   .chip .dot { width: 7px; height: 7px; border-radius: 50%; }
-  .scrollcue { position: absolute; bottom: 1.4rem; left: 50%; transform: translateX(-50%); z-index: 2; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.62rem); letter-spacing:0.01em; color: var(--fg-faint); text-transform:none; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+  .scrollcue { position: absolute; bottom: 1.4rem; left: 50%; transform: translateX(-50%); z-index: 2; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing:0.01em; color: var(--fg-faint); text-transform:none; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
   .scrollcue span { width: 1px; height: 34px; background: linear-gradient(var(--fg-faint), transparent); animation: cue 2.4s var(--ease) infinite; }
   @keyframes cue { 0%,100% { transform: scaleY(.5); opacity:.3; transform-origin: top; } 50% { transform: scaleY(1); opacity:1; } }
 
@@ -220,27 +230,27 @@
   }
 
   /* ---------- per-movement accent (vivid, semantic) ---------- */
-  #spectrum    { --accent: var(--sleep); }
-  #nsdr        { --accent: var(--nsdr); }
-  #glymph-sec  { --accent: var(--sleep); }
-  #quality     { --accent: var(--real); }
-  #discern     { --accent: var(--counterfeit); }
-  #scripture   { --accent: var(--scripture); }
-  #shalom      { --accent: var(--real); }
-  #convergence { --accent: var(--ember); }
-  #practice    { --accent: var(--real); }
+  #spectrum    { --accent: var(--sleep); --accent-ink: var(--sleep-ink); }
+  #nsdr        { --accent: var(--nsdr); --accent-ink: var(--nsdr-ink); }
+  #glymph-sec  { --accent: var(--sleep); --accent-ink: var(--sleep-ink); }
+  #quality     { --accent: var(--real); --accent-ink: var(--real-ink); }
+  #discern     { --accent: var(--counterfeit); --accent-ink: var(--counterfeit-ink); }
+  #scripture   { --accent: var(--scripture); --accent-ink: var(--scripture-ink); }
+  #shalom      { --accent: var(--real); --accent-ink: var(--real-ink); }
+  #convergence { --accent: var(--ember); --accent-ink: var(--ember-ink); }
+  #practice    { --accent: var(--real); --accent-ink: var(--real-ink); }
 
   /* NSDR spelled out — the acronym is used everywhere and expanded nowhere */
   .acronym { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .6rem; margin: 0 0 2.2rem; max-width: 34rem; }
   .acronym div { border: 1px solid var(--hair); border-top: 2.5px solid var(--nsdr); border-radius: 10px; padding: .85rem .5rem .75rem; text-align: center; background: var(--panel); }
-  .acronym b { font-family: var(--disp); font-weight: 800; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); line-height: 1; color: var(--nsdr); display: block; }
-  .acronym span { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.6rem); letter-spacing:0.01em; text-transform:none; color: var(--fg-dim); display: block; margin-top: .45rem; }
+  .acronym b { font-family: var(--disp); font-weight: 800; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); line-height: 1; color: var(--nsdr-ink); display: block; }
+  .acronym span { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing:0.01em; text-transform:none; color: var(--fg-dim); display: block; margin-top: .45rem; }
   .panel__cap { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
-  .panel__title { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.72rem); letter-spacing:0.01em; text-transform:none; color: var(--fg); }
-  .figtag { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.64rem); letter-spacing: .1em; color: var(--fg-faint); }
+  .panel__title { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing:0.01em; text-transform:none; color: var(--fg); }
+  .figtag { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing: .1em; color: var(--fg-faint); }
 
   /* evidence grade tag */
-  .grade { display: inline-flex; align-items: center; gap: .45rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.6rem); letter-spacing:0.01em; text-transform:none; padding: .22rem .55rem; border-radius: 5px; border: 1px solid var(--hair-strong); color: var(--fg-dim); white-space: nowrap; }
+  .grade { display: inline-flex; align-items: center; gap: .45rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing:0.01em; text-transform:none; padding: .22rem .55rem; border-radius: 5px; border: 1px solid var(--hair-strong); color: var(--fg-dim); white-space: nowrap; }
   .grade::before { content: ""; width: 6px; height: 6px; border-radius: 2px; flex: 0 0 auto; }
   :lang(ru) .grade { white-space: normal; max-width: 100%; text-align: left; }
   @media (max-width: 480px) { .grade { white-space: normal; max-width: 100%; text-align: left; } }
@@ -258,15 +268,15 @@
   .lane-row { display: grid; grid-template-columns: 8.5rem minmax(0,1fr); align-items: center; gap: 1rem; padding: .1rem 0; }
   .lane-label { text-align: right; }
   .lane-label .band { font-family: var(--disp); font-size: 1.15rem; display: block; }
-  .lane-label .hz { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.64rem); letter-spacing: .06em; color: var(--fg-faint); }
-  .lane-label .state { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.58rem); letter-spacing:0.01em; text-transform:none; color: var(--fg-dim); display:block; margin-top:.15rem;}
+  .lane-label .hz { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing: .06em; color: var(--fg-faint); }
+  .lane-label .state { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing:0.01em; text-transform:none; color: var(--fg-dim); display:block; margin-top:.15rem;}
   .wave-box { height: 62px; position: relative; overflow: hidden; border-radius: 8px; }
   .wave-box svg { position: absolute; top: 0; left: 0; height: 100%; }
   .wave-flow { animation: flow linear infinite; }
   @keyframes flow { to { transform: translateX(-600px); } }
   .spectrum__zone {
     margin-top: 1.6rem; display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
-    font-size: .96rem; color: var(--fg-dim);
+    font-size: 1rem; color: var(--fg-dim);
   }
   .zone-swatch { width: 44px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--nsdr), var(--sleep)); }
 
@@ -278,12 +288,12 @@
 
   .steps { list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 1rem; margin-top: 1.6rem; }
   .steps li { display: grid; grid-template-columns: 2.1rem 1fr; gap: .9rem; align-items: start; }
-  .steps li::before { counter-increment: s; content: counter(s,decimal-leading-zero); font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.7rem); color: var(--nsdr); padding-top: .25rem; }
+  .steps li::before { counter-increment: s; content: counter(s,decimal-leading-zero); font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; color: var(--nsdr-ink); padding-top: .25rem; }
   .steps b { color: var(--fg); font-weight: 600; }
   .steps span { color: var(--fg-dim); font-size: .95rem; }
 
   .curve-legend { display: flex; gap: 1.4rem; margin-top: 1rem; flex-wrap: wrap; }
-  .curve-legend div { display: flex; align-items: center; gap: .5rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size: .66rem; letter-spacing: .05em; color: var(--fg-dim); }
+  .curve-legend div { display: flex; align-items: center; gap: .5rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size: 0.8125rem; letter-spacing: .05em; color: var(--fg-dim); }
   .curve-legend i { width: 20px; height: 2px; border-radius: 2px; display: inline-block; }
   .draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
   .reveal-draw .draw { animation: draw 2.4s var(--ease) forwards; }
@@ -291,10 +301,10 @@
 
   .callout { margin-top: 1.4rem; padding: 1rem 1.15rem; border-radius: 10px; border: 1px solid var(--hair); background: var(--panel); display: flex; gap: .8rem; align-items: flex-start; }
   .callout svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; }
-  .callout p { font-size: .92rem; margin: 0; }
+  .callout p { font-size: 1rem; margin: 0; }
   .callout.warn { border-color: color-mix(in srgb, var(--counterfeit) 45%, var(--hair)); }
-  .callout.warn svg { color: var(--counterfeit); }
-  .callout.note svg { color: var(--sleep); }
+  .callout.warn svg { color: var(--counterfeit-ink); }
+  .callout.note svg { color: var(--sleep-ink); }
 
   /* ============================================================
      MOVEMENT 03 — glymphatic power-wash
@@ -314,23 +324,23 @@
   .statbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem,1fr)); gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; margin-top: 1.6rem; }
   .statbar > div { background: var(--bg); padding: 1.1rem 1.2rem; }
   .statbar .n { font-family: var(--disp); font-size: clamp(1.7rem,1.3rem+1.4vw,2.4rem); line-height: 1; display: block; }
-  .statbar .k { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size: .62rem; letter-spacing:0.01em; text-transform:none; color: var(--fg-dim); margin-top: .5rem; display: block; }
-  .statbar .n.c-sleep { color: var(--sleep); }
-  .statbar .n.c-nsdr  { color: var(--nsdr); }
-  .statbar .n.c-ember { color: var(--ember); }
+  .statbar .k { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size: 0.8125rem; letter-spacing:0.01em; text-transform:none; color: var(--fg-dim); margin-top: .5rem; display: block; }
+  .statbar .n.c-sleep { color: var(--sleep-ink); }
+  .statbar .n.c-nsdr  { color: var(--nsdr-ink); }
+  .statbar .n.c-ember { color: var(--ember-ink); }
 
   /* ============================================================
      MOVEMENT 04 — architecture strips
      ============================================================ */
   .archi { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.7rem; }
-  .archi-row .archi-cap { display: flex; justify-content: space-between; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.66rem); letter-spacing:0.01em; color: var(--fg-dim); margin-bottom: .5rem; text-transform:none; }
+  .archi-row .archi-cap { display: flex; justify-content: space-between; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing:0.01em; color: var(--fg-dim); margin-bottom: .5rem; text-transform:none; }
   .hyp { display: flex; height: 46px; width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid var(--hair); }
   .hyp span { display: block; height: 100%; position: relative; }
   .hyp .awake { background: repeating-linear-gradient(90deg, color-mix(in srgb,var(--counterfeit) 30%, transparent) 0 3px, transparent 3px 7px); }
   .hyp .rem   { background: color-mix(in srgb, var(--nsdr) 42%, transparent); }
   .hyp .light { background: color-mix(in srgb, var(--sleep) 22%, transparent); }
   .hyp .deep  { background: color-mix(in srgb, var(--sleep) 68%, transparent); }
-  .hyp-legend { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-top: 1rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size: .62rem; letter-spacing: .05em; color: var(--fg-dim); }
+  .hyp-legend { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-top: 1rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size: 0.8125rem; letter-spacing: .05em; color: var(--fg-dim); }
   .hyp-legend div { display: flex; align-items: center; gap: .45rem; }
   .hyp-legend i { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
 
@@ -343,15 +353,15 @@
   .vcard.fake { border-color: color-mix(in srgb, var(--counterfeit) 40%, var(--hair)); }
   .vcard.reeal { border-color: color-mix(in srgb, var(--real) 40%, var(--hair)); }
   .vcard h3 { font-size: 1.5rem; display: flex; align-items: center; gap: .6rem; }
-  .vcard.fake h3 { color: var(--counterfeit); }
-  .vcard.reeal h3 { color: var(--real); }
+  .vcard.fake h3 { color: var(--counterfeit-ink); }
+  .vcard.reeal h3 { color: var(--real-ink); }
   .vcard h3 svg { width: 22px; height: 22px; }
   .vcard ul { list-style: none; margin-top: 1.1rem; display: flex; flex-direction: column; gap: .75rem; }
   .vcard li { position: relative; padding-left: 1.7rem; font-size: .95rem; color: var(--fg-dim); }
   .vcard li svg { position: absolute; left: 0; top: 3px; width: 15px; height: 15px; flex: 0 0 auto; }
   .vcard li em { font-style: italic; color: var(--fg); }
-  .vcard.fake li svg { color: var(--counterfeit); }
-  .vcard.reeal li svg { color: var(--real); }
+  .vcard.fake li svg { color: var(--counterfeit-ink); }
+  .vcard.reeal li svg { color: var(--real-ink); }
 
   .loops { display: grid; grid-template-columns: 1fr; gap: 1.6rem; margin-top: 2rem; }
   @media (min-width: 760px) { .loops { grid-template-columns: 1fr 1fr; } }
@@ -362,7 +372,7 @@
     border: 1px dashed var(--hair-strong); background: var(--panel);
   }
   .test .q { font-family: var(--disp); font-style: italic; font-size: clamp(1.4rem,1.05rem+1.5vw,2rem); color: var(--fg); text-wrap: balance; max-width: 22ch; margin-inline: auto; }
-  .test .k { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size: .64rem; letter-spacing:0.01em; text-transform:none; color: var(--ember); margin-bottom: 1rem; }
+  .test .k { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size: 0.8125rem; letter-spacing:0.01em; text-transform:none; color: var(--ember-ink); margin-bottom: 1rem; }
 
   /* ============================================================
      MOVEMENT 06 — scripture + nested rhythms
@@ -370,11 +380,11 @@
   .term { display: grid; grid-template-columns: 1fr; gap: .3rem 1.6rem; padding: 1.3rem 0; border-top: 1px solid var(--hair); }
   @media (min-width: 720px) { .term { grid-template-columns: 13rem 1fr; } }
   .term:last-of-type { border-bottom: 1px solid var(--hair); }
-  .term__word { font-family: var(--disp); font-size: 1.5rem; color: var(--scripture); }
-  .term__word .translit { display: block; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.62rem); letter-spacing:0.01em; color: var(--fg-faint); text-transform:none; margin-top: .3rem; }
+  .term__word { font-family: var(--disp); font-size: 1.5rem; color: var(--scripture-ink); }
+  .term__word .translit { display: block; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing:0.01em; color: var(--fg-faint); text-transform:none; margin-top: .3rem; }
   .term__gloss { color: var(--fg-dim); font-size: .98rem; }
   .term__gloss b { color: var(--fg); font-weight: 600; }
-  .term__ref { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.62rem); color: var(--scripture); letter-spacing: .04em; margin-top: .5rem; display: inline-block; }
+  .term__ref { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; color: var(--scripture-ink); letter-spacing: .04em; margin-top: .5rem; display: inline-block; }
 
   .rings-wrap { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; margin-top: 2.4rem; }
   @media (min-width: 860px) { .rings-wrap { grid-template-columns: 1fr 1.1fr; } }
@@ -382,7 +392,7 @@
   .ring-legend div { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: baseline; }
   .ring-legend .rl-dot { width: 11px; height: 11px; border-radius: 50%; align-self: center; }
   .ring-legend .rl-t { font-family: var(--disp); font-size: 1.15rem; color: var(--fg); }
-  .ring-legend .rl-s { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size: .62rem; letter-spacing:0.01em; text-transform:none; color: var(--fg-dim); display: block; }
+  .ring-legend .rl-s { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size: 0.8125rem; letter-spacing:0.01em; text-transform:none; color: var(--fg-dim); display: block; }
   /* ============================================================
      MOVEMENT 07 — shalom (two ideas of peace)
      ============================================================ */
@@ -412,11 +422,11 @@
   .ccard__cell { padding: 1.1rem 1.4rem; }
   .ccard__cell:first-child { border-bottom: 1px solid var(--hair); }
   @media (min-width: 480px) { .ccard__cell:first-child { border-bottom: none; border-right: 1px solid var(--hair); } }
-  .ccard__tag { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.58rem); letter-spacing:0.01em; text-transform:none; display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
-  .ccard__tag.sci { color: var(--sleep); }
-  .ccard__tag.scr { color: var(--scripture); }
+  .ccard__tag { font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing:0.01em; text-transform:none; display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+  .ccard__tag.sci { color: var(--sleep-ink); }
+  .ccard__tag.scr { color: var(--scripture-ink); }
   .ccard__tag::before { content:""; width:6px; height:6px; border-radius:50%; background: currentColor; }
-  .ccard__cell p { font-size: .9rem; color: var(--fg-dim); margin: 0; }
+  .ccard__cell p { font-size: 1rem; color: var(--fg-dim); margin: 0; }
   .conv-note { margin-top: 1.4rem; }
 
   /* ============================================================
@@ -429,7 +439,7 @@
   .todo__icon { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--hair-strong); display: grid; place-items: center; flex-shrink: 0; }
   .todo__icon svg { width: 19px; height: 19px; }
   .todo h3 { font-size: 1.2rem; font-family: "Instrument Sans", "Instrument Sans Fallback", sans-serif; font-weight: 600; letter-spacing: 0; }
-  .todo p { font-size: .93rem; margin-top: .25rem; }
+  .todo p { font-size: 1rem; margin-top: .25rem; }
 
   .breath { display: grid; place-items: center; gap: 1.4rem; text-align: center; padding: 1rem 0; }
   .breath__stage { position: relative; width: 220px; height: 220px; display: grid; place-items: center; }
@@ -468,20 +478,20 @@
      ============================================================ */
   footer { border-top: 1px solid var(--hair); padding-block: 4rem 5rem; }
   .legend-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(9rem,1fr)); gap: .8rem 1.4rem; margin: 1.6rem 0 2.6rem; }
-  .legend-grid div { display: flex; align-items: center; gap: .5rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size: .64rem; letter-spacing: .04em; color: var(--fg-dim); }
+  .legend-grid div { display: flex; align-items: center; gap: .5rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size: 0.8125rem; letter-spacing: .04em; color: var(--fg-dim); }
   .legend-grid i { width: 8px; height: 8px; border-radius: 2px; }
   .sources { columns: 2; column-gap: 2.4rem; }
   @media (max-width: 640px) { .sources { columns: 1; } }
-  .sources p { break-inside: avoid; font-size: .78rem; line-height: 1.5; color: var(--fg-faint); margin-bottom: .8rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; letter-spacing: .01em; }
+  .sources p { break-inside: avoid; font-size: 0.875rem; line-height: 1.5; color: var(--fg-faint); margin-bottom: .8rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; letter-spacing: .01em; }
   .sources p b { color: var(--fg-dim); font-weight: 500; }
   .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 2rem; }
-  .foot-row .home { display: inline-flex; align-items: center; min-height: 44px; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.74rem); letter-spacing:0.01em; text-transform:none; color: var(--fg-dim); text-decoration: none; transition: color var(--t1) var(--ease); }
-  @media (hover:hover) and (pointer:fine){.foot-row .home:hover{ color: var(--ember); }}
-  .foot-pick { display: flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.7rem); letter-spacing: .06em; text-transform: uppercase; color: var(--fg-faint); }
+  .foot-row .home { display: inline-flex; align-items: center; min-height: 44px; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing:0.01em; text-transform:none; color: var(--fg-dim); text-decoration: none; transition: color var(--t1) var(--ease); }
+  @media (hover:hover) and (pointer:fine){.foot-row .home:hover{ color: var(--ember-ink); }}
+  .foot-pick { display: flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-faint); }
   .foot-pick .esv-pick-menu { top: auto; bottom: calc(100% + 8px); text-transform: none; letter-spacing: 0; }
-  .disclaimer { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1px solid var(--hair); font-size: .8rem; color: var(--fg-faint); max-width: 52rem; }
+  .disclaimer { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1px solid var(--hair); font-size: 0.875rem; color: var(--fg-faint); max-width: 52rem; }
   .signoff { font-family: var(--disp); font-style: italic; font-size: clamp(1.5rem,1.1rem+1.8vw,2.4rem); color: var(--fg); text-wrap: balance; max-width: 20ch; margin-bottom: 3rem; line-height: 1.25; }
-  .signoff .accent { color: var(--ember); }
+  .signoff .accent { color: var(--ember-ink); }
 
   /* ============================================================
      SECTION RAIL NAV — fixed dots, desktop only (built in JS)
@@ -491,7 +501,7 @@
   .railnav__dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--hair-strong); background: transparent; transition: background-color var(--t1) var(--ease), border-color var(--t1) var(--ease), transform var(--t1) var(--ease); }
   @media (hover:hover) and (pointer:fine){.railnav__dot:hover::after{ border-color: var(--ember); transform: scale(1.25); }}
   .railnav__dot.is-active::after { background: var(--ember); border-color: var(--ember); box-shadow: 0 0 calc(9px * (0.4 + var(--glow))) color-mix(in srgb, var(--ember) 65%, transparent); }
-  .railnav__lbl { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.6rem); letter-spacing:0.01em; text-transform:none; color: var(--fg); background: var(--panel-solid); border: 1px solid var(--hair); padding: .3rem .55rem; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity var(--t1) var(--ease); backdrop-filter: blur(6px); }
+  .railnav__lbl { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:0.8125rem; letter-spacing:0.01em; text-transform:none; color: var(--fg); background: var(--panel-solid); border: 1px solid var(--hair); padding: .3rem .55rem; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity var(--t1) var(--ease); backdrop-filter: blur(6px); }
   .railnav__dot:hover .railnav__lbl, .railnav__dot:focus-visible .railnav__lbl { opacity: 1; }
   .railnav__dot:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; border-radius: 4px; }
   @media (max-width: 1180px) { .railnav { display: none; } }
@@ -528,7 +538,7 @@
    the first rule maps the reader's few roles onto this page's own tokens.
    Opens and closes fade in place; nothing readable slides.
    ========================================================================== */
-:root{--sr-panel:var(--panel-solid);--sr-ink:var(--fg);--sr-ink2:var(--fg-dim);--sr-ink3:var(--fg-faint);--sr-line:var(--hair-strong);--sr-accent:var(--scripture);--sr-accent-ink:var(--scripture);--sr-hl:var(--scripture);--sr-display:"Instrument Sans", "Instrument Sans Fallback",system-ui,sans-serif;--sr-read:"Instrument Sans", "Instrument Sans Fallback",system-ui,sans-serif;--sr-shadow:rgba(0,0,0,.45);--sr-t:var(--t1);--sr-t2:var(--t1);--sr-ease:var(--ease)}
+:root{--sr-panel:var(--panel-solid);--sr-ink:var(--fg);--sr-ink2:var(--fg-dim);--sr-ink3:var(--fg-faint);--sr-line:var(--hair-strong);--sr-accent:var(--scripture);--sr-accent-ink:var(--scripture-ink);--sr-hl:var(--scripture);--sr-display:"Instrument Sans", "Instrument Sans Fallback",system-ui,sans-serif;--sr-read:"Instrument Sans", "Instrument Sans Fallback",system-ui,sans-serif;--sr-shadow:rgba(0,0,0,.45);--sr-t:var(--t1);--sr-t2:var(--t1);--sr-ease:var(--ease)}
 .esv-ref{position:relative;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;transition:color var(--sr-t) var(--sr-ease),text-decoration-color var(--sr-t) var(--sr-ease)}
 .esv-ref::after{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}
 .esv-ref:focus-visible{color:var(--sr-accent-ink);text-decoration-color:var(--sr-accent-ink)}@media (hover:hover) and (pointer:fine){.esv-ref:hover{color:var(--sr-accent-ink);text-decoration-color:var(--sr-accent-ink)}}
@@ -542,7 +552,7 @@
 .esv-pick-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:80;display:block;min-width:264px;max-height:min(62dvh,440px);overflow-y:auto;padding:6px;border:1px solid var(--sr-line);border-radius:14px;background:var(--sr-panel);color:var(--sr-ink);box-shadow:0 24px 60px var(--sr-shadow);opacity:1;transition:opacity var(--sr-t) var(--sr-ease),display var(--sr-t) allow-discrete}
 .esv-pick-menu[hidden]{display:none;opacity:0}
 @starting-style{.esv-pick-menu:not([hidden]){opacity:0}}
-.esv-pick-head{display:block;padding:8px 10px;margin-bottom:4px;border-bottom:1px solid var(--sr-line);color:var(--sr-ink3);font-family:var(--sr-display);font-size:.8rem;font-weight:600}
+.esv-pick-head{display:block;padding:8px 10px;margin-bottom:4px;border-bottom:1px solid var(--sr-line);color:var(--sr-ink3);font-family:var(--sr-display);font-size:0.8125rem;font-weight:600}
 .esv-pick-opt{display:flex;align-items:baseline;gap:10px;width:100%;min-height:44px;padding:9px 10px;border:0;border-radius:9px;background:none;color:var(--sr-ink2);text-align:left;cursor:pointer;transition:background-color var(--sr-t) var(--sr-ease),color var(--sr-t) var(--sr-ease)}
 .esv-pick-opt .code{flex:none;width:46px;color:var(--sr-ink);font-family:var(--sr-display);font-size:.84rem;font-weight:700}
 .esv-pick-opt .full{font-family:var(--sr-read);font-size:.95rem;line-height:1.3}
@@ -764,7 +774,7 @@ p,li,dd,figcaption{text-wrap:pretty}
             <span class="grade g-weak">Дофамин · маленькое исследование</span>
             <span class="grade g-strong">Стресс / тревога · подтверждено РКИ*</span>
           </div>
-          <p style="font-size:.74rem;color:var(--fg-faint);margin-top:.9rem;font-family:'JetBrains Mono', 'JetBrains Mono Fallback',monospace;line-height:1.5">*Более сильные данные есть для <em>структурированной йога-нидры</em>. Метаанализ 2026 года объединил 73 исследования и 5&nbsp;201 участника и нашёл реальные эффекты для стресса, тревоги и засыпания — с оговоркой, что их величина, скорее всего, завышена из-за слабого качества исследований. Случайная 10-минутная аудиозапись с пометкой «NSDR» — не то же самое, что изученный протокол.</p>
+          <p style="font-size:1rem;color:var(--fg-faint);margin-top:.9rem;font-family:'JetBrains Mono', 'JetBrains Mono Fallback',monospace;line-height:1.5">*Более сильные данные есть для <em>структурированной йога-нидры</em>. Метаанализ 2026 года объединил 73 исследования и 5&nbsp;201 участника и нашёл реальные эффекты для стресса, тревоги и засыпания — с оговоркой, что их величина, скорее всего, завышена из-за слабого качества исследований. Случайная 10-минутная аудиозапись с пометкой «NSDR» — не то же самое, что изученный протокол.</p>
         </div>
       </div>
     </div>
@@ -814,7 +824,7 @@ p,li,dd,figcaption{text-wrap:pretty}
             <circle class="waste" style="offset-path:path('M40,128 C120,92 260,92 350,128'); animation-delay:3.2s" r="3"/>
           </g>
         </svg>
-        <p style="font-size:.8rem;color:var(--fg-faint);margin-top:.8rem;font-family:'JetBrains Mono', 'JetBrains Mono Fallback',monospace;line-height:1.55">Амилоид-β и тау (ржавые точки) вымываются вдоль сосуда. В глубоком сне клетки мозга сжимаются, спинномозговая жидкость устремляется в расширившиеся каналы и уносит продукты обмена.</p>
+        <p style="font-size:1rem;color:var(--fg-faint);margin-top:.8rem;font-family:'JetBrains Mono', 'JetBrains Mono Fallback',monospace;line-height:1.55">Амилоид-β и тау (ржавые точки) вымываются вдоль сосуда. В глубоком сне клетки мозга сжимаются, спинномозговая жидкость устремляется в расширившиеся каналы и уносит продукты обмена.</p>
       </div>
 
       <div class="r">
@@ -835,7 +845,7 @@ p,li,dd,figcaption{text-wrap:pretty}
           <span class="grade g-mech">Механизм · сильно на мышах · спорно у людей</span>
         </div>
         <p class="pull">Бодрость можно одолжить у NSDR. Ночную смену — нельзя.</p>
-        <div class="prose"><p style="font-size:.95rem">Закрепление памяти, выброс гормона роста, настройка иммунитета — всё это под той же крышей. NSDR снижает обороты. Но дом он не убирает.</p></div>
+        <div class="prose"><p style="font-size:1rem">Закрепление памяти, выброс гормона роста, настройка иммунитета — всё это под той же крышей. NSDR снижает обороты. Но дом он не убирает.</p></div>
       </div>
     </div>
   </div>
@@ -861,7 +871,7 @@ p,li,dd,figcaption{text-wrap:pretty}
       </div>
       <div class="archi">
         <div class="archi-row">
-          <div class="archi-cap"><span>Цельная — ~7 ч</span><span style="color:var(--real)">глубокий сон длинными цепочками ✓</span></div>
+          <div class="archi-cap"><span>Цельная — ~7 ч</span><span style="color: var(--real-ink)">глубокий сон длинными цепочками ✓</span></div>
           <div class="hyp">
             <span class="light" style="width:14%"></span>
             <span class="deep"  style="width:20%"></span>
@@ -873,7 +883,7 @@ p,li,dd,figcaption{text-wrap:pretty}
           </div>
         </div>
         <div class="archi-row">
-          <div class="archi-cap"><span>Рваная — ~8 ч в постели</span><span style="color:var(--counterfeit)">глубокий сон не держится ✕</span></div>
+          <div class="archi-cap"><span>Рваная — ~8 ч в постели</span><span style="color: var(--counterfeit-ink)">глубокий сон не держится ✕</span></div>
           <div class="hyp">
             <span class="awake" style="width:7%"></span>
             <span class="light" style="width:12%"></span>
@@ -920,7 +930,7 @@ p,li,dd,figcaption{text-wrap:pretty}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>
           Поддельный отдых
         </h3>
-        <p style="color:var(--fg-dim);font-size:.95rem;margin-top:.4rem">Похоже на отдых. Физиологически — нет. Симпатическая система остаётся включённой; дофамин взлетает и проваливается ниже базового уровня; встаёшь, а сил ещё меньше — и тянет ещё сильнее.</p>
+        <p style="color:var(--fg-dim);font-size:1rem;margin-top:.4rem">Похоже на отдых. Физиологически — нет. Симпатическая система остаётся включённой; дофамин взлетает и проваливается ниже базового уровня; встаёшь, а сил ещё меньше — и тянет ещё сильнее.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Ты тянешься к нему рефлекторно, не решая.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Он <em>ускоряется</em>: ещё одна серия, ещё один свайп.</li>
@@ -933,7 +943,7 @@ p,li,dd,figcaption{text-wrap:pretty}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M8 12.5l2.6 2.5L16 9.5"/></svg>
           Настоящий отдых
         </h3>
-        <p style="color:var(--fg-dim);font-size:.95rem;margin-top:.4rem">Подлинное снижение активации — сон или NSDR. Признак не в том, что ты «не работаешь». Это измеримое физиологическое переключение вниз: ритм медленнее, тонус стресса ниже, восстановление идёт.</p>
+        <p style="color:var(--fg-dim);font-size:1rem;margin-top:.4rem">Подлинное снижение активации — сон или NSDR. Признак не в том, что ты «не работаешь». Это измеримое физиологическое переключение вниз: ритм медленнее, тонус стресса ниже, восстановление идёт.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Ты входишь в него осознанно.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Он <em>замедляет</em> — система постепенно затихает.</li>
@@ -945,7 +955,7 @@ p,li,dd,figcaption{text-wrap:pretty}
 
     <div class="loops">
       <div class="panel r" role="img" aria-label="Замкнутый круг подделки: стимул ведёт к краткому облегчению, затем к ещё большему истощению, затем к ещё более сильной тяге — и снова к стимулу.">
-        <div class="panel__cap"><span class="panel__title" style="color:var(--counterfeit)">Круг подделки</span><span class="figtag">замкнутый цикл</span></div>
+        <div class="panel__cap"><span class="panel__title" style="color: var(--counterfeit-ink)">Круг подделки</span><span class="figtag">замкнутый цикл</span></div>
         <svg viewBox="0 0 280 200" style="width:100%;height:auto">
           <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto"><path d="M1.5 1.5 L6.5 4.5 L1.5 7.5" fill="none" stroke="var(--counterfeit)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
           <circle cx="140" cy="100" r="54" fill="none" stroke="var(--hair-strong)" stroke-width="1.5"/>
@@ -969,7 +979,7 @@ p,li,dd,figcaption{text-wrap:pretty}
         </svg>
       </div>
       <div class="panel r" role="img" aria-label="Путь настоящего отдыха: остановка, затем замедление, затем восстановление — линия, которая успокаивается, а не замыкается в круг.">
-        <div class="panel__cap"><span class="panel__title" style="color:var(--real)">Путь настоящего отдыха</span><span class="figtag">всё затихает</span></div>
+        <div class="panel__cap"><span class="panel__title" style="color: var(--real-ink)">Путь настоящего отдыха</span><span class="figtag">всё затихает</span></div>
         <svg viewBox="0 0 280 200" style="width:100%;height:auto">
           <!-- settled floor -->
           <line x1="26" y1="150" x2="256" y2="150" stroke="var(--hair-strong)" stroke-width="1.5" stroke-dasharray="2 5"/>
@@ -1230,7 +1240,7 @@ p,li,dd,figcaption{text-wrap:pretty}
           <div style="margin-top:1.1rem;display:flex;justify-content:center">
             <span class="grade g-strong">Дыхание с удлинённым выдохом · подтверждено РКИ</span>
           </div>
-          <p class="breath__cap" style="margin-top:.9rem;font-size:.84rem;line-height:1.55">Стэнфордское исследование 2023 года (Balban et&nbsp;al.) показало: пять минут в день «циклического вздоха» с удлинённым выдохом лучше, чем квадратное дыхание <em>и</em> медитация осознанности, успокаивали настроение и замедляли дыхание.</p>
+          <p class="breath__cap" style="margin-top:.9rem;font-size:0.875rem;line-height:1.55">Стэнфордское исследование 2023 года (Balban et&nbsp;al.) показало: пять минут в день «циклического вздоха» с удлинённым выдохом лучше, чем квадратное дыхание <em>и</em> медитация осознанности, успокаивали настроение и замедляли дыхание.</p>
         </div>
       </div>
     </div>
