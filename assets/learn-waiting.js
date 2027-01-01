@@ -21,7 +21,17 @@
     "jealous-god": ["jealous-god", "Jealous", "Ревнитель"],
     "vengeance": ["vengeance", "Vengeance", "Отмщение"],
     "hardened-and-tested": ["hardened-and-tested", "Hardened. Tested.", "Ожесточён. Испытан."],
-    "downcast": ["downcast", "Downcast", "Поникшие", 1]   // 1: no Russian page yet
+    "downcast": ["downcast", "Downcast", "Поникшие", 1],   // 1: no Russian page yet
+    "firsthand": ["firsthand", "Firsthand", "Из первых уст"],
+    "hurt-for": ["hurt-for", "Hurt For", "Больно за тебя"],
+    "draw-near": ["draw-near", "Draw Near", "Приблизься"],
+    "voice-and-calling": ["voice-and-calling", "Voice & Calling", "Голос и призвание"],
+    "fear-of-god-ii": ["fear-of-god-ii", "The Fear of God", "Страх Божий"],
+    "faith": ["faith", "Faith", "Вера"],
+    "spirit-soul-body": ["spirit-soul-body", "Spirit · Soul · Body", "Дух · Душа · Тело"],
+    "given": ["given", "Given", "Дано"],
+    "pursue-or-wait": ["pursue-or-wait", "Pursue or Wait", "Искать или ждать"],
+    "how-to-teach": ["how-to-teach", "The Reconstruction Method", "Метод реконструкции"]
   };
   var box = document.getElementById("learn-waiting"), q, n = {};
   if (!box) return;
