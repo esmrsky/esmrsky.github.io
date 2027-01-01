@@ -28,15 +28,13 @@ OUT = os.path.join(ROOT, "home", "art", "colours.json")
 DARK = sys.argv[1] if len(sys.argv) > 1 else None
 # Pages whose hero the shooter re-sets badly in dark (letters stacked, lines overlapping):
 # shoot them as "plain:<slug>" with THEME=dark, which keeps the page's own first screen.
-PLAIN_DARK = {"faith", "feedback-loops", "measured", "rendered", "two-hundred-milliseconds"}
+PLAIN_DARK = {"faith", "measured", "rendered"}
 SKIP_DARK = set()
 # Pages whose picture is ink on paper: their key colour, read by hand from each page's own CSS.
 HAND = {
     "before-the-mountains": "#B0552B",  # --in, the "in time" terracotta
-    "feedback-loops": "#5B4FD6",        # --ch, the first loop's violet
     "loop-atlas": "#2454FF",            # --cobalt
     "rendered": "#FF3B30",              # --head, the headline red
-    "still-awake": "#2933F0",           # --blue, the first plate
 }
 
 

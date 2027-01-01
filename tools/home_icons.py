@@ -72,7 +72,7 @@ ICONS = {
 }
 
 ICON = {
-    "the-whole": "rings", "throughline": "through", "what-held-up": "audit",
+    "the-whole": "rings", "throughline": "through", 
     "the-thread": "needle", "most-best-verses": "star", "the-word": "bubble", "faith": "ear",
     "salvation": "door", "fear-of-god-ii": "sinai", "judgment": "scales", "spirit-soul-body": "orbit", "downcast": "wind",
     "ecclesia": "gather", "given": "gift", "word-in-season": "sprig", "one-accord": "chord", "graded": "bars",
@@ -82,15 +82,15 @@ ICON = {
     "firsthand": "hand", "inner-room": "keyhole", "same-fire": "flame", "something-in-the-air": "wind",
     "called": "compass", "voice-and-calling": "ear",
     "received": "inbox", "hurt-for": "heart", "pursue-or-wait": "signpost", "the-gap": "gap", "tuned": "fork",
-    "two-hundred-milliseconds": "stopwatch",
-    "the-loop": "loop", "one-shape": "drop", "architecture-of-desire": "arch", "bait-constellation": "hook",
+    
+    "the-loop": "loop", "one-shape": "drop", "architecture-of-desire": "arch", 
     "sleep-rest-peace": "moon", "predicting-mind": "eye", "huberman": "sun", "how-not-eating-works": "plate",
     "the-curves-under-the-stages": "curves", "colour-of-middle-c": "prism",
     "feels-like-learning": "flask", "how-to-teach": "blocks", "focus": "target",
     "specimens": "layout", "never-done": "cycle", "app-playbook": "phone", "coding-agents-guide": "terminal",
-    "code-school": "code", "soundlab-mixing-academy": "faders",
+    "code-school": "code", 
     "twelve": "twelve", "atlas-v3": "mirror", "atlas-v2": "map", "the-atlas": "globe", "best-verses-v0": "star",
-    "fear-of-god": "sinai", "the-return": "spiral", "happy-heisenberg": "bolt", "quick-faraday": "glass",
+    "fear-of-god": "sinai", "the-return": "spiral", "quick-faraday": "glass",
 }
 
 SHELF_ICON = {

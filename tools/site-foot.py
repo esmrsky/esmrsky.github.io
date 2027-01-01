@@ -35,10 +35,10 @@ EN_NAMES = {
     "atlas-v2": "Atlas V2", "atlas-v3": "The Mirror", "ecclesia": "Ecclesia", "faith": "Faith",
     "the-word": "The Word", "spirit-soul-body": "Spirit · Soul · Body", "measured": "Three Disguises",
     "the-return-new": "Out of the Spiral", "everything-mid": "Everything’s Mid", "tuned": "Tuned",
-    "two-hundred-milliseconds": "200ms", "one-shape": "One Shape · Many Wells",
+    "one-shape": "One Shape · Many Wells",
     "hardened-and-tested": "Hardened. Tested.", "vengeance": "Vengeance", "jealous-god": "Jealous",
-    "master-thread": "Master Thread", "be-filled": "The Living Spring",
-    "father-inside-time/lesson-2": "Unchanging, Not Unmoved", "fear-of-god": "The Fear of the LORD",
+    "be-filled": "The Living Spring", "fear-of-god": "The Fear of the LORD",
+    "father-inside-time/lesson-2": "Unchanging, Not Unmoved",
 }
 RU_NAMES = {
     "ecclesia": "Экклесия", "faith": "Вера", "the-word": "Слово", "hardened-and-tested": "Ожесточён. Испытан.",
