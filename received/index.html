@@ -26,11 +26,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400..800;1,400..600&display=swap">
 <script>
-/* The saved theme and the site-wide learn-mode choice are applied before first paint so neither flashes. */
+/* The saved theme is applied before first paint so it never flashes. */
 try{var t=localStorage.getItem("esmrsky-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
-try{if(localStorage.getItem("esmrsky-learn")==="off")document.documentElement.setAttribute("data-learn","off")}catch(e){}
 </script>
-<link rel="stylesheet" href="/assets/learn-mode.css">
 <style>
 /* ---------- tokens ----------
    A watch-face page: black faces and plain cards, one vibrant color per idea.
@@ -745,9 +743,6 @@ footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--hair-2);font-family:va
 footer a{color:var(--ink-3)}
 footer p{margin:0 0 .8em}
 
-/* ---------- learn mode, mapped ---------- */
-.lm-cp,.lm-close,.lm-note,.lm-toggle{--lm-accent:var(--green);--lm-accent-ink:var(--green-ink);--lm-sans:var(--sans);--lm-radius:16px}
-
 /* ---------- the shared scripture layer, dressed for this page ---------- */
 .esv-ref{position:relative;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-decoration-thickness:1.5px;text-underline-offset:.2em}
 .esv-ref::after{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}
@@ -834,11 +829,30 @@ p,li,dd,figcaption{text-wrap:pretty}
 @font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/robotocondensed/v31/ieVl2ZhZI2eCN5jzbjEETS9weq8-19a7DQk6YvNkeg.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/robotocondensed/v31/ieVl2ZhZI2eCN5jzbjEETS9weq8-19a7DQk6YvNkeg.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 </style>
+<!-- learn:head --><link rel="stylesheet" href="/assets/learn-mode.css?v=2">
+<script>(function(r,p){r.setAttribute("data-learn","off");try{var s=localStorage,n=Date.now(),q,k;if(s.getItem("esmrsky-learn")==="on"){r.removeAttribute("data-learn");if(s.getItem("esmrsky-later")!==new Date().toDateString()){q=JSON.parse(s.getItem("esmrsky-review")||"{}");for(k in q)if(q[k].page===p&&q[k].due<=n)r.setAttribute("data-ln-due","")}}}catch(e){}if(location.hash==="#review")r.setAttribute("data-ln-due","open")})(document.documentElement,"received")</script>
+<style id="learn-look">
+/* Learn mode in this page's own type and ink */
+.ln-start,.ln-card,.ln-told,.ln-end,.ln-review,.ln-toggle{--ln-head:var(--display);--ln-on:var(--card);--ln-panel:var(--card);--ln-r:14px;--ln-rule:transparent;--ln-col:none;--ln-q-size:clamp(1.5rem,1.32rem + .7vw,1.85rem);--ln-edge:color-mix(in srgb,var(--ink) 34%,transparent)}
+.ln-opts.is-done li{border-color:var(--hair)}
+.ln-card{border-radius:22px}
+.ln-card .ln-q{line-height:1.12}
+.ln-start{margin-bottom:28px}
+.ln-pause{margin-bottom:0}
+.ln-toggle.tog{font-size:.9rem}
+.ln-review .ln-card{width:min(var(--col),100% - 32px);max-width:none;margin-inline:auto}
+.ln-review .ln-card .ln-card{width:auto}
+html[data-ln-due] .ln-review{padding-block:18px;--ln-due-h:210px}
+@media (min-width:720px){html[data-ln-due] .ln-review{--ln-due-h:224px}}
+@media (min-width:1100px){html[data-ln-due] .ln-review{--ln-due-h:235px}}
+.ln-review .ln-body,.ln-review .ln-q{max-width:62ch}
+</style><!-- /learn:head -->
 <script src="/assets/kit.js" defer></script>
 </head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
 
+<div class="ln-review" id="review"></div>
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="/" data-ru="← See Harder · <b>Принят</b>" data-ru-src="5e7a43cf3e">← See Harder · <b>Received</b></a>
@@ -2578,132 +2592,181 @@ p,li,dd,figcaption{text-wrap:pretty}
   </div>
 </footer>
 
+<!-- learn:data: how to write this is at the top of /assets/learn-mode.js -->
 <script type="application/json" id="learn-data">
 {
-  "page": "received",
-  "title": "Received",
-  "url": "https://seeharder.com/received/",
-  "toggle": {
-    "before": "#toggle-slot",
-    "className": "tog",
-    "label": true
-  },
-  "buttonClass": "btn",
-  "note": {
-    "after": "#note-anchor"
-  },
-  "checkpoints": [
-    {
-      "id": "rcv-1",
-      "in": "#start",
-      "q": "Walk an irritation down. What are the four steps, from the feeling to what is underneath it?",
-      "a": "Irritation, then the expectation (I expected them to...), then the demand (they should have), then the need (if they had, it would mean I matter). The need is real and God-given. The trouble is where it gets taken."
-    },
-    {
-      "id": "rcv-s1",
-      "in": "#step-1",
-      "q": "In Genesis 3 and 4, how does a verdict first arrive, and what does God offer Cain instead of shame?",
-      "a": "Adam is asked, “Who told you that you were naked?” Shame comes as a voice from outside and gets taken in as who you are. God doesn't shame Cain. He offers a lifted face: “If you do what is right, will you not be accepted?”"
-    },
-    {
-      "id": "rcv-2",
-      "in": "#three",
-      "q": "Cain, Jonah and the older brother are all angry. What set each one off, and how does God (or the father) answer?",
-      "a": "Each was angry because someone else was received: Abel, Nineveh, the younger son. Each time the answer is a question (Why are you angry? Is it right for you to be angry?) and an offer of what he wanted: acceptance, mercy, everything I have is yours.",
-      "deep": true
-    },
-    {
-      "id": "rcv-s2",
-      "in": "#step-2",
-      "q": "Saul heard a song and threw a spear the next day. What did he hear in the song, and what does this step say sits under all of it?",
-      "a": "He heard a ranking: David had killed more than he had. Under all of it is the fear of people. “Fear of man will prove to be a snare” (Proverbs 29:25), and Saul said it himself: “I was afraid of the men and so I gave in to them.”"
-    },
-    {
-      "id": "rcv-3",
-      "in": "#research",
-      "q": "Which finding comes closest to the idea of a demand, and what does it measure?",
-      "a": "The recalibration account of anger (Sell and colleagues): anger rises when someone seems to weigh your interests less than you expected. It measures the gap between how much you expected to count and how much you seem to.",
-      "deep": true
-    },
-    {
-      "id": "rcv-4",
-      "in": "#trigger",
-      "q": "Why does the tempter in Matthew 4 start with the word if?",
-      "a": "Because the Father had just said who Jesus is. A trigger reopens a question that was already answered. Jesus doesn't argue or prove it; he answers from what God has said.",
-      "deep": true
-    },
-    {
-      "id": "rcv-6",
-      "in": "#mirror",
-      "q": "In Matthew 7, what do the speck and the plank have in common, and what order does Jesus give?",
-      "a": "They are the same material, a chip of wood and a roof beam. Jesus doesn't say leave the speck. He says take the plank out of your own eye first, and then you will see clearly. David, Judah and the men with stones each passed a sentence that turned out to be their own.",
-      "deep": true
-    },
-    {
-      "id": "rcv-s3",
-      "in": "#step-3",
-      "q": "What did Jesus hear at the river before he had done any work, and what does the father in Luke 15 do before the son finishes his speech?",
-      "a": "“This is my Son, whom I love; with him I am well pleased,” before he had preached, healed or called anyone. The father is filled with compassion, runs, kisses his son and calls for the robe before the son gets to the hired-servant line. The verdict comes before the work."
-    },
-    {
-      "id": "rcv-s4",
-      "in": "#step-4",
-      "q": "What are the five questions for telling a wound from a calling, and what order does Jamie Winship keep?",
-      "a": "Who is it about? Where does it go first? Does it carry contempt? Does it need to be seen? What happens when it's refused? Winship takes the fear of rejection to Jesus first, and only then asks what to do today: the wound first, then the assignment."
-    },
-    {
-      "id": "rcv-7",
-      "in": "#sent",
-      "q": "Eliab and David react to the same giant on the same day. What makes one a wound-reaction and the other a calling-reaction?",
-      "a": "Who it is about. Eliab's anger is about his own place and the brother who took it. David's is about the armies of the living God. Other questions help too: where it goes first, whether it carries contempt, whether it needs to be seen, and what happens when it is refused.",
-      "deep": true
-    },
-    {
-      "id": "rcv-s5",
-      "in": "#step-5",
-      "q": "Does being secure mean you stop getting hurt? What does Scripture show, and what changes instead?",
-      "a": "No. Jesus wept, and the night before he died his soul was overwhelmed with sorrow. Security changes what you do next: Jesus knew where he came from and got up to wash feet, Paul refused both courtrooms, and Jesus entrusted himself to him who judges justly."
-    },
-    {
-      "id": "rcv-5",
-      "in": "#so",
-      "q": "Why does John tell us what Jesus knew before he tells us about the towel?",
-      "a": "Because the knowing is the reason for the serving. Secure in where he came from and where he was going, he could wash the feet of the man who would betray him. You can't serve someone you still need something from.",
-      "deep": true
-    }
+ "v": 2,
+ "page": "received",
+ "title": "Received",
+ "start": {
+  "after": "#note-anchor"
+ },
+ "toggle": {
+  "before": "#toggle-slot",
+  "className": "tog"
+ },
+ "guess": {
+  "q": "When did Jesus hear “This is my Son, whom I love; with him I am well pleased”?",
+  "options": [
+   "Before he had started his work",
+   "After his first miracles",
+   "When he had finished everything"
   ],
-  "close": {
-    "after": "#close-anchor",
-    "wrapClass": "wrap",
-    "keyIdeas": [
-      "Irritation goes down in steps: expectation, demand, need.",
-      "A demand is a need with the wrong address on it.",
-      "Wanting to be accepted is a need God made. The trouble is where you take it.",
-      "A trigger has an if in it. It reopens what God already said.",
-      "Speck and plank are the same wood: when someone gets to you far more than they should, ask whether any of it is yours.",
-      "Fear of people is a snare. If I need you, I can't love you.",
-      "The verdict came before the work: adopted, not hired, and the father runs before the speech is done.",
-      "Some triggers point to a calling. Take the wound to Jesus first, then the assignment.",
-      "Secure people still get hurt. Jesus wept, and hurt is not failing at faith.",
-      "Rejected by people, received by God, then sent back to the same people."
-    ],
-    "mixed": [
-      {
-        "id": "rcv-m1",
-        "q": "How do the older brother's complaint and James 4:2 explain each other?",
-        "a": "He says you never gave me even a young goat, but he never asked. James says you do not have because you do not ask God. The father's answer, everything I have is yours, shows the need was already met. He was demanding from people, and resenting others, instead of asking and receiving."
-      },
-      {
-        "id": "rcv-m2",
-        "q": "Using the research and Proverbs 18:17, why is your first reading of an unclear moment usually harsher than the facts?",
-        "a": "The demand sets what you look for: people who expect rejection or were just left out read ambiguity as hostile, and people underestimate how much others like them. Proverbs says the first speaker in a lawsuit seems right until cross-examined. The assumption is the first speaker."
-      }
-    ]
+  "correct": 0,
+  "a": "At the river, before he had preached, healed or called anyone. The verdict came before the work. The same order holds for you.",
+  "reveal": {
+   "in": "#step-3 > .step-in"
   }
+ },
+ "checkpoints": [
+  {
+   "id": "rcv-s2",
+   "type": "say",
+   "in": "#step-2 > .step-in",
+   "again": "#step-2",
+   "q": "Why can something small, like a song or an unanswered text, set a person off so hard?",
+   "a": "It reopens the question of what you’re worth. While that question is open, you have to keep defending it. Saul heard a ranking in a song, and the next day he threw a spear."
+  },
+  {
+   "id": "rcv-s3",
+   "type": "say",
+   "in": "#step-3 > .step-in",
+   "again": "#step-3",
+   "q": "The older brother never left home. What had he still not taken in?",
+   "a": "That he was a son, not a hired hand. He talked about slaving for his father, and his father told him what he’d had all along: “everything I have is yours.”"
+  },
+  {
+   "id": "rcv-s4",
+   "type": "say",
+   "in": "#step-4 > .step-in",
+   "again": "#step-4",
+   "q": "Something makes you angry and won’t let you go. What could you ask yourself to tell a wound from a calling? Two questions are plenty.",
+   "a": "Who is it about? Where does it go first? Does it carry contempt? Does it need to be seen? What happens when it’s refused? Often it’s both, so take the wound to Jesus first."
+  }
+ ],
+ "close": {
+  "after": "#close-anchor",
+  "className": "s",
+  "wrapClass": "wrap",
+  "say": "A friend says, “I hate that it bothers me so much when I’m left out.” What would you tell them?",
+  "keyIdeas": [
+   "Wanting to be wanted isn’t a flaw. God made you with that need.",
+   "The trouble is where you take it. A demand is a need with the wrong address on it.",
+   "You were received before you did anything. The verdict came before the work.",
+   "Secure people still get hurt. What changes is what they do next."
+  ],
+  "case": {
+   "id": "rcv-c1",
+   "q": "Your boss thanks a coworker for work you did. What would a secure person do next?",
+   "options": [
+    "Decide it doesn’t hurt, and say nothing",
+    "Work twice as hard, so it can’t happen again",
+    "Tell God how much it stung, then go and ask"
+   ],
+   "correct": 2,
+   "why": [
+    "Letting small things go is good, and this may be one of them. But secure people still get hurt. Jesus wept. You don’t have to act as if you didn’t feel it.",
+    "It looks like diligence, and most of us have done it. But it’s working for a yes you already have.",
+    "David told God his grievances out loud. Then ask before you assume. You can speak up freely, because your worth isn’t riding on the answer."
+   ]
+  },
+  "sit": "Whose yes are you still working for? What would this week look like if you already had it?"
+ },
+ "verse": {
+  "ref": "Matthew 3:17",
+  "text": "And a voice from heaven said, “This is my Son, whom I love; with him I am well pleased.”",
+  "version": "NIV"
+ }
 }
 </script>
-<script type="application/json" id="learn-data-ru">{"page": "received", "title": "Принят", "url": "https://seeharder.com/received/ru/", "toggle": {"before": "#toggle-slot", "className": "tog", "label": true}, "buttonClass": "btn", "note": {"after": "#note-anchor"}, "checkpoints": [{"id": "rcv-1", "in": "#start", "q": "Пройди за раздражением вниз. Какие четыре ступени ведут от чувства к тому, что под ним?", "a": "Раздражение, потом ожидание («я ожидал, что они…»), потом требование («они должны были»), потом нужда («если бы они это сделали, это значило бы, что я важен»). Нужда настоящая и дана Богом. Беда в том, куда её несут."}, {"id": "rcv-s1", "in": "#step-1", "q": "Как в Бытии 3 и 4 впервые приходит приговор и что Бог предлагает Каину вместо стыда?", "a": "Адама спрашивают: «Кто сказал тебе, что ты наг?» Стыд приходит как голос извне, а принимается как то, кто ты есть. Бог не стыдит Каина. Он предлагает ему поднятое лицо: «Если делаешь доброе, то не поднимаешь ли лица?»"}, {"id": "rcv-2", "in": "#three", "q": "Каин, Иона и старший брат гневаются. Что задело каждого и как отвечает Бог (или отец)?", "a": "Каждый гневался потому, что приняли кого-то другого: Авеля, Ниневию, младшего сына. Каждый раз ответ — вопрос («Почему ты огорчился?», «Неужели это огорчило тебя так сильно?») и предложение того, чего он хотел: принятие, милость, «всё моё твоё».", "deep": true}, {"id": "rcv-s2", "in": "#step-2", "q": "Саул услышал песню и на следующий день метнул копьё. Что он услышал в песне и что, по этому шагу, лежит под всем этим?", "a": "Он услышал рейтинг: Давид убил больше, чем он. Под всем этим — страх перед людьми. «Боязнь пред людьми ставит сеть» (Притч. 29:25), и Саул сам это сказал: «я боялся народа и послушался голоса его»."}, {"id": "rcv-3", "in": "#research", "q": "Какой вывод ближе всего к идее требования и что он измеряет?", "a": "Объяснение гнева как перекалибровки (Селл и коллеги): гнев поднимается, когда кто-то, кажется, придаёт твоим интересам меньше веса, чем ты ожидал. Он измеряет разрыв между тем, насколько ты ожидал быть важным, и тем, насколько важным ты, похоже, являешься.", "deep": true}, {"id": "rcv-4", "in": "#trigger", "q": "Почему искуситель в Мф. 4 начинает со слова «если»?", "a": "Потому что Отец только что сказал, Кто Иисус. Триггер заново открывает вопрос, на который уже дан ответ. Иисус не спорит и не доказывает; Он отвечает тем, что сказал Бог.", "deep": true}, {"id": "rcv-6", "in": "#mirror", "q": "Что общего у сучка и бревна в Мф. 7 и какой порядок даёт Иисус?", "a": "Они из одного материала: щепка и балка крыши. Иисус не говорит оставить сучок. Он говорит сначала вынуть бревно из своего глаза, и тогда увидишь. Давид, Иуда и люди с камнями вынесли приговор, который оказался их собственным.", "deep": true}, {"id": "rcv-s3", "in": "#step-3", "q": "Что Иисус услышал у реки прежде всяких дел и что делает отец в Лк. 15, прежде чем сын заканчивает речь?", "a": "«Сей есть Сын Мой возлюбленный, в Котором Моё благоволение» — прежде чем Он проповедовал, исцелял или кого-то призвал. Отец сжалился, бежит, целует сына и велит принести одежду раньше, чем сын доходит до строки про наёмника. Приговор звучит раньше дел."}, {"id": "rcv-s4", "in": "#step-4", "q": "Какие пять вопросов помогают отличить рану от призвания и какого порядка держится Джейми Уиншип?", "a": "О ком это? Куда это идёт сначала? Есть ли в этом презрение? Нужно ли этому, чтобы его видели? Что происходит, когда в этом отказывают? Уиншип сначала несёт страх отвержения к Иисусу и только потом спрашивает, что делать сегодня: сначала рана, потом задание."}, {"id": "rcv-7", "in": "#sent", "q": "Елиав и Давид реагируют на одного великана в один день. Что делает одну реакцию раной, а другую призванием?", "a": "То, о ком это. Гнев Елиава — о его месте и о брате, который его занял. Гнев Давида — о воинстве Бога живого. Помогают и другие вопросы: куда это идёт сначала, есть ли в этом презрение, нужно ли этому, чтобы его видели, и что происходит, когда в этом отказывают.", "deep": true}, {"id": "rcv-s5", "in": "#step-5", "q": "Значит ли уверенность, что тебе больше не бывает больно? Что показывает Писание и что меняется вместо этого?", "a": "Нет. Иисус прослезился, а в ночь перед смертью душа Его скорбела смертельно. Уверенность меняет то, что ты делаешь дальше: Иисус знал, откуда пришёл, и встал умывать ноги, Павел отказался от обоих судов, а Иисус предавал это Судии Праведному."}, {"id": "rcv-5", "in": "#so", "q": "Почему Иоанн говорит нам, что знал Иисус, прежде чем рассказать о полотенце?", "a": "Потому что это знание и есть причина служения. Уверенный в том, откуда Он пришёл и куда идёт, Он мог умыть ноги тому, кто Его предаст. Нельзя служить тому, от кого тебе всё ещё что-то нужно.", "deep": true}], "close": {"after": "#close-anchor", "wrapClass": "wrap", "keyIdeas": ["Раздражение спускается ступенями: ожидание, требование, нужда.", "Требование — это нужда с неверным адресом.", "Желание быть принятым — нужда, которую создал Бог. Беда в том, куда ты её несёшь.", "В триггере есть «если». Он заново открывает то, что Бог уже сказал.", "Сучок и бревно из одного дерева: когда кто-то задевает тебя гораздо сильнее, чем должен бы, спроси, нет ли здесь чего-то твоего.", "Страх перед людьми — сеть. Если ты мне нужен, я не могу тебя любить.", "Приговор прозвучал раньше дел: усыновлён, а не нанят, и отец бежит, прежде чем закончена речь.", "Некоторые триггеры указывают на призвание. Сначала неси рану к Иисусу, потом задание.", "Уверенным людям тоже бывает больно. Иисус плакал, и боль — не провал в вере.", "Отвергнут людьми, принят Богом, потом послан обратно к тем же людям."], "mixed": [{"id": "rcv-m1", "q": "Как жалоба старшего брата и Иак. 4:2 объясняют друг друга?", "a": "Он говорит: «ты никогда не дал мне и козлёнка», но он ни разу не попросил. Иаков говорит: не имеете, потому что не просите у Бога. Ответ отца, «всё моё твоё», показывает, что нужда уже была восполнена. Он требовал от людей и обижался на других вместо того, чтобы просить и принимать."}, {"id": "rcv-m2", "q": "Почему, исходя из исследований и Притч. 18:17, твоё первое прочтение неясного момента обычно суровее фактов?", "a": "Требование определяет, что ты высматриваешь: люди, ожидающие отвержения или только что исключённые, читают неясное как враждебное, а люди недооценивают, насколько нравятся другим. Притчи говорят, что первый в тяжбе прав, пока не придёт соперник и не исследует его. Додумывание и есть этот первый."}]}}</script>
-<script src="/assets/learn-mode.js"></script>
+<script type="application/json" id="learn-data-ru">
+{
+ "v": 2,
+ "page": "received",
+ "title": "Принят",
+ "start": {
+  "after": "#note-anchor"
+ },
+ "toggle": {
+  "before": "#toggle-slot",
+  "className": "tog"
+ },
+ "guess": {
+  "q": "Когда Иисус услышал: «Сей есть Сын Мой возлюбленный, в Котором Мое благоволение»?",
+  "options": [
+   "До того, как начал Своё служение",
+   "После первых чудес",
+   "Когда всё уже совершил"
+  ],
+  "correct": 0,
+  "a": "У реки, когда Он ещё никому не проповедовал, никого не исцелил и не призвал. Приговор прозвучал раньше дел. У тебя тот же порядок.",
+  "reveal": {
+   "in": "#step-3 > .step-in"
+  }
+ },
+ "checkpoints": [
+  {
+   "id": "rcv-s2",
+   "type": "say",
+   "in": "#step-2 > .step-in",
+   "again": "#step-2",
+   "q": "Почему мелочь вроде песни или сообщения без ответа может так сильно задеть?",
+   "a": "Она снова открывает вопрос, чего ты стоишь. Пока он открыт, его приходится защищать. Саул услышал в песне рейтинг и на следующий день метнул копьё."
+  },
+  {
+   "id": "rcv-s3",
+   "type": "say",
+   "in": "#step-3 > .step-in",
+   "again": "#step-3",
+   "q": "Старший брат никуда не уходил из дома. Чего он так и не понял?",
+   "a": "Что он сын, а не наёмный работник. Он говорил, сколько лет служит отцу, а отец напомнил ему, что у него было всегда: всё моё твоё."
+  },
+  {
+   "id": "rcv-s4",
+   "type": "say",
+   "in": "#step-4 > .step-in",
+   "again": "#step-4",
+   "q": "Что-то тебя злит и не отпускает. Какие вопросы помогут отличить рану от призвания? Двух хватит.",
+   "a": "О ком это? Куда это идёт сначала? Есть ли в этом презрение? Нужно ли, чтобы это видели? Что будет, если откажут? Часто это и то и другое, поэтому сначала неси рану к Иисусу."
+  }
+ ],
+ "close": {
+  "after": "#close-anchor",
+  "className": "s",
+  "wrapClass": "wrap",
+  "say": "Друг говорит: «Меня самого бесит, как сильно меня задевает, когда меня не позвали». Что ты ему скажешь?",
+  "keyIdeas": [
+   "Хотеть быть нужным — не изъян. Эту нужду вложил в тебя Бог.",
+   "Беда в том, куда ты её несёшь. Требование — это нужда с неверным адресом.",
+   "Тебя приняли раньше, чем ты что-то сделал. Приговор прозвучал раньше дел.",
+   "Уверенным людям тоже бывает больно. Меняется то, что они делают дальше."
+  ],
+  "case": {
+   "id": "rcv-c1",
+   "q": "Начальник благодарит коллегу за то, что сделал ты. Что сделает дальше человек, который знает, что он принят?",
+   "options": [
+    "Решит, что ему не больно, и промолчит",
+    "Будет работать вдвое больше, чтобы такого не повторилось",
+    "Расскажет Богу, как это задело, а потом пойдёт и спросит"
+   ],
+   "correct": 2,
+   "why": [
+    "Отпускать мелочи хорошо, и, может быть, это как раз мелочь. Но и уверенным людям бывает больно. Иисус плакал. Не нужно делать вид, что ничего не чувствуешь.",
+    "Выглядит как усердие, и почти все мы так делали. Но это работа ради «да», которое у тебя уже есть.",
+    "Давид вслух рассказывал Богу о своих обидах. А потом спроси, прежде чем додумывать. Говорить можно свободно, потому что твоя ценность от ответа не зависит."
+   ]
+  },
+  "sit": "Чьё «да» ты всё ещё зарабатываешь? Какой была бы эта неделя, если бы оно у тебя уже было?"
+ },
+ "verse": {
+  "ref": "Мф. 3:17",
+  "text": "И вот, голос с небес, говорящий: — Это Мой любимый Сын, в Нем Моя радость!",
+  "version": "НРП"
+ }
+}
+</script>
+<script src="/assets/learn-mode.js?v=2"></script>
+<!-- /learn:data -->
 <script src="/assets/scripture-popover.js"></script>
 <script src="/assets/ease-details.js" data-select=".sources details, details.fold, details.deeper" defer></script>
 <script>

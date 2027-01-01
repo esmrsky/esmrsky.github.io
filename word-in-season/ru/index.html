@@ -27,11 +27,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..800&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <link rel="preload" as="image" href="../img/tanner-annunciation-1200.webp" type="image/webp" imagesrcset="../img/tanner-annunciation-1200.webp 1200w, ../img/tanner-annunciation.webp 1800w" imagesizes="(max-width:900px) 100vw, 50vw">
 <script>
-/* The saved theme and the site-wide learn-mode choice are applied before first paint so neither flashes. */
+/* The saved theme is applied before first paint so it never flashes. */
 try{var t=localStorage.getItem("word-in-season-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
-try{if(localStorage.getItem("esmrsky-learn")==="off")document.documentElement.setAttribute("data-learn","off")}catch(e){}
 </script>
-<link rel="stylesheet" href="/assets/learn-mode.css">
 <style>
 /* ==========================================================================
    A WORD IN SEASON
@@ -423,11 +421,6 @@ button{font:inherit;color:inherit}
 .esv-tip-out,.esv-ctx-out{display:none!important}
 @media (max-width:520px){.esv-pick-btn{padding:8px 10px}.esv-pick-ic{display:none}}
 
-/* ---- learn mode: the shared /assets/learn-mode.{css,js}, in this page's colors.
-   A checkpoint takes the color of the half it sits in, like the section numbers. */
-.lm-cp,.lm-note,.lm-close{--lm-accent:var(--k,var(--ink-2));--lm-accent-ink:var(--k-ink,var(--ink-2))}
-.lm-toggle{--lm-accent:var(--ink-3);--lm-accent-ink:var(--ink)}
-.lm-close{border-bottom:1px solid var(--hair-2)}
 </style>
 <style id="lang-switch">
 .lang-switch{display:flex;align-items:center;flex:none}
@@ -454,12 +447,35 @@ p,li,dd,figcaption{text-wrap:pretty}
 <script src="/assets/no-orphans.js" defer></script>
 <script>document.documentElement.classList.add("kit-js")</script>
 <link rel="stylesheet" href="/assets/kit.css">
+<!-- learn:head --><link rel="stylesheet" href="/assets/learn-mode.css?v=2">
+<script>(function(r,p){r.setAttribute("data-learn","off");try{var s=localStorage,n=Date.now(),q,k;if(s.getItem("esmrsky-learn")==="on"){r.removeAttribute("data-learn");if(s.getItem("esmrsky-later")!==new Date().toDateString()){q=JSON.parse(s.getItem("esmrsky-review")||"{}");for(k in q)if(q[k].page===p&&q[k].due<=n)r.setAttribute("data-ln-due","")}}}catch(e){}if(location.hash==="#review")r.setAttribute("data-ln-due","open")})(document.documentElement,"word-in-season")</script>
+<style id="learn-look">
+/* Learn mode in this page's own type and ink */
+.ln-start,.ln-card,.ln-told,.ln-end,.ln-review,.ln-toggle{--ln-head:var(--serif);--ln-on:var(--bg);--ln-panel:var(--panel);--ln-r:8px;--ln-col:var(--col);--ln-q-size:clamp(1.35rem,1.22rem + .55vw,1.6rem);--ln-edge:color-mix(in srgb,var(--ink) 34%,transparent)}
+.ln-start,.ln-card,.ln-told,.ln-card :is(.ln-hint,.ln-said,.ln-p,.ln-opt,.ln-btn,.ln-field),.ln-start .ln-line{font-size:1.09rem}
+.ln-card .ln-label{font-size:.95rem;font-weight:700}
+/* the short version numbers its own list; the choices are not part of it */
+.short .ln-opts li{display:block;grid-template-columns:none;border:0;padding:0;counter-increment:none}
+.short .ln-opts li::before{content:none}
+.ln-start{margin-top:clamp(20px,3vw,32px)}
+.ln-pause{margin-bottom:0}
+.ln-end{border-bottom:1px solid var(--hair-2)}
+.ln-toggle.icon-btn{display:inline-flex;width:auto;gap:7px;padding:0 14px;color:var(--ink);font-family:var(--sans);font-size:.9rem;font-weight:600;white-space:nowrap}
+.ln-toggle.icon-btn{border-radius:999px;font-weight:700}
+.ln-review .ln-card{width:min(1160px,100% - 32px);max-width:none;margin-inline:auto}
+.ln-review .ln-card .ln-card{width:auto}
+html[data-ln-due] .ln-review{padding-block:18px;--ln-due-h:210px}
+@media (min-width:720px){html[data-ln-due] .ln-review{--ln-due-h:224px}}
+@media (min-width:1100px){html[data-ln-due] .ln-review{--ln-due-h:235px}}
+.ln-review .ln-body,.ln-review .ln-q{max-width:62ch}
+</style><!-- /learn:head -->
 <script src="/assets/kit.js" defer></script>
 </head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#short">Перейти к странице</a>
 
+<div class="ln-review" id="review"></div>
 <header class="bar">
   <div class="horizon" aria-hidden="true"><i id="horizon"></i></div>
   <div class="wrap bar-in">
@@ -842,6 +858,7 @@ p,li,dd,figcaption{text-wrap:pretty}
         <p>Иоанн Златоуст сказал то же самое за два века до него: «невозможно всех, кто вверен тебе, вести по одному образцу, ведь и врачам нехорошо применять одно лечение ко всем больным». А когда Джон Уэсли собрал первых методистов в небольшие группы, руководитель должен был видеться с каждым каждую неделю, «чтобы узнать, как преуспевают их души; чтобы советовать, обличать, утешать или увещевать, как того потребует случай». Как того потребует случай: один руководитель, разные слова.</p>
         <h3>Желание всё исправить</h3>
         <p>У консультантов есть название для того, что здесь идёт не так. В мотивационном консультировании это называют <i>рефлексом исправления</i>: сильное желание поправить человека, из-за которого он обычно начинает спорить в защиту того самого, от чего ты хочешь его отвести. Психологи, изучающие реактивное сопротивление, описывают то же с другой стороны: когда люди чувствуют, что на их свободу давят, они давят в ответ, чтобы её вернуть. Ни одна из этих находок не о вере, но обе хорошо описывают Притч. 18:13: «Отвечать, не выслушав, это глупость и стыд».</p>
+        <p>Есть небольшая, но последовательная линия исследований о том, что бывает, когда делают наоборот. Когда человека слушают хорошо (с полным вниманием, с живым интересом, без осуждения), меняется он сам. Он меньше обороняется. Думает сложнее. Замечает, где сам себе противоречит, и спокойно это выносит (<a href="https://doi.org/10.1177/0146167216675339" rel="noopener">Itzchakov, Kluger и Castro, 2017</a>). Это одна исследовательская программа с небольшими выборками, и она тоже не о вере, так что не опирайся на неё слишком сильно.</p>
         <h3>К чему ты прислушиваешься</h3>
         <ul>
           <li><b>Какое у них сейчас время?</b> Горе, ожидание, пустыня, новое начало, борьба, жатва, выгорание. Каждому нужно своё слово, а некоторым какое-то время не нужно никакого.</li>
@@ -1021,7 +1038,7 @@ p,li,dd,figcaption{text-wrap:pretty}
       <div><h3>«Их время» может стать поводом никогда не говорить трудного</h3><p>Может. Нафан не ждал, пока Давид будет в восприимчивом времени. Защита от этого — цель слова, восстановление, а не удобство говорящего. Иногда время как раз такое, что ему нужно трудное слово, сказанное один раз, с любовью, и потом оставленное.</p></div>
       <div><h3>Свидетельства можно преувеличить или использовать для давления</h3><p>«Мне помогло — значит, и тебе поможет» — это ловушка из раздела 06 в одежде свидетельства. Свидетельство — доказательство того, что Бог однажды сделал, а не обещание о том, что Он сделает дальше, так же и с этим человеком. Рассказывай его того размера, каким оно было.</p></div>
       <div><h3>Распознавание чужой лжи может превратиться в любительскую диагностику</h3><p>Решать за другого, во что он верит о себе, со стороны — самонадеянно. Поэтому каждая ложь в разделе 09 начинается с вопроса. Спроси. Потом выслушай ответ. Серьёзным ранам нужно больше, чем стих от друга, и иногда лучшее слово — имя хорошего консультанта.</p></div>
-      <div><h3>Исследования заимствованы, и вольно</h3><p>Рефлекс исправления, реактивное сопротивление, память на слова, относящиеся к себе, планы «если — то» и исследования историй — всё это из консультирования и психологии, а не из исследований верующих. Здесь они служат иллюстрациями того, что Писание уже говорит, а не его доказательством.</p></div>
+      <div><h3>Исследования заимствованы, и вольно</h3><p>Рефлекс исправления, реактивное сопротивление, исследования слушания, память на слова, относящиеся к себе, планы «если — то» и исследования историй — всё это из консультирования и психологии, а не из исследований верующих. Здесь они служат иллюстрациями того, что Писание уже говорит, а не его доказательством.</p></div>
     </div>
   </div>
 </section>
@@ -1046,154 +1063,199 @@ p,li,dd,figcaption{text-wrap:pretty}
     <span>Рядом: <a href="/tuned/ru/">«Настрой»</a> · <a href="/inner-room/ru/">«Внутренняя комната»</a> · <a href="/where-are-you/ru/">«Где ты?»</a> · <a href="/same-fire/ru/">«Тот же огонь»</a></span>
   </div>
 </footer>
+<!-- learn:data: how to write this is at the top of /assets/learn-mode.js -->
 <script type="application/json" id="learn-data">
 {
+ "v": 2,
  "page": "word-in-season",
- "apostrophe": "'",
  "title": "A Word in Season",
- "url": "https://seeharder.com/word-in-season/",
+ "apostrophe": "'",
+ "start": {
+  "after": "#short .halves"
+ },
  "toggle": {
   "before": "#themeBtn",
-  "className": "icon-btn",
-  "label": false
+  "className": "icon-btn"
  },
- "buttonClass": "cbtn",
- "note": {
-  "after": "#short .halves"
+ "guess": {
+  "q": "A verse lands and feels aimed right at you. What does that tell you?",
+  "options": [
+   "God is telling you something, and it's settled",
+   "It's worth staying with, but it isn't settled yet",
+   "Nothing. Feelings don't count"
+  ],
+  "correct": 1,
+  "a": "Words that touch your own life will always feel aimed at you. That makes a line worth staying with. Where it came from, you find out by testing where it leads.",
+  "reveal": {
+   "in": "#test .wrap"
+  }
  },
  "checkpoints": [
   {
-   "id": "wis-1",
-   "in": "#stay",
-   "q": "A line stands out halfway through a chapter. What does this page tell you to do with it, and for how long?",
-   "a": "Stop there. Don't read on to find a better one. Stay with it for as long as it is still alive, which can mean days: say it under your breath, hold it up against what happens to you, and pray it back."
-  },
-  {
    "id": "wis-2",
-   "in": "#become",
-   "q": "How can you tell a word has become yours, and is not just one more line you admire?",
-   "a": "It changes what you do without your trying. It comes back on its own under pressure, a reflex has changed, you can say it briefly in your own words, and you could give it away without pressing. Collecting lines and moving on to the next one is the opposite."
-  },
-  {
-   "id": "wis-3",
-   "in": "#test",
-   "q": "A verse lands and feels aimed right at you. Why doesn't that settle that it is from God, and what do you test instead?",
-   "a": "As Edwards said, the way a verse arrives doesn't settle where it came from, and words that touch your life will always feel aimed at you. Test where it leads over its whole course, whether it fits its chapter and the rest of Scripture, whether it survives a night's sleep, and whether it holds up when you tell someone who is free to disagree."
+   "type": "say",
+   "in": "#become .wrap",
+   "again": "#become",
+   "q": "You have a notebook full of verses you love. How would you know that one of them has become yours?",
+   "a": "It changes what you do without your trying. It comes back on its own under pressure, and you could give it away gently, without pressing."
   },
   {
    "id": "wis-4",
-   "in": "#trap",
-   "q": "In the page's picture of the string, why doesn't pushing your word harder on someone work?",
-   "a": "A string only answers a note it is already tuned to. You can grab it and shake it at your rate, but that is forcing, not resonance: it takes all your effort, it feels like pushing to them, and when you let go it rings at its own note, not yours."
+   "type": "say",
+   "in": "#trap .wrap",
+   "again": "#trap",
+   "q": "You send a friend the sermon that changed your life, and it does nothing for her. Why doesn't it help to push?",
+   "a": "A string only rings at a note it's already tuned to. Push it and it moves, but that's you, not the string. To her it just feels like pushing."
+  },
+  {
+   "id": "wis-m1",
+   "type": "say",
+   "in": "#hear .wrap",
+   "again": "#hear",
+   "q": "On the road to Emmaus Jesus already knew everything. Why does it matter that he asked first?",
+   "a": "He let them say where they really were, their hope and their confusion, and only then opened the Scriptures. The burning hearts came after a question."
   },
   {
    "id": "wis-5",
-   "in": "#voices",
-   "q": "The accuser in Zechariah 3 is telling the truth: the clothes really are filthy. So what gives him away?",
-   "a": "Not what he gets wrong, but what he wants done with what he gets right. He wants a verdict. God wants a change of clothes. So a hard word aimed at restoration is the advocate's, and a soft word aimed at a verdict is still the accuser's."
+   "type": "say",
+   "in": "#voices .wrap",
+   "again": "#voices",
+   "q": "The accuser often has his facts right. So how can you tell his voice from the advocate's?",
+   "a": "By what he wants done with the facts. Joshua's clothes really were filthy. The accuser wanted a verdict. God wanted a change of clothes."
   }
  ],
  "close": {
   "after": "#close",
+  "className": "s",
   "wrapClass": "wrap",
+  "say": "A friend asks, “How do I help someone who's struggling without making it worse?” What would you say?",
   "keyIdeas": [
-   "When a line stands out, stop and stay with it for days, not minutes. Don't read on to find a better one.",
-   "A word is yours when it changes what you do without your trying. Until then you are still eating it.",
-   "Words come in seasons. Most are manna for one day. A few go in the jar and are kept.",
-   "Resonance is a signal, not a verdict. Test where it leads, whether it fits Scripture, and whether it survives a night's sleep.",
-   "What rings in you won't ring in someone tuned to a different note, and pushing harder is forcing, not resonance.",
-   "Hear their season first, as Jesus asked “What things?”, and know which voice you are joining: the accuser or the advocate.",
-   "A testimony is stones for someone else's crossing. It brings them to hear God themselves, not to hear you."
+   "Start with your own ear. You can't hand on a word you haven't received.",
+   "Hear them out first. Jesus asked, “What things?”",
+   "Ask whose voice you would sound like, the accuser's or the advocate's.",
+   "Tell one true story about what God did, and leave it with them."
   ],
-  "mixed": [
-   {
-    "id": "wis-m1",
-    "q": "Emmaus comes up twice on this page. What does Jesus do on that road that the page asks you to do before you speak?",
-    "a": "He asks “What things?” and lets them tell it their way, though he already knew. Only after he had heard where they were did he open the Scriptures. The burning hearts of section 01 came after that question."
-   },
-   {
-    "id": "wis-m2",
-    "q": "How does the town in John 4 answer the trap in section 06?",
-    "a": "They believed first because of the woman's word, then said, “Now we believe, not because of thy saying: for we have heard him ourselves.” A good testimony doesn't need people to ring at your note. It brings them close enough to hear him, and then you are no longer needed."
-   }
-  ]
+  "case": {
+   "id": "wis-c1",
+   "q": "A friend has waited years for a child. She says, “I think God is telling me no.” What could you say first?",
+   "options": [
+    "“What has the waiting made you believe about God?”",
+    "“Could something in your life be blocking it?”",
+    "“Don't give up. It's going to happen.”"
+   ],
+   "correct": 0,
+   "why": [
+    "It asks before it tells. Now you'll hear what she's really carrying, and you can pick the right stone from her river, or no words at all.",
+    "People usually say this to help, and so did Job's friends. But she came with a grief, and this hands her a charge to answer.",
+    "It's full of hope, and you mean it. But a story of what God did once isn't a promise about what he'll do next, and she may need to be heard first."
+   ]
+  },
+  "sit": "Who came to mind while you were reading? What might they be carrying that you haven't asked about?"
+ },
+ "verse": {
+  "ref": "Isaiah 50:4",
+  "text": "The Sovereign Lord has given me a well-instructed tongue, to know the word that sustains the weary. He wakens me morning by morning, wakens my ear to listen like one being instructed.",
+  "version": "NIV"
  }
 }
 </script>
 <script type="application/json" id="learn-data-ru">
 {
+ "v": 2,
  "page": "word-in-season",
  "title": "Слово ко времени",
- "url": "https://seeharder.com/word-in-season/ru/",
+ "apostrophe": "'",
+ "start": {
+  "after": "#short .halves"
+ },
  "toggle": {
   "before": "#themeBtn",
-  "className": "icon-btn",
-  "label": false
+  "className": "icon-btn"
  },
- "buttonClass": "cbtn",
- "note": {
-  "after": "#short .halves"
+ "guess": {
+  "q": "Стих попадает прямо в тебя, как будто он о тебе и написан. О чём это говорит?",
+  "options": [
+   "Бог тебе что-то говорит, и вопрос закрыт",
+   "С ним стоит побыть, но вопрос ещё открыт",
+   "Ни о чём. Чувства не в счёт"
+  ],
+  "correct": 1,
+  "a": "Слова, которые касаются твоей жизни, всегда кажутся сказанными тебе. Поэтому с такой строкой стоит побыть. А откуда она, видно по тому, куда она ведёт.",
+  "reveal": {
+   "in": "#test .wrap"
+  }
  },
  "checkpoints": [
   {
-   "id": "wis-1",
-   "in": "#stay",
-   "q": "Посреди главы тебя цепляет строка. Что эта страница советует с ней сделать и как долго?",
-   "a": "Остановиться на ней. Не читать дальше в поисках строки получше. Оставаться с ней, пока она жива, а это может значить и несколько дней: повторять её вполголоса, прикладывать к тому, что с тобой происходит, и возвращать её Богу в молитве."
-  },
-  {
    "id": "wis-2",
-   "in": "#become",
-   "q": "Как понять, что слово стало твоим, а не просто ещё одной строкой, которой ты любуешься?",
-   "a": "Оно меняет то, что ты делаешь, без усилий с твоей стороны. Оно само возвращается под давлением, меняется привычная реакция, ты можешь коротко сказать его своими словами и мог бы отдать его, не навязывая. Собирать строки и переходить к следующей — противоположность этому."
-  },
-  {
-   "id": "wis-3",
-   "in": "#test",
-   "q": "Стих попадает в тебя и кажется нацеленным прямо на тебя. Почему это ещё не доказывает, что он от Бога, и что тогда проверять?",
-   "a": "Как сказал Эдвардс, то, как стих приходит, не решает, откуда он пришёл, а слова, которые касаются твоей жизни, всегда будут казаться нацеленными на тебя. Проверяй, куда это ведёт на всём протяжении, согласуется ли это со своей главой и остальным Писанием, переживает ли это ночь сна и выдерживает ли, когда ты рассказываешь об этом тому, кто может с тобой не согласиться."
+   "type": "say",
+   "in": "#become .wrap",
+   "again": "#become",
+   "q": "У тебя целая тетрадь любимых стихов. Как понять, что один из них стал твоим?",
+   "a": "Он меняет то, что ты делаешь, без усилий с твоей стороны. Он сам приходит на помощь в трудную минуту, и ты можешь мягко отдать его другому, не настаивая."
   },
   {
    "id": "wis-4",
-   "in": "#trap",
-   "q": "Почему, если судить по образу струны на этой странице, не помогает сильнее давить своим словом на человека?",
-   "a": "Струна отвечает только на ноту, на которую уже настроена. Можно схватить её и трясти в своём темпе, но это принуждение, а не отклик: оно требует всех твоих сил, для другого это ощущается как давление, а когда отпускаешь, она звучит своей нотой, а не твоей."
+   "type": "say",
+   "in": "#trap .wrap",
+   "again": "#trap",
+   "q": "Ты отправляешь подруге проповедь, которая изменила твою жизнь, а её не трогает. Почему не поможет надавить?",
+   "a": "Струна отзывается только на ту ноту, на которую настроена. Толкни её, и она качнётся, но это уже ты, а не она. А подруга почувствует только, что на неё давят."
+  },
+  {
+   "id": "wis-m1",
+   "type": "say",
+   "in": "#hear .wrap",
+   "again": "#hear",
+   "q": "По дороге в Эммаус Иисус и так всё знал. Почему важно, что Он сначала спросил?",
+   "a": "Он дал им рассказать, где они на самом деле, со всей их надеждой и растерянностью, и только потом открыл Писания. Горящие сердца пришли после вопроса."
   },
   {
    "id": "wis-5",
-   "in": "#voices",
-   "q": "Обвинитель в Захарии 3 говорит правду: одежда действительно грязная. Что же его выдаёт?",
-   "a": "Не то, в чём он ошибается, а то, что он хочет сделать с тем, в чём прав. Он хочет приговора. Бог хочет сменить одежду. Поэтому трудное слово, нацеленное на восстановление, — слово защитника, а мягкое слово, нацеленное на приговор, — всё равно слово обвинителя."
+   "type": "say",
+   "in": "#voices .wrap",
+   "again": "#voices",
+   "q": "Обвинитель часто прав в фактах. Как тогда отличить его голос от голоса Защитника?",
+   "a": "По тому, чего он хочет добиться этими фактами. Одежда первосвященника и правда была грязной. Обвинитель хотел приговора. Бог хотел переодеть его в чистое."
   }
  ],
  "close": {
   "after": "#close",
+  "className": "s",
   "wrapClass": "wrap",
+  "say": "Друг спрашивает: «Как помочь человеку, которому тяжело, и не сделать хуже?» Что ты ответишь?",
   "keyIdeas": [
-   "Когда строка цепляет, остановись и оставайся с ней днями, а не минутами. Не читай дальше в поисках строки получше.",
-   "Слово твоё, когда оно меняет то, что ты делаешь, без усилий с твоей стороны. До тех пор ты всё ещё его ешь.",
-   "У слов есть свои времена. Большинство — манна на один день. Немногие кладут в кувшин и хранят.",
-   "Отклик — это сигнал, а не приговор. Проверяй, куда это ведёт, согласуется ли это с Писанием и переживает ли это ночь сна.",
-   "То, что звучит в тебе, не зазвучит в человеке, настроенном на другую ноту, а давить сильнее — это принуждение, а не отклик.",
-   "Сначала услышь, какое у человека время, как Иисус спросил: «О чем?», — и знай, к какому голосу ты присоединяешься: обвинителя или защитника.",
-   "Свидетельство — это камни для чужой переправы. Оно приводит людей к тому, чтобы они сами услышали Бога, а не слушали тебя."
+   "Начни со своего уха. Нельзя передать слово, которое ты сам не получил.",
+   "Сначала выслушай. Иисус спросил: «О чем?»",
+   "Спроси себя, чей голос они услышат: обвинителя или Защитника.",
+   "Расскажи одну правдивую историю о том, что сделал Бог, и оставь её им."
   ],
-  "mixed": [
-   {
-    "id": "wis-m1",
-    "q": "Эммаус появляется на этой странице дважды. Что Иисус делает на той дороге такого, что страница просит делать и тебя, прежде чем заговорить?",
-    "a": "Он спрашивает: «О чем?» — и даёт им рассказать по-своему, хотя уже всё знал. Только после того как Он услышал, где они, Он открыл им Писания. Горящие сердца из раздела 01 пришли после этого вопроса."
-   },
-   {
-    "id": "wis-m2",
-    "q": "Как город из Иоанна 4 отвечает на ловушку из раздела 06?",
-    "a": "Сначала они поверили из-за слов женщины, а потом сказали: «Мы верим уже не только по твоим словам. Теперь мы сами слышали». Хорошему свидетельству не нужно, чтобы люди звучали твоей нотой. Оно подводит их достаточно близко, чтобы они услышали Его, и тогда ты больше не нужен."
-   }
-  ]
+  "case": {
+   "id": "wis-c1",
+   "q": "Подруга много лет ждёт ребёнка. Она говорит: «Кажется, Бог говорит мне нет». Что сказать первым?",
+   "options": [
+    "«Что ты из-за этого ожидания стала думать о Боге?»",
+    "«Может, этому что-то мешает в твоей жизни?»",
+    "«Не сдавайся. Всё обязательно будет»"
+   ],
+   "correct": 0,
+   "why": [
+    "Этот вопрос сначала слушает, а потом говорит. Ты услышишь, что она на самом деле несёт, и поймёшь, какое слово ей нужно и нужно ли вообще.",
+    "Обычно так говорят, чтобы помочь. Друзья Иова тоже хотели помочь. Но она пришла с горем, а получает обвинение.",
+    "В этом много надежды, и ты говоришь искренне. Но то, что Бог сделал однажды, ещё не обещание о том, что Он сделает дальше. А ей, может быть, сначала нужно, чтобы её услышали."
+   ]
+  },
+  "sit": "Кто вспомнился тебе за чтением? Что этот человек, может быть, несёт, а вы об этом ещё не говорили?"
+ },
+ "verse": {
+  "ref": "Ис. 50:4",
+  "text": "Владыка Господь дал Мне язык обучаемых, чтобы Я знал, как уставшего поддержать словом. Утро за утром Он будит Меня, будит ухо Мое, чтобы Я слушал, как ученик.",
+  "version": "НРП"
  }
 }
 </script>
-<script src="/assets/learn-mode.js"></script>
+<script src="/assets/learn-mode.js?v=2"></script>
+<!-- /learn:data -->
 <script src="/assets/scripture-popover.js"></script>
 <script>
 (function(){
@@ -1300,6 +1362,7 @@ var SOURCES = [
   ["Research used as illustration", [
     ['William R. Miller and Stephen Rollnick, <i>Motivational Interviewing</i>, on the “righting reflex.”', 'Guilford Press; the term runs through the second edition (2002) and later.', ''],
     ['Jack W. Brehm, <i>A Theory of Psychological Reactance</i> (1966).', 'Academic Press.', ''],
+    ['Guy Itzchakov, Avraham N. Kluger and Dotan R. Castro, \u201cI Am Aware of My Inconsistencies but Can Tolerate Them: The Effect of High Quality Listening on Speakers\u2019 Attitude Ambivalence,\u201d <i>Personality and Social Psychology Bulletin</i> 43 (2017).', 'Four lab experiments. Workshop studies by the same group (Itzchakov and Kluger, 2017) point the same way, with 31, 66 and 83 people.', 'https://doi.org/10.1177/0146167216675339'],
     ['Cynthia S. Symons and Blair T. Johnson, \u201cThe Self-Reference Effect in Memory: A Meta-Analysis,\u201d <i>Psychological Bulletin</i> 121 (1997).', 'Self-relevant words are remembered better than words processed for meaning alone.', 'https://doi.org/10.1037/0033-2909.121.3.371'],
     ['Peter M. Gollwitzer and Paschal Sheeran, \u201cImplementation Intentions and Goal Achievement: A Meta-Analysis,\u201d <i>Advances in Experimental Social Psychology</i> 38 (2006).', '94 independent tests; a medium-to-large effect on getting things done.', ''],
     ['Corinna Oschatz and Caroline Marker, \u201cLong-Term Persuasive Effects in Narrative Communication Research: A Meta-Analysis,\u201d <i>Journal of Communication</i> 70 (2020).', '14 studies; small average effects of stories on beliefs and attitudes.', 'https://doi.org/10.1093/joc/jqaa017'],
@@ -1309,7 +1372,7 @@ var SOURCES = [
     ['All paintings are from Wikimedia Commons. Every one is public domain except the photograph of Burnand’s painting, which is CC BY-SA 4.0 as credited in its caption.', 'Full list with Commons links, licenses and sizes in the research notes for this page.', '']
   ]]
 ];
-if (RU) SOURCES = ruSwap("SOURCES", SOURCES, [["Традиция", [["Jeanne Guyon, <i>A Short and Easy Method of Prayer</i> (1684–85), глава II.", "Английский перевод в общественном достоянии, Christian Classics Ethereal Library.", "https://ccel.org/ccel/guyon/prayer/prayer.iv.html"], ["Guigo II, <i>The Ladder of Monks</i> (<i>Scala claustralium</i>), третья четверть XII века, главы I–II.", "Латинский текст: Migne, <i>Patrologia Latina</i> 184. Чтение кладёт пищу в рот, размышление её пережёвывает, молитва ощущает её вкус, созерцание — сама сладость.", ""], ["Gregory the Great, <i>The Book of Pastoral Rule</i> (около 590), книга III, пролог и глава 1. Начальную мысль он возводит к Григорию Богослову.", "Пер. James Barmby, <i>Nicene and Post-Nicene Fathers</i>, Second Series, vol. 12 (1895).", "https://www.newadvent.org/fathers/36013.htm"], ["Ignatius of Loyola, <i>Spiritual Exercises</i>, правила различения духов (первая неделя, правило 5; вторая неделя, правила 5 и 8).", "Пер. Elder Mullan (1914).", "https://ccel.org/ccel/ignatius/exercises"], ["Jonathan Edwards, <i>A Treatise Concerning Religious Affections</i> (1746), часть II, раздел V.", "Christian Classics Ethereal Library.", "https://www.ccel.org/ccel/edwards/affections/affections.iv.v.html"], ["John Chrysostom, <i>On the Priesthood</i>, книга VI, раздел 4.", "Пер. W. R. W. Stephens, <i>Nicene and Post-Nicene Fathers</i>, First Series, vol. 9.", "https://www.newadvent.org/fathers/19226.htm"], ["John Wesley, <i>The Nature, Design, and General Rules of the United Societies</i> (1743), раздел 3.", "Формулировка по изданию Jackson; ранние издания немного отличаются.", "https://corpus.historyofmethodism.com/passage/jw-treatise-rules-of-the-united-societies-001"], ["George Müller, <i>A Narrative of Some of the Lord’s Dealings with George Müller</i>, третья часть, запись от 7 мая 1841 года.", "Project Gutenberg #22148.", "https://www.gutenberg.org/ebooks/22148"], ["Dietrich Bonhoeffer, <i>Life Together</i>, глава III, «The Day Alone».", "Пер. John W. Doberstein (Harper, 1954). О недельном тексте в Финкенвальде рассказывает <i>The Way to Freedom</i> (1966), из первого года семинарии.", ""], ["«Внутренняя комната» (на этом сайте): жизнь Гюйон, её осуждение и читалка для её метода.", "", "/inner-room/"]]], ["Слова", [["Еврейское <i>hagah</i> (Strong’s H1897): Пс. 1:2; Ис. 31:4.", "Словарь Brown-Driver-Briggs, через Blue Letter Bible.", "https://www.blueletterbible.org/lexicon/h1897/kjv/wlc/0-1/"], ["Греческое <i>symballō</i> (Strong’s G4820): Лк. 2:19.", "Словарь Thayer, через Blue Letter Bible.", "https://www.blueletterbible.org/lexicon/g4820/kjv/tr/0-1/"], ["Греческое <i>katēgōr</i> (G2725): Откр. 12:10. <i>Paraklētos</i> (G3875): 1 Ин. 2:1.", "Словарь Thayer, через Blue Letter Bible.", "https://www.blueletterbible.org/lexicon/g2725/kjv/tr/0-1/"], ["Еврейское <i>‘edut</i> (H5715) и корень <i>‘ud</i> (H5749): примечание в разделе 10.", "Словарь Brown-Driver-Briggs, через Blue Letter Bible.", "https://www.blueletterbible.org/lexicon/h5749/kjv/wlc/0-1/"]]], ["Исследования, использованные как иллюстрация", [["William R. Miller и Stephen Rollnick, <i>Motivational Interviewing</i>, о «righting reflex» (рефлексе исправления).", "Guilford Press; термин проходит через второе издание (2002) и последующие.", ""], ["Jack W. Brehm, <i>A Theory of Psychological Reactance</i> (1966).", "Academic Press.", ""], ["Cynthia S. Symons и Blair T. Johnson, «The Self-Reference Effect in Memory: A Meta-Analysis», <i>Psychological Bulletin</i> 121 (1997).", "Слова, связанные с собой, запоминаются лучше, чем слова, обработанные только по смыслу.", "https://doi.org/10.1037/0033-2909.121.3.371"], ["Peter M. Gollwitzer и Paschal Sheeran, «Implementation Intentions and Goal Achievement: A Meta-Analysis», <i>Advances in Experimental Social Psychology</i> 38 (2006).", "94 независимые проверки; эффект от среднего до большого на то, чтобы дела доводились до конца.", ""], ["Corinna Oschatz и Caroline Marker, «Long-Term Persuasive Effects in Narrative Communication Research: A Meta-Analysis», <i>Journal of Communication</i> 70 (2020).", "14 исследований; небольшие средние эффекты историй на убеждения и установки.", "https://doi.org/10.1093/joc/jqaa017"], ["Maximilian Maier, Yin Chun Wong и Gilad Feldman, повторная проверка эффекта опознаваемой жертвы, <i>Collabra: Psychology</i> 9 (2024).", "С предварительной регистрацией; эффект опознаваемой жертвы не найден.", "https://doi.org/10.1525/collabra.90203"]]], ["Картины", [["Все картины взяты из Wikimedia Commons. Все они в общественном достоянии, кроме фотографии картины Бюрнана, которая распространяется по лицензии CC BY-SA 4.0, как указано в подписи к ней.", "Полный список со ссылками на Commons, лицензиями и размерами — в исследовательских заметках к этой странице.", ""]]]]).map(function(g, i){
+if (RU) SOURCES = ruSwap("SOURCES", SOURCES, [["Традиция", [["Jeanne Guyon, <i>A Short and Easy Method of Prayer</i> (1684–85), глава II.", "Английский перевод в общественном достоянии, Christian Classics Ethereal Library.", "https://ccel.org/ccel/guyon/prayer/prayer.iv.html"], ["Guigo II, <i>The Ladder of Monks</i> (<i>Scala claustralium</i>), третья четверть XII века, главы I–II.", "Латинский текст: Migne, <i>Patrologia Latina</i> 184. Чтение кладёт пищу в рот, размышление её пережёвывает, молитва ощущает её вкус, созерцание — сама сладость.", ""], ["Gregory the Great, <i>The Book of Pastoral Rule</i> (около 590), книга III, пролог и глава 1. Начальную мысль он возводит к Григорию Богослову.", "Пер. James Barmby, <i>Nicene and Post-Nicene Fathers</i>, Second Series, vol. 12 (1895).", "https://www.newadvent.org/fathers/36013.htm"], ["Ignatius of Loyola, <i>Spiritual Exercises</i>, правила различения духов (первая неделя, правило 5; вторая неделя, правила 5 и 8).", "Пер. Elder Mullan (1914).", "https://ccel.org/ccel/ignatius/exercises"], ["Jonathan Edwards, <i>A Treatise Concerning Religious Affections</i> (1746), часть II, раздел V.", "Christian Classics Ethereal Library.", "https://www.ccel.org/ccel/edwards/affections/affections.iv.v.html"], ["John Chrysostom, <i>On the Priesthood</i>, книга VI, раздел 4.", "Пер. W. R. W. Stephens, <i>Nicene and Post-Nicene Fathers</i>, First Series, vol. 9.", "https://www.newadvent.org/fathers/19226.htm"], ["John Wesley, <i>The Nature, Design, and General Rules of the United Societies</i> (1743), раздел 3.", "Формулировка по изданию Jackson; ранние издания немного отличаются.", "https://corpus.historyofmethodism.com/passage/jw-treatise-rules-of-the-united-societies-001"], ["George Müller, <i>A Narrative of Some of the Lord’s Dealings with George Müller</i>, третья часть, запись от 7 мая 1841 года.", "Project Gutenberg #22148.", "https://www.gutenberg.org/ebooks/22148"], ["Dietrich Bonhoeffer, <i>Life Together</i>, глава III, «The Day Alone».", "Пер. John W. Doberstein (Harper, 1954). О недельном тексте в Финкенвальде рассказывает <i>The Way to Freedom</i> (1966), из первого года семинарии.", ""], ["«Внутренняя комната» (на этом сайте): жизнь Гюйон, её осуждение и читалка для её метода.", "", "/inner-room/"]]], ["Слова", [["Еврейское <i>hagah</i> (Strong’s H1897): Пс. 1:2; Ис. 31:4.", "Словарь Brown-Driver-Briggs, через Blue Letter Bible.", "https://www.blueletterbible.org/lexicon/h1897/kjv/wlc/0-1/"], ["Греческое <i>symballō</i> (Strong’s G4820): Лк. 2:19.", "Словарь Thayer, через Blue Letter Bible.", "https://www.blueletterbible.org/lexicon/g4820/kjv/tr/0-1/"], ["Греческое <i>katēgōr</i> (G2725): Откр. 12:10. <i>Paraklētos</i> (G3875): 1 Ин. 2:1.", "Словарь Thayer, через Blue Letter Bible.", "https://www.blueletterbible.org/lexicon/g2725/kjv/tr/0-1/"], ["Еврейское <i>‘edut</i> (H5715) и корень <i>‘ud</i> (H5749): примечание в разделе 10.", "Словарь Brown-Driver-Briggs, через Blue Letter Bible.", "https://www.blueletterbible.org/lexicon/h5749/kjv/wlc/0-1/"]]], ["Исследования, использованные как иллюстрация", [["William R. Miller и Stephen Rollnick, <i>Motivational Interviewing</i>, о «righting reflex» (рефлексе исправления).", "Guilford Press; термин проходит через второе издание (2002) и последующие.", ""], ["Jack W. Brehm, <i>A Theory of Psychological Reactance</i> (1966).", "Academic Press.", ""], ["Guy Itzchakov, Avraham N. Kluger, Dotan R. Castro, «I Am Aware of My Inconsistencies but Can Tolerate Them: The Effect of High Quality Listening on Speakers’ Attitude Ambivalence», <i>Personality and Social Psychology Bulletin</i> 43 (2017).", "Четыре лабораторных эксперимента. Исследования тех же авторов на семинарах (Itzchakov и Kluger, 2017) показывают то же самое: в них было 31, 66 и 83 человека.", "https://doi.org/10.1177/0146167216675339"], ["Cynthia S. Symons и Blair T. Johnson, «The Self-Reference Effect in Memory: A Meta-Analysis», <i>Psychological Bulletin</i> 121 (1997).", "Слова, связанные с собой, запоминаются лучше, чем слова, обработанные только по смыслу.", "https://doi.org/10.1037/0033-2909.121.3.371"], ["Peter M. Gollwitzer и Paschal Sheeran, «Implementation Intentions and Goal Achievement: A Meta-Analysis», <i>Advances in Experimental Social Psychology</i> 38 (2006).", "94 независимые проверки; эффект от среднего до большого на то, чтобы дела доводились до конца.", ""], ["Corinna Oschatz и Caroline Marker, «Long-Term Persuasive Effects in Narrative Communication Research: A Meta-Analysis», <i>Journal of Communication</i> 70 (2020).", "14 исследований; небольшие средние эффекты историй на убеждения и установки.", "https://doi.org/10.1093/joc/jqaa017"], ["Maximilian Maier, Yin Chun Wong и Gilad Feldman, повторная проверка эффекта опознаваемой жертвы, <i>Collabra: Psychology</i> 9 (2024).", "С предварительной регистрацией; эффект опознаваемой жертвы не найден.", "https://doi.org/10.1525/collabra.90203"]]], ["Картины", [["Все картины взяты из Wikimedia Commons. Все они в общественном достоянии, кроме фотографии картины Бюрнана, которая распространяется по лицензии CC BY-SA 4.0, как указано в подписи к ней.", "Полный список со ссылками на Commons, лицензиями и размерами — в исследовательских заметках к этой странице.", ""]]]]).map(function(g, i){
   ruSwap("SOURCES " + i, SOURCES[i][1], g[1]).forEach(function(r, j){ if (r[2] !== SOURCES[i][1][j][2]) throw new Error("word-in-season RU: source url " + i + "/" + j); });
   return g;
 });

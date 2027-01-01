@@ -28,35 +28,8 @@
     Object.keys(en).forEach(function (k) { apply(en, k, ru[k], path); });
   }
 
-  /* Russian plural: 1 день, 3 дня, 7 дней */
-  function plural(n, one, few, many) {
-    var a = n % 10, b = n % 100;
-    return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
-  }
-
   var DATA = {};
   var used = {};
-
-  /* review queue (the "Due for review" panel and the grade row under every revealed answer) */
-  DATA.review = {
-    kept: "Хорошо. Этот вопрос не вернётся, если ты не ошибёшься.",
-    next: function (n) { return "Хорошо. Следующий повтор через " + n + " " + plural(n, "день", "дня", "дней") + "."; },
-    again: "Он вернётся завтра.",
-    ask: "Ты знал ответ?", had: "Знал", missed: "Не знал",
-    placeholder: "Твой ответ. Ответить про себя тоже считается.",
-    reveal: "Ответ готов. Покажи",
-    answer: "Ответ страницы",
-    due: "Пора повторить · ",
-    item: function (i, n) { return "Повтор " + i + " из " + n; }
-  };
-
-  /* pretest buttons and verdicts */
-  DATA.label = { "true": "Правда", "false": "Неправда", unsure: "Не знаю" };
-  DATA.pretest = {
-    status: function (n) { return "Ответов: " + n + " из 5." + (n === 5 ? " Результаты ждут тебя в разделе о мифах." : ""); },
-    guess: function (label, hit) { return "Твой ответ: «" + label + "». " + (hit ? "Подтвердилось." : "Данные говорят иное."); },
-    score: function (hits, n) { return "Твоя разминка: подтвердилось " + hits + " из " + n + ". Промахи стоит запомнить в первую очередь."; }
-  };
 
   /* figures: canvas and SVG strings the loops draw. Archivo has no Cyrillic, so the canvas face follows the page's Russian display face. */
   DATA.figures = {
