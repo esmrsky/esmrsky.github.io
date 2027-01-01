@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAIL = "mailto:hello@seeharder.com?subject="
 ALL_EN, ALL_RU = "All studies", "Все исследования"
 NOTE_EN = "Questions or concerns? Send a note"
-NOTE_RU = "Вопросы или замечания? Напишите мне"
+NOTE_RU = "Вопросы или замечания? Напиши мне"
 
 OLD_NAV = re.compile(r'<nav class="kit-(?:versions|foot)"[^>]*>.*?</nav>\n?', re.S)
 TEMPLATES = {"tools/home-next-template.html": "index.html"}
