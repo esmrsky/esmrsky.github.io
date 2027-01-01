@@ -6,6 +6,7 @@
 (function () {
   "use strict";
   var RU = document.documentElement.getAttribute("data-lang") === "ru", TR = (RU && window.OS_RU_UI) || {};
+  var LQ = RU ? "«" : "“", RQ = RU ? "»" : "”";
   function tr(s) { return TR[s] != null ? TR[s] : s; }
   function $(id) { return document.getElementById(id); }
   var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>';
@@ -97,7 +98,7 @@
         '<div class="sub">' + f.sub + "</div>" +
         '<p class="erow"><span class="elabel">' + tr("sensation") + '</span>' + f.sensation + "</p>" +
         '<p class="erow real">' + f.reality + "</p>" +
-        '<p class="erow quote">“' + f.example + "”</p>" +
+        '<p class="erow quote">' + LQ + '' + f.example + "" + RQ + "</p>" +
         '<span class="lit">' + f.lit + "</span>" + '<div class="chiprow">' + chip(NO().loveFeel ? NO().loveFeel[i] : null) + "</div></div>";
     }).join("");
   }
@@ -112,7 +113,7 @@
       return '<div class="act-card"><span class="act-num">' + d.num + "</span>" +
         "<h3>" + d.name + '</h3><span class="mech">' + d.mech + "</span>" +
         '<p class="erow" style="margin-top:.5rem">' + d.need + "</p>" +
-        '<p class="tell">“' + d.tell + "”</p>" +
+        '<p class="tell">' + LQ + '' + d.tell + "" + RQ + "</p>" +
         '<div class="beats">' + beats + "</div>" +
         '<p class="idol"><span class="elabel leak">' + tr("the idol") + '</span> ' + d.idol + "</p>" +
         '<details class="depth" style="margin:.6rem 0 0"><summary><span class="tag">' + tr("in romance / parenting") + '</span>' + CHEV + "</summary>" +

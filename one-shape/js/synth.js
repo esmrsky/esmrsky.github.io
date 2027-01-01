@@ -6,6 +6,7 @@
 (function () {
   "use strict";
   var RU = document.documentElement.getAttribute("data-lang") === "ru", TR = (RU && window.OS_RU_UI) || {};
+  var LQ = RU ? "«" : "“", RQ = RU ? "»" : "”";
   /* The line under the map has a short key because its English is long. */
   var EN = { "needmap-foot": "All four chapters meet at <b>belonging, worth, safety and significance</b>. Then each one goes on into its own ground: Love to intimacy, Mechanics to provision and renown, The Way Back all the way to transcendence. Tap any need to read it across all four." };
   function tr(s) { return TR[s] != null ? TR[s] : EN[s] != null ? EN[s] : s; }
@@ -51,7 +52,7 @@
       '<button class="nd-close" aria-label="' + tr("Close") + '">' + X + "</button></div>";
     h += '<div class="nd-body">';
     h += '<p class="nd-line"><span class="lab">' + tr("the ache") + '</span>' + esc(n.ache) + "</p>";
-    h += '<p class="nd-line nd-promise">“' + esc(n.promise) + '”</p>';
+    h += '<p class="nd-line nd-promise">' + LQ + '' + esc(n.promise) + '' + RQ + '</p>';
     h += '<p class="nd-line nd-exit"><span class="lab">' + tr("the way back") + '</span>' + esc(n.exit) + "</p>";
 
     if (d.feelings.length) {
@@ -60,7 +61,7 @@
     }
     if (d.loveActs.length || d.loveFeelings.length) {
       var inner = d.loveActs.map(function (a) {
-        return '<div class="nd-mini"><span class="nm-name">' + esc(a.name) + '</span> <span class="nm-sub">— “' + esc(a.tell) + '”</span></div>';
+        return '<div class="nd-mini"><span class="nm-name">' + esc(a.name) + '</span> <span class="nm-sub">— ' + LQ + '' + esc(a.tell) + '' + RQ + '</span></div>';
       }).join("") + d.loveFeelings.map(function (f) {
         return '<div class="nd-mini"><span class="nm-name">' + esc(f.name) + '</span> <span class="nm-sub">— ' + esc(f.sub) + "</span></div>";
       }).join("");
@@ -82,7 +83,7 @@
         '<div class="nd-mini"><span class="nm-name">' + esc(d.axis.title) + '</span><br><span class="nm-sub">' + esc(d.axis.shame) + "</span></div>" +
         jump("#mech-axes", tr("Open the axis map")));
     }
-    h += '<div class="nd-scripture">“' + esc(n.scripture.line) + "”<cite>" + esc(n.scripture.ref) + "</cite></div>";
+    h += '<div class="nd-scripture">' + LQ + '' + esc(n.scripture.line) + "" + RQ + "<cite>" + esc(n.scripture.ref) + "</cite></div>";
     h += "</div>";
     return h;
   }

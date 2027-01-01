@@ -6,6 +6,7 @@
 (function () {
   "use strict";
   var RU = document.documentElement.getAttribute("data-lang") === "ru", TR = (RU && window.OS_RU_UI) || {};
+  var LQ = RU ? "«" : "“", RQ = RU ? "»" : "”";
   function tr(s) { return TR[s] != null ? TR[s] : s; }
   function $(id) { return document.getElementById(id); }
 
@@ -32,7 +33,7 @@
       L.push(tr("I feel: ") + f.feel);
       L.push(tr("The felt signal: ") + f.signal);
       L.push("");
-      L.push(tr("The real need under it: ") + f.need + (need ? '  →  ' + need.name + ' (“' + need.q + '”)' : ""));
+      L.push(tr("The real need under it: ") + f.need + (need ? '  →  ' + need.name + ' (' + LQ + '' + need.q + '' + RQ + ')' : ""));
       L.push(tr("The counterfeit I reach for: ") + (run || f.old));
       if (before) L.push(tr("What happened right before: ") + before);
       L.push("");
@@ -140,7 +141,7 @@
         if (need) {
           h += '<div class="disc-need">' +
             '<p class="erow"><span class="elabel leak">' + tr("the weight on them") + '</span>' + word + "</p>" +
-            '<p class="erow"><span class="elabel">' + tr("the real need under it") + '</span>' + need.name + " — “" + need.q + "”</p>" +
+            '<p class="erow"><span class="elabel">' + tr("the real need under it") + '</span>' + need.name + " — " + LQ + "" + need.q + "" + RQ + "</p>" +
             '<p class="erow real"><span class="elabel well">' + tr("the way back") + '</span>' + need.exit + "</p>" +
             '<button class="need-chip" data-need="' + need.id + '" aria-label="' + tr("See") + ' ' + need.name + ' ' + tr("across every lens") + '">' + need.name + "</button>" +
             "</div>";
@@ -222,6 +223,9 @@
   /* ---- Searchable scripture & psychology glossary ---- */
   function gEsc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
+  /* *word* in the data means a word in another language: show it in italics */
+  function gRich(s) { return gEsc(s).replace(/\*([^*]+)\*/g, "<i>$1</i>"); }
+
   function initGlossary() {
     var grid = $("glossary-grid"), search = $("glossary-search"), tagWrap = $("glossary-tags");
     if (!grid || !search || !window.GLOSSARY_DATA) return;
@@ -253,13 +257,13 @@
         return '<div class="ecard gloss-card">' +
           '<div class="ecard-head"><h3>' + gEsc(it.term) + "</h3>" + chip(needForId(it.id)) + "</div>" +
           '<p class="erow"><span class="elabel">' + tr("synonyms") + '</span>' + gEsc(it.synonyms.join(", ")) + "</p>" +
-          '<p class="erow"><span class="elabel">' + tr("definition") + '</span>' + gEsc(it.definition) + "</p>" +
-          '<p class="erow"><span class="elabel">' + tr("theological") + '</span>' + gEsc(it.theology) + "</p>" +
-          '<p class="erow"><span class="elabel">' + tr("psychological") + '</span>' + gEsc(it.psychology) + "</p>" +
+          '<p class="erow"><span class="elabel">' + tr("definition") + '</span>' + gRich(it.definition) + "</p>" +
+          '<p class="erow"><span class="elabel">' + tr("theological") + '</span>' + gRich(it.theology) + "</p>" +
+          '<p class="erow"><span class="elabel">' + tr("psychological") + '</span>' + gRich(it.psychology) + "</p>" +
           verses + topics +
           '<div class="gloss-tagrow">' + pills + "</div></div>";
       }).join("");
-      grid.innerHTML = cards || '<p class="gloss-empty">' + tr("No matches for") + ' “' + gEsc(q) + "”.</p>";
+      grid.innerHTML = cards || '<p class="gloss-empty">' + tr("No matches for") + ' ' + LQ + '' + gEsc(q) + "" + RQ + ".</p>";
       // Filtering changes the count, so the last row has a new leftover.
       if (window.osmwBento) window.osmwBento(grid.parentElement || grid);
     }
@@ -336,17 +340,17 @@
         badge.textContent = tr("Striving language in the grace anchor — grace is received, not achieved.");
         badge.className = "wb-risk grace-alert";
       } else {
-        badge.textContent = tr("Striving indicators: ") + found.map(function (w) { return "“" + w + "”"; }).join(", ");
+        badge.textContent = tr("Striving indicators: ") + found.map(function (w) { return "" + LQ + "" + w + "" + RQ + ""; }).join(", ");
         badge.className = "wb-risk";
       }
     }
 
     function render() {
       var need = needSel.value ? window.needById(needSel.value) : null;
-      needQ.textContent = need ? "“" + need.q + "”" : "";
+      needQ.textContent = need ? "" + LQ + "" + need.q + "" + RQ + "" : "";
       var rows = [
         ["surface", tr("the surface behaviour"), val("surface"), "elabel"],
-        ["need", tr("the real need"), need ? need.name + " — “" + need.q + "”" : "", "elabel"],
+        ["need", tr("the real need"), need ? need.name + " — " + LQ + "" + need.q + "" + RQ + "" : "", "elabel"],
         ["counterfeit", tr("the counterfeit source"), val("counterfeit"), "elabel leak"],
         ["shame", tr("the shame script"), val("shame"), "elabel"],
         ["grace", tr("the real meal / way back"), val("grace"), "elabel well"],
@@ -399,7 +403,7 @@
       var need = needSel.value ? window.needById(needSel.value) : null;
       var L = [tr("THE RE-SOURCE PLAN"), ""];
       L.push(tr("1 · Surface behaviour: ") + (val("surface") || "—"));
-      L.push(tr("2 · The real need: ") + (need ? need.name + " — “" + need.q + "”" : "—"));
+      L.push(tr("2 · The real need: ") + (need ? need.name + " — " + LQ + "" + need.q + "" + RQ + "" : "—"));
       L.push(tr("3 · Counterfeit source: ") + (val("counterfeit") || "—"));
       L.push(tr("4 · The shame script: ") + (val("shame") || "—"));
       L.push(tr("5 · The real meal / way back: ") + (val("grace") || "—"));
