@@ -1579,6 +1579,9 @@ table.map-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; mi
 .hero-verse { text-align: center; max-width: 56ch; margin: 30px auto 0; font-style: italic; color: var(--ink-soft); font-size: 1.02rem; }
 .hero-verse .vref { font-family: var(--font-label); font-style: normal; font-size:max(12px,0.66rem); font-weight: 600; letter-spacing:0.01em; text-transform:none; color: var(--thread); display: block; margin-top: 8px; }
 
+.hero-listen { margin-top: 34px; }
+.hero-listen .sh-audio { --sha-gut: 0px; --sha-top: 0px; --sha-bottom: 0px; }
+
 .home-section-title { display: flex; align-items: center; gap: 12px; margin: clamp(46px, 6vw, 64px) 0 20px; }
 .home-section-title h2 { font-size: 1.3rem; }
 .home-section-title .rr { flex: 1; height: 12px; color: var(--thread); opacity: 0.5; }
@@ -2258,7 +2261,7 @@ footer.site-foot .foot-note { max-width: 62ch; margin: 18px auto 0; font-size: 0
    now stays put and dims while the new one loads, so the height never jumps. */
 .context-dialog-body.is-refreshing { opacity: 0.4; }
 .context-dialog-body { transition:opacity 0.18s var(--kit-ease,cubic-bezier(.23,1,.32,1)); }
-.verse-context-dialog::backdrop { background: color-mix(in srgb, var(--paper) 22%, rgba(0,0,0,.96)); }
+.verse-context-dialog::backdrop { background: color-mix(in srgb, var(--paper) 22%, rgba(0,0,0,.68)); }
 /* The scrolling column needs a definite height to shrink inside, and `height: 100%` is not one
    when the parent is sized between a min and a max — it resolves to auto, the column grows past
    the dialog, and the footer with "Even more context" ends up below the clip with the passage
@@ -3926,8 +3929,8 @@ footer.site-foot .foot-note { max-width: 62ch; margin: 18px auto 0; font-size: 0
   </div>
 </header>
 
-
-<!-- sh-audio:start --><link rel="stylesheet" href="/assets/audio.css?v=677001db"><div class="sh-audio" data-audio="the-thread"></div><script src="/assets/audio.js?v=9b19f15b"></script><!-- sh-audio:end --><main id="view"></main>
+<main id="view"></main>
+<!-- sh-audio:start --><link rel="stylesheet" href="/assets/audio.css?v=677001db"><div class="sh-audio" data-audio="the-thread"></div><script src="/assets/audio.js?v=9b19f15b"></script><!-- sh-audio:end -->
 
 <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 11 6-6 6 6"/><path d="M12 5v14"/></svg>
@@ -5488,6 +5491,7 @@ function vStart() {
     '  </div>' +
     '</div>' +
     '<p class="hero-verse">' + START.heroVerse.text + '<span class="vref">— ' + refLink(START.heroVerse.ref) + TXT(' · the Emmaus road') + '</span></p>' +
+    '<div class="hero-listen"></div>' +
     '<div class="home-section-title"><h2>' + TXT('The big idea') + '</h2><svg class="rr" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H300" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/></svg></div>' +
     '<div class="big-idea">' + ideas + '</div>' +
     '<div class="home-section-title"><h2>' + TXT('Pick a trailhead') + '</h2><svg class="rr" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H300" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/></svg></div>' +
@@ -7881,12 +7885,17 @@ function openVerseContext(ref, version) {
 
 function renderSections() {
   const container = document.getElementById('view');
+  /* tools/build-audio.py writes the player after <main>, because the page has no hero until this
+     runs. It belongs under the chart: the headline and the thirteen threads open the page. */
+  const player = document.querySelector('.sh-audio');
   let html = '';
   NAV.forEach(n => {
     const fn = VIEWS[n.id];
     if (fn) html += '<section id="' + n.id + '" class="section-block" style="--section-c:var(' + n.cvar + ')">' + fn() + '</section>';
   });
   container.innerHTML = html;
+  const listen = container.querySelector('.hero-listen');
+  if (listen && player) listen.append(player);
   syncMobileStickyOffsets();
   wireAllSections();
   initMarquees();

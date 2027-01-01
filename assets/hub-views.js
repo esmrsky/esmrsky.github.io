@@ -30,7 +30,7 @@
       dru: 'Разборы слов, учения и пособия, которые держатся близко к тексту.',
       s: ['the-thread', 'faith', 'salvation', 'the-word', 'ecclesia', 'judgment', 'given', 'rendered',
           'rose-window', 'interchange', 'eight-rooms', 'vine-and-branches', 'lineage',
-          'fear-of-god-ii', 'spirit-soul-body', 'father-inside-time', 'before-the-mountains',
+          'fear-of-god-ii', 'fear-of-god', 'spirit-soul-body', 'father-inside-time', 'before-the-mountains',
           'draw-near', 'inner-room', 'same-fire', 'one-accord', 'word-in-season',
           'word-in-season-talk', 'most-best-verses'] },
     { id: 'practice', en: 'Faith in practice', ru: 'Вера на практике',
@@ -60,7 +60,7 @@
   var CLAIMS = [
     { n: 1, pin: 'Input', en: 'One English word can hide several.', ru: 'Одно слово может скрывать несколько.',
       sen: 'One word, several', sru: 'Одно слово, несколько',
-      s: ['judgment', 'fear-of-god-ii', 'ecclesia', 'faith', 'the-thread',
+      s: ['judgment', 'fear-of-god-ii', 'fear-of-god', 'ecclesia', 'faith', 'the-thread',
           'most-best-verses', 'spirit-soul-body', 'one-accord', 'same-fire'] },
     { n: 2, pin: 'Meaning', en: 'The signal is real before the story is true.', ru: 'Сигнал реален раньше, чем история верна.',
       sen: 'Signal before story', sru: 'Сигнал раньше истории',

@@ -71,6 +71,8 @@ SHELVES = [
              "What happens when you believe, in eleven honest questions answered from the verses.", {}),
             ("fear-of-god-ii", "Fear of God", "Discussion guide",
              "The longest study here. Dread and reverence, finally told apart.", {}),
+            ("fear-of-god", "The Fear of the LORD", "Word study",
+             "Yirah, the fear that draws near to God instead of hiding from him.", {}),
             ("judgment", "Judgment", "Word study",
              "Nineteen Greek words that English flattened into one.", {}),
             ("spirit-soul-body", "Spirit · Soul · Body", "Visual essay",
@@ -408,7 +410,7 @@ def art_img(slug, art, sizes, eager=False):
 
 RELATED = {  # other shelves a piece belongs next to; drawn as badges on its card
     "the-whole": ["loops"], "throughline": ["scripture"], "the-thread": ["church"],
-    "most-best-verses": ["where"], "faith": ["where"], "salvation": ["where"], "fear-of-god-ii": ["heart"],
+    "most-best-verses": ["where"], "faith": ["where"], "salvation": ["where"], "fear-of-god-ii": ["heart"], "fear-of-god": ["heart"],
     "judgment": ["church"], "ecclesia": ["church"], "given": ["calling"], "word-in-season": ["calling"],
     "one-accord": ["church"], "graded": ["learning"], "vine-and-branches": ["scripture"],
     "soundings": ["scripture"], "three-territories": ["scripture"], "draw-near": ["heart"],

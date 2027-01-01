@@ -56,6 +56,8 @@
     --fg:        #F2EBDC;
     --fg-dim:    rgba(242,235,220,.60);
     --fg-faint:  rgba(242,235,220,.38);
+    --nsdr-ink:  var(--nsdr);
+    --sleep-ink: #7F98FF;
     --hair:      rgba(242,235,220,.13);
     --hair-strong: rgba(242,235,220,.22);
     --glow:      .55;
@@ -68,6 +70,8 @@
     --fg:        #100F0C;
     --fg-dim:    rgba(16,15,12,.62);
     --fg-faint:  rgba(16,15,12,.40);
+    --nsdr-ink:  #7A48DB;
+    --sleep-ink: #3557DF;
     --hair:      rgba(16,15,12,.14);
     --hair-strong: rgba(16,15,12,.24);
     --glow:      0;
@@ -187,8 +191,11 @@
     letter-spacing: -0.035em; text-wrap: balance; line-height: 0.94;
   }
   .hero h1 .accent {
-    font-style: normal; font-weight: 800;color:var(--ember);-webkit-text-fill-color:currentColor;background:none;
+    font-style: normal; font-weight: 800;
   }
+  /* the two processes the page is about, in the colors it gives them all the way down */
+  .hero h1 .is-nsdr { color: var(--nsdr-ink); white-space: nowrap; }
+  .hero h1 .is-sleep { color: var(--sleep-ink); }
   .hero__sub { margin-top: 1.8rem; font-size: clamp(1.1rem, .95rem + .7vw, 1.4rem); color: var(--fg-dim); max-width: 42rem; line-height: 1.55; text-wrap: pretty; }
   .hero__sub b { color: var(--fg); font-weight: 500; }
   .hero__meta { margin-top: 2.6rem; display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
@@ -236,6 +243,7 @@
   .grade { display: inline-flex; align-items: center; gap: .45rem; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.6rem); letter-spacing:0.01em; text-transform:none; padding: .22rem .55rem; border-radius: 5px; border: 1px solid var(--hair-strong); color: var(--fg-dim); white-space: nowrap; }
   .grade::before { content: ""; width: 6px; height: 6px; border-radius: 2px; flex: 0 0 auto; }
   :lang(ru) .grade { white-space: normal; max-width: 100%; text-align: left; }
+  @media (max-width: 480px) { .grade { white-space: normal; max-width: 100%; text-align: left; } }
   .grade.g-strong::before { background: var(--real); }
   .grade.g-mod::before    { background: var(--scripture); }
   .grade.g-weak::before   { background: var(--counterfeit); }
@@ -291,7 +299,7 @@
   /* ============================================================
      MOVEMENT 03 — glymphatic power-wash
      ============================================================ */
-  .glymph { display: grid; grid-template-columns: 1fr; gap: 2.2rem; align-items: start; }
+  .glymph { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.2rem; align-items: start; }
   @media (min-width: 900px) {
     .glymph { grid-template-columns: 1.15fr 1fr; gap: 3rem; }
     .glymph > .panel:first-child { position: sticky; top: 2rem; }
@@ -425,22 +433,35 @@
 
   .breath { display: grid; place-items: center; gap: 1.4rem; text-align: center; padding: 1rem 0; }
   .breath__stage { position: relative; width: 220px; height: 220px; display: grid; place-items: center; }
+  .breath .figtag { color: var(--fg-dim); }
   .breath__ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--nsdr) 55%, transparent); }
   .breath__core {
     width: 76px; height: 76px; border-radius: 50%;
     background: radial-gradient(circle at 50% 40%, color-mix(in srgb,var(--nsdr) 85%, transparent), color-mix(in srgb,var(--sleep) 60%, transparent));
-    animation: breathe 11s ease-in-out 1; box-shadow: 0 0 calc(40px * var(--glow)) color-mix(in srgb,var(--nsdr) 60%, transparent);
+    box-shadow: 0 0 calc(40px * var(--glow)) color-mix(in srgb,var(--nsdr) 60%, transparent);
   }
-  .breath__halo { position: absolute; width: 76px; height: 76px; border-radius: 50%; border: 1px solid color-mix(in srgb,var(--nsdr) 70%, transparent); animation: breathe 11s ease-in-out 1; }
+  .breath__halo { position: absolute; width: 76px; height: 76px; border-radius: 50%; border: 1px solid color-mix(in srgb,var(--nsdr) 70%, transparent); }
+  /* The circle is the instruction, so it loops for as long as it can be seen. Circle and
+     words hang on the same class (assets/in-view.js), so they start on the same frame. */
+  .breath__pace.in-view :is(.breath__core, .breath__halo) { /* sweep:keep a tool, not decoration */ animation: breathe 11s ease-in-out infinite; }
   @keyframes breathe {
     0%   { transform: scale(1);   }   /* inhale start */
     36%  { transform: scale(2.5); }   /* ~4s in */
     50%  { transform: scale(2.5); }   /* brief hold */
     100% { transform: scale(1);   }   /* ~5-6s out (longer exhale) */
   }
-  .breath__word { position: relative; font-family: "JetBrains Mono", "JetBrains Mono Fallback", monospace; font-size:max(12px,.66rem); letter-spacing:0.01em; text-transform:none; color: var(--fg-dim); }
-  .breath__word b { display: block; }
-  .breath__cap { font-size: .88rem; color: var(--fg-dim); max-width: 26ch; }
+  .breath__pace { display: grid; justify-items: center; gap: 1.1rem; margin-bottom: .9rem; }
+  .breath__word { display: grid; justify-items: center; font-size: 1.05rem; line-height: 1.3; color: var(--fg); }
+  .breath__word b { grid-area: 1 / 1; font-weight: 500; }
+  .breath__word :is(.w-in, .w-hold, .w-out) { opacity: 0; }
+  .breath__pace.in-view .w-rest { /* sweep:keep */ opacity: 0; }
+  .breath__pace.in-view .w-in { animation: w-in 11s linear infinite; }
+  .breath__pace.in-view .w-hold { animation: w-hold 11s linear infinite; }
+  .breath__pace.in-view .w-out { animation: w-out 11s linear infinite; }
+  @keyframes w-in { 0%, 34% { opacity: 1; } 36.5%, 97% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes w-hold { 0%, 36% { opacity: 0; } 38.5%, 48% { opacity: 1; } 50.5%, 100% { opacity: 0; } }
+  @keyframes w-out { 0%, 50% { opacity: 0; } 52.5%, 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+  .breath__cap { font-size: .95rem; color: var(--fg-dim); max-width: 32ch; margin-inline: auto; }
 
   /* ============================================================
      FOOTER
@@ -484,7 +505,8 @@
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration: .001s !important; animation-iteration-count: 1 !important; scroll-behavior: auto; }
     .r { opacity: 1; transform: none; transition: none; }
-    .wave-flow, .neuron, .csf-flow, .waste, .breath__core, .breath__halo, .scrollcue span { animation: none; }
+    .wave-flow, .neuron, .csf-flow, .waste, .breath__pace *, .scrollcue span { animation: none !important; }
+    .breath__pace .w-rest { opacity: 1 !important; }
     .draw { stroke-dashoffset: 0; }
   }
 </style>
@@ -581,13 +603,14 @@ p,li,dd,figcaption{text-wrap:pretty}
 <meta property="og:description" content="Two different processes hide under a single word. One restores you in twenty minutes with your eyes closed.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="See Harder">
-<meta property="og:title" content="anatomy-of-rest">
+<meta property="og:title" content="The Anatomy of Rest" data-ru-content="Анатомия отдыха">
 <meta property="og:url" content="https://seeharder.com/anatomy-of-rest/">
 <meta property="og:image" content="https://seeharder.com/og/anatomy-of-rest.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script src="/assets/no-orphans.js" defer></script>
+<script src="/assets/in-view.js" defer></script>
 <script>document.documentElement.classList.add("kit-js")</script>
 <link rel="stylesheet" href="/assets/kit.css">
 <style id="cyrillic-pairs">
@@ -618,7 +641,7 @@ p,li,dd,figcaption{text-wrap:pretty}
   <div class="hero__grad"></div>
   <div class="hero__inner wrap">
     <p data-ru="Анатомия отдыха &nbsp;·&nbsp; Нейронаука ⟡ Писание" data-ru-src="298be23c6d" class="eyebrow">The Anatomy of Rest &nbsp;·&nbsp; Neuroscience ⟡ Scripture</p>
-    <h1 data-ru="Отдых — это не <span class=&quot;accent&quot;>что-то одно.</span>" data-ru-src="e8ac9083f8">Rest is not <span class="accent">one thing.</span></h1>
+    <h1 data-ru="Отдых — это не <span class=&quot;accent is-nsdr&quot;>что-то</span> <span class=&quot;accent is-sleep&quot;>одно.</span>" data-ru-src="b643b68a4b">Rest is not <span class="accent is-nsdr">one</span> <span class="accent is-sleep">thing.</span></h1>
     <p data-ru="Под одним словом прячутся два разных процесса. Один восстанавливает тебя за двадцать минут с закрытыми глазами. Другой чистит мозг, пока ты спишь, — и <b>его работу не сделает ничто другое.</b> А почти всё, что мы называем «отдыхом», не делает ни того ни другого." data-ru-src="feba0727fc" class="hero__sub">Two different processes hide under a single word. One restores you in twenty minutes with your eyes closed. The other cleans your brain while you sleep, and <b>nothing else can do its job.</b> Most of what we call "rest" does neither.</p>
     <div class="hero__meta">
       <span data-ru="<span class=&quot;dot&quot; style=&quot;background:var(--nsdr)&quot;></span>Глубокий отдых без сна" data-ru-src="8403309fe1" class="chip"><span class="dot" style="background:var(--nsdr)"></span>Non-sleep deep rest</span>
@@ -1205,17 +1228,17 @@ p,li,dd,figcaption{text-wrap:pretty}
       <div class="breath r">
         <div class="panel" style="width:100%">
           <div class="panel__cap"><span data-ru="Тренажёр долгого выдоха" data-ru-src="76539c57c2" class="panel__title">Extended-exhale pacer</span><span data-ru="4 вдох · 6 выдох" data-ru-src="58e4e52cb0" class="figtag">4 in · 6 out</span></div>
-          <div class="breath__stage">
+          <div class="breath__pace" data-inview aria-hidden="true"><div class="breath__stage">
             <div class="breath__ring"></div>
             <div class="breath__halo"></div>
             <div class="breath__core"></div>
           </div>
-          <div class="breath__word" id="breathWord"><b data-ru="Дыши вместе с ним" data-ru-src="0be1c96f86">Breathe with it</b></div>
+          <div class="breath__word"><b class="w-rest" data-ru="Дыши вместе с ним" data-ru-src="0be1c96f86">Breathe with it</b><b class="w-in" data-ru="Вдох" data-ru-src="75b7779576">Breathe in</b><b class="w-hold" data-ru="Пауза" data-ru-src="8e685d5409">Hold</b><b class="w-out" data-ru="Медленный выдох" data-ru-src="b3a0b44c23">Breathe out, slowly</b></div></div>
           <p data-ru="Рычаг — долгий выдох. Если выдох длиннее вдоха, нервная система смещается к отдыху — это самый быстрый путь внутрь." data-ru-src="dde2dfa62e" class="breath__cap">The long exhale is the lever. Making the out-breath longer than the in-breath tips the nervous system toward rest: the fastest way in.</p>
           <div style="margin-top:1.1rem;display:flex;justify-content:center">
             <span data-ru="Дыхание с удлинённым выдохом · подтверждено РКИ" data-ru-src="3115520e21" class="grade g-strong">Extended-exhale breathing · RCT-backed</span>
           </div>
-          <p data-ru="Стэнфордское исследование 2023 года (Balban et&nbsp;al.) показало: пять минут в день «циклического вздоха» с удлинённым выдохом лучше, чем квадратное дыхание <em>и</em> медитация осознанности, успокаивали настроение и замедляли дыхание." data-ru-src="9d7a83032c" class="breath__cap" style="margin-top:.7rem;font-size:.72rem;font-family:'JetBrains Mono', 'JetBrains Mono Fallback',monospace;color:var(--fg-faint)">A 2023 Stanford trial (Balban et&nbsp;al.) found five minutes a day of exhale-extended "cyclic sighing" beat box-breathing <em>and</em> mindfulness for calming mood and slowing the breath.</p>
+          <p data-ru="Стэнфордское исследование 2023 года (Balban et&nbsp;al.) показало: пять минут в день «циклического вздоха» с удлинённым выдохом лучше, чем квадратное дыхание <em>и</em> медитация осознанности, успокаивали настроение и замедляли дыхание." data-ru-src="9d7a83032c" class="breath__cap" style="margin-top:.9rem;font-size:.84rem;line-height:1.55">A 2023 Stanford trial (Balban et&nbsp;al.) found five minutes a day of exhale-extended "cyclic sighing" beat box-breathing <em>and</em> mindfulness for calming mood and slowing the breath.</p>
         </div>
       </div>
     </div>
@@ -1267,7 +1290,7 @@ p,li,dd,figcaption{text-wrap:pretty}
   /* Strings this script writes itself. The Russian page (/anatomy-of-rest/ru/) is generated
      with data-lang="ru"; everything else on it is baked in by tools/build-ru.py. */
   var RU = document.documentElement.getAttribute("data-lang") === "ru";
-  var TR = { "Sections": "Разделы", "Inhale": "Вдох", "Hold": "Пауза", "Exhale — slow": "Выдох — медленно" };
+  var TR = { "Sections": "Разделы" };
   function TXT(s) { return (RU && TR[s]) || s; }
 
   // CSS handles reduced motion for CSS animations; SMIL (animateMotion / animateTransform)
@@ -1449,16 +1472,6 @@ p,li,dd,figcaption{text-wrap:pretty}
     if (!reduce) raf = requestAnimationFrame(loop);
   }
 
-  /* ---------- breathing label sync (in/out) ---------- */
-  var bw = document.getElementById("breathWord");
-  if (bw && !reduce) {
-    var CYCLE = 11000, phase = -1;
-    setInterval(function () {
-      var m = (performance.now() % CYCLE) / CYCLE; // 0..1
-      var label = m < 0.36 ? "Inhale" : (m < 0.5 ? "Hold" : "Exhale — slow");
-      if (label !== phase) { bw.innerHTML = "<b>" + TXT(label) + "</b>"; phase = label; }
-    }, 250);
-  }
 })();
 </script>
 <nav class="kit-foot" aria-label="Site" data-ru-aria-label="Сайт"><a href="/" data-ru="Все исследования" data-ru-src="abfe466fff" data-ru-href="/ru/">All studies</a><a href="mailto:hello@seeharder.com?subject=The%20Anatomy%20of%20Rest" data-ru="Вопросы или замечания? Напишите мне" data-ru-src="6d52b4647b" data-ru-href="mailto:hello@seeharder.com?subject=%D0%90%D0%BD%D0%B0%D1%82%D0%BE%D0%BC%D0%B8%D1%8F%20%D0%BE%D1%82%D0%B4%D1%8B%D1%85%D0%B0">Questions or concerns? Send a note</a></nav>

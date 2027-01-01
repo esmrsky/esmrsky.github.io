@@ -37,12 +37,12 @@ EN_NAMES = {
     "the-return-new": "Out of the Spiral", "everything-mid": "Everything’s Mid", "tuned": "Tuned",
     "one-shape": "One Shape · Many Wells",
     "hardened-and-tested": "Hardened. Tested.", "vengeance": "Vengeance", "jealous-god": "Jealous",
-    "be-filled": "The Living Spring",
+    "be-filled": "The Living Spring", "fear-of-god": "The Fear of the LORD",
     "father-inside-time/lesson-2": "Unchanging, Not Unmoved",
 }
 RU_NAMES = {
     "ecclesia": "Экклесия", "faith": "Вера", "the-word": "Слово", "hardened-and-tested": "Ожесточён. Испытан.",
-    "vengeance": "Отмщение", "spirit-soul-body": "Дух · Душа · Тело", "one-shape": "Одна форма · много колодцев",
+    "vengeance": "Отмщение", "fear-of-god": "Страх Господень", "spirit-soul-body": "Дух · Душа · Тело", "one-shape": "Одна форма · много колодцев",
 }
 
 

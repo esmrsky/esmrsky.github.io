@@ -521,15 +521,15 @@ section.s.room{background:radial-gradient(circle 820px at 76% 0,color-mix(in srg
 /* staying: everything but the phrase goes dark, and a lamp breathes */
 .reader.staying .where,.reader.staying .pr-bar,.reader.staying .wander,.reader.staying .pr-ctrl>:not(.stay-btn){opacity:.12;transition:opacity .6s var(--ease)}
 .reader .where,.reader .pr-bar,.reader .pr-ctrl>*{transition:opacity .6s var(--ease)}
-.lamp{position:absolute;right:clamp(18px,4vw,56px);top:clamp(28px,5vw,64px);width:44px;height:44px;border-radius:50%;background:radial-gradient(closest-side circle,rgba(240,200,120,.9),rgba(240,200,120,.35) 45%,rgba(240,200,120,.08) 75%,transparent);opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
+.lamp{position:absolute;right:clamp(18px,4vw,56px);top:clamp(28px,5vw,64px);width:44px;height:44px;border-radius:50%;background:radial-gradient(closest-side circle,rgba(240,200,120,.9),rgba(240,200,120,.35) 45%,rgba(240,200,120,.08) 75%,transparent);opacity:0;transition:opacity .6s var(--ease),scale 1.6s var(--ease);pointer-events:none}
 .reader.staying .lamp{opacity:1}
-@media (prefers-reduced-motion: no-preference){.reader.staying .lamp{animation:breathe 9s ease-in-out 1}}
+@media (prefers-reduced-motion: no-preference){.reader.staying .lamp{/* sweep:keep the lamp keeps you company for as long as you stay */animation:breathe 9s ease-in-out infinite}.reader:not(.in-view) .lamp{animation-play-state:paused}}
 @keyframes breathe{0%,100%{scale:.75;opacity:.55}45%{scale:1.25;opacity:1}}
 .stay-note{font-family:var(--sans);font-size:.88rem;line-height:1.5;color:#cdbb98;margin:14px 0 0;max-width:48ch}
 .reader.staying .stay-note{opacity:1}
 /* the second step: the words put down, the lamp lit */
 .reader.resting .lamp{opacity:1}
-@media (prefers-reduced-motion: no-preference){.reader.resting .lamp{animation:breathe 9s ease-in-out 1}.reader.rested .lamp{animation:none;scale:1.25}}
+@media (prefers-reduced-motion: no-preference){.reader.resting .lamp{/* sweep:keep until the quiet minutes are over */animation:breathe 9s ease-in-out infinite}.reader:not(.in-view) .lamp{animation-play-state:paused}.reader.rested .lamp{animation:none;scale:1.25}}
 .rest{margin:auto 0;padding:24px 0 8px;max-width:40ch}
 @media (prefers-reduced-motion: no-preference){.rest.in{animation:phrasein .8s var(--ease) both}}
 .rest-q{font-size:clamp(1.4rem,1.1rem + 1.4vw,2.2rem);line-height:1.3;font-weight:330;font-style:italic;color:#f6efe1;margin:0 0 18px}
@@ -738,6 +738,7 @@ h1,h2,h3{text-wrap:balance}
 p,li,dd,figcaption{text-wrap:pretty}
 </style>
 <script src="/assets/no-orphans.js" defer></script>
+<script src="/assets/in-view.js" defer></script>
 <script>document.documentElement.classList.add("kit-js")</script>
 <link rel="stylesheet" href="/assets/kit.css">
 <script src="/assets/kit.js" defer></script>
@@ -953,7 +954,7 @@ p,li,dd,figcaption{text-wrap:pretty}
       </div>
       <div class="passages esv-skip" role="group" aria-label="Выбери отрывок"><button type="button" class="passage" data-ref="Пс. 22:1-6" data-label="Пс. 22" aria-pressed="false"><b>Пс. 22</b><span>Пастырь — для читателя, который ни в чём не нуждается и редко это чувствует.</span></button><button type="button" class="passage" data-ref="Пс. 138:1-12" data-label="Пс. 138:1–12" aria-pressed="false"><b>Пс. 138:1–12</b><span>Узнан до конца — и всё равно не оставлен.</span></button><button type="button" class="passage" data-ref="Zephaniah 3:14-17" data-label="Соф. 3:14–17" aria-pressed="false"><b>Соф. 3:14–17</b><span>Он поёт над тобой. Ты можешь остановиться.</span></button><button type="button" class="passage" data-ref="Isaiah 43:1-4" data-label="Ис. 43:1–4" aria-pressed="false"><b>Ис. 43:1–4</b><span>Назван по имени, дорог, любим — раньше, чем что-либо заработал.</span></button><button type="button" class="passage" data-ref="John 15:9-15" data-label="Ин. 15:9–15" aria-pressed="false"><b>Ин. 15:9–15</b><span>Слугам ничего не говорят; друзьям говорят всё. Останься здесь.</span></button><button type="button" class="passage" data-ref="Ephesians 3:14-19" data-label="Еф. 3:14–19" aria-pressed="false"><b>Еф. 3:14–19</b><span>Укоренён в любви, слишком широкой, чтобы её измерить.</span></button></div>
       <div class="pr-start"><button type="button" class="btn primary" id="prBegin" disabled>Войти</button><span class="note" style="color:#a99d89">Сначала выбери отрывок. Он откроется в переводе, выбранном вверху.</span></div>
-      <div class="reader esv-skip" id="reader" hidden aria-live="polite"></div>
+      <div class="reader esv-skip" id="reader" data-inview="any" hidden aria-live="polite"></div>
     </div>
   </div>
 </section>
