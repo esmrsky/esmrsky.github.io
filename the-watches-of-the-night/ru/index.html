@@ -46,7 +46,7 @@
   --counterfeit-2:#c026d3;
   --ink:#0a0a14;
   --mist:rgba(255,255,255,.66);
-  --mist-dim:rgba(255,255,255,.42);
+  --mist-dim:rgba(255,255,255,.62);
   --hair:rgba(255,255,255,.12);
 
   --display:"Fraunces", "Fraunces Fallback",Georgia,serif;
@@ -94,7 +94,7 @@ p,li{text-wrap:pretty}
 /* Below ~1300px the 78px clock column would reach into the text gutter
    (wrap = 1180px + 34px padding) — slim it so the line + time stay inside
    the padding, and only give up the signature entirely on small screens. */
-@media(max-width:1300px){.clock{width:28px}.clock-time{margin-top:14px;font-size:.62rem}}
+@media(max-width:1300px){.clock{width:28px}.clock-time{margin-top:14px;font-size:0.8125rem}}
 @media(max-width:820px){.clock{display:none}}
 
 /* ---------- Layout shells ---------- */
@@ -110,13 +110,14 @@ section{position:relative;z-index:1;padding:min(15vh,140px) 0}
 .b-rest{background:linear-gradient(180deg,#231b52,#2c2159)}
 .b-peace{background:linear-gradient(180deg,#2c2159,#243a52)}
 .b-fake{background:linear-gradient(180deg,#0a0810,#070409)}
-.b-sacred{background:linear-gradient(180deg,#2a2352,#5b4a86 55%,#c68b6a)}
+/* the sunrise starts below the last line, so every line sits on dusk */
+.b-sacred{background:linear-gradient(180deg,#2a2352,#54457d 64%,#75506f calc(100% - 190px),#c68b6a);padding-bottom:210px!important}
 .b-practice{background:linear-gradient(180deg,#c68b6a,#e6a878)}
 .b-dawn{background:linear-gradient(180deg,#e6a878,#f6c77a 45%,#f8dda6)}
 
 /* ---------- Type ---------- */
 .eyebrow{
-  font-family:var(--util);font-size:max(12px,.74rem);font-weight:600;
+  font-family:var(--util);font-size:0.8125rem;font-weight:600;
   letter-spacing:0.01em;text-transform:none;color:var(--teal);
   display:flex;align-items:center;gap:14px;margin-bottom:26px;
 }
@@ -145,6 +146,9 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
   box-shadow:0 0 90px 20px rgba(233,230,214,.2),inset -22px -14px 44px rgba(20,20,40,.55);
   animation:moondrift 26s ease-in-out infinite;z-index:1;
 }
+/* phones: the moon rises above the title, so it never covers a word. Russian runs wider, so it moves over there too */
+html[lang="ru"] .moon{right:-2%;width:min(21vw,340px)}
+@media(max-width:720px){.moon,html[lang="ru"] .moon{top:3vh;right:auto;left:20px;width:min(18vw,9vh);box-shadow:0 0 40px 6px rgba(233,230,214,.2),inset -6px -4px 12px rgba(20,20,40,.55)}}
 .moon::after{content:"";position:absolute;inset:0;border-radius:50%;
   background:radial-gradient(circle at 62% 60%,transparent 60%,rgba(80,80,110,.35) 61% 64%,transparent 65%),
   radial-gradient(circle at 40% 74%,transparent 72%,rgba(80,80,110,.3) 73% 75%,transparent 76%),
@@ -152,13 +156,13 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
   mix-blend-mode:multiply;opacity:.7}
 @keyframes moondrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
 .hero-lang{position:absolute;top:18px;left:0;right:0;z-index:3;max-width:var(--maxw);margin:0 auto;padding:0 34px;display:flex;justify-content:flex-end}
-.lang-switch{display:inline-flex;font-family:var(--util);font-size:max(12px,.72rem);letter-spacing:0.01em;text-transform:none}
+.lang-switch{display:inline-flex;font-family:var(--util);font-size:0.8125rem;letter-spacing:0.01em;text-transform:none}
 .lang-opt{padding:0 5px;color:var(--mist-dim);text-decoration:none;transition:color .25s var(--kit-ease,cubic-bezier(.23,1,.32,1))}
 @media (hover:hover) and (pointer:fine){.lang-opt:hover{color:var(--gold)}}
 .lang-opt[aria-current="page"]{color:#fff;font-weight:600;pointer-events:none}
 .lang-opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (pointer:coarse){.lang-opt{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0}}
-.hero-mark{font-family:var(--util);font-size:.76rem;letter-spacing:0.01em;text-transform:none;
+.hero-mark{font-family:var(--util);font-size:0.875rem;letter-spacing:0.01em;text-transform:none;
   color:var(--mist-dim);margin-bottom:34px}
 .hero h1{font-size:clamp(3rem,10vw,8.2rem)}
 .hero h1 .glow{color:#fff;text-shadow:none}
@@ -166,7 +170,7 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 .hero-sub{margin-top:38px;display:flex;flex-wrap:wrap;gap:30px 54px;align-items:flex-end}
 .hero-sub p{max-width:40ch;color:var(--mist);font-weight:300;font-size:1.12rem}
 .scrollcue{margin-top:60px;display:inline-flex;align-items:center;gap:14px;
-  font-family:var(--util);font-size:max(12px,.72rem);letter-spacing:0.01em;text-transform:none;color:var(--mist-dim)}
+  font-family:var(--util);font-size:0.8125rem;letter-spacing:0.01em;text-transform:none;color:var(--mist-dim)}
 .scrollcue .line{width:46px;height:1px;background:var(--mist-dim);position:relative;overflow:hidden}
 .scrollcue .line::after{content:"";position:absolute;inset:0;width:40%;background:var(--teal);
   animation:cue 2.4s ease-in-out infinite}
@@ -198,8 +202,8 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 @media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.24);background:#182046}}
 .card .ic{width:34px;height:34px;color:var(--teal);margin-bottom:20px}
 .card h3{margin-bottom:10px}
-.card p{color:var(--mist);font-size:.98rem;font-weight:300}
-.card .tag{font-family:var(--util);font-size:max(12px,.68rem);letter-spacing:0.01em;text-transform:none;
+.card p{color:var(--mist);font-size:1rem;font-weight:300}
+.card .tag{font-family:var(--util);font-size:0.8125rem;letter-spacing:0.01em;text-transform:none;
   color:var(--mist);display:block;margin-bottom:14px}
 
 /* stat row */
@@ -218,7 +222,7 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 .figure{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--hair);
   background:radial-gradient(120% 120% at 50% 0%,rgba(45,212,191,.08),transparent 60%),rgba(6,8,20,.5);
   min-height:340px;display:flex;align-items:center;justify-content:center;padding:18px}
-.figure .cap{position:absolute;left:18px;bottom:14px;font-family:var(--util);font-size:max(12px,.68rem);
+.figure .cap{position:absolute;left:18px;bottom:14px;font-family:var(--util);font-size:0.875rem;
   letter-spacing:0.01em;text-transform:none;color:var(--mist-dim)}
 
 /* ---------- Section I glymphatic ---------- */
@@ -239,8 +243,8 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 /* ---------- Section II brainwaves + hypnogram ---------- */
 .waves{display:flex;flex-direction:column;gap:18px;width:100%}
 .wrow{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:16px}
-.wrow .lbl{font-family:var(--util);font-size:max(12px,.72rem);letter-spacing:.1em;color:var(--mist)}
-.wrow .lbl small{display:block;color:var(--mist-dim);font-size:max(12px,.62rem);letter-spacing:.04em}
+.wrow .lbl{font-family:var(--util);font-size:0.8125rem;letter-spacing:.1em;color:var(--mist)}
+.wrow .lbl small{display:block;color:var(--mist-dim);font-size:0.8125rem;letter-spacing:.04em}
 .wsvg{width:100%;height:46px}
 .wline{fill:none;stroke-width:2.4;stroke-linecap:round}
 .dash{stroke-dasharray:520;animation:draw 3.6s linear infinite}
@@ -264,7 +268,7 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
   background:linear-gradient(90deg,var(--teal),var(--coral),var(--dream));
   animation:press 12s ease-in-out infinite}
 @keyframes press{0%{transform:scaleX(.06)}70%{transform:scaleX(1)}72%{transform:scaleX(.1)}100%{transform:scaleX(.06)}}
-.plabels{display:flex;justify-content:space-between;font-family:var(--util);font-size:max(12px,.68rem);
+.plabels{display:flex;justify-content:space-between;font-family:var(--util);font-size:0.8125rem;
   color:var(--mist-dim);margin-top:10px;letter-spacing:.08em}
 
 /* ---------- Section V rest types ---------- */
@@ -325,8 +329,8 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 .nerve-two .n{border-radius:14px;padding:22px;border:1px solid var(--hair)}
 .nerve-two .symp{background:rgba(255,61,129,.06);border-color:rgba(255,61,129,.25)}
 .nerve-two .para{background:rgba(45,212,191,.06);border-color:rgba(45,212,191,.25)}
-.nerve-two .h{font-family:var(--util);font-size:max(12px,.72rem);letter-spacing:0.01em;text-transform:none;margin-bottom:12px}
-.nerve-two .symp .h{color:var(--counterfeit)}.nerve-two .para .h{color:var(--teal)}
+.nerve-two .h{font-family:var(--util);font-size:0.8125rem;letter-spacing:0.01em;text-transform:none;margin-bottom:12px}
+.nerve-two .symp .h{color:#ff7aa9}.nerve-two .para .h{color:var(--teal)}
 
 /* ---------- Section VII counterfeits ---------- */
 .b-fake h2{color:#fff}
@@ -343,13 +347,13 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 @keyframes flicker{0%,92%,100%{opacity:1}94%{opacity:.35}96%{opacity:1}98%{opacity:.5}}
 .crow .real{color:var(--glacier)}
 .chead{background:rgba(255,61,129,.06)!important}
-.chead>div{font-family:var(--util);font-size:max(12px,.7rem);letter-spacing:0.01em;text-transform:none;color:var(--mist-dim);padding:16px 24px}
+.chead>div{font-family:var(--util);font-size:0.8125rem;letter-spacing:0.01em;text-transform:none;color:var(--mist-dim);padding:16px 24px}
 @media(max-width:720px){
   .crow{grid-template-columns:1fr}
   .chead{display:none}
   .crow>div{border-top:1px solid rgba(255,255,255,.08)}
-  .crow .fake::before{content:"Feels like rest — ";color:var(--mist-dim);font-family:var(--util);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
-  .crow .real::before{content:"But actually — ";color:var(--mist-dim);font-family:var(--util);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+  .crow .fake::before{content:"Feels like rest — ";color:var(--mist-dim);font-family:var(--util);font-size:0.8125rem;letter-spacing:.1em;text-transform:uppercase}
+  .crow .real::before{content:"But actually — ";color:var(--mist-dim);font-family:var(--util);font-size:0.8125rem;letter-spacing:.1em;text-transform:uppercase}
 }
 
 /* ---------- Section VIII sacred ---------- */
@@ -358,8 +362,8 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 .b-sacred .lede{color:rgba(255,250,239,.85)}
 .verse{background:rgba(250,245,234,.9);color:#2a2140;border-radius:20px;padding:34px 34px 30px;
   position:relative;box-shadow:0 30px 70px -30px rgba(0,0,0,.5)}
-.verse .ref{font-family:var(--util);font-size:max(12px,.7rem);letter-spacing:0.01em;text-transform:none;
-  color:#a98b52;margin-bottom:16px}
+.verse .ref{font-family:var(--util);font-size:0.8125rem;letter-spacing:0.01em;text-transform:none;
+  color:#745b2c;margin-bottom:16px}
 .verse .text{font-family:var(--display);font-size:1.34rem;line-height:1.34;font-style:italic;font-weight:340;color:#241d38}
 .verse .note{margin-top:16px;color:#5b5270;font-size:.92rem;font-weight:300}
 .verse-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:52px}
@@ -370,10 +374,10 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 
 /* ---------- Section IX practice ---------- */
 .b-practice{color:#2a2038}
-.b-practice .eyebrow{color:#6b4a2c}
-.b-practice .eyebrow .num{color:rgba(42,32,56,.5)}
+.b-practice .eyebrow{color:#3e2b19}
+.b-practice .eyebrow .num{color:#2a2038}
 .b-practice h2{color:#241a30}
-.b-practice .lede{color:rgba(42,32,56,.72)}
+.b-practice .lede{color:#2a2038}
 .plist{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:720px){.plist{grid-template-columns:1fr}}
 .pitem{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.4);
@@ -398,18 +402,18 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 .b-dawn h2{color:#3a2410}
 .b-dawn .verse-close{font-family:var(--display);font-style:italic;font-weight:340;
   font-size:clamp(1.6rem,4vw,2.8rem);line-height:1.28;max-width:20ch;margin:0 auto;color:#4a2f16}
-.b-dawn .ref-close{font-family:var(--util);font-size:.76rem;letter-spacing:0.01em;text-transform:none;
-  color:#8a5a2c;margin-top:26px}
+.b-dawn .ref-close{font-family:var(--util);font-size:0.8125rem;letter-spacing:0.01em;text-transform:none;
+  color:#5f3e1e;margin-top:26px}
 
 /* ---------- footer ---------- */
 footer{background:#3a2410;color:#e9c99a;padding:60px 0 46px;position:relative;z-index:1}
 footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:flex-start}
 footer .mark{font-family:var(--display);font-size:1.3rem;font-style:italic}
 footer .cols{display:flex;gap:60px;flex-wrap:wrap}
-footer h4{font-family:var(--util);font-size:max(12px,.7rem);letter-spacing:0.01em;text-transform:none;color:#c99a6a;margin-bottom:14px}
-footer p,footer li{font-size:.86rem;color:#d9b98a;font-weight:300;list-style:none;line-height:1.9}
+footer h4{font-family:var(--util);font-size:0.8125rem;letter-spacing:0.01em;text-transform:none;color:#c99a6a;margin-bottom:14px}
+footer p,footer li{font-size:0.875rem;color:#d9b98a;font-weight:300;list-style:none;line-height:1.9}
 footer .disclaimer{width:100%;border-top:1px solid rgba(233,201,154,.18);margin-top:36px;padding-top:24px;
-  font-size:.78rem;color:#b78e60;max-width:80ch;font-weight:300}
+  font-size:0.875rem;color:#b78e60;max-width:80ch;font-weight:300}
 
 /* reduced motion */
 @media(prefers-reduced-motion:reduce){
@@ -434,7 +438,7 @@ footer .disclaimer{width:100%;border-top:1px solid rgba(233,201,154,.18);margin-
 /* references printed on the paper cards and the dawn band answer in those surfaces' own ink */
 .verse{--sr-accent-ink:#241d38}
 .b-dawn{--sr-accent-ink:#3a2410}
-footer .foot-pick{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--util);font-size:max(12px,.7rem);letter-spacing:0.01em;text-transform:none;color:#c99a6a}
+footer .foot-pick{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--util);font-size:0.8125rem;letter-spacing:0.01em;text-transform:none;color:#c99a6a}
 footer .foot-pick .esv-pick-menu{top:auto;bottom:calc(100% + 8px);left:0;right:auto;text-transform:none;letter-spacing:0}
 .esv-ref{position:relative;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;transition:color var(--sr-t) var(--sr-ease),text-decoration-color var(--sr-t) var(--sr-ease)}
 .esv-ref::after{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}
@@ -449,7 +453,7 @@ footer .foot-pick .esv-pick-menu{top:auto;bottom:calc(100% + 8px);left:0;right:a
 .esv-pick-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:80;display:block;min-width:264px;max-height:min(62dvh,440px);overflow-y:auto;padding:6px;border:1px solid var(--sr-line);border-radius:var(--sr-r);background:var(--sr-panel);color:var(--sr-ink);box-shadow:var(--sr-drop);opacity:1;transition:opacity var(--sr-t) var(--sr-ease),display var(--sr-t) allow-discrete}
 .esv-pick-menu[hidden]{display:none;opacity:0}
 @starting-style{.esv-pick-menu:not([hidden]){opacity:0}}
-.esv-pick-head{display:block;padding:8px 10px;margin-bottom:4px;border-bottom:1px solid var(--sr-line);color:var(--sr-ink3);font-family:var(--sr-display);font-size:.8rem;font-weight:600}
+.esv-pick-head{display:block;padding:8px 10px;margin-bottom:4px;border-bottom:1px solid var(--sr-line);color:var(--sr-ink3);font-family:var(--sr-display);font-size:0.8125rem;font-weight:600}
 .esv-pick-opt{display:flex;align-items:baseline;gap:10px;width:100%;min-height:44px;padding:9px 10px;border:0;border-radius:var(--sr-r3);background:none;color:var(--sr-ink2);text-align:left;cursor:pointer;transition:background-color var(--sr-t) var(--sr-ease),color var(--sr-t) var(--sr-ease)}
 .esv-pick-opt .code{flex:none;width:46px;color:var(--sr-ink);font-family:var(--sr-display);font-size:.84rem;font-weight:700}
 .esv-pick-opt .full{font-family:var(--sr-read);font-size:.95rem;line-height:1.3}
@@ -659,7 +663,7 @@ p,li,dd,figcaption{text-wrap:pretty}
         </div>
       </div>
       <div>
-        <p class="body reveal">Когда вы засыпаете, быстрые зубчатые волны бодрствования уступают место всё более медленным и высоким. <b style="color:var(--dream);font-weight:500">Дельта-волны</b> — большие медленные валы глубокого сна — это время, когда тело выполняет самый тяжёлый ремонт, а глимфатическое промывание работает сильнее всего.</p>
+        <p class="body reveal">Когда вы засыпаете, быстрые зубчатые волны бодрствования уступают место всё более медленным и высоким. <b style="color:#a596d8;font-weight:500">Дельта-волны</b> — большие медленные валы глубокого сна — это время, когда тело выполняет самый тяжёлый ремонт, а глимфатическое промывание работает сильнее всего.</p>
         <p class="body reveal" style="margin-top:16px">Потом, несколько раз за ночь, мозг возвращается к активности, близкой к бодрствованию, а тело лежит обездвиженным: это <b style="color:var(--teal);font-weight:500">БДГ-сон</b>, театр сновидений. Упустите вторую половину ночи — и вы упустите бо́льшую часть БДГ-сна. Поэтому сокращённый сон обходится дороже, чем можно судить по часам.</p>
         <div class="stats" style="margin-top:36px">
           <div class="stat"><div class="n">~90<span style="font-size:1.2rem">мин</span></div><div class="l">длина одного полного цикла сна</div></div>
@@ -735,12 +739,12 @@ p,li,dd,figcaption{text-wrap:pretty}
         <div class="pressure">
           <div class="pbar"><div class="pfill"></div></div>
           <div class="plabels"><span>бодрствование · давление низкое</span><span>сон · разрядка</span></div>
-          <div style="text-align:center;font-family:var(--util);font-size:.7rem;letter-spacing:.14em;color:var(--mist-dim);margin-top:14px">НАРАСТАЕТ ДАВЛЕНИЕ СНА (АДЕНОЗИН)</div>
+          <div style="text-align:center;font-family:var(--util);font-size:0.8125rem;letter-spacing:.14em;color:var(--mist-dim);margin-top:14px">НАРАСТАЕТ ДАВЛЕНИЕ СНА (АДЕНОЗИН)</div>
         </div>
       </div>
       <div>
         <h3 class="reveal">Процесс первый · часы</h3>
-        <p class="body reveal" style="margin-top:14px">Глубоко в мозге <b style="color:var(--amber);font-weight:500">супрахиазматическое ядро</b> держит ритм примерно в 24 часа и каждое утро сверяет его по дневному свету, попадающему в глаза. С наступлением темноты по его сигналу выделяется <b style="color:var(--dream);font-weight:500">мелатонин</b> — сигнал «сейчас ночь». Яркий свет в неподходящий час путает это сообщение: часы думают, что всё ещё день.</p>
+        <p class="body reveal" style="margin-top:14px">Глубоко в мозге <b style="color:var(--amber);font-weight:500">супрахиазматическое ядро</b> держит ритм примерно в 24 часа и каждое утро сверяет его по дневному свету, попадающему в глаза. С наступлением темноты по его сигналу выделяется <b style="color:#a596d8;font-weight:500">мелатонин</b> — сигнал «сейчас ночь». Яркий свет в неподходящий час путает это сообщение: часы думают, что всё ещё день.</p>
         <h3 class="reveal" style="margin-top:34px">Процесс второй · давление</h3>
         <p class="body reveal" style="margin-top:14px">С каждым часом бодрствования копится молекула под названием <b style="color:var(--coral);font-weight:500">аденозин</b>, а с ней — тяжёлая тяга ко сну. Сон её убирает. <b style="color:var(--teal);font-weight:500">Кофеин</b> не удаляет аденозин, он лишь блокирует рецепторы и прячет давление, пока оно не нахлынет снова.</p>
       </div>
@@ -800,7 +804,7 @@ p,li,dd,figcaption{text-wrap:pretty}
 <!-- ============ VII. THE COUNTERFEITS ============ -->
 <section class="band b-fake">
   <div class="wrap">
-    <div class="eyebrow reveal" style="color:var(--counterfeit)"><span class="num" style="color:rgba(255,255,255,.3)">04:44</span> — VII · Подделки</div>
+    <div class="eyebrow reveal" style="color:var(--counterfeit)"><span class="num" style="color:rgba(255,255,255,.62)">04:44</span> — VII · Подделки</div>
     <h2 class="reveal d1 section-head">Ложный рассвет. То, что <span class="fake-glow">надевает костюм</span> отдыха — и тихо забирает больше, чем даёт.</h2>
     <p class="lede reveal d2">Большая часть современного изнеможения — не от недостатка свободного времени. Она от свободного времени, потраченного на то, что <em>кажется</em> отдыхом, но держит нервную систему включённой.</p>
 
@@ -846,7 +850,7 @@ p,li,dd,figcaption{text-wrap:pretty}
   <div class="wrap">
     <div class="eyebrow reveal"><span class="num">05:30</span> — VIII · Священный порядок</div>
     <h2 class="reveal d1 section-head">Задолго до нейронауки древний текст вплёл отдых в само <em>устройство</em> мира — и прямо предупредил о поддельном мире.</h2>
-    <p class="lede reveal d2">Еврейское и христианское Писание не считают отдых наградой за окончание работы. Для них это ритм, встроенный в само творение, а мир — дар с совершенно особым источником. <span style="opacity:.7">(Стихи приводятся по Новому русскому переводу.)</span></p>
+    <p class="lede reveal d2">Еврейское и христианское Писание не считают отдых наградой за окончание работы. Для них это ритм, встроенный в само творение, а мир — дар с совершенно особым источником. <span style="opacity:.9">(Стихи приводятся по Новому русскому переводу.)</span></p>
 
     <div class="verse-grid">
       <div class="verse reveal">
@@ -873,8 +877,8 @@ p,li,dd,figcaption{text-wrap:pretty}
 
     <div style="margin-top:80px;text-align:center">
       <p class="pull reveal">«Придите ко Мне, все уставшие и обремененные, и Я <b>успокою</b> вас».</p>
-      <div class="ref-close reveal" style="font-family:var(--util);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-top:22px">Мф. 11:28</div>
-      <p class="body reveal" style="margin:30px auto 0;max-width:54ch;color:rgba(255,250,239,.82)">Что бы вы ни думали о его источнике, диагноз поразительно современен: на усталость, которую не исправить одним сном, отвечают не тем, чтобы <em>делать</em> больше, а тем, чтобы куда-то переложить груз. Отдых как сдача, а не достижение.</p>
+      <div class="ref-close reveal" style="font-family:var(--util);font-size:0.8125rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-top:22px">Мф. 11:28</div>
+      <p class="body reveal" style="margin:30px auto 0;max-width:54ch;color:rgba(255,250,239,.94)">Что бы вы ни думали о его источнике, диагноз поразительно современен: на усталость, которую не исправить одним сном, отвечают не тем, чтобы <em>делать</em> больше, а тем, чтобы куда-то переложить груз. Отдых как сдача, а не достижение.</p>
     </div>
   </div>
 </section>
@@ -911,7 +915,7 @@ p,li,dd,figcaption{text-wrap:pretty}
       </g></svg>
       <div class="sun"></div>
     </div>
-    <div class="eyebrow reveal" style="justify-content:center;color:#8a5a2c">Рассвет · Ночь позади</div>
+    <div class="eyebrow reveal" style="justify-content:center;color:#5f3e1e">Рассвет · Ночь позади</div>
     <p class="verse-close reveal d1">«Я лягу и с миром засну, потому что, Господи, только Ты даешь мне жить в безопасности».</p>
     <div class="ref-close reveal d2">Пс. 4:9</div>
     <p class="body reveal d2" style="margin:34px auto 0;max-width:50ch;color:rgba(58,36,16,.78);text-align:center">

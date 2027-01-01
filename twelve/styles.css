@@ -9,9 +9,10 @@ html {
   --surface: #12151c;
   --surface-raised: #181c25;
   --surface-soft: rgba(255, 255, 255, 0.045);
+  --hue: 64%; /* how much of a tribe's own color its small text keeps */
   --ink: #f6f1e8;
   --ink-soft: #c6c2ba;
-  --ink-faint: #969289;
+  --ink-faint: #aaa69d;
   --line: rgba(255, 255, 255, 0.105);
   --line-strong: rgba(255, 255, 255, 0.19);
   --brand: #e6b85c;
@@ -33,12 +34,13 @@ html {
   --surface: #fbfaf7;
   --surface-raised: #ffffff;
   --surface-soft: rgba(28, 29, 33, 0.045);
+  --hue: 42%;
   --ink: #1d1d20;
-  --ink-soft: #5f5e5a;
-  --ink-faint: #8b8982;
+  --ink-soft: #4c4b47;
+  --ink-faint: #56554f;
   --line: rgba(29, 29, 32, 0.11);
   --line-strong: rgba(29, 29, 32, 0.2);
-  --brand: #9b650c;
+  --brand: #80530a;
   --brand-ink: #fffaf0;
   --shadow: rgba(47, 41, 29, 0.14);
   --header: rgba(243, 240, 233, 0.82);
@@ -209,7 +211,7 @@ svg {
   border: 1px solid var(--line);
   border-radius: 999px;
   cursor: pointer;
-  font: 700 max(12px,0.72rem)/1 var(--sans);
+  font: 700 max(13px, 0.72rem)/1 var(--sans);
   letter-spacing: 0.04em;
   list-style: none;
   transition:color var(--duration-fast) var(--kit-ease,cubic-bezier(.23,1,.32,1)), border-color var(--duration-fast) var(--kit-ease,cubic-bezier(.23,1,.32,1)), background-color var(--duration-fast) var(--kit-ease,cubic-bezier(.23,1,.32,1)), box-shadow var(--duration-fast) var(--kit-ease,cubic-bezier(.23,1,.32,1));
@@ -270,7 +272,7 @@ svg {
   background: transparent;
   border: 1px solid transparent;
   cursor: pointer;
-  font: 700 max(12px,0.7rem)/1 var(--sans);
+  font: 700 max(13px, 0.7rem)/1 var(--sans);
   letter-spacing: 0.04em;
 }
 
@@ -347,7 +349,7 @@ svg {
   gap: 8px;
   margin: 0 0 18px;
   color: var(--brand);
-  font-size:max(12px,0.72rem);
+  font-size:max(13px, 0.72rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -572,7 +574,7 @@ h1 em {
 .wheel-center span {
   margin-top: 10px;
   color: var(--ink-faint);
-  font-size:max(12px,0.72rem);
+  font-size:max(13px, 0.72rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -589,7 +591,7 @@ h1 em {
   place-items: center;
   translate: -50% -50%;
   padding: 0;
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
   background: color-mix(in srgb, var(--surface-raised) 88%, var(--tribe-color) 12%);
   border: 1px solid color-mix(in srgb, var(--tribe-color) 48%, var(--line));
   border-radius: 18px;
@@ -786,8 +788,9 @@ h1 em {
 
 .tribe-card {
   --tribe-color: var(--brand);
-  height: 460px;
-  min-height: 460px;
+  --card-h: 502px;
+  height: var(--card-h);
+  min-height: var(--card-h);
   display: flex;
   flex-direction: column;
   padding: 22px;
@@ -843,7 +846,7 @@ h1 em {
 .profile-emblem {
   display: grid;
   place-items: center;
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
   background: color-mix(in srgb, var(--tribe-color) 12%, var(--surface-raised));
   border: 1px solid color-mix(in srgb, var(--tribe-color) 38%, var(--line));
 }
@@ -856,7 +859,7 @@ h1 em {
 
 .card-index {
   color: var(--ink-faint);
-  font-size:max(12px,0.72rem);
+  font-size:max(13px, 0.72rem);
   font-weight: 700;
   letter-spacing: 0.13em;
 }
@@ -867,10 +870,13 @@ h1 em {
   margin-top: 22px;
 }
 
+/* Russian titles run to a second line */
+:lang(ru) .tribe-card { --card-h: 540px; }
+
 .card-heading p {
   margin: 0 0 3px;
-  color: var(--tribe-color);
-  font-size:max(12px,0.69rem);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
+  font-size:max(13px, 0.69rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -898,7 +904,7 @@ h1 em {
   display: block;
   margin-bottom: 8px;
   color: var(--ink-faint);
-  font-size:max(12px,0.71rem);
+  font-size:max(13px, 0.71rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -915,7 +921,7 @@ h1 em {
 .mode-copy {
   margin: 9px 0 0;
   color: var(--ink-soft);
-  font-size: 0.84rem;
+  font-size: max(16px, 0.84rem);
   line-height: 1.55;
   display: -webkit-box;
   overflow: hidden;
@@ -952,7 +958,7 @@ h1 em {
   color: var(--ink-soft);
   background: color-mix(in srgb, var(--tribe-color) 9%, var(--surface-soft));
   border: 1px solid color-mix(in srgb, var(--tribe-color) 18%, var(--line));
-  font-size:max(12px,0.72rem);
+  font-size:max(13px, 0.72rem);
 }
 
 .card-open {
@@ -965,7 +971,7 @@ h1 em {
   padding-top: 15px;
   color: var(--ink-faint);
   border-top: 1px solid var(--line);
-  font-size:max(12px,0.73rem);
+  font-size:max(13px, 0.73rem);
   font-weight: 700;
 }
 
@@ -1043,7 +1049,7 @@ h1 em {
   top: 24px;
   right: 24px;
   color: var(--ink-faint);
-  font-size:max(12px,0.7rem);
+  font-size:max(13px, 0.7rem);
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -1253,8 +1259,8 @@ h1 em {
 
 .profile-tribe {
   margin: 0 0 3px;
-  color: var(--tribe-color);
-  font-size:max(12px,0.68rem);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
+  font-size:max(13px,0.68rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -1288,7 +1294,7 @@ h1 em {
   max-width: 42ch;
   margin: 0 0 6px;
   color: var(--ink-faint);
-  font-size:max(12px,0.72rem);
+  font-size:max(13px,0.72rem);
   line-height: 1.45;
   text-align: left;
 }
@@ -1317,7 +1323,7 @@ h1 em {
   border: 1px solid color-mix(in srgb, var(--tribe-color) 24%, var(--line));
   border-radius: 999px;
   cursor: pointer;
-  font-size:max(12px,.69rem);
+  font-size:max(13px, .69rem);
   font-weight: 700;
   white-space: nowrap;
   transition:color var(--duration-fast) var(--kit-ease,cubic-bezier(.23,1,.32,1)), background-color var(--duration-fast) var(--kit-ease,cubic-bezier(.23,1,.32,1)), border-color var(--duration-fast) var(--kit-ease,cubic-bezier(.23,1,.32,1)), transform var(--duration-fast) var(--ease-out);
@@ -1364,10 +1370,10 @@ h1 em {
 .evidence-badge {
   gap: 6px;
   padding: 5px 9px;
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
   background: color-mix(in srgb, var(--tribe-color) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--tribe-color) 30%, var(--line));
-  font-size:max(12px,0.7rem);
+  font-size:max(13px,0.7rem);
   letter-spacing:0.01em;
   text-transform:none;
 }
@@ -1396,7 +1402,7 @@ h1 em {
   margin-top: 15px;
   color: var(--ink-faint);
   font-family: var(--sans);
-  font-size:max(12px,0.72rem);
+  font-size:max(13px,0.72rem);
   font-style: normal;
   font-weight: 700;
   letter-spacing:0.01em;
@@ -1411,7 +1417,7 @@ h1 em {
 .section-kicker {
   margin: 0 0 10px;
   color: var(--ink-faint);
-  font-size:max(12px,0.72rem);
+  font-size:max(13px, 0.72rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -1464,7 +1470,7 @@ h1 em {
   gap: 7px;
   margin: 0;
   color: var(--ink-soft);
-  font-size:max(12px,0.69rem);
+  font-size:max(13px,0.69rem);
   font-weight: 800;
   letter-spacing:0.01em;
   text-transform:none;
@@ -1494,7 +1500,7 @@ h1 em {
   background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size:max(12px,0.72rem);
+  font-size:max(13px,0.72rem);
   font-weight: 650;
 }
 
@@ -1510,7 +1516,7 @@ h1 em {
   color: var(--ink-soft);
   background: var(--surface-soft);
   border: 1px solid var(--line);
-  font-size:max(12px,0.68rem);
+  font-size:max(13px,0.68rem);
 }
 
 .profile-drawer {
@@ -1567,7 +1573,7 @@ h1 em {
   height: 42px;
   display: grid;
   place-items: center;
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
   background: color-mix(in srgb, var(--tribe-color) 11%, var(--surface-soft));
   border: 1px solid color-mix(in srgb, var(--tribe-color) 27%, var(--line));
   border-radius: 13px;
@@ -1584,9 +1590,9 @@ h1 em {
 }
 
 .profile-drawer > summary small {
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
   font-family: var(--sans);
-  font-size:max(12px,0.68rem);
+  font-size:max(13px,0.68rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -1594,7 +1600,7 @@ h1 em {
 
 .drawer-prompt {
   color: var(--ink-faint);
-  font-size:max(12px,0.72rem);
+  font-size:max(13px,0.72rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -1607,7 +1613,7 @@ h1 em {
   height: 30px;
   display: grid;
   place-items: center;
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
   background:
     linear-gradient(currentColor 0 0) center / 12px 1.5px no-repeat,
     linear-gradient(currentColor 0 0) center / 1.5px 12px no-repeat,
@@ -1680,7 +1686,7 @@ h1 em {
 .real-world-examples .section-kicker {
   grid-column: 1 / -1;
   margin: 0;
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
 }
 
 .real-world-examples > p:not(.section-kicker) {
@@ -1714,7 +1720,7 @@ h1 em {
   background: var(--surface-raised);
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size:max(12px,0.68rem);
+  font-size:max(13px,0.68rem);
   font-weight: 600;
 }
 
@@ -1753,7 +1759,7 @@ h1 em {
   max-width: 78ch;
   margin: 0 0 15px;
   color: var(--ink-faint);
-  font-size:max(12px,0.73rem);
+  font-size:max(13px,0.73rem);
 }
 
 .framework-tile {
@@ -1770,7 +1776,7 @@ h1 em {
 .framework-tile > span {
   display: block;
   color: var(--ink-faint);
-  font-size:max(12px,0.67rem);
+  font-size:max(13px,0.67rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -1806,7 +1812,7 @@ h1 em {
 
 .map-label {
   color: var(--ink-faint);
-  font-size:max(12px,0.72rem);
+  font-size:max(13px, 0.72rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -1951,7 +1957,7 @@ h1 em {
   color: var(--ink-faint);
   background: var(--surface-soft);
   border: 1px solid var(--line);
-  font-size:max(12px,0.65rem);
+  font-size:max(13px,0.65rem);
   letter-spacing:0.01em;
   text-transform:none;
 }
@@ -2035,8 +2041,8 @@ h1 em {
 }
 
 .case-title-line > span {
-  color: var(--tribe-color);
-  font-size:max(12px,0.71rem);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
+  font-size:max(13px,0.71rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -2045,7 +2051,7 @@ h1 em {
 .case-basis {
   max-width: 72ch;
   color: var(--ink-faint);
-  font-size:max(12px,0.72rem);
+  font-size:max(13px,0.72rem);
   line-height: 1.45;
 }
 
@@ -2111,8 +2117,8 @@ h1 em {
   align-items: center;
   gap: 7px;
   margin-bottom: 5px;
-  color: var(--tribe-color);
-  font-size:max(12px,0.68rem);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
+  font-size:max(13px,0.68rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -2147,9 +2153,9 @@ h1 em {
 }
 
 .witness-passage b {
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
   font-family: var(--sans);
-  font-size:max(12px,0.72rem);
+  font-size:max(13px,0.72rem);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2158,7 +2164,7 @@ h1 em {
 .case-trait-row span {
   width: 100%;
   color: var(--ink-faint);
-  font-size:max(12px,0.65rem);
+  font-size:max(13px,0.65rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -2170,7 +2176,7 @@ h1 em {
   background: var(--surface-raised);
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size:max(12px,0.71rem);
+  font-size:max(13px,0.71rem);
   font-weight: 600;
 }
 
@@ -2198,7 +2204,7 @@ h1 em {
 .deep-study summary::-webkit-details-marker { display: none; }
 .deep-study summary::after {
   content: "+";
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
   font-family: var(--sans);
   font-size: 1.5rem;
 }
@@ -2219,7 +2225,7 @@ h1 em {
 .deep-copy a {
   display: inline-flex;
   margin-top: 18px;
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
   font-weight: 700;
   text-underline-offset: 4px;
 }
@@ -2269,7 +2275,7 @@ h1 em {
   max-width: 68ch;
   margin: 15px 0 0;
   color: var(--ink-soft);
-  font-size: 0.9rem;
+  font-size: max(16px, 0.9rem);
 }
 
 .diagnostic-facts {
@@ -2343,7 +2349,7 @@ h1 em {
 
 .question-meta {
   color: var(--brand);
-  font-size:max(12px,0.72rem);
+  font-size:max(13px,0.72rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -2452,7 +2458,7 @@ h1 em {
 .result-profiles button,
 .gift-card button {
   padding: 10px 13px;
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
   text-align: left;
   background: color-mix(in srgb, var(--tribe-color) 8%, var(--surface-raised));
   border: 1px solid color-mix(in srgb, var(--tribe-color) 30%, var(--line));
@@ -2466,7 +2472,7 @@ h1 em {
   display: block;
   margin-top: 2px;
   color: var(--ink-faint);
-  font-size:max(12px,0.69rem);
+  font-size:max(13px, 0.69rem);
   font-weight: 600;
 }
 
@@ -2575,7 +2581,7 @@ h1 em {
   justify-content: space-between;
   gap: 10px;
   color: var(--ink-faint);
-  font-size: 0.68rem;
+  font-size: max(13px, 0.68rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -2590,7 +2596,7 @@ h1 em {
   height: 36px;
   display: grid;
   place-items: center;
-  color: var(--axis-color);
+  color: color-mix(in srgb, var(--axis-color) var(--hue), var(--ink));
   background: color-mix(in srgb, var(--axis-color) 11%, var(--surface-soft));
   border: 1px solid color-mix(in srgb, var(--axis-color) 27%, var(--line));
   border-radius: 11px;
@@ -2620,7 +2626,7 @@ h1 em {
 .method-grid p {
   margin: 12px 0 0;
   color: var(--ink-soft);
-  font-size: 0.82rem;
+  font-size: max(16px, 0.82rem);
 }
 
 .axis-polarity {
@@ -2633,12 +2639,12 @@ h1 em {
 
 .axis-polarity span {
   padding: 7px 9px;
-  color: var(--axis-color);
+  color: color-mix(in srgb, var(--axis-color) var(--hue), var(--ink));
   text-align: center;
   background: color-mix(in srgb, var(--axis-color) 9%, var(--surface-soft));
   border: 1px solid color-mix(in srgb, var(--axis-color) 22%, var(--line));
   border-radius: 999px;
-  font-size: .65rem;
+  font-size: max(13px, .65rem);
   font-weight: 700;
 }
 
@@ -2658,8 +2664,8 @@ h1 em {
 .axis-question b {
   display: block;
   margin-bottom: 5px;
-  color: var(--axis-color);
-  font-size: .57rem;
+  color: color-mix(in srgb, var(--axis-color) var(--hue), var(--ink));
+  font-size: max(13px, .57rem);
   font-weight: 800;
   letter-spacing:0.01em;
   text-transform:none;
@@ -2669,7 +2675,7 @@ h1 em {
 .axis-card > .axis-question {
   margin: 0;
   color: var(--ink-soft);
-  font-size: .74rem;
+  font-size: max(16px, .74rem);
   line-height: 1.5;
 }
 
@@ -2694,7 +2700,7 @@ h1 em {
   border: 1px solid color-mix(in srgb, var(--axis-color) 20%, var(--line));
   border-radius: 999px;
   cursor: pointer;
-  font-size: 0.72rem;
+  font-size: max(13px, 0.72rem);
   font-weight: 700;
   transition:transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--kit-ease,cubic-bezier(.23,1,.32,1)), background-color var(--duration-fast) var(--kit-ease,cubic-bezier(.23,1,.32,1));
 }
@@ -2709,11 +2715,11 @@ h1 em {
   width: max-content;
   display: inline-flex;
   padding: 5px 8px;
-  color: var(--tribe-color, var(--axis-color, var(--brand)));
+  color: color-mix(in srgb, var(--tribe-color, var(--axis-color, var(--brand))) var(--hue), var(--ink));
   background: color-mix(in srgb, currentColor 8%, var(--surface-soft));
   border: 1px solid color-mix(in srgb, currentColor 23%, var(--line));
   border-radius: 999px;
-  font-size:max(12px,0.7rem);
+  font-size:max(13px, 0.7rem);
   font-style: normal;
   font-weight: 700;
   letter-spacing: 0;
@@ -2770,7 +2776,7 @@ h1 em {
 
 .verse-popover-topline strong {
   color: var(--brand);
-  font-size:max(12px,.69rem);
+  font-size:max(13px,.69rem);
 }
 
 .verse-popover-topline span {
@@ -2778,7 +2784,7 @@ h1 em {
   color: var(--ink-faint);
   background: var(--surface-soft);
   border-radius: 999px;
-  font-size:max(12px,.58rem);
+  font-size:max(13px,.58rem);
   font-weight: 800;
   letter-spacing: .07em;
 }
@@ -2798,16 +2804,16 @@ h1 em {
   padding: 4px 7px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size:max(12px,0.62rem);
+  font-size:max(13px, 0.62rem);
   font-weight: 800;
   letter-spacing: 0.07em;
   line-height: 1;
   text-transform: uppercase;
 }
 
-.confidence.strong { color: #4fb883; background: color-mix(in srgb, #4fb883 9%, transparent); border-color: color-mix(in srgb, #4fb883 40%, var(--line)); }
-.confidence.partial { color: #6a9ee6; background: color-mix(in srgb, #6a9ee6 9%, transparent); border-color: color-mix(in srgb, #6a9ee6 40%, var(--line)); }
-.confidence.inference { color: #c68add; background: color-mix(in srgb, #c68add 9%, transparent); border-color: color-mix(in srgb, #c68add 40%, var(--line)); }
+.confidence.strong { color: color-mix(in srgb, #4fb883 var(--hue), var(--ink)); background: color-mix(in srgb, #4fb883 9%, transparent); border-color: color-mix(in srgb, #4fb883 40%, var(--line)); }
+.confidence.partial { color: color-mix(in srgb, #6a9ee6 var(--hue), var(--ink)); background: color-mix(in srgb, #6a9ee6 9%, transparent); border-color: color-mix(in srgb, #6a9ee6 40%, var(--line)); }
+.confidence.inference { color: color-mix(in srgb, #c68add var(--hue), var(--ink)); background: color-mix(in srgb, #c68add 9%, transparent); border-color: color-mix(in srgb, #c68add 40%, var(--line)); }
 .confidence.none { color: var(--ink-faint); background: var(--surface-soft); }
 
 .confidence-legend {
@@ -2865,8 +2871,8 @@ h1 em {
 }
 
 .evidence-heading small {
-  color: var(--tribe-color);
-  font-size:max(12px,0.66rem);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
+  font-size:max(13px, 0.66rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -2895,7 +2901,7 @@ h1 em {
 
 .evidence-card dt {
   color: var(--ink-faint);
-  font-size:max(12px,0.63rem);
+  font-size:max(13px, 0.63rem);
   font-weight: 700;
   letter-spacing:0.01em;
   text-transform:none;
@@ -2908,7 +2914,7 @@ h1 em {
   gap: 6px;
   margin: 5px 0 0;
   color: var(--ink-soft);
-  font-size:max(12px,0.72rem);
+  font-size:max(14px, 0.72rem);
 }
 
 .gift-grid {
@@ -2964,7 +2970,7 @@ h1 em {
   background: linear-gradient(135deg, color-mix(in srgb, #6a9ee6 8%, var(--surface)), color-mix(in srgb, #c68add 6%, var(--surface)));
   border: 1px solid color-mix(in srgb, #6a9ee6 23%, var(--line));
   border-radius: 16px;
-  font-size: 0.78rem;
+  font-size: max(14px, 0.78rem);
 }
 
 .framework-grid {
@@ -3016,7 +3022,7 @@ h1 em {
 .framework-primer p {
   margin: 6px 0 0;
   color: var(--ink-soft);
-  font-size:max(12px,.73rem);
+  font-size:max(16px, .73rem);
 }
 
 .overlap-spectrum {
@@ -3038,12 +3044,12 @@ h1 em {
 
 .overlap-spectrum b {
   color: var(--ink-soft);
-  font-size:max(12px,.68rem);
+  font-size:max(13px, .68rem);
 }
 
 .overlap-spectrum small {
   color: var(--ink-faint);
-  font-size:max(12px,.59rem);
+  font-size:max(13px, .59rem);
 }
 
 .overlap-spectrum i {
@@ -3088,8 +3094,8 @@ h1 em {
 }
 
 .scripture-entry header > span:first-child {
-  color: var(--tribe-color);
-  font-size:max(12px,0.67rem);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
+  font-size:max(13px,0.67rem);
   font-weight: 800;
   letter-spacing:0.01em;
   text-transform:none;
@@ -3117,7 +3123,7 @@ h1 em {
 
 .inline-verse sup {
   margin-right: 3px;
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
   font-family: var(--sans);
   font-size: .58em;
   font-weight: 800;
@@ -3135,14 +3141,14 @@ h1 em {
   max-width: 76ch;
   margin: 0;
   color: var(--ink-faint);
-  font-size:max(12px,0.72rem);
+  font-size:max(13px,0.72rem);
   line-height: 1.5;
 }
 
 .scripture-deep-link {
   flex: 0 0 auto;
-  color: var(--tribe-color);
-  font-size:max(12px,0.7rem);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
+  font-size:max(13px,0.7rem);
   font-weight: 700;
   text-underline-offset: 3px;
 }
@@ -3164,12 +3170,12 @@ h1 em {
 .relation-link {
   flex: 0 0 auto;
   padding: 10px 13px;
-  color: var(--tribe-color);
+  color: color-mix(in srgb, var(--tribe-color) var(--hue), var(--ink));
   background: color-mix(in srgb, var(--tribe-color) 8%, var(--surface-raised));
   border: 1px solid color-mix(in srgb, var(--tribe-color) 32%, var(--line));
   border-radius: 11px;
   cursor: pointer;
-  font-size:max(12px,0.72rem);
+  font-size:max(13px,0.72rem);
   font-weight: 700;
 }
 
@@ -3315,8 +3321,7 @@ summary:focus-visible {
   }
 
   .tribe-card {
-    height: 485px;
-    min-height: 485px;
+    --card-h: 528px;
   }
 
   .how-grid {
@@ -3475,8 +3480,7 @@ summary:focus-visible {
   }
 
   .tribe-card {
-    height: 450px;
-    min-height: 450px;
+    --card-h: 496px;
     padding: 20px;
   }
 

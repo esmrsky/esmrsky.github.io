@@ -300,7 +300,7 @@
       return n;
     };
     CH.traditions.filter(t => !t.parent || !T[t.parent]).forEach(t => { walk(t, 0); if (!narrow) row += 0.5; });
-    const cols = 7, colW = narrow ? 16 : W / cols, tileW = narrow ? 0 : Math.min(colW - 22, 200), tileH = narrow ? 44 : 56, pitch = narrow ? 50 : 62;
+    const cols = 7, colW = narrow ? 16 : W / cols, tileW = narrow ? 0 : Math.min(colW - 22, 200), tileH = narrow ? 44 : 66, pitch = narrow ? 50 : 72;
     const H = Math.ceil((narrow ? row : row - 0.5) * pitch);
     let paths = "", tiles = "";
     nodes.forEach(n => {

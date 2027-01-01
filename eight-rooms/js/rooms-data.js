@@ -6,7 +6,7 @@ window.CH = window.CH || {};
    dk / lt = the two inks of the duotone photograph, frame / mat = picture frames. */
 CH.rooms = {
   apostolic: {
-    wall: "#dbc08a", ink: "#1b160f", acc: "#a02c14", dk: "#2a1c0d", lt: "#ead6a8", frame: "#33210f", mat: "#f3e9d2",
+    wall: "#dbc08a", ink: "#1b160f", acc: "#932611", dk: "#2a1c0d", lt: "#ead6a8", frame: "#33210f", mat: "#f3e9d2",
     paint: "Papyrus sand", layout: "split", side: "right",
     leads: ["paul", "peter"],
     texts: ["church-government", "sabbath"],
@@ -52,7 +52,7 @@ CH.rooms = {
     }
   },
   awakening: {
-    wall: "#f0a51e", ink: "#1d1304", acc: "#9c1f0e", dk: "#2b1703", lt: "#f8ba3a", frame: "#1d1304", mat: "#fbf3df",
+    wall: "#f0a51e", ink: "#1d1304", acc: "#861808", dk: "#2b1703", lt: "#f8ba3a", frame: "#1d1304", mat: "#fbf3df",
     paint: "Revival marigold", layout: "bleed",
     leads: ["wesley", "edwards", "crowther", "spurgeon"],
     texts: ["sanctification", "perseverance", "worship", "sword"],
