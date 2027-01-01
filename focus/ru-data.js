@@ -34,7 +34,7 @@
   /* figures: canvas and SVG strings the loops draw. Archivo has no Cyrillic, so the canvas face follows the page's Russian display face. */
   DATA.figures = {
     chose: "ТО, ЧТО ТЫ ВЫБРАЛ", notice: "ЗАМЕТИЛ", goal: "ЦЕЛЬ", ping: "СИГНАЛ",
-    alone: "КАРКАС БЕЗ ОПОРЫ", leaning: "НАКЛОНЯЕТСЯ", supported: "SĀMÛḴ · С ОПОРОЙ",
+    alone: "КАРКАС СТОИТ ОДИН", leaning: "ОПИРАЕТСЯ", supported: "SĀMÛḴ · ОПЁРСЯ",
     face: "'Sofia Sans', system-ui, sans-serif"
   };
   DATA.words = ["почта", "а вдруг…", "то сообщение", "тревога", "ещё одно видео", "счёт матча"];
