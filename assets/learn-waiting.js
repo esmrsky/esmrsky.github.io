@@ -51,7 +51,16 @@
     "before-the-mountains": ["before-the-mountains", "Before the Mountains", "Прежде гор"],
     "the-return-new": ["the-return-new", "Out of the Spiral", "Выход из спирали"],
     "graded": ["graded", "Graded", "Оценено"],
-    "rendered": ["rendered", "Rendered", "Проявлено"]
+    "rendered": ["rendered", "Rendered", "Проявлено"],
+    "atlas-v3": ["atlas-v3", "The Mirror", "Зеркало"],
+    "the-watches-of-the-night": ["the-watches-of-the-night", "The Watches of the Night", "Ночные стражи"],
+    "throughline": ["throughline", "Throughline", "Сквозная линия"],
+    "twelve": ["twelve", "Twelve", "Двенадцать"],
+    "where-are-you": ["where-are-you", "Where Are You?", "Где ты?"],
+    "vine-and-branches": ["vine-and-branches", "Vine and Branches", "Лоза и ветви"],
+    "eight-rooms": ["eight-rooms", "Eight Rooms", "Восемь залов"],
+    "the-whole": ["the-whole", "The Whole", "Целое"],
+    "the-atlas": ["the-atlas", "Convergence Atlas", "Атлас схождения"]
   };
   var box = document.getElementById("learn-waiting"), q, n = {};
   if (!box) return;
