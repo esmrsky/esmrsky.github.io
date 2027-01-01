@@ -12,7 +12,16 @@
   var STUDIES = {
     "judgment": ["judgment", "Judgment", "Суд"],
     "the-loop": ["the-loop", "The Loop", "Петля"],
-    "the-stayed-mind": ["focus", "The Stayed Mind", "Твёрдый духом"]
+    "the-stayed-mind": ["focus", "The Stayed Mind", "Твёрдый духом"],
+    "one-accord": ["one-accord", "One Accord", "Единодушие"],
+    "word-in-season": ["word-in-season", "A Word in Season", "Слово ко времени"],
+    "received": ["received", "Received", "Принят"],
+    "slow-to-anger": ["slow-to-anger", "Slow to Anger", "Медленный на гнев"],
+    "consuming-fire": ["consuming-fire", "Consuming Fire", "Огнь поядающий"],
+    "jealous-god": ["jealous-god", "Jealous", "Ревнитель"],
+    "vengeance": ["vengeance", "Vengeance", "Отмщение"],
+    "hardened-and-tested": ["hardened-and-tested", "Hardened. Tested.", "Ожесточён. Испытан."],
+    "downcast": ["downcast", "Downcast", "Поникшие", 1]   // 1: no Russian page yet
   };
   var box = document.getElementById("learn-waiting"), q, n = {};
   if (!box) return;
@@ -29,7 +38,7 @@
   box.textContent = ru ? "Вопросы с прошлого раза: " : "Questions from last time: ";
   pages.forEach(function (p, i) {
     var a = document.createElement("a");
-    a.href = "/" + STUDIES[p][0] + "/" + (ru ? "ru/" : "") + "#review";
+    a.href = "/" + STUDIES[p][0] + "/" + (ru && !STUDIES[p][3] ? "ru/" : "") + "#review";
     a.textContent = STUDIES[p][ru ? 2 : 1];
     a.style.cssText = "display:inline-block;padding:12px 0;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em";
     if (i) box.appendChild(document.createTextNode(", "));

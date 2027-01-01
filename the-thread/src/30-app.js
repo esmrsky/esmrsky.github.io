@@ -812,7 +812,7 @@ function vCodes() {
     '<div class="chart-panel feast-arc-panel"><span class="chart-corner tl">' + namedRefLink(TXT('Lev 23:2'), TXT('Leviticus')) + '</span><span class="chart-corner br">' + namedRefLink(TXT('Col 2:16-17'), TXT('Colossians')) + '</span>' +
     '<div class="feast-arc-scroll">' + buildFeastArc() + '</div></div>' + diagramHint('year') +
     '<div class="feast-groups">' + feasts + '</div><p class="note">' + linkRefs(CODES.feastNote) + '</p></div>' +
-    '<div class="tabpane" data-pane="loose" hidden><div class="grid grid-2">' + loose + '</div></div>' +
+    '<div class="tabpane" data-pane="loose" hidden><div class="grid grid-2">' + loose + '</div><p class="note" style="margin-top:20px">' + linkRefs(CODES.looseNote) + '</p></div>' +
     '</div>';
 }
 

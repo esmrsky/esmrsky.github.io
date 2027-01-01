@@ -894,8 +894,14 @@
       review(list.length ? list : bank.slice(0, MOST), true);
       return true;
     }
+    /* a question that is no longer on the page leaves the list, so nothing waits for it */
+    if (keeps && bank.length) try {
+      var q0 = queue(), gone = Object.keys(q0).filter(function (k) { return q0[k] && q0[k].page === PAGE && !bank.some(function (c) { return c.id === k; }); });
+      if (gone.length) { gone.forEach(function (k) { delete q0[k]; }); localStorage.setItem(QUEUE, JSON.stringify(q0)); }
+    } catch (e) {}
     if (top) {
       var waiting = ready(), later = "";
+      if (!waiting.length && location.hash !== "#review") root.removeAttribute("data-ln-due");
       try { later = localStorage.getItem(LATER); } catch (e) {}
       if (!fromLink() && isOn() && waiting.length && later !== new Date().toDateString()) { root.setAttribute("data-ln-due", ""); review(waiting, false); }
       addEventListener("hashchange", fromLink);
