@@ -71,6 +71,7 @@ PAIRS = {
     "Chivo": "Golos Text",
     "Atkinson Hyperlegible": "Golos Text",
     "Atkinson Hyperlegible Next": "Golos Text",
+    "Host Grotesk": "Onest",
     "Bricolage Grotesque": "Onest",     # grotesques with more character
     "Space Grotesk": "Onest",
     "Outfit": "Onest",
