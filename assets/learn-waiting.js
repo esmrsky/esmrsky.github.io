@@ -21,7 +21,7 @@
     "jealous-god": ["jealous-god", "Jealous", "Ревнитель"],
     "vengeance": ["vengeance", "Vengeance", "Отмщение"],
     "hardened-and-tested": ["hardened-and-tested", "Hardened. Tested.", "Ожесточён. Испытан."],
-    "downcast": ["downcast", "Downcast", "Поникшие", 1]   // 1: no Russian page yet
+    "downcast": ["downcast", "Downcast", "Поникшие"]   // a 1 at the end: no Russian page yet
   };
   var box = document.getElementById("learn-waiting"), q, n = {};
   if (!box) return;
