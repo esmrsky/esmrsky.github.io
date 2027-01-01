@@ -15,7 +15,7 @@
     benjamin: 'Вениамина', simeon: 'Симеона', zebulun: 'Завулона', levi: 'Левия', issachar: 'Иссахара', dan: 'Дана'
   };
   const CL = RU
-    ? { strong: 'Надёжно', partial: 'Частично', interpretive: 'Толкование', none: 'Нет чёткого соответствия', named: 'Названное родословие', story: 'Созвучие истории' }
+    ? { strong: 'Надёжно', partial: 'Частично', interpretive: 'Толкование', none: 'Нет чёткого соответствия', named: 'Названо в тексте', story: 'Похожая история' }
     : { strong: 'Strong', partial: 'Partial', interpretive: 'Interpretive', none: 'No clean map', named: 'Named lineage', story: 'Story resonance' };
 
   const BOOK_USFM = {
@@ -617,7 +617,7 @@
           <h3>${tribe.name}</h3>
         </span>
         <span class="card-mode">
-          <span class="mode-label">${pressureView ? (RU ? 'Повторяющийся изгиб' : 'The repeated bend') : (RU ? 'Главная нота' : 'Core frequency')}</span>
+          <span class="mode-label">${pressureView ? (RU ? 'Где обычно гнётся' : 'The repeated bend') : (RU ? 'Главная нота' : 'Core frequency')}</span>
           <span class="mode-title">${title}</span>
           <span class="mode-copy">${copy}</span>
         </span>
@@ -638,7 +638,7 @@
 
   function applyCardView(card, tribe) {
     const { pressureView, title, copy, chips } = cardViewValues(tribe);
-    card.querySelector('.mode-label').textContent = pressureView ? (RU ? 'Повторяющийся изгиб' : 'The repeated bend') : (RU ? 'Главная нота' : 'Core frequency');
+    card.querySelector('.mode-label').textContent = pressureView ? (RU ? 'Где обычно гнётся' : 'The repeated bend') : (RU ? 'Главная нота' : 'Core frequency');
     card.querySelector('.mode-title').textContent = title;
     card.querySelector('.mode-copy').textContent = copy;
     card.querySelector('.card-chips').innerHTML = chips.map(item => `<span class="card-chip">${escapeHtml(item)}</span>`).join('');
@@ -660,7 +660,7 @@
       lineage: 'Родословие',
       association: 'Связь с коленом',
       parable: 'Притча',
-      resonance: 'Созвучие образу'
+      resonance: 'Похожая история'
     } : {
       lineage: 'Lineage',
       association: 'Tribal association',
@@ -676,7 +676,7 @@
 
   function profileMarkup(tribe) {
     const journeyLabels = RU
-      ? ['Египет · рабство', 'Пустыня · формирование', 'Обетованная земля · плодотворное управление']
+      ? ['Египет · рабство', 'Пустыня · Бог учит', 'Обещанная земля · плод']
       : ['Egypt · bondage', 'Wilderness · formation', 'Promised land · fruitful stewardship'];
     const scriptureVault = tribe.scriptureVault || [];
     const anchor = scriptureVault[0];
@@ -690,10 +690,10 @@
           <cite>${referenceBadge(anchor ? anchor.ref : tribe.reference)}</cite>
         </article>
         <article class="profile-block frequency-block">
-          <p class="section-kicker">${(RU ? 'Главная нота · толкование' : 'Core frequency · interpretive map')}</p>
+          <p class="section-kicker">${(RU ? 'Главная нота · это толкование' : 'Core frequency · interpretive map')}</p>
           <h3>${tribe.frequency}</h3>
           <p>${tribe.calling}</p>
-          <div class="profile-snapshot" aria-label="${(RU ? 'Сильные стороны и реакции под давлением' : 'Strengths and pressure patterns')}">
+          <div class="profile-snapshot" aria-label="${(RU ? 'Сильные стороны и что бывает под давлением' : 'Strengths and pressure patterns')}">
             <div class="snapshot-group snapshot-strengths">
               <p class="snapshot-heading"><span aria-hidden="true"></span>${(RU ? 'Сильные стороны' : 'Strengths')}</p>
               <div class="snapshot-chips">${tribe.strengths.map(item => `<span>${item}</span>`).join('')}</div>
@@ -708,15 +708,15 @@
 
       <details class="profile-drawer talent-drawer" open>
         <summary>
-          ${drawerHeading('lamp', (RU ? 'Повседневная форма' : 'Everyday shape'), (RU ? 'Где это проявляется' : 'Where this shows up'))}
-          <span class="drawer-prompt">${(RU ? 'Роли и моменты, которые ты можешь узнать' : 'Roles and moments you may recognize')}</span>
+          ${drawerHeading('lamp', (RU ? 'В обычной жизни' : 'Everyday shape'), (RU ? 'Где это видно' : 'Where this shows up'))}
+          <span class="drawer-prompt">${(RU ? 'Роли и минуты, которые могут быть знакомы' : 'Roles and moments you may recognize')}</span>
         </summary>
         <div class="drawer-content talent-grid">
           <article class="talent-card roles-card">
-            <h4>${(RU ? 'Знакомые роли, а не должности' : 'Familiar roles, not fixed job titles')}</h4>
+            <h4>${(RU ? 'Роли, а не должности' : 'Familiar roles, not fixed job titles')}</h4>
             <div class="role-list">${tribe.roles.map(item => `<span>${item}</span>`).join('')}</div>
             <div class="real-world-examples">
-              <p class="section-kicker">${(RU ? 'Ты можешь узнать это, когда…' : 'You may recognize it when…')}</p>
+              <p class="section-kicker">${(RU ? 'Может быть, знакомо…' : 'You may recognize it when…')}</p>
               ${realWorldExamples.map(item => `<p><i aria-hidden="true"></i>${item}</p>`).join('')}
             </div>
           </article>
@@ -725,16 +725,16 @@
 
       <details class="profile-drawer burnout-drawer">
         <summary>
-          ${drawerHeading('shield', (RU ? 'Диагностика давления' : 'Pressure diagnostic'), (RU ? 'Вектор выгорания' : 'Burnout vector'))}
-          <span class="drawer-prompt">${(RU ? 'Увидеть тревожные сигналы' : 'See the warning signals')}</span>
+          ${drawerHeading('shield', (RU ? 'Что делает давление' : 'Pressure diagnostic'), (RU ? 'Как выгорают' : 'Burnout vector'))}
+          <span class="drawer-prompt">${(RU ? 'Посмотреть тревожные знаки' : 'See the warning signals')}</span>
         </summary>
         <div class="drawer-content burnout-grid">
           <article class="burnout-card">
-            <p class="section-kicker">${(RU ? 'Вектор выгорания' : 'Burnout vector')}</p>
+            <p class="section-kicker">${(RU ? 'Как выгорают' : 'Burnout vector')}</p>
             <p>${tribe.burnout}</p>
           </article>
           <article class="burnout-card">
-            <p class="section-kicker">${(RU ? 'Тактика изоляции' : 'Isolation tactic')}</p>
+            <p class="section-kicker">${(RU ? 'Как остаются одни' : 'Isolation tactic')}</p>
             <p>${tribe.isolation}</p>
           </article>
           <article class="burnout-card lie-card">
@@ -746,34 +746,34 @@
 
       <details class="profile-drawer framework-drawer">
         <summary>
-          ${drawerHeading('scales', (RU ? 'Перевод на другие модели' : 'Cross-framework translation'), (RU ? 'Как это связано с другими картами' : 'How this connects to other maps'))}
+          ${drawerHeading('scales', (RU ? 'Другие модели' : 'Cross-framework translation'), (RU ? 'Как это связано с другими картами' : 'How this connects to other maps'))}
           <span class="drawer-prompt">${(RU ? 'APEST, дары и современные роли' : 'APEST, gifts, and modern roles')}</span>
         </summary>
         <div class="drawer-content framework-content">
-          <p class="framework-note">${(RU ? 'Это соответствия, а не утверждения, что колено тождественно служебному дару или современному архетипу. Метки надёжности показывают, насколько крепко можно обосновать каждый слой.' : 'These are correspondences, not claims that a tribe and a ministry gift or modern archetype are identical. Confidence labels show how tightly each layer can be supported.')}</p>
+          <p class="framework-note">${(RU ? 'Здесь показано, что на что похоже. Колено, дар служения и современный архетип — не одно и то же. Метки говорят, насколько крепко всё это можно обосновать.' : 'These are correspondences, not claims that a tribe and a ministry gift or modern archetype are identical. Confidence labels show how tightly each layer can be supported.')}</p>
           <div class="framework-grid">
             <article class="framework-tile">
               <span>${(RU ? 'Пятеричное служение / APEST' : 'Fivefold / APEST')}</span>
               <strong>${tribe.fivefold.length ? tribe.fivefold.map(item => item.name).join(' + ') : (RU ? 'Нет чёткого соответствия' : 'No clean mapping')}</strong>
-              <p>${tribe.fivefold.length ? tribe.fivefold.map(item => confidenceBadge(item.confidence, CL.partial)).join(' ') : ''}${(RU ? 'Функция снаряжения из 4-й главы Послания к ефесянам: она описывает вклад в служение, а не темперамент.' : 'Equipping function in Ephesians 4; it describes ministry contribution, not temperament.')}</p>
+              <p>${tribe.fivefold.length ? tribe.fivefold.map(item => confidenceBadge(item.confidence, CL.partial)).join(' ') : ''}${(RU ? 'Из 4-й главы Послания к ефесянам: чем человек помогает церкви, а не какой у него характер.' : 'Equipping function in Ephesians 4; it describes ministry contribution, not temperament.')}</p>
             </article>
             <article class="framework-tile">
               <span>${(RU ? 'Дары по Рим. 12' : 'Romans 12 gift lens')}</span>
               <strong>${tribe.gift.name}</strong>
-              <p>${confidenceBadge(tribe.gift.confidence, CL.interpretive)} ${(RU ? 'Ближайшее выражение служения и мотивации в словаре даров из 12-й главы Послания к римлянам.' : 'The nearest service-and-motivation expression in the Romans 12 gift vocabulary.')}</p>
+              <p>${confidenceBadge(tribe.gift.confidence, CL.interpretive)} ${(RU ? 'Самый близкий дар из 12-й главы Послания к римлянам: как человек служит и что им движет.' : 'The nearest service-and-motivation expression in the Romans 12 gift vocabulary.')}</p>
             </article>
             <article class="framework-tile">
               <span>${(RU ? 'Главная духовная ось' : 'Core spiritual axis')}</span>
               <strong>${tribe.axis}</strong>
-              <p>${confidenceBadge(tribe.axisConfidence, tribe.axisConfidence === 'strong' ? CL.strong : CL.partial)} ${(RU ? 'Напряжение, которое этот образ снова и снова учится держать в истине.' : 'The tension this pattern repeatedly learns to hold in truth.')}</p>
+              <p>${confidenceBadge(tribe.axisConfidence, tribe.axisConfidence === 'strong' ? CL.strong : CL.partial)} ${(RU ? 'Между чем и чем этому образу приходится выбирать снова и снова.' : 'The tension this pattern repeatedly learns to hold in truth.')}</p>
             </article>
             <article class="framework-tile">
-              <span>${(RU ? 'Перевод на современный архетип' : 'Modern archetype translation')}</span>
+              <span>${(RU ? 'Современный архетип' : 'Modern archetype translation')}</span>
               <strong>${tribe.secular.label}</strong>
-              <p>${confidenceBadge(tribe.secular.confidence, CL.interpretive)} ${tribe.secular.pearson}. ${(RU ? 'Знакомый язык работы для узнавания, а не библейское утверждение о том, кто ты.' : 'Familiar workplace language for recognition, never a biblical identity claim.')}</p>
+              <p>${confidenceBadge(tribe.secular.confidence, CL.interpretive)} ${tribe.secular.pearson}. ${(RU ? 'Слова, знакомые по работе, чтобы легче было узнать. Библия не говорит, что это ты.' : 'Familiar workplace language for recognition, never a biblical identity claim.')}</p>
             </article>
             <article class="framework-tile framework-wide">
-              <span>${(RU ? 'Главный образец' : 'Primary blueprint case')}</span>
+              <span>${(RU ? 'Главный пример' : 'Primary blueprint case')}</span>
               <strong>${tribe.blueprint.figure}</strong>
               <p>${confidenceBadge(tribe.blueprint.evidence === 'genealogical' ? 'strong' : 'inference', tribe.blueprint.evidence === 'genealogical' ? CL.named : CL.story)} ${tribe.blueprint.references.map(referenceBadge).join('')}</p>
             </article>
@@ -783,7 +783,7 @@
 
       <details class="profile-drawer scripture-drawer">
         <summary>
-          ${drawerHeading('scroll', (RU ? 'Семь движений · полный текст' : 'Seven movements · full text'), (RU ? 'Прочитать образ в Писании' : 'Read the pattern in Scripture'))}
+          ${drawerHeading('scroll', (RU ? 'Семь шагов · полный текст' : 'Seven movements · full text'), (RU ? 'Этот образ в Писании' : 'Read the pattern in Scripture'))}
           <span class="drawer-prompt" data-scripture-drawer-label>${(RU ? 'Читать здесь' : 'Read inline')} · ${escapeHtml(selectedBibleVersion().abbreviation)}</span>
         </summary>
         <div class="drawer-content">
@@ -802,12 +802,12 @@
 
       <details class="profile-drawer related-drawer">
         <summary>
-          ${drawerHeading('deer', (RU ? 'Общие сильные стороны и трения' : 'Shared strengths and friction'), (RU ? 'Родственные образы' : 'Related patterns'))}
-          <span class="drawer-prompt">${(RU ? 'Увидеть полезное напряжение' : 'See the productive tension')}</span>
+          ${drawerHeading('deer', (RU ? 'Чем похожи и где трутся' : 'Shared strengths and friction'), (RU ? 'Родственные образы' : 'Related patterns'))}
+          <span class="drawer-prompt">${(RU ? 'Посмотреть, чем они полезны друг другу' : 'See the productive tension')}</span>
         </summary>
         <div class="drawer-content relation-card">
           <div>
-            <p class="section-kicker">${(RU ? 'Частая пара с трением' : 'Frequent friction pair')}</p>
+            <p class="section-kicker">${(RU ? 'С кем часто трудно' : 'Frequent friction pair')}</p>
             <p>${tribe.friction.note}</p>
           </div>
           <button type="button" class="relation-link" data-tribe="${tribe.friction.tribe}">${RU ? `Открыть профиль: ${tn(tribes.find(item => item.id === tribe.friction.tribe))}` : `Open ${tribes.find(item => item.id === tribe.friction.tribe).tribe} profile`}</button>
@@ -816,16 +816,16 @@
 
       <section class="profile-section">
         <div class="section-title-row">
-          <div><p class="section-kicker">${(RU ? 'Где образ гнётся' : 'Where the pattern bends')}</p><h3>${(RU ? 'Когда приходит давление' : 'When pressure lands')}</h3></div>
-          <span class="map-label">${(RU ? 'Карта · проверь созвучие' : 'Map · test the resonance')}</span>
+          <div><p class="section-kicker">${(RU ? 'Где сила гнётся' : 'Where the pattern bends')}</p><h3>${(RU ? 'Когда приходит давление' : 'When pressure lands')}</h3></div>
+          <span class="map-label">${(RU ? 'Карта · проверь, похоже ли' : 'Map · test the resonance')}</span>
         </div>
         <div class="pressure-grid">
           <article class="profile-block pressure-card attack">
-            <p class="section-kicker">${(RU ? 'Точка удара' : 'The attack point')}</p>
+            <p class="section-kicker">${(RU ? 'Куда бьёт' : 'The attack point')}</p>
             <p>${tribe.attack}</p>
           </article>
           <article class="profile-block pressure-card spiral">
-            <p class="section-kicker">${(RU ? 'Знакомая спираль' : 'The familiar spiral')}</p>
+            <p class="section-kicker">${(RU ? 'Знакомый круг' : 'The familiar spiral')}</p>
             <p>${tribe.spiral}</p>
           </article>
         </div>
@@ -833,17 +833,17 @@
 
       <section class="profile-section">
         <div class="section-title-row">
-          <div><p class="section-kicker">${(RU ? 'Прервать и перенаправить' : 'Interrupt and re-aim')}</p><h3>${(RU ? 'Проверенный путь через трудность' : 'The practiced way through')}</h3></div>
+          <div><p class="section-kicker">${(RU ? 'Остановиться и повернуть' : 'Interrupt and re-aim')}</p><h3>${(RU ? 'Как пройти через это' : 'The practiced way through')}</h3></div>
         </div>
         <div class="action-grid">
           <article class="action-card immediate">
             <p class="section-kicker">${(RU ? 'В первые пять минут' : 'In the first five minutes')}</p>
-            <h4>${(RU ? 'Сделай следующий шаг маленьким и телесным.' : 'Make the next move small and physical.')}</h4>
+            <h4>${(RU ? 'Сделай маленький шаг, и сделай его телом.' : 'Make the next move small and physical.')}</h4>
             <p>${tribe.firstMove}</p>
           </article>
           <article class="action-card">
-            <p class="section-kicker">${(RU ? 'Долгая практика' : 'The longer practice')}</p>
-            <h4>${(RU ? 'Как начинается прорыв' : 'What breakthrough begins to look like')}</h4>
+            <p class="section-kicker">${(RU ? 'А потом, надолго' : 'The longer practice')}</p>
+            <h4>${(RU ? 'С чего начинается перемена' : 'What breakthrough begins to look like')}</h4>
             <p>${tribe.breakthrough}</p>
           </article>
         </div>
@@ -851,9 +851,9 @@
 
       <section class="profile-section journey-section">
         <div class="section-title-row">
-          <div><p class="section-kicker">${(RU ? 'Дуга свидетельства' : 'The testimony arc')}</p><h3>${(RU ? 'Египет, пустыня и плоды обетованной земли' : 'Egypt, wilderness, and promised-land fruit')}</h3></div>
+          <div><p class="section-kicker">${(RU ? 'Путь целиком' : 'The testimony arc')}</p><h3>${(RU ? 'Египет, пустыня и обещанная земля' : 'Egypt, wilderness, and promised-land fruit')}</h3></div>
         </div>
-        <p class="journey-theology">${(RU ? 'Здесь исход Израиля служит богословской аналогией: Египет — это порабощающая схема, пустыня — Божье формирование и отучение от старого, а обетованная земля — плодотворное управление. Это не утверждение, что каждая трудность буквально помещает человека в одну неизменную стадию.' : 'This uses Israel’s Exodus pattern as a theological analogy: Egypt names the enslaving pattern, wilderness names God’s formation and unlearning, and promised land names fruitful stewardship. It is not a claim that every hardship means someone is literally in one fixed stage.')}</p>
+        <p class="journey-theology">${(RU ? 'Здесь исход Израиля — это сравнение. Египет — то, что держит в рабстве. Пустыня — место, где Бог учит по-новому и отучает от старого. Обещанная земля — жизнь, которая приносит плод. Это не значит, что по каждой трудности можно определить, на какой ты стадии.' : 'This uses Israel’s Exodus pattern as a theological analogy: Egypt names the enslaving pattern, wilderness names God’s formation and unlearning, and promised land names fruitful stewardship. It is not a claim that every hardship means someone is literally in one fixed stage.')}</p>
         <div class="journey-line">
           ${tribe.journey.map((item, index) => `
             <article class="journey-card">
@@ -866,10 +866,10 @@
 
       <section class="profile-section">
         <div class="section-title-row">
-          <div><p class="section-kicker">${(RU ? 'Библейские дела' : 'Biblical case files')}</p><h3>${(RU ? 'Люди, которые несли эту силу — и её давление.' : 'People who carried this strength—and its pressure.')}</h3></div>
-          <span class="map-label">${(RU ? 'Тип доказательства отмечен' : 'Evidence type is marked')}</span>
+          <div><p class="section-kicker">${(RU ? 'Истории из Библии' : 'Biblical case files')}</p><h3>${(RU ? 'У этих людей была такая сила. И такое же давление.' : 'People who carried this strength—and its pressure.')}</h3></div>
+          <span class="map-label">${(RU ? 'Указано, на чём держится связь' : 'Evidence type is marked')}</span>
         </div>
-        <p class="case-intro">${(RU ? 'Открой дело, чтобы увидеть историю, почему она здесь, где образ согнулся и что изменилось. «Родословие» значит, что библейский текст прямо называет связь с коленом; «созвучие» — что колено человека неизвестно или другое, но история ясно отражает этот образ.' : 'Open a case to see the story, why it belongs here, where the pattern bent, and what changed. “Lineage” means the biblical text names the tribal connection; “resonance” means the person’s tribe is unknown or different, but the story clearly mirrors the pattern.')}</p>
+        <p class="case-intro">${(RU ? 'Открой, и увидишь саму историю, почему она здесь, где согнулась сила и что изменилось. «Родословие» значит, что колено прямо названо в Библии. «Похожая история» — что колено неизвестно или другое, но образ виден ясно.' : 'Open a case to see the story, why it belongs here, where the pattern bent, and what changed. “Lineage” means the biblical text names the tribal connection; “resonance” means the person’s tribe is unknown or different, but the story clearly mirrors the pattern.')}</p>
         <div class="case-stack">
           ${tribe.cases.map(person => `
             <details class="case-file">
@@ -887,13 +887,13 @@
                     <p>${person.story}</p>
                   </article>
                   <article class="case-turn">
-                    <p class="section-kicker">${(RU ? 'Поворот — или предупреждение' : 'The turn—or the warning')}</p>
+                    <p class="section-kicker">${(RU ? 'Поворот или предупреждение' : 'The turn—or the warning')}</p>
                     <p>${person.turn}</p>
                   </article>
                 </div>
                 <div class="case-trait-row">
-                  <div><span>${(RU ? 'Сильные стороны в истории' : 'Strengths in the story')}</span>${person.strengths.map(item => `<b>${item}</b>`).join('')}</div>
-                  ${person.shadows.length ? `<div class="shadow-traits"><span>${(RU ? 'Реакции под давлением' : 'Pressure patterns')}</span>${person.shadows.map(item => `<b>${item}</b>`).join('')}</div>` : ''}
+                  <div><span>${(RU ? 'Сильные стороны' : 'Strengths in the story')}</span>${person.strengths.map(item => `<b>${item}</b>`).join('')}</div>
+                  ${person.shadows.length ? `<div class="shadow-traits"><span>${(RU ? 'Под давлением' : 'Pressure patterns')}</span>${person.shadows.map(item => `<b>${item}</b>`).join('')}</div>` : ''}
                 </div>
               </div>
             </details>`).join('')}
@@ -902,7 +902,7 @@
           <details class="case-file additional-case">
             <summary>
               <span class="case-summary-main">
-                <span class="additional-case-kicker"><i aria-hidden="true">${icon('scroll')}</i>${(RU ? 'Ещё одно сравнение с пояснением' : 'One more guided comparison')}</span>
+                <span class="additional-case-kicker"><i aria-hidden="true">${icon('scroll')}</i>${(RU ? 'Ещё одно сравнение' : 'One more guided comparison')}</span>
                 <span class="case-title-line"><strong>${additionalWitness.name}</strong>${referenceBadge(additionalWitness.ref)}</span>
                 <span class="case-basis">${additionalWitness.note}</span>
               </span>
@@ -1131,7 +1131,7 @@
         <p>${axis.principle}</p>
         <div class="axis-polarity"><span>${axis.core}</span><i aria-hidden="true">⇄</i><span>${axis.inverse}</span></div>
         <div class="axis-in-life"><span>${(RU ? 'В обычной жизни' : 'In ordinary life')}</span><p>${axis.today}</p></div>
-        <p class="axis-question"><b>${(RU ? 'Вопрос для практики' : 'Practice question')}</b>${axis.practice}</p>
+        <p class="axis-question"><b>${(RU ? 'Спроси себя' : 'Practice question')}</b>${axis.practice}</p>
         <div class="axis-tribes">
           ${axis.tribes.map(id => {
             const tribe = tribes.find(item => item.id === id);
@@ -1155,8 +1155,8 @@
           <div><dt>${(RU ? 'Ось' : 'Axis')}</dt><dd>${tribe.axis}${confidenceBadge(tribe.axisConfidence, tribe.axisConfidence === 'strong' ? CL.strong : CL.partial)}</dd></div>
           <div><dt>${(RU ? 'Пятеричное служение / APEST' : 'Fivefold / APEST')}</dt><dd>${tribe.fivefold.length ? `${tribe.fivefold.map(item => item.name).join(' + ')}${confidenceBadge('partial', CL.partial)}` : confidenceBadge('none', CL.none)}</dd></div>
           <div><dt>${(RU ? 'Дары по Рим. 12' : 'Romans 12 lens')}</dt><dd>${tribe.gift.name}${confidenceBadge('inference', CL.interpretive)}</dd></div>
-          <div><dt>${(RU ? 'Современный перевод' : 'Modern translation')}</dt><dd>${tribe.secular.label} · ${tribe.secular.pearson}${confidenceBadge('inference', CL.interpretive)}</dd></div>
-          <div><dt>${(RU ? 'Образец' : 'Blueprint case')}</dt><dd>${tribe.blueprint.figure}${confidenceBadge(tribe.blueprint.evidence === 'genealogical' ? 'strong' : 'inference', tribe.blueprint.evidence === 'genealogical' ? CL.named : CL.story)}${referenceBadge(tribe.blueprint.references[0])}</dd></div>
+          <div><dt>${(RU ? 'Современный архетип' : 'Modern translation')}</dt><dd>${tribe.secular.label} · ${tribe.secular.pearson}${confidenceBadge('inference', CL.interpretive)}</dd></div>
+          <div><dt>${(RU ? 'Пример' : 'Blueprint case')}</dt><dd>${tribe.blueprint.figure}${confidenceBadge(tribe.blueprint.evidence === 'genealogical' ? 'strong' : 'inference', tribe.blueprint.evidence === 'genealogical' ? CL.named : CL.story)}${referenceBadge(tribe.blueprint.references[0])}</dd></div>
         </dl>
       </article>`).join('');
   }
@@ -1205,9 +1205,9 @@
     if (questionIndex === -2) {
       diagnosticBox.innerHTML = `
         <div class="diagnostic-complete">
-          <p class="section-kicker">${(RU ? 'Диагностика пройдена' : 'Diagnostic complete')}</p>
-          <h3>${(RU ? 'Твой результат — дверь в атлас.' : 'Your result is a doorway into the atlas.')}</h3>
-          <p>${(RU ? 'Открой предложенный профиль, сравни его библейские дела и проверь и призвание, и реакцию на давление — а не только приятные стороны.' : 'Open the suggested profile, compare its case files, and test both the calling and the pressure pattern—not only the flattering parts.')}</p>
+          <p class="section-kicker">${(RU ? 'Тест пройден' : 'Diagnostic complete')}</p>
+          <h3>${(RU ? 'Твой результат — только дверь в атлас.' : 'Your result is a doorway into the atlas.')}</h3>
+          <p>${(RU ? 'Открой профиль, который предложен, сравни его с людьми из Библии и проверь всё: и призвание, и то, как его гнёт давление, а не только приятное.' : 'Open the suggested profile, compare its case files, and test both the calling and the pressure pattern—not only the flattering parts.')}</p>
           <button class="button secondary" type="button" data-diagnostic-action="restart">${(RU ? 'Пройти ещё раз' : 'Take it again')}</button>
         </div>`;
       return;
@@ -1218,17 +1218,17 @@
       diagnosticBox.innerHTML = `
         <div class="diagnostic-start">
           <div>
-            <p class="section-kicker">${(RU ? 'Различение по шагам' : 'Structured discernment')}</p>
-            <h3>${(RU ? 'Давление. Устройство. Различие.' : 'Pressure. Wiring. Differentiation.')}</h3>
-            <p>${(RU ? 'Отвечай о том, к чему ты возвращаешься из сезона в сезон, а не только о своём лучшем дне или самой тяжёлой неделе. «Правильных» ответов здесь нет.' : 'Answer for the pattern you return to across seasons, not only your best day or your hardest week. There are no virtuous answers.')}</p>
+            <p class="section-kicker">${(RU ? 'Шаг за шагом' : 'Structured discernment')}</p>
+            <h3>${(RU ? 'Давление. Склад. Различие.' : 'Pressure. Wiring. Differentiation.')}</h3>
+            <p>${(RU ? 'Отвечай о том, что повторяется в твоей жизни год за годом, а не только о лучшем дне или самой тяжёлой неделе. «Правильных» ответов здесь нет.' : 'Answer for the pattern you return to across seasons, not only your best day or your hardest week. There are no virtuous answers.')}</p>
           </div>
           <div class="diagnostic-facts">
             <span><strong>12</strong> ${(RU ? 'вопросов о давлении' : 'pressure prompts')}</span>
-            <span><strong>12</strong> ${(RU ? 'вопросов об устройстве' : 'wiring prompts')}</span>
-            <span><strong>3</strong> ${(RU ? 'вопроса на тонкое различие' : 'close-call prompts')}</span>
+            <span><strong>12</strong> ${(RU ? 'вопросов о складе' : 'wiring prompts')}</span>
+            <span><strong>3</strong> ${(RU ? 'вопроса о близких вариантах' : 'close-call prompts')}</span>
           </div>
           <div class="diagnostic-actions">
-            <button class="button primary" type="button" data-diagnostic-action="${hasProgress ? 'resume' : 'start'}">${hasProgress ? (RU ? 'Продолжить диагностику' : 'Resume diagnostic') : (RU ? 'Начать диагностику' : 'Begin diagnostic')}</button>
+            <button class="button primary" type="button" data-diagnostic-action="${hasProgress ? 'resume' : 'start'}">${hasProgress ? (RU ? 'Продолжить тест' : 'Resume diagnostic') : (RU ? 'Начать тест' : 'Begin diagnostic')}</button>
             ${savedDiagnosticResult ? '<button class="button secondary" type="button" data-diagnostic-action="show-result">' + (RU ? 'Посмотреть сохранённый результат' : 'View saved result') + '</button>' : ''}
           </div>
         </div>`;
@@ -1238,8 +1238,8 @@
     const step = sequence[questionIndex];
     const partLabels = RU ? {
       1: ['Часть I · давление', 'Как дар гнётся под нагрузкой'],
-      2: ['Часть II · устройство', 'Что ощущается естественным, когда у тебя всё в порядке'],
-      3: ['Часть III · тонкое различие', 'Различить образы с общей осью']
+      2: ['Часть II · склад', 'Что тебе даётся само, когда всё хорошо'],
+      3: ['Часть III · близкие варианты', 'Различить образы с общей осью']
     } : {
       1: ['Part I · pressure', 'How the gift bends under strain'],
       2: ['Part II · wiring', 'What feels native when you are healthy'],
@@ -1325,18 +1325,18 @@
     let copy;
     let suggested;
     if (result.state === 'null') {
-      headline = (RU ? 'Инструмент не выделил один образ.' : 'The instrument did not differentiate.');
-      copy = (RU ? 'Это полезная информация, а не провал. Твои ответы не собрались вокруг одного устройства достаточно плотно; посмотри карточки и заметь, в какой истории целиком ты узнаёшь себя.' : 'That is useful information, not a failed result. Your answers did not concentrate around one wiring strongly enough; explore the cards and notice which full story recognizes you.');
+      headline = (RU ? 'Один образ не выделился.' : 'The instrument did not differentiate.');
+      copy = (RU ? 'Это тоже ответ, а не провал. Ни один образ не набрал заметно больше других. Посмотри карточки: в какой истории ты узнаёшь себя целиком?' : 'That is useful information, not a failed result. Your answers did not concentrate around one wiring strongly enough; explore the cards and notice which full story recognizes you.');
       suggested = result.rows.slice(0, 3).map(row => row.tribe);
     } else if (result.state === 'composite') {
-      headline = (RU ? 'Возможно, у тебя сейчас смешанный сезон.' : 'You may be running a composite season.');
-      copy = (RU ? 'Несколько образов оказались совсем рядом. Прочитай каждый профиль целиком и заметь, подходят ли тебе призвание, изгиб под давлением и проверенный путь — все вместе.' : 'Several patterns landed within reach of one another. Read each complete profile and notice whether the calling, the pressure bend, and the practiced way through all fit.');
+      headline = (RU ? 'Возможно, сейчас у тебя смешались несколько.' : 'You may be running a composite season.');
+      copy = (RU ? 'Несколько образов оказались совсем рядом. Прочитай каждый профиль целиком и посмотри, подходит ли всё вместе: и призвание, и то, как его гнёт давление, и путь вперёд.' : 'Several patterns landed within reach of one another. Read each complete profile and notice whether the calling, the pressure bend, and the practiced way through all fit.');
       suggested = result.composite;
     } else {
       const primary = tribes.find(tribe => tribe.tribe === result.primary);
       headline = `${tn(primary)} · ${primary.name}`;
       copy = RU
-        ? `Твоя самая сильная начальная гипотеза лежит на оси «${primary.axis}». Считай её профилем для проверки, а не личностью, которую присвоили баллы.`
+        ? `Вероятнее всего, начать стоит отсюда: ось «${primary.axis}». Это профиль, который нужно проверить. Баллы не решают, кто ты.`
         : `Your strongest starting hypothesis lives on the ${primary.axis} axis. Treat it as a profile to test, not an identity assigned by a score.`;
       suggested = [result.primary, result.secondary].filter(Boolean);
     }
@@ -1344,7 +1344,7 @@
     diagnosticResult.innerHTML = `
       <div class="result-shell">
         <div class="result-main">
-          <p class="section-kicker">${(RU ? 'Твоя начальная гипотеза' : 'Your starting hypothesis')}</p>
+          <p class="section-kicker">${(RU ? 'С чего начать проверку' : 'Your starting hypothesis')}</p>
           <h3>${headline}</h3>
           <p>${copy}</p>
           <div class="result-profiles">
@@ -1393,7 +1393,7 @@
       return;
     }
     if (action === 'restart') {
-      if (!window.confirm((RU ? 'Начать диагностику заново и стереть эти ответы?' : 'Start the diagnostic over and clear these answers?'))) return;
+      if (!window.confirm((RU ? 'Начать тест заново и стереть эти ответы?' : 'Start the diagnostic over and clear these answers?'))) return;
       diagnosticAnswers = { p1: [], p2: [], p3: [] };
       saveDiagnosticAnswers();
       saveDiagnosticResult(null);
