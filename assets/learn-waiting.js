@@ -41,7 +41,17 @@
     "three-territories": ["three-territories", "The Three Territories", "Три территории"],
     "father-inside-time": ["father-inside-time", "A Father Inside Time", "Отец внутри времени"],
     "fear-of-god": ["fear-of-god", "The Fear of the Lord", "Страх Господень"],
-    "anatomy-of-rest": ["anatomy-of-rest", "The Anatomy of Rest", "Анатомия отдыха"]
+    "anatomy-of-rest": ["anatomy-of-rest", "The Anatomy of Rest", "Анатомия отдыха"],
+    "called": ["called", "Called", "Призваны"],
+    "inner-room": ["inner-room", "The Inner Room", "Внутренняя комната"],
+    "the-gap": ["the-gap", "The Gap", "Разрыв"],
+    "tuned": ["tuned", "Tuned", "Настрой"],
+    "measured": ["measured", "Three Disguises", "Три маски"],
+    "one-shape": ["one-shape", "One Shape · Many Wells", "Одна форма · много колодцев"],
+    "before-the-mountains": ["before-the-mountains", "Before the Mountains", "Прежде гор"],
+    "the-return-new": ["the-return-new", "Out of the Spiral", "Выход из спирали"],
+    "graded": ["graded", "Graded", "Оценено"],
+    "rendered": ["rendered", "Rendered", "Проявлено"]
   };
   var box = document.getElementById("learn-waiting"), q, n = {};
   if (!box) return;
