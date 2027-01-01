@@ -16,13 +16,19 @@ CSS fixes, rule by rule (each one is the fix the Dec 17 audit names):
   tiny     text under 12px becomes max(12px, size). Chart labels in SVG are left.
   caps     spaced-out capital labels become sentence case with normal spacing.
   glass    a blurred see-through panel becomes a nearly solid one, when its
-           background color can be read; otherwise left.
+           background color can be read; otherwise left. The dimming behind an open
+           window only loses its blur, so the page stays visible behind it, and so
+           does a faint tint (under 40%), which would turn into a solid block.
   gradtext gradient-filled headline text becomes the gradient's first color.
   glow     colored 0 0 Npx glows come off (shadows that are only a glow).
   stripe   a thick left stripe on a rounded box squares that corner.
   pulse    a pulsing animation that loops forever plays once.
   easing   every transition uses the kit curve; ease-in becomes the curve too.
   all      transition: all names the properties that usually move.
+           (a circle to breathe with, a lamp that keeps time and a beat that is the
+           answer to a question are not pulses; see "keep")
+  keep     a rule with the comment /* sweep:keep why */ inside it is never touched.
+           Write one when a glow, a gradient, a loop or wide spacing is doing a job.
   reveal   text hidden until a script reveals it only hides once the kit's
            head script has run (:where(html.kit-js)), so it never stays hidden.
   select   a styled <select> drops the native arrow for a drawn one.
@@ -277,6 +283,25 @@ SVGISH = re.compile(r"\b(svg|text|tspan|tick|axis|chart|legend|kbd|sup|sub)\b|\.
 FIELD_SEL = re.compile(r"(?<![\w-])(input|textarea|select)\b")
 
 
+KEEP = re.compile(r"/\*\s*sweep:keep\b")
+# The layer that dims a page behind an open window.
+SCRIM = re.compile(r"::backdrop|(?<![a-z])(?:scrim|overlay|backdrop|modal)(?![a-z])", re.I)
+FAINT = .4
+
+
+def alpha_of(v: str):
+    """The alpha of the first color in v, or None when it cannot be read."""
+    for pat, div in ((r"(?:rgba|hsla)\([^()]*,\s*([\d.]+)(%?)\s*\)", 1), (r"rgb\([^()]*/\s*([\d.]+)(%?)\s*\)", 1)):
+        m = re.search(pat, v)
+        if m:
+            return float(m.group(1)) / (100 if m.group(2) else div)
+    m = re.search(r"#[0-9a-fA-F]{6}([0-9a-fA-F]{2})\b", v)
+    if m:
+        return int(m.group(1), 16) / 255
+    m = re.search(r"\s(\d+(?:\.\d+)?)%\s*,\s*transparent\s*\)", v)
+    return float(m.group(1)) / 100 if m else None
+
+
 class Stats(dict):
     def bump(self, k, n=1):
         self[k] = self.get(k, 0) + n
@@ -347,6 +372,9 @@ def fix_transition(v: str, stats: Stats):
 
 def fix_rule(sel: str, body: str, ats: list[str], ctx, stats: Stats):
     """Return replacement text for `sel{body}`, or None if unchanged."""
+    if KEEP.search(body):
+        stats.bump("kept")
+        return None
     decls = parse_body(body)
     props = {d.prop_l: d for d in decls if d.prop_l}
     sel_flat = " ".join(sel.split())
@@ -465,7 +493,11 @@ def fix_rule(sel: str, body: str, ats: list[str], ctx, stats: Stats):
         blur_decls = []
     if blur_decls:
         bg = props.get("background-color") or props.get("background")
-        nv = raise_alpha(bg.value) if bg else None
+        a = alpha_of(bg.value) if bg else None
+        if SCRIM.search(sel_flat) or (a is not None and a < FAINT):
+            nv = bg.value if bg else None
+        else:
+            nv = raise_alpha(bg.value) if bg else None
         if bg and nv is not None:
             if nv != bg.value:
                 bg.set(nv)

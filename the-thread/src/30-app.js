@@ -657,6 +657,7 @@ function vStart() {
     '  </div>' +
     '</div>' +
     '<p class="hero-verse">' + START.heroVerse.text + '<span class="vref">— ' + refLink(START.heroVerse.ref) + TXT(' · the Emmaus road') + '</span></p>' +
+    '<div class="hero-listen"></div>' +
     '<div class="home-section-title"><h2>' + TXT('The big idea') + '</h2><svg class="rr" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H300" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/></svg></div>' +
     '<div class="big-idea">' + ideas + '</div>' +
     '<div class="home-section-title"><h2>' + TXT('Pick a trailhead') + '</h2><svg class="rr" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 H300" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/></svg></div>' +
@@ -3050,12 +3051,17 @@ function openVerseContext(ref, version) {
 
 function renderSections() {
   const container = document.getElementById('view');
+  /* tools/build-audio.py writes the player after <main>, because the page has no hero until this
+     runs. It belongs under the chart: the headline and the thirteen threads open the page. */
+  const player = document.querySelector('.sh-audio');
   let html = '';
   NAV.forEach(n => {
     const fn = VIEWS[n.id];
     if (fn) html += '<section id="' + n.id + '" class="section-block" style="--section-c:var(' + n.cvar + ')">' + fn() + '</section>';
   });
   container.innerHTML = html;
+  const listen = container.querySelector('.hero-listen');
+  if (listen && player) listen.append(player);
   syncMobileStickyOffsets();
   wireAllSections();
   initMarquees();

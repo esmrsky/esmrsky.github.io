@@ -21,7 +21,7 @@
     --bg-2:#151310;
     --ink:#F2EBDC;
     --ink-dim:#B6AC9B;
-    --ink-faint:#7E7768;
+    --ink-faint:#8D8676;
     --ember:#F3651C;
     --ember-hi:#FF8B4D;
     --ember-line:rgba(243,101,28,.45);
@@ -50,7 +50,7 @@
 @property --bg-2{syntax:"<color>";inherits:true;initial-value:#151310}
 @property --ink{syntax:"<color>";inherits:true;initial-value:#F2EBDC}
 @property --ink-dim{syntax:"<color>";inherits:true;initial-value:#B6AC9B}
-@property --ink-faint{syntax:"<color>";inherits:true;initial-value:#7E7768}
+@property --ink-faint{syntax:"<color>";inherits:true;initial-value:#8D8676}
 @property --ember-hi{syntax:"<color>";inherits:true;initial-value:#FF8B4D}
 @property --ember-line{syntax:"<color>";inherits:true;initial-value:rgba(243,101,28,.45)}
 @property --ember-bg{syntax:"<color>";inherits:true;initial-value:rgba(243,101,28,.12)}
@@ -74,7 +74,7 @@
     --bg-2:#ECE4D0;
     --ink:#181510;
     --ink-dim:#52493A;
-    --ink-faint:#756C5B;
+    --ink-faint:#6A6151;
     --ember-hi:#B84A08;
     --ember-line:rgba(184,74,8,.45);
     --ember-bg:rgba(230,88,12,.09);
@@ -284,7 +284,8 @@
     .swap-word .w-fear,.swap-cap .c-fear{animation:none;opacity:0}
     .swap-word .w-worship,.swap-cap .c-worship{animation:none;opacity:1}
     .panel{transition:none}
-    .hero-glow,.scroll-cue,.pulse path,.fire-rule,.threads-svg .tline,.threads-svg .tdot,.displace .core,.displace .minor{animation:none}
+    .hero-glow,.scroll-cue,.fire-rule,.threads-svg .tline,.threads-svg .tdot,.displace .core,.displace .minor{animation:none}
+    .q .pulse path{animation:none!important;stroke-dashoffset:0!important}
   }
 
   /* covenant compare */
@@ -324,7 +325,7 @@
     position:absolute;left:-70px;top:16%;width:440px;height:440px;border-radius:50%;
     /* softness painted, not filtered: a blur() on a scaling layer re-rasterizes every frame */
     background:radial-gradient(closest-side circle,rgba(243,101,28,.24),rgba(243,101,28,.19) 30%,rgba(243,101,28,.11) 55%,rgba(243,101,28,.05) 75%,rgba(243,101,28,.015) 90%,transparent);
-    pointer-events:none;animation:breathe 7s ease-in-out 1;z-index:-1;
+    pointer-events:none;opacity:.85;z-index:-1;
   }
   /* Shrink the glow on narrow screens. It is absolutely positioned at left:-70px
      with width:440px and nothing in the ancestor chain clips it (no overflow rule
@@ -342,8 +343,12 @@
   }
   @keyframes cue{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.9}50%{transform:rotate(45deg) translate(6px,6px);opacity:.35}}
   .pulse{display:block;width:min(440px,100%);height:54px;margin-top:26px}
-  .pulse path{fill:none;stroke:var(--ember);stroke-width:1.6;stroke-dasharray:100;animation:pulse 3.4s linear 1}
+  .pulse path{fill:none;stroke:var(--ember);stroke-width:1.6;stroke-dasharray:100}
+  /* Two beats pass and a third stays drawn, once the question is in front of the reader. */
+  :where(html.kit-js) .q:not(.in-view) .pulse path{stroke-dashoffset:100}
+  .q.in-view .pulse path{/* sweep:keep */animation:pulse 3.4s linear 2,pulse-in 2.4s cubic-bezier(.3,.2,.3,1) 6.8s}
   @keyframes pulse{0%{stroke-dashoffset:100}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+  @keyframes pulse-in{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
   .fire-rule{
     height:2px;max-width:720px;margin:0 0 26px;border-radius:2px;
     background:linear-gradient(90deg,transparent,#F3651C 25%,#FFB37A 50%,#F3651C 75%,transparent);
@@ -377,6 +382,10 @@
     font-family:var(--serif);font-style:italic;font-weight:320;
     font-size:clamp(1.3rem,3.6vw,1.9rem);line-height:1.4;max-width:640px;
   }
+  .sister{display:block;max-width:560px;margin-top:44px;padding:20px 24px;border:1px solid var(--line);border-radius:14px;color:var(--ink-dim);text-decoration:none;transition:border-color .24s var(--ease)}
+  .sister b{display:block;margin-bottom:5px;font:italic 420 1.35rem/1.25 var(--serif);color:var(--ember-hi)}
+  .sister span{display:block;font-size:1rem;line-height:1.55;text-wrap:pretty}
+  @media (hover:hover) and (pointer:fine){.sister:hover{border-color:var(--ember-hi)}}
   .coda-ref{font-family:var(--mono);font-size:max(12px,11px);font-weight:700;letter-spacing:0.01em;text-transform:none;color:var(--ember-hi);margin-top:16px}
   footer .home{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;font-family:var(--mono);font-size:max(12px,11px);font-weight:700;letter-spacing:0.01em;text-transform:none;color:var(--ember-hi)}
   @media (hover:hover) and (pointer:fine){footer .home:hover{color:var(--ink)}}
@@ -471,13 +480,14 @@ p,li,dd,figcaption{text-wrap:pretty}
 <meta data-ru-content="Шестнадцать вопросов, и сначала честные ответы. Сначала говорим, потом раскрываем: в скрытых блоках Писание, языки оригинала и направления, куда может пойти разговор." property="og:description" content="Sixteen questions, honest answers first. We talk before we tap; the reveals hold scripture, the original languages, and places the conversation can go.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="See Harder">
-<meta property="og:title" content="fear-of-god-ii" data-ru-content="Страх Божий — путеводитель для разговора">
+<meta property="og:title" content="The Fear of God: Discussion Guide" data-ru-content="Страх Божий — путеводитель для разговора">
 <meta property="og:url" content="https://seeharder.com/fear-of-god-ii/" data-ru-content="https://seeharder.com/fear-of-god-ii/ru/">
 <meta property="og:image" content="https://seeharder.com/og/fear-of-god-ii.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script src="/assets/no-orphans.js" defer></script>
+<script src="/assets/in-view.js" defer></script>
 <script>document.documentElement.classList.add("kit-js")</script>
 <link rel="stylesheet" href="/assets/kit.css">
 <style id="cyrillic-pairs">
@@ -540,7 +550,7 @@ p,li,dd,figcaption{text-wrap:pretty}
   </section>
 
   <!-- 02 -->
-  <section class="q">
+  <section class="q" data-inview="once">
     <div class="q-meta" data-ru="<span class=&quot;q-num&quot;>02</span><span class=&quot;q-kicker&quot;>Само чувство</span>" data-ru-src="edc5b56056"><span class="q-num">02</span><span class="q-kicker">The feeling itself</span></div>
     <h2 class="q-text" data-ru="Как бы ты описал само <em>чувство</em> страха?" data-ru-src="5537d548d6">How would you describe the <em>feeling</em> of fear?</h2>
     <p class="q-sub" data-ru="Любого страха. Что он делает с телом, с мыслями, с вниманием?" data-ru-src="800edc307f">Any fear. What does it do to your body, your thoughts, your attention?</p>
@@ -1374,6 +1384,7 @@ p,li,dd,figcaption{text-wrap:pretty}
   <footer>
     <p class="coda" data-ru="«Страх Господень чист, пребывает вовек»." data-ru-src="beab7d3ebf">"The fear of the LORD is pure, enduring forever."</p>
     <div class="coda-ref" data-ru="Псалом 18:10" data-ru-src="e37fe32f26">Psalm 19:9</div>
+    <a class="sister" href="/fear-of-god/" data-ru="<b>Исследование слов</b><span>Девять еврейских и греческих слов о страхе, от ужаса до радости, и нити, которые они ведут через всю Библию.</span>" data-ru-src="211baedcc6" data-ru-href="/fear-of-god/ru/"><b>The word study</b><span>Nine Hebrew and Greek words for fear, from dread to delight, and the threads they run through the whole Bible.</span></a>
     <div class="attrib" data-ru="Цитаты Писания приводятся по Синодальному переводу (общественное достояние). Остальные русские страницы этого сайта цитируют Новый русский перевод; здесь оставлен Синодальный намеренно — разбор опирается на его собственный выбор слов, прежде всего в Ис. 11:2, где он вслед за Септуагинтой передаёт первое «страх Господень» как «благочестие». Английская версия этой страницы цитирует NIV, NLT, NASB и TPT с разрешения правообладателей." data-ru-src="b58714d44f">
       Scripture quotations marked NIV are from THE HOLY BIBLE, NEW INTERNATIONAL VERSION®, NIV® © 1973, 1978, 1984, 2011 by Biblica, Inc. Used by permission. · Scripture quotations marked NLT are from the Holy Bible, New Living Translation, © 1996, 2004, 2015 by Tyndale House Foundation. Used by permission of Tyndale House Publishers. · Scripture quotations marked NASB are from the New American Standard Bible®, © The Lockman Foundation. Used by permission. · Scripture quotations marked TPT are from The Passion Translation®, © 2017, 2018, 2020 by Passion &amp; Fire Ministries, Inc. Used by permission. All rights reserved.
     </div>

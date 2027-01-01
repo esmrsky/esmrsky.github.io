@@ -6,7 +6,9 @@
 (function () {
   "use strict";
   var RU = document.documentElement.getAttribute("data-lang") === "ru", TR = (RU && window.OS_RU_UI) || {};
-  function tr(s) { return TR[s] != null ? TR[s] : s; }
+  /* The line under the map has a short key because its English is long. */
+  var EN = { "needmap-foot": "All four chapters meet at <b>belonging, worth, safety and significance</b>. Then each one goes on into its own ground: Love to intimacy, Mechanics to provision and renown, The Way Back all the way to transcendence. Tap any need to read it across all four." };
+  function tr(s) { return TR[s] != null ? TR[s] : EN[s] != null ? EN[s] : s; }
   var INDEX = null, drawer, scrim, lastFocus;
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function idx() { if (!INDEX) INDEX = window.buildNeedIndex(); return INDEX; }

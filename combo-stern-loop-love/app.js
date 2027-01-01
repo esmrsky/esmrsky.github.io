@@ -236,7 +236,7 @@ function initAxisMap() {
   if (points.length === 0) return;
   
   points.forEach(pt => {
-    pt.addEventListener("click", () => {
+    pt.addEventListener("click", (e) => {
       points.forEach(p => p.classList.remove("active"));
       pt.classList.add("active");
       
@@ -251,7 +251,8 @@ function initAxisMap() {
         document.getElementById("axis-detail-shame").innerText = data.shame;
         document.getElementById("axis-detail-exit").innerText = data.exit;
         
-        showToast(`Selected Axis: ${data.title}`, "info");
+        // the page clicks the first point itself to fill the panel; only a reader gets a notice
+        if (e.isTrusted) showToast(`${TXT("axisToast", "Selected axis")}: ${data.title}`, "info");
       }
     });
   });
@@ -552,7 +553,7 @@ function initLoopVisualizer() {
   
   if (!worksBtn) return;
   
-  worksBtn.addEventListener("click", () => {
+  worksBtn.addEventListener("click", (e) => {
     worksBtn.classList.add("active");
     graceBtn.classList.remove("active");
     
@@ -567,7 +568,7 @@ function initLoopVisualizer() {
     flowPath.classList.add("gflow");
     
     noteEl.innerHTML = TXT("loopWorks", `<strong>The Closed Striving Loop:</strong> Under anxiety, your willpower draws from its own bucket. You perform a counterfeit routine to get quick relief. The relief leaks away, leaving shame and stress higher, forcing you to run the treadmill again.`);
-    showToast(TXT("loopWorksToast", "Switched loop to Striving Mode"), "info");
+    if (e.isTrusted) showToast(TXT("loopWorksToast", "Switched loop to Striving Mode"), "info");
   });
   
   graceBtn.addEventListener("click", () => {

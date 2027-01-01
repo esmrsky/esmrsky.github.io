@@ -139,9 +139,10 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 /* text above the moon — the headline must never sink behind it */
 .hero .wrap{padding-top:14vh;padding-bottom:9vh;position:relative;z-index:2}
 .moon{
-  position:absolute;top:11%;right:7%;width:min(30vw,340px);aspect-ratio:1;border-radius:50%;
+  position:absolute;top:11%;right:4%;width:min(26vw,340px);aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle at 34% 32%,#fdfbf3,#e9e6d6 40%,#b9b8c8 72%,#8f90ad 100%);
-  box-shadow:inset -22px -14px 44px rgba(20,20,40,.55);
+  /* sweep:keep moonlight, so the moon sits in the sky instead of on it */
+  box-shadow:0 0 90px 20px rgba(233,230,214,.2),inset -22px -14px 44px rgba(20,20,40,.55);
   animation:moondrift 26s ease-in-out infinite;z-index:1;
 }
 .moon::after{content:"";position:absolute;inset:0;border-radius:50%;
@@ -192,14 +193,14 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 @media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
 
-.card{background:rgba(255,255,255,.96);border:1px solid var(--hair);border-radius:18px;
+.card{background:#131a3a;border:1px solid var(--hair);border-radius:18px;
   padding:28px 26px;transition:transform .5s var(--kit-ease,cubic-bezier(.23,1,.32,1)), border-color .5s var(--kit-ease,cubic-bezier(.23,1,.32,1)), background .5s var(--kit-ease,cubic-bezier(.23,1,.32,1))}
-@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.06)}}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.24);background:#182046}}
 .card .ic{width:34px;height:34px;color:var(--teal);margin-bottom:20px}
 .card h3{margin-bottom:10px}
 .card p{color:var(--mist);font-size:.98rem;font-weight:300}
 .card .tag{font-family:var(--util);font-size:max(12px,.68rem);letter-spacing:0.01em;text-transform:none;
-  color:var(--mist-dim);display:block;margin-bottom:14px}
+  color:var(--mist);display:block;margin-bottom:14px}
 
 /* stat row */
 .stats{display:flex;flex-wrap:wrap;gap:16px;margin-top:52px}
@@ -282,12 +283,18 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 
 /* ---------- Section VI breathing ---------- */
 .breath-stage{position:relative;width:300px;height:300px;display:flex;align-items:center;justify-content:center}
+.figure.breath-fig{padding:26px 18px 66px}
+.breath-fig .cap{right:18px;text-align:center;color:var(--mist);text-wrap:balance}
 .breath-ring{position:absolute;border-radius:50%;border:1px solid rgba(125,227,212,.35)}
-.br1{width:100%;height:100%;animation:pulse 16s ease-in-out 1}
-.br2{width:74%;height:74%;animation:pulse 16s ease-in-out 1 .2s}
+/* The circle is the instruction, so it loops for as long as it can be seen. Circle and
+   words hang on the same class (assets/in-view.js), so they start on the same frame. */
+.br1{width:100%;height:100%;transform:scale(.7);opacity:.4}
+.br2{width:74%;height:74%;transform:scale(.7);opacity:.4}
+.breath-stage.in-view .breath-ring{/* sweep:keep a tool, not decoration */animation:pulse 16s ease-in-out infinite}
 .breath-core{width:120px;height:120px;border-radius:50%;
-  background:radial-gradient(circle at 40% 35%,rgba(125,227,212,.9),rgba(45,212,191,.35) 60%,transparent 72%);
-  animation:breathe 16s ease-in-out 1;box-shadow:none}
+  background:radial-gradient(circle at 50% 42%,#1f7f79,#155b60 58%,#103f4c);
+  box-shadow:inset 0 0 0 1px rgba(125,227,212,.45);transform:scale(.62)}
+.breath-stage.in-view .breath-core{/* sweep:keep a tool, not decoration */animation:breathe 16s ease-in-out infinite}
 @keyframes breathe{
   0%{transform:scale(.62)}
   25%{transform:scale(1.18)}   /* inhale 4s */
@@ -302,10 +309,17 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
   75%{transform:scale(.7);opacity:.4}
   100%{transform:scale(.7);opacity:.4}
 }
-.breath-label{position:absolute;font-family:var(--util);font-size:.8rem;letter-spacing:0.01em;
-  text-transform:none;color:var(--glacier)}
-.breath-word{animation:swap 16s steps(1) infinite}
-@keyframes swap{0%{content:"Breathe in"}}
+.breath-label{position:absolute;display:grid;place-items:center;font-family:var(--util);font-size:.95rem;font-weight:500;letter-spacing:0.01em;
+  text-transform:none;color:#fff;white-space:nowrap}
+.breath-label span{grid-area:1/1}
+.breath-label .w-in,.breath-label .w-hold,.breath-label .w-out{opacity:0}
+.breath-stage.in-view .w-rest{/* sweep:keep */opacity:0}
+.breath-stage.in-view .w-in{animation:w-in 16s linear infinite}
+.breath-stage.in-view .w-hold{animation:w-hold 16s linear infinite}
+.breath-stage.in-view .w-out{animation:w-out 16s linear infinite}
+@keyframes w-in{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes w-hold{0%,25%{opacity:0}27%,48%{opacity:1}50%,75%{opacity:0}77%,97%{opacity:1}98.5%,100%{opacity:0}}
+@keyframes w-out{0%,50%{opacity:0}52%,73%{opacity:1}75%,100%{opacity:0}}
 .nerve-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
 @media(max-width:600px){.nerve-two{grid-template-columns:1fr}}
 .nerve-two .n{border-radius:14px;padding:22px;border:1px solid var(--hair)}
@@ -373,8 +387,12 @@ p.body{font-size:1.05rem;color:rgba(238,241,255,.82);font-weight:300;max-width:6
 .sun-stage{position:relative;width:100%;height:260px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;margin-bottom:30px}
 .sun{width:150px;height:150px;border-radius:50%;
   background:radial-gradient(circle at 50% 45%,#fff6df,#ffd47a 55%,#ffb15e 100%);
-  box-shadow:none;position:relative;bottom:-30px;animation:rise 9s ease-out infinite}
-@keyframes rise{0%{transform:translateY(60px);opacity:.3}40%{transform:translateY(-10px);opacity:1}100%{transform:translateY(-10px);opacity:1}}
+  /* sweep:keep sunrise: the halo is the light the page has been walking toward */
+  box-shadow:0 0 80px 26px rgba(255,214,140,.5);position:relative;bottom:-30px;transform:translateY(-10px)}
+/* It rises once, when the reader gets here, and stays up. */
+:where(html.kit-js) .sun-stage:not(.in-view) .sun{transform:translateY(60px);opacity:.3}
+.sun-stage.in-view .sun{animation:rise 5s cubic-bezier(.3,.1,.3,1)}
+@keyframes rise{from{transform:translateY(60px);opacity:.3}to{transform:translateY(-10px);opacity:1}}
 .rays{position:absolute;width:420px;height:420px;bottom:-140px;animation:spin 60s linear infinite}
 .ray{fill:rgba(255,190,110,.16)}
 .b-dawn h2{color:#3a2410}
@@ -396,6 +414,9 @@ footer .disclaimer{width:100%;border-top:1px solid rgba(233,201,154,.18);margin-
 /* reduced motion */
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .breath-stage .w-rest{opacity:1!important}
+  .breath-core{transform:scale(.9)!important}
+  .sun-stage .sun{transform:translateY(-10px)!important;opacity:1!important}
   .reveal{opacity:1!important;transform:none!important}
   .dash,.hyp .stage{stroke-dashoffset:0!important}
 }
@@ -491,6 +512,7 @@ p,li,dd,figcaption{text-wrap:pretty}
 .home-row{margin:0}
 </style>
 <script src="/assets/no-orphans.js" defer></script>
+<script src="/assets/in-view.js" defer></script>
 <script>document.documentElement.classList.add("kit-js")</script>
 <link rel="stylesheet" href="/assets/kit.css">
 <style id="cyrillic-pairs">
@@ -754,12 +776,12 @@ p,li,dd,figcaption{text-wrap:pretty}
     <p class="lede reveal d2">Нервная система работает в двух режимах. Настоящий мир — это физиологическое состояние одного из них, и его можно настроить дыханием.</p>
 
     <div class="split reveal d2" style="margin-top:60px">
-      <div class="figure" style="background:radial-gradient(120% 120% at 50% 50%,rgba(45,212,191,.1),transparent 60%),rgba(6,8,20,.5)">
-        <div class="breath-stage" aria-hidden="true">
+      <div class="figure breath-fig" style="background:radial-gradient(120% 120% at 50% 50%,rgba(45,212,191,.1),transparent 60%),rgba(6,8,20,.5)">
+        <div class="breath-stage" data-inview aria-hidden="true">
           <div class="breath-ring br1"></div>
           <div class="breath-ring br2"></div>
           <div class="breath-core"></div>
-          <div class="breath-label"><span id="breathWord">Вдох</span></div>
+          <div class="breath-label"><span class="w-rest">Дышите медленно</span><span class="w-in">Вдох</span><span class="w-hold">Пауза</span><span class="w-out">Выдох</span></div>
         </div>
         <span class="cap">Квадратное дыхание · вдох 4 · пауза 4 · выдох 4 · пауза 4 — следуйте за кругом</span>
       </div>
@@ -880,7 +902,7 @@ p,li,dd,figcaption{text-wrap:pretty}
 <!-- ============ DAWN CLOSE ============ -->
 <section class="band b-dawn">
   <div class="wrap">
-    <div class="sun-stage" aria-hidden="true">
+    <div class="sun-stage" data-inview="once" aria-hidden="true">
       <svg class="rays" viewBox="0 0 200 200"><g>
         <path class="ray" d="M100 100 L94 0 L106 0 Z"/><path class="ray" d="M100 100 L200 94 L200 106 Z"/>
         <path class="ray" d="M100 100 L106 200 L94 200 Z"/><path class="ray" d="M100 100 L0 106 L0 94 Z"/>
@@ -1017,19 +1039,6 @@ p,li,dd,figcaption{text-wrap:pretty}
     });
   }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ io.observe(el); });
-
-  /* ---- Breathing word sync (16s loop: in4 hold4 out4 hold4) ---- */
-  var bw = document.getElementById('breathWord');
-  if(bw && !reduce){
-    var words = document.documentElement.getAttribute('data-lang') === 'ru' ? ['Вдох','Пауза','Выдох','Пауза'] : ['Breathe in','Hold','Breathe out','Hold'];
-    var idx = 0;
-    // align roughly with the CSS animation start
-    bw.textContent = words[0];
-    setInterval(function(){
-      idx = (idx+1)%4;
-      bw.textContent = words[idx];
-    }, 4000);
-  }
 })();
 </script>
 <script src="/assets/scripture-popover.js"></script>

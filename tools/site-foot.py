@@ -38,11 +38,11 @@ EN_NAMES = {
     "two-hundred-milliseconds": "200ms", "one-shape": "One Shape · Many Wells",
     "hardened-and-tested": "Hardened. Tested.", "vengeance": "Vengeance", "jealous-god": "Jealous",
     "master-thread": "Master Thread", "be-filled": "The Living Spring",
-    "father-inside-time/lesson-2": "Unchanging, Not Unmoved",
+    "father-inside-time/lesson-2": "Unchanging, Not Unmoved", "fear-of-god": "The Fear of the LORD",
 }
 RU_NAMES = {
     "ecclesia": "Экклесия", "faith": "Вера", "the-word": "Слово", "hardened-and-tested": "Ожесточён. Испытан.",
-    "vengeance": "Отмщение", "spirit-soul-body": "Дух · Душа · Тело", "one-shape": "Одна форма · много колодцев",
+    "vengeance": "Отмщение", "fear-of-god": "Страх Господень", "spirit-soul-body": "Дух · Душа · Тело", "one-shape": "Одна форма · много колодцев",
 }
 
 
