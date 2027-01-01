@@ -9,13 +9,17 @@ Scripture quoted in full is NIV (English) and НРП (Russian), taken from verse
 the hub (tools/called-verses.json); every other reference is linked and read by the
 shared scripture popover.
 
-Usage: python3 tools/build-called.py
+OUT OF DATE: called/index.html has moved on. This script refuses to run unless REBUILD_CALLED=yes.
 """
 from __future__ import annotations
 
 import json
 import os
 from html import escape
+
+if os.environ.get("REBUILD_CALLED") != "yes":
+    raise SystemExit("Stopped: this script is behind the page. Running it would overwrite called/index.html, its Learn mode "
+                     "and its newer Russian. Edit called/index.html and called/ru/index.html by hand.")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "called", "index.html")

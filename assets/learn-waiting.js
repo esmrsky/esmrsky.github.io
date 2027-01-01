@@ -31,7 +31,27 @@
     "spirit-soul-body": ["spirit-soul-body", "Spirit · Soul · Body", "Дух · Душа · Тело"],
     "given": ["given", "Given", "Дано"],
     "pursue-or-wait": ["pursue-or-wait", "Pursue or Wait", "Искать или ждать"],
-    "how-to-teach": ["how-to-teach", "The Reconstruction Method", "Метод реконструкции"]
+    "how-to-teach": ["how-to-teach", "The Reconstruction Method", "Метод реконструкции"],
+    "unveiled": ["unveiled", "Unveiled", "Unveiled"],
+    "the-thread": ["the-thread", "The Thread", "Нить"],
+    "salvation": ["salvation", "Salvation", "Спасение"],
+    "sleep-rest-peace": ["sleep-rest-peace", "Sleep, Rest, Peace", "Сон, отдых, покой"],
+    "something-in-the-air": ["something-in-the-air", "Something in the Air", "Что-то витает в воздухе"],
+    "same-fire": ["same-fire", "The Same Fire", "Тот же огонь"],
+    "three-territories": ["three-territories", "The Three Territories", "Три территории"],
+    "father-inside-time": ["father-inside-time", "A Father Inside Time", "Отец внутри времени"],
+    "fear-of-god": ["fear-of-god", "The Fear of the Lord", "Страх Господень"],
+    "anatomy-of-rest": ["anatomy-of-rest", "The Anatomy of Rest", "Анатомия отдыха"],
+    "called": ["called", "Called", "Призваны"],
+    "inner-room": ["inner-room", "The Inner Room", "Внутренняя комната"],
+    "the-gap": ["the-gap", "The Gap", "Разрыв"],
+    "tuned": ["tuned", "Tuned", "Настрой"],
+    "measured": ["measured", "Three Disguises", "Три маски"],
+    "one-shape": ["one-shape", "One Shape · Many Wells", "Одна форма · много колодцев"],
+    "before-the-mountains": ["before-the-mountains", "Before the Mountains", "Прежде гор"],
+    "the-return-new": ["the-return-new", "Out of the Spiral", "Выход из спирали"],
+    "graded": ["graded", "Graded", "Оценено"],
+    "rendered": ["rendered", "Rendered", "Проявлено"]
   };
   var box = document.getElementById("learn-waiting"), q, n = {};
   if (!box) return;
