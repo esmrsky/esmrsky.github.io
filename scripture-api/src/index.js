@@ -35,6 +35,21 @@ function json(payload, status, origin, env, extraHeaders = {}) {
   });
 }
 
+/* One saved copy serves every site that asks: the copy is stored without an origin, and each
+   answer gets its own caller's headers. Before, every origin had its own copy, so testing on
+   this Mac spent the same YouVersion allowance the live site needs. */
+function forOrigin(saved, origin, env) {
+  const headers = new Headers(saved.headers);
+  for (const [name, value] of Object.entries(corsHeaders(origin, env))) headers.set(name, value);
+  return new Response(saved.body, { status: saved.status, headers });
+}
+
+function saveCopy(response) {
+  const copy = new Response(response.clone().body, response);
+  for (const name of ['Access-Control-Allow-Origin', 'Access-Control-Allow-Methods', 'Access-Control-Allow-Headers', 'Access-Control-Max-Age', 'Vary']) copy.headers.delete(name);
+  return copy;
+}
+
 function normalizeVersion(version) {
   return {
     id: version.id,
@@ -95,10 +110,10 @@ async function fetchVersions(env) {
 async function handleVersions(request, env, ctx, origin) {
   const cache = caches.default;
   const cacheUrl = new URL(request.url);
-  cacheUrl.searchParams.set('_origin', origin);
+  cacheUrl.searchParams.set('_shared', '1');
   const cacheKey = new Request(cacheUrl.toString(), { method: 'GET' });
   const cached = await cache.match(cacheKey);
-  if (cached) return cached;
+  if (cached) return forOrigin(cached, origin, env);
 
   const response = json(
     { data: await fetchVersions(env) },
@@ -107,7 +122,7 @@ async function handleVersions(request, env, ctx, origin) {
     env,
     { 'Cache-Control': 'public, max-age=900, s-maxage=3600' }
   );
-  ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  ctx.waitUntil(cache.put(cacheKey, saveCopy(response)));
   return response;
 }
 
@@ -130,12 +145,12 @@ async function handlePassage(request, env, ctx, origin) {
   canonicalUrl.searchParams.set('version', versionId);
   canonicalUrl.searchParams.set('passage', passage);
   if (format === 'html') canonicalUrl.searchParams.set('format', 'html');
-  canonicalUrl.searchParams.set('_origin', origin);
+  canonicalUrl.searchParams.set('_shared', '1');
   /* bump when the repair changes, so the edge stops serving copies made before it */
   canonicalUrl.searchParams.set('_repair', '1');
   const cacheKey = new Request(canonicalUrl.toString(), { method: 'GET' });
   const cached = await cache.match(cacheKey);
-  if (cached) return cached;
+  if (cached) return forOrigin(cached, origin, env);
 
   const upstream = await readUpstream(
     await youVersionRequest(`/bibles/${versionId}/passages/${encodeURIComponent(passage)}?format=html`, env)
@@ -148,7 +163,7 @@ async function handlePassage(request, env, ctx, origin) {
     env,
     { 'Cache-Control': 'public, max-age=3600, s-maxage=86400' }
   );
-  ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  ctx.waitUntil(cache.put(cacheKey, saveCopy(response)));
   return response;
 }
 
