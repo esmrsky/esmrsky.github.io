@@ -206,7 +206,7 @@
     const r = trip(a, b);
     if (r.same) return L("Pick two different lines.");
     if (r.none) return L("No shared track between these two.");
-    if (RU) return `Разошлись в <b>${r.parted}</b> году, <b>${fmt(END - r.parted)}</b> ${PL(END - r.parted, "years")} назад. ${r.changes} ${PL(r.changes, "changes")}.`;
+    if (RU) return `Разошлись в <b>${r.parted}</b>-м, <b>${fmt(END - r.parted)}</b> ${PL(END - r.parted, "years")} назад. ${r.changes} ${PL(r.changes, "changes")}.`;
     return `Parted in <b>${r.parted}</b>. <b>${fmt(END - r.parted)}</b> years ago. ${r.changes} ${r.changes === 1 ? "change" : "changes"}.`;
   }
   function tripPanel(a, b) {

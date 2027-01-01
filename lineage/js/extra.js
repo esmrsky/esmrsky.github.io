@@ -43,13 +43,13 @@
   if (LN.RU) {
     LN.soft = { aic: "Десятки миллионов", unitarian: "Несколько сотен тысяч" };
     LN.tinyName = {
-      early: "Ранняя церковь", "church-east": "Церковь Востока", hussite: "Гуситы / моравские братья", anabaptist: "Анабаптисты",
-      charismatic: "Харизматы", aic: "Африканские независимые", restoration: "Движение Восстановления", jw: "Свидетели Иеговы",
+      early: "Ранняя церковь", "church-east": "Церковь Востока", oriental: "Древневосточные", hussite: "Гуситы / моравские братья", anabaptist: "Анабаптисты",
+      charismatic: "Харизматы", aic: "Африканские независимые", restoration: "Движение восстановления", jw: "Свидетели Иеговы",
       lds: "Святые последних дней", congregationalist: "Конгрегационалисты"
     };
     LN.eraShort = {
-      apostolic: "Апостолы", persecution: "Мученики", imperial: "Соборы", "early-medieval": "Расхождение", medieval: "Христианский мир",
-      reformation: "Реформация", awakening: "Пробуждение и миссия", global: "Глобальный век"
+      apostolic: "Апостолы", persecution: "Мученики", imperial: "Соборы", "early-medieval": "Расходятся", medieval: "Христианский мир",
+      reformation: "Реформация", awakening: "Пробуждение и миссия", global: "Весь мир"
     };
   }
   LN.eraWidth = { apostolic: 0.06, persecution: 0.07, imperial: 0.09, "early-medieval": 0.08, medieval: 0.14, reformation: 0.19, awakening: 0.21, global: 0.16 };

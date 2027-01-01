@@ -25,9 +25,9 @@
     { id: 'start', en: 'Start here', ru: 'С чего начать',
       den: 'Two maps of everything below.', dru: 'Две карты всего, что ниже.',
       s: ['the-whole', 'throughline'] },
-    { id: 'bible', en: 'Bible studies', ru: 'Библейские исследования',
+    { id: 'bible', en: 'Bible studies', ru: 'Разборы Библии',
       den: 'Word studies, teachings and companions that stay close to the text.',
-      dru: 'Разборы слов, учения и пособия, которые держатся близко к тексту.',
+      dru: 'Разборы слов, учение и карты. Всё держится близко к тексту.',
       s: ['the-thread', 'faith', 'salvation', 'the-word', 'ecclesia', 'judgment', 'given', 'rendered',
           'rose-window', 'interchange', 'eight-rooms', 'vine-and-branches', 'lineage',
           'fear-of-god-ii', 'fear-of-god', 'spirit-soul-body', 'father-inside-time', 'before-the-mountains',
@@ -35,7 +35,7 @@
           'word-in-season-talk', 'most-best-verses'] },
     { id: 'practice', en: 'Faith in practice', ru: 'Вера на практике',
       den: 'Field guides for where you are and how you grow.',
-      dru: 'Путеводители о том, где вы сейчас и как растёте.',
+      dru: 'Где ты сейчас и как растёшь.',
       s: ['soundings', 'where-are-you', 'three-territories', 'received', 'firsthand', 'pursue-or-wait', 'focus', 'tuned',
           'measured', 'the-gap', 'something-in-the-air', 'graded',
           'broken-cistern', 'be-filled', 'the-return-new', 'twelve', 'atlas-v3', 'atlas-v2', 'the-atlas'] },
@@ -46,7 +46,7 @@
           'the-watches-of-the-night', 'everything-mid'] },
     { id: 'loops', en: 'Loops & desire', ru: 'Петли и желания',
       den: 'Why we want what we want, and the way out of the loop.',
-      dru: 'Почему мы хотим того, чего хотим, и как выйти из петли.',
+      dru: 'Почему нам хочется того, чего хочется, и как выйти из петли.',
       s: ['architecture-of-desire', 'one-shape', 'the-loop', 'uncooked',
           'combo-stern-loop-love', 'combo-stern', 'loop-atlas'] }
   ];
@@ -54,36 +54,36 @@
 
   /* Throughline's chain and its eight claims (throughline/index.html). */
   var LINKS = [
-    { id: 'Input', ru: 'Вход' }, { id: 'Meaning', ru: 'Смысл' }, { id: 'Desire', ru: 'Желание' },
-    { id: 'Repetition', ru: 'Повторение' }, { id: 'Formation', ru: 'Формирование' }
+    { id: 'Input', ru: 'Что входит' }, { id: 'Meaning', ru: 'Смысл' }, { id: 'Desire', ru: 'Желание' },
+    { id: 'Repetition', ru: 'Повторение' }, { id: 'Formation', ru: 'Характер' }
   ];
   var CLAIMS = [
-    { n: 1, pin: 'Input', en: 'One English word can hide several.', ru: 'Одно слово может скрывать несколько.',
-      sen: 'One word, several', sru: 'Одно слово, несколько',
+    { n: 1, pin: 'Input', en: 'One English word can hide several.', ru: 'За одним словом может прятаться несколько.',
+      sen: 'One word, several', sru: 'Одно слово, а их несколько',
       s: ['judgment', 'fear-of-god-ii', 'fear-of-god', 'ecclesia', 'faith', 'the-thread',
           'most-best-verses', 'spirit-soul-body', 'one-accord', 'same-fire'] },
-    { n: 2, pin: 'Meaning', en: 'The signal is real before the story is true.', ru: 'Сигнал реален раньше, чем история верна.',
+    { n: 2, pin: 'Meaning', en: 'The signal is real before the story is true.', ru: 'Сигнал уже настоящий, а история ещё не проверена.',
       sen: 'Signal before story', sru: 'Сигнал раньше истории',
       s: ['the-gap', 'the-word', 'graded', 'atlas-v3',
           'tuned', 'word-in-season'] },
-    { n: 3, pin: 'Meaning', en: 'No instrument can read itself.', ru: 'Ни один прибор не может измерить сам себя.',
+    { n: 3, pin: 'Meaning', en: 'No instrument can read itself.', ru: 'Ни один прибор не измерит сам себя.',
       sen: 'No instrument reads itself', sru: 'Прибор не измерит себя',
       s: ['architecture-of-desire', 'everything-mid'] },
-    { n: 4, pin: 'Desire', en: 'Wanting is not liking.', ru: 'Хотеть — не то же самое, что получать удовольствие.',
-      sen: 'Wanting is not liking', sru: 'Хотеть ≠ наслаждаться',
+    { n: 4, pin: 'Desire', en: 'Wanting is not liking.', ru: '«Хочется» — ещё не «нравится».',
+      sen: 'Wanting is not liking', sru: 'Хочется ≠ нравится',
       s: ['architecture-of-desire', 'one-shape', 'broken-cistern', 'be-filled', 'inner-room'] },
-    { n: 5, pin: 'Repetition', en: 'A loop is paid for in relief.', ru: 'За петлю платят облегчением.',
-      sen: 'Loops pay in relief', sru: 'Петля платит облегчением',
+    { n: 5, pin: 'Repetition', en: 'A loop is paid for in relief.', ru: 'Круг держится на облегчении.',
+      sen: 'Loops pay in relief', sru: 'Круг и облегчение',
       s: ['the-loop', 'uncooked', 'measured', 'loop-atlas', 'same-fire'] },
-    { n: 6, pin: 'Repetition', en: 'You leave by replacing, not by pushing.', ru: 'Выходят, заменяя, а не отталкивая.',
-      sen: 'Replace, don’t push', sru: 'Заменять, а не давить',
+    { n: 6, pin: 'Repetition', en: 'You leave by replacing, not by pushing.', ru: 'Выходят не силой, а заменой.',
+      sen: 'Replace, don’t push', sru: 'Не силой, а заменой',
       s: ['the-return-new', 'one-shape', 'faith', 'be-filled',
           'inner-room', 'salvation'] },
-    { n: 7, pin: 'every', en: 'The body sets the gain on everything above it.', ru: 'Тело задаёт громкость всему, что над ним.',
+    { n: 7, pin: 'every', en: 'The body sets the gain on everything above it.', ru: 'Тело задаёт громкость всему остальному.',
       sen: 'The body sets the gain', sru: 'Тело задаёт громкость',
       s: ['sleep-rest-peace', 'anatomy-of-rest', 'the-watches-of-the-night', 'spirit-soul-body'] },
-    { n: 8, pin: 'Formation', en: 'Difficulty forms you; ease only feels like learning.', ru: 'Трудность формирует; лёгкость лишь кажется учёбой.',
-      sen: 'Difficulty forms you', sru: 'Трудность формирует',
+    { n: 8, pin: 'Formation', en: 'Difficulty forms you; ease only feels like learning.', ru: 'Растёшь от трудного. От лёгкого только кажется, что учишься.',
+      sen: 'Difficulty forms you', sru: 'Растёшь от трудного',
       s: ['how-to-teach', 'soundings', 'where-are-you', 'three-territories', 'twelve', 'everything-mid',
           'draw-near', 'father-inside-time'] }
   ];
@@ -106,8 +106,8 @@
     ['lineage', 'rose-window', 'sibling']
   ];
   var REL = {
-    sequel: { a: ['Continued in', 'Продолжение'], b: ['Companion to', 'Спутник'] },
-    sibling: { a: ['Sibling', 'Родственная'], b: ['Sibling', 'Родственная'] }
+    sequel: { a: ['Continued in', 'Продолжение'], b: ['Companion to', 'В пару к'] },
+    sibling: { a: ['Sibling', 'Рядом по теме'], b: ['Sibling', 'Рядом по теме'] }
   };
 
   /* ------------------------------------------------------------- the cards */
@@ -238,13 +238,13 @@
     var sorted = claims.slice().sort(function (a, b) {
       return order.indexOf(a.pin) - order.indexOf(b.pin) || a.n - b.n;
     });
-    var html = '<div class="tv-chain" aria-label="' + esc(T('The chain', 'Цепочка')) + '">' +
+    var html = '<div class="tv-chain" aria-label="' + esc(T('The chain', 'Цепь')) + '">' +
       LINKS.map(function (l, i) {
         return (i ? '<span class="tv-arrow" aria-hidden="true">→</span>' : '') + '<span class="tv-link">' + esc(T(l.id, l.ru)) + '</span>';
       }).join('') + '</div>' +
       '<p class="tv-note">' + esc(T(
         'The theology, the neuroscience and the learning research keep arriving at the same eight claims. Each one grabs this chain at one link, and each is argued by more than one site.',
-        'Богословие, нейронаука и исследования учёбы снова и снова приходят к одним и тем же восьми утверждениям. Каждое хватает эту цепочку за одно звено, и каждое разбирается не на одном сайте.')) + '</p>';
+        'Вера, наука о мозге и наука об учёбе снова и снова приходят к одним и тем же восьми мыслям. Каждая держится за одно звено этой цепи, и о каждой говорит не одно исследование.')) + '</p>';
     sorted.forEach(function (c) {
       html += '<article class="tv-row" data-claim="' + c.n + '"><div>' +
         '<span class="tv-no">' + esc(T('Thread ', 'Нить ')) + claimNo(c.n) + '</span>' +
@@ -256,7 +256,7 @@
     var rest = sites.filter(function (s) { return !s.claims.length; });
     if (rest.length) {
       html += '<section class="tv-rest">' + bandHead(T('Not on a thread yet', 'Пока ни в одной нити'),
-        T('Sites that none of the eight claims names.', 'Сайты, которых не называет ни одно из восьми утверждений.'), rest.length) +
+        T('Sites that none of the eight claims names.', 'Исследования, которых пока нет ни в одной из восьми мыслей.'), rest.length) +
         '<div class="tv-chips">' + rest.map(chip).join('') + '</div></section>';
     }
     p.innerHTML = html;
@@ -331,7 +331,7 @@
     var fsz = mode === 'wide' ? 12 : 19;
     nodes.forEach(function (n) {
       if (!n.claim) return;
-      n.pw = Math.max(n.claim.short.length * fsz * .56, 40) + 40;
+      n.pw = Math.max(n.claim.short.length * fsz * (RU ? .63 : .56), 40) + 40; // Cyrillic letters run wider
       n.ph = fsz * 2.4;
     });
     var free = nodes.filter(function (n) { return !n.fixed; });
@@ -390,7 +390,7 @@
     var L = layout(mode);
     var fs = mode === 'wide' ? 12 : 19;
     var svg = '<svg class="mv-svg" viewBox="0 0 ' + L.W + ' ' + L.H + '" role="group" aria-label="' +
-      esc(T('Map of every site and what connects them', 'Карта всех сайтов и их связей')) + '">';
+      esc(T('Map of every site and what connects them', 'Карта всех исследований и связей между ними')) + '">';
 
     /* the chain itself, faint, under everything */
     var cc = L.chainClaims.map(function (c) { return L.cn[c.n]; });
@@ -479,8 +479,8 @@
     svg += '</svg>';
 
     var legend = '<div class="mv-legend">' +
-      '<span><svg viewBox="0 0 26 8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" style="stroke:var(--hair-hover)"/></svg>' + esc(T('argues a shared claim', 'разбирает общее утверждение')) + '</span>' +
-      '<span><svg viewBox="0 0 26 8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" style="stroke:var(--cobalt-soft)"/></svg>' + esc(T('sibling or companion', 'родственный или спутник')) + '</span>'
+      '<span><svg viewBox="0 0 26 8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" style="stroke:var(--hair-hover)"/></svg>' + esc(T('argues a shared claim', 'говорит об общей мысли')) + '</span>' +
+      '<span><svg viewBox="0 0 26 8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" style="stroke:var(--cobalt-soft)"/></svg>' + esc(T('sibling or companion', 'рядом по теме или в пару')) + '</span>'
       '</div>';
 
     p.innerHTML = '<div class="mv"><div class="mv-board">' + svg + legend + '</div>' +
@@ -532,14 +532,14 @@
     if (!sel) {
       return '<p class="mv-hint">' + T(
         'Every site, the <b>eight claims</b> they keep arriving at, and the <b>families</b> they belong to. Tap a site or a claim to see what it connects to. <b>Esc</b> clears.',
-        'Все сайты, <b>восемь утверждений</b>, к которым они снова и снова приходят, и <b>семьи</b>, к которым они принадлежат. Нажмите на сайт или утверждение, чтобы увидеть его связи. <b>Esc</b> снимает выбор.') + '</p>';
+        'Все исследования, <b>восемь мыслей</b>, к которым они снова и снова приходят, и <b>семьи</b>, в которые они входят. Нажми на исследование или на мысль, и увидишь связи. <b>Esc</b> снимает выбор.') + '</p>';
     }
     if (sel.claim) {
       var c = claims.filter(function (x) { return x.n === sel.claim; })[0];
       if (!c) return '';
       return '<span class="mv-kicker">' + esc(T('Thread ', 'Нить ')) + claimNo(c.n) + ' · ' + esc(linkName(c.pin)) + '</span>' +
         '<h3 class="mv-ptitle">' + esc(c.title) + '</h3>' +
-        '<span class="mv-sub">' + esc(T('Argued in', 'Разбирается в')) + ' · ' + c.sites.length + '</span>' +
+        '<span class="mv-sub">' + esc(T('Argued in', 'Где об этом')) + ' · ' + c.sites.length + '</span>' +
         '<div class="mv-plist">' + c.sites.map(function (s) {
           return '<button type="button" class="mv-pbtn" data-go-slug="' + esc(s.slug) + '" style="--accent:' + esc(s.accent) + '">' + esc(s.title) + '</button>';
         }).join('') + '</div>' +
@@ -563,7 +563,7 @@
         }).join('') + '</div>';
     }
     if (!s.claims.length && !s.fam.length) {
-      html += '<p class="mv-hint">' + esc(T('Not tied to the others yet.', 'Пока не связан с остальными.')) + '</p>';
+      html += '<p class="mv-hint">' + esc(T('Not tied to the others yet.', 'Пока само по себе.')) + '</p>';
     }
     return html + '<a class="mv-open" href="' + esc(s.href) + '">' + esc(T('Open', 'Открыть')) + ' →</a>';
   }

@@ -71,7 +71,7 @@
     });
     axis += `<text class="trk" x="${L}" y="${H - 4}">${RL("COUNCILS AND CONFESSIONS", "СОБОРЫ И ИСПОВЕДАНИЯ")}</text>`;
 
-    return `<div class="scroll"><svg class="vz flow" viewBox="0 0 ${W} ${H}" style="--mw:980px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="${RL("Flow view: every tradition as a stream from the year 30 to today", "Поток: каждая традиция как поток от 30 года до наших дней")}"><defs>${defs}</defs><g class="grid">${grid}</g>${axis}<g class="links">${links}</g><g class="ribs">${ribs}</g>${caps}<g class="labels">${labels}</g><g class="hits">${hits}</g>${dots}</svg></div>`;
+    return `<div class="scroll"><svg class="vz flow" viewBox="0 0 ${W} ${H}" style="--mw:980px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="${RL("Flow view: every tradition as a stream from the year 30 to today", "Поток: каждая традиция как поток, от 30 года до наших дней")}"><defs>${defs}</defs><g class="grid">${grid}</g>${axis}<g class="links">${links}</g><g class="ribs">${ribs}</g>${caps}<g class="labels">${labels}</g><g class="hits">${hits}</g>${dots}</svg></div>`;
   };
 
   /* ═════ RADIAL: the tree grown outward, people as dots ═════ */
@@ -140,7 +140,7 @@
       if (!t.end) { const e = pol(a, R1); ends += `<circle class="end" data-t="${t.id}" cx="${f(e[0])}" cy="${f(e[1])}" r="${f(LN.size[t.id] ? 2.6 + 4.4 * logw(LN.size[t.id]) : 3)}" fill="${c}"/>`; }
     });
 
-    return `<div class="scroll center"><svg class="vz radial" viewBox="0 0 ${W} ${H}" style="--mw:820px;--vmax:${Math.round(W * 1.05)}px" role="group" aria-label="${RL("Radial view: the family tree grown outward from the year 30, with people as dots", "Круг: родословное древо, растущее наружу от 30 года, люди показаны точками")}">${rings}<g class="ribs">${lines}</g>${ends}<g class="hits">${hits}</g><g class="people">${ppl}</g><g class="labels">${labels}</g></svg></div>`;
+    return `<div class="scroll center"><svg class="vz radial" viewBox="0 0 ${W} ${H}" style="--mw:820px;--vmax:${Math.round(W * 1.05)}px" role="group" aria-label="${RL("Radial view: the family tree grown outward from the year 30, with people as dots", "Круг: родословное древо растёт из центра, от 30 года; люди — точки")}">${rings}<g class="ribs">${lines}</g>${ends}<g class="hits">${hits}</g><g class="people">${ppl}</g><g class="labels">${labels}</g></svg></div>`;
   };
 
   /* ═════ MATRIX: texts by traditions ═════ */
@@ -169,7 +169,7 @@
         y += P;
       });
     });
-    return `<div class="scroll"><svg class="vz matrix" viewBox="0 0 ${W} ${y + 8}" style="--mw:${Math.round(W * 0.86)}px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="${RL("Matrix view: 29 disputed texts by tradition, colored by the reading each one takes", "Матрица: 29 спорных текстов по традициям, цвет показывает прочтение каждой")}">${heads}${body}</svg></div>`;
+    return `<div class="scroll"><svg class="vz matrix" viewBox="0 0 ${W} ${y + 8}" style="--mw:${Math.round(W * 0.86)}px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="${RL("Matrix view: 29 disputed texts by tradition, colored by the reading each one takes", "Матрица: 29 спорных текстов и традиции; цвет показывает, кто как читает")}">${heads}${body}</svg></div>`;
   };
   // Color the cells: by reading when nothing is picked, or by agreement with the picked tradition.
   V.paintMatrix = function (root, focus) {
@@ -217,12 +217,12 @@
       } else if (it.r >= 16 && !soft) text = `<text class="bv" x="${f(it.x)}" y="${f(it.y + 3.5)}" font-size="9.5" text-anchor="middle">${esc(num)}</text>`;
       circles += `<g class="bb${soft ? " soft" : ""}" data-t="${t.id}" ${btn("t/" + t.id, t.name)} data-tip="${esc(t.short + " · " + t.size)}"><circle cx="${f(it.x)}" cy="${f(it.y)}" r="${f(it.r)}" fill="url(#bg-${t.family})" stroke="${c}"/>${text}</g>`;
     });
-    const rank = items.map(it => `<a class="rk" href="#/scale/t/${it.t.id}" data-t="${it.t.id}"><span class="rk-n">${esc(tiny(it.t))}</span><span class="rk-b"><i style="width:${f(Math.max(2, logw(it.v) * 100))}%;background:${col(it.t)}"></i></span><span class="rk-v">${esc(LN.soft[it.t.id] ? RL("no figure", "нет цифры") : fmtSize(it.t.id))}</span></a>`).join("");
+    const rank = items.map(it => `<a class="rk" href="#/scale/t/${it.t.id}" data-t="${it.t.id}"><span class="rk-n">${esc(tiny(it.t))}</span><span class="rk-b"><i style="width:${f(Math.max(2, logw(it.v) * 100))}%;background:${col(it.t)}"></i></span><span class="rk-v">${esc(LN.soft[it.t.id] ? RL("no figure", "без цифры") : fmtSize(it.t.id))}</span></a>`).join("");
     const chip = t => `<a class="chip" href="#/scale/t/${t.id}" data-t="${t.id}" style="--c:${col(t)}"><i></i>${esc(tiny(t))}</a>`;
     const inside = living.filter(t => !LN.size[t.id]), gone = CH.traditions.filter(t => t.end);
-    return `<div class="scale-wrap"><div class="scroll"><svg class="vz scale" viewBox="0 0 ${W} ${H}" style="--mw:560px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="${RL("Scale view: living traditions as circles sized by their estimated membership today", "Масштаб: живые традиции как круги, размер по оценке числа членов сегодня")}"><defs>${defs}</defs>${circles}</svg></div>
-      <div class="rank"><h3 class="mono">${RL("Ranked, log scale", "По размеру, логарифмическая шкала")}</h3>${rank}
-        <h3 class="mono">${RL("Counted inside another figure", "Учтены в другой цифре")}</h3><div class="chips">${inside.map(chip).join("")}</div>
+    return `<div class="scale-wrap"><div class="scroll"><svg class="vz scale" viewBox="0 0 ${W} ${H}" style="--mw:560px;--vmax:${Math.round(W * 1.2)}px" role="group" aria-label="${RL("Scale view: living traditions as circles sized by their estimated membership today", "Масштаб: живые традиции как круги; размер — по оценке, сколько в них людей сегодня")}"><defs>${defs}</defs>${circles}</svg></div>
+      <div class="rank"><h3 class="mono">${RL("Ranked, log scale", "От больших к маленьким, логарифмическая шкала")}</h3>${rank}
+        <h3 class="mono">${RL("Counted inside another figure", "Посчитаны вместе с другими")}</h3><div class="chips">${inside.map(chip).join("")}</div>
         <h3 class="mono">${RL("No longer a living body", "Больше не существуют")}</h3><div class="chips">${gone.map(chip).join("")}</div></div></div>`;
   };
 

@@ -78,7 +78,7 @@ CH.debates = [
     { ref: "Luke 24:44", note: "Jesus names the three parts of the Hebrew Scriptures." },
     { ref: "Romans 3:1-2", note: "Protestants argue the Jewish people were trusted with the Old Testament, so their list of books should stand." },
     { ref: "Hebrews 11:35", note: "Widely read as pointing to the martyrs of 2 Maccabees 7." },
-    { ref: "Jude 1:14-15", note: "Jude quotes 1 Enoch, which only the Ethiopian church counts as Scripture." }
+    { ref: "Jude 1:14-15", note: "Jude quotes 1 Enoch, which only the Ethiopian and Eritrean churches count as Scripture." }
   ],
   crux: "The Greek Old Testament used by the apostles and the early church (the Septuagint) circulated with books that are not in the Hebrew Bible, such as Tobit, Judith, Wisdom, Sirach, Baruch and 1–2 Maccabees. Which collection is the church's Old Testament? Behind that sits a second question: who has the authority to say?",
   positions: [
@@ -247,7 +247,7 @@ CH.debates = [
     { name: "The “New Perspective on Paul”", held: [],
       text: "A scholarly reading since the 1970s (E. P. Sanders, James Dunn, N. T. Wright). Paul's “works of the law” are chiefly the marks that set Jews apart, such as circumcision, food laws and Sabbath. On this view his target is the exclusion of Gentiles more than moral effort. It is debated within every tradition." }
   ],
-  history: "Augustine's fight with Pelagius (410s) fixed the West on grace. Late medieval teachers said God gives grace to those who do what is in them. Luther, a monk who could find no peace, broke with that around 1517. The Augsburg Confession stated the Protestant view in 1530. Talks at Regensburg in 1541 nearly reached agreement. Trent condemned “faith alone” in 1547. In 1999 the Catholic Church and the Lutheran World Federation signed a Joint Declaration saying the old condemnations do not apply to each side's teaching as stated there. Methodist, Reformed and Anglican bodies have since joined it.",
+  history: "Augustine's fight with Pelagius (410s) fixed the West on grace. Late medieval teachers said God gives grace to those who do what is in them. Luther, a monk who could find no peace, broke with that around 1517. The Augsburg Confession stated the Protestant view in 1530. Talks at Regensburg in 1541 nearly reached agreement. Trent condemned “faith alone” in 1547. In 1999 the Catholic Church and the Lutheran World Federation signed a Joint Declaration saying the old condemnations do not apply to each side's teaching as stated there. Methodist and Reformed bodies have since joined it, and Anglicans have affirmed it.",
   people: ["paul", "james-just", "augustine", "luther", "melanchthon", "calvin", "wesley"], councils: ["trent", "augsburg", "jddj"]
 },
 {

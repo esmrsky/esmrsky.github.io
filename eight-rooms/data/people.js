@@ -91,7 +91,7 @@ CH.people = [
 { id: "cerularius", n: "Michael Cerularius", d: "c. 1000 – 1059", r: "Patriarch of Constantinople", t: "orthodox", e: "medieval", w: "Michael I Cerularius",
   b: "The patriarch whom Cardinal Humbert excommunicated on July 16, 1054, by laying a decree on the altar of Hagia Sophia. Cerularius excommunicated the legates in return. The date became the symbol of the East–West split." },
 { id: "gregory-vii", n: "Gregory VII", d: "c. 1015 – 1085", r: "Pope", t: "catholic", e: "medieval", w: "Pope Gregory VII",
-  b: "Hildebrand, the reforming pope who claimed the right to depose emperors, banned the buying of church offices and enforced clerical celibacy. Emperor Henry IV stood barefoot in the snow at Canossa in 1077 to ask his pardon." },
+  b: "Hildebrand, the reforming pope who claimed the right to depose emperors, banned the buying of church offices and enforced clerical celibacy. King Henry IV of Germany stood barefoot in the snow at Canossa in 1077 to ask his pardon." },
 { id: "urban-ii", n: "Urban II", d: "c. 1035 – 1099", r: "Pope", t: "catholic", e: "medieval", w: "Pope Urban II",
   b: "At Clermont in 1095 he called on Western knights to aid the Christians of the East and free Jerusalem. The First Crusade followed." },
 { id: "anselm", n: "Anselm of Canterbury", d: "c. 1033 – 1109", r: "Archbishop and theologian", t: "catholic", e: "medieval", w: "Anselm of Canterbury",
@@ -237,7 +237,7 @@ CH.people = [
 { id: "warfield", n: "B. B. Warfield", d: "1851 – 1921", r: "Princeton theologian", t: "presbyterian", e: "awakening", w: "B. B. Warfield",
   b: "The last of the great theologians of old Princeton. He gave the classic statements of biblical inerrancy and of the view that miraculous gifts ended with the apostles." },
 { id: "scofield", n: "C. I. Scofield", d: "1843 – 1921", r: "Author of the Scofield Bible", t: "", e: "awakening", w: "C. I. Scofield",
-  b: "His Reference Bible of 1909 printed Darby's dispensational notes on the same page as the King James text. For millions of American readers the notes and the text became hard to tell apart." },
+  b: "His Reference Bible of 1909 printed his own notes, built on Darby's dispensational system, on the same page as the King James text. For millions of American readers the notes and the text became hard to tell apart." },
 /* ── The global century ── */
 { id: "parham", n: "Charles Parham", d: "1873 – 1929", r: "Pentecostal pioneer", t: "pentecostal", e: "global", w: "Charles Fox Parham",
   b: "A Holiness preacher who taught that speaking in tongues is the evidence of baptism in the Holy Spirit. His student Agnes Ozman spoke in tongues at his Bible school in Topeka on January 1, 1901." },

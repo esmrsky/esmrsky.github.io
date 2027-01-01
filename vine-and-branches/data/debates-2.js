@@ -243,7 +243,7 @@ CH.debates.push(
     { name: "No images in worship", held: ["reformed", "presbyterian", "baptist", "anabaptist", "congregationalist", "restoration", "plymouth", "amish", "quaker", "adventist", "pentecostal"],
       text: "The second commandment forbids picturing God and using images in worship. Reformed churches were stripped bare and whitewashed. Prayer to saints is seen as taking from Christ's sole work as mediator. Many of these churches today allow pictures for teaching but not for devotion." }
   ],
-  history: "The Byzantine emperor Leo III moved against icons about 726. The fight lasted more than a century, with monks and John of Damascus defending images. Nicaea II restored them in 787, and the final return in 843 is still kept as the Triumph of Orthodoxy. In the West, crowds wrecked church art across Switzerland, Scotland and the Netherlands in 1566.",
+  history: "The Byzantine emperor Leo III moved against icons about 726. The fight lasted more than a century, with monks and John of Damascus defending images. Nicaea II restored them in 787, and the final return in 843 is still kept as the Triumph of Orthodoxy. In the West, crowds wrecked church art across Switzerland from the 1520s and the Netherlands in 1566.",
   people: ["john-damascus", "zwingli", "calvin", "luther", "knox"], councils: ["nicaea-2", "trent", "heidelberg"]
 },
 {
@@ -268,7 +268,7 @@ CH.debates.push(
     { name: "Whatever is not forbidden", held: ["lutheran", "anglican", "methodist", "hussite"],
       text: "The church is free to keep any custom that does not go against Scripture and that serves the gospel. Luther kept most of the Mass. The Book of Common Prayer gave Anglicans one set liturgy in English." },
     { name: "Only what is commanded", held: ["reformed", "presbyterian", "congregationalist", "baptist"],
-      text: "The Reformed rule: God may be worshiped only in ways he has appointed, which are reading, preaching, prayer, psalms and the two sacraments. The Puritans rejected vestments, kneeling, holy days and set prayers on this ground. Some Presbyterians still sing only psalms, with no instruments." },
+      text: "The Reformed rule: God may be worshiped only in ways he has appointed, which are reading, preaching, prayer, psalms and the two sacraments. The Puritans rejected vestments, kneeling at communion, holy days and set prayers on this ground. Some Presbyterians still sing only psalms, with no instruments." },
     { name: "The New Testament pattern", held: ["restoration", "anabaptist", "amish", "plymouth", "brethren"],
       text: "Worship as the first churches did. Churches of Christ sing without instruments and take the Lord's Supper every Sunday. The Amish sing slow hymns from the 1500s in homes and barns. Brethren and others keep foot washing." },
     { name: "As the Spirit leads", held: ["quaker", "pentecostal", "charismatic", "aic"],

@@ -87,7 +87,7 @@ CH.events = [
   x: "Cardinal Humbert lays a decree of excommunication on the altar of Hagia Sophia, and the patriarch answers in kind. The break was neither sudden nor complete, but it was never healed." },
 /* ── Christendom ── */
 { y: 1077, d: "1077", t: "Canossa", tags: ["catholic"], people: ["gregory-vii"],
-  x: "Emperor Henry IV waits in the snow to be absolved by Pope Gregory VII. It is the high drama of the struggle over who appoints bishops." },
+  x: "King Henry IV of Germany waits in the snow to be absolved by Pope Gregory VII. It is the high drama of the struggle over who appoints bishops." },
 { y: 1095, d: "1095", k: 1, t: "The First Crusade is preached", tags: ["catholic", "orthodox"], people: ["urban-ii"],
   x: "Pope Urban II calls the West to arms at Clermont. Jerusalem is taken in 1099 with great slaughter." },
 { y: 1173, d: "c. 1173", t: "Peter Waldo gives away his wealth", tags: ["waldensian"], people: ["waldo"],
@@ -248,7 +248,7 @@ CH.events = [
 { y: 1994, d: "1992 – 1994", t: "Women ordained in the Church of England", tags: ["anglican"],
   x: "The vote of 1992 and the first ordinations of 1994 follow earlier steps by Methodists, Lutherans and other Anglicans, and widen the gap with Rome and the Orthodox." },
 { y: 1999, d: "October 31, 1999", k: 1, t: "Joint Declaration on Justification", tags: ["catholic", "lutheran"],
-  x: "Catholics and Lutherans sign a common statement on the doctrine that divided them in 1517. Methodists, Reformed and Anglicans later join it." },
+  x: "Catholics and Lutherans sign a common statement on the doctrine that divided them in 1517. Methodists and Reformed later join it, and Anglicans affirm it." },
 { y: 2013, d: "2013", t: "Pope Francis elected", tags: ["catholic"], people: ["francis-pope"],
   x: "After Benedict XVI resigns, the first pope to do so in almost 600 years, an Argentine Jesuit becomes the first pope from the Americas." },
 { y: 2016, d: "2016", t: "The Havana meeting and the Council of Crete", tags: ["orthodox", "catholic"],

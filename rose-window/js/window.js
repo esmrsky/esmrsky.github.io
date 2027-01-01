@@ -168,7 +168,7 @@
   const LABEL = { "eastern-catholic": "Eastern Catholic", orthodox: "Eastern Orthodox", catholic: "Roman Catholic", hussite: "Moravian", anabaptist: "Mennonite", congregationalist: "Congregational", charismatic: "Charismatic", aic: "African-initiated", restoration: "Restoration Movement", quaker: "Quaker", unitarian: "Unitarian", waldensian: "Waldensian", hutterite: "Hutterite" };
   // The Russian page (rose-window/ru/) runs this same file. RU swaps in its labels; the English stays as is.
   const RU = document.documentElement.lang === "ru", RL = (en, ru) => (RU ? ru : en);
-  if (RU) Object.assign(LABEL, { "eastern-catholic": "Восточные католики", orthodox: "Православные", catholic: "Римо-католики", hussite: "Моравские братья", anabaptist: "Меннониты", congregationalist: "Конгрегационалисты", charismatic: "Харизматы", aic: "Африканские независимые", restoration: "Движение Восстановления", quaker: "Квакеры", unitarian: "Унитарии", waldensian: "Вальденсы", hutterite: "Гуттериты" });
+  if (RU) Object.assign(LABEL, { "eastern-catholic": "Восточные католики", orthodox: "Православные", catholic: "Католики", hussite: "Моравские братья", anabaptist: "Меннониты", congregationalist: "Конгрегационалисты", charismatic: "Харизматы", aic: "Африканские независимые", restoration: "Движение восстановления", quaker: "Квакеры", unitarian: "Унитарии", waldensian: "Вальденсы", hutterite: "Гуттериты" });
   const label = id => LABEL[id] || T[id].short;
   const lineage = id => { const out = []; let n = T[id]; while (n) { out.unshift(n.id); n = T[n.parent]; } return out; };
   const descendants = id => { const out = []; (function go(x) { CH.traditions.forEach(t => { if (t.parent === x) { out.push(t.id); go(t.id); } }); })(id); return out; };
@@ -223,7 +223,7 @@
     const rings = RINGS.map(y => `<circle class="ring" r="${rad(y).toFixed(1)}"/>`).join("");
     const ringLabels = wide ? RINGS.map((y, i) => { const x = (i % 2 ? -1 : 1) * rad(y); return `<g class="ringlab" transform="translate(${x.toFixed(1)} 0) scale(1.42)"><rect x="-17" y="-8.5" width="34" height="17" rx="2"/><text dy=".35em" text-anchor="middle">${y}</text></g>`; }).join("") : "";
     const ldsC = base(T[LDS]);
-    host.innerHTML = `<svg class="rose${wide ? " wide" : ""}" viewBox="${-half} ${-half} ${half * 2} ${half * 2}" role="img" aria-label="${RL("A rose window of church history. The center is the year 30 and the rim is today. Each colored pane is a tradition.", "Окно-роза истории церкви. В центре 30 год, по краю наши дни. Каждое цветное стекло — традиция.")}">
+    host.innerHTML = `<svg class="rose${wide ? " wide" : ""}" viewBox="${-half} ${-half} ${half * 2} ${half * 2}" role="img" aria-label="${RL("A rose window of church history. The center is the year 30 and the rim is today. Each colored pane is a tradition.", "Окно-роза истории церкви. В центре 30 год, по краю наши дни. Каждое цветное стекло — одна традиция.")}">
       <defs>
         <radialGradient id="rwl${k}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${R}"><stop offset="0" stop-color="#fff3cf" stop-opacity=".62"/><stop offset=".3" stop-color="#ffe9b8" stop-opacity=".2"/><stop offset=".62" stop-color="#ffe9b8" stop-opacity="0"/><stop offset=".86" stop-color="#000010" stop-opacity="0"/><stop offset="1" stop-color="#000010" stop-opacity=".42"/></radialGradient>
         <radialGradient id="rwh${k}"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#f6c64a"/><stop offset="1" stop-color="#b9791a"/></radialGradient>
@@ -286,7 +286,7 @@
       panes += `<path d="${outline(region(id))}" ${is(id) ? `class="lit" style="fill:${colorOf(id)}"` : `style="fill:color-mix(in srgb,${colorOf(id)} 15%,#14121c)"`}/>`;
     });
     const lx = 430;
-    return `<svg class="minirose" viewBox="${-half} ${-half} ${half * 2} ${half * 2}" role="img" aria-label="${opts.label || RL("The window, with some panes lit", "Окно, где освещены некоторые стекла")}"><circle r="${R + 10}" class="mr-stone"/><g>${panes}</g><circle r="${R0 - 3}" class="mr-hub${is("early") ? " lit" : ""}"/><circle cx="${lx}" cy="${lx}" r="26" class="mr-lds" ${is(LDS) ? `style="fill:${colorOf(LDS)}"` : ""}/></svg>`;
+    return `<svg class="minirose" viewBox="${-half} ${-half} ${half * 2} ${half * 2}" role="img" aria-label="${opts.label || RL("The window, with some panes lit", "Окно, где горят некоторые стёкла")}"><circle r="${R + 10}" class="mr-stone"/><g>${panes}</g><circle r="${R0 - 3}" class="mr-hub${is("early") ? " lit" : ""}"/><circle cx="${lx}" cy="${lx}" r="26" class="mr-lds" ${is(LDS) ? `style="fill:${colorOf(LDS)}"` : ""}/></svg>`;
   }
 
   CH.rose = { R: R, R0: R0, NOW: NOW, rad: rad, yearAt: yearAt, GLASS: GLASS, colorOf: colorOf, label: label, lineage: lineage, descendants: descendants, render: render, mini: mini, node: node, isles: ISLES };
