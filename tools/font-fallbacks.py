@@ -33,7 +33,7 @@ SKIP_DIRS = {"node_modules", ".git", "classic", "old"}
 # together (a row of labels or a headline that happens to wrap differently).
 # Measured Dec 8 at 390 and 1280px; leave them on the old swap.
 SKIP_SITES = {"the-curves-under-the-stages", "fear-of-god-ii", "everything-mid", "same-fire",
-              "the-whole", "three-territories", "uncooked", "the-weight-of-rest", "soundings"}
+              "the-whole", "three-territories", "uncooked", "soundings"}
 DECL = re.compile(r'(font-family|font|--[\w-]+)(\s*:\s*)([^;{}<]+)', re.I)
 GENERIC = re.compile(r'\b(serif|sans-serif|monospace|system-ui|cursive|ui-serif|ui-sans-serif|ui-monospace)\b', re.I)
 

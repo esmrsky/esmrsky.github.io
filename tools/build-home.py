@@ -35,9 +35,6 @@ SHELVES = [
             ("throughline", "Throughline", "The eight claims",
              "Theology, neuroscience and learning research keep landing on the same eight claims. Each one said three ways: in the body, in the text, on a Tuesday.",
              {"lead": True}),
-            ("what-held-up", "What Held Up", "The audit",
-             "Loops, stages of growth, worth, sleep and learning, checked against the research. What holds, what doesn't, and what it means for the pages here.",
-             {"lead": True, "new": True}),
         ],
     },
     {
@@ -46,7 +43,7 @@ SHELVES = [
         "cards": [
             ("the-thread", "The Thread", "Visual manual",
              "A field manual to the patterns and codes that point the whole Bible at Jesus.",
-             {"lead": True, "also": [("master-thread", "Master Thread", "book by book")]}),
+             {"lead": True}),
             ("slow-to-anger", "Slow to Anger", "Word study",
              "What the Bible means by the wrath of God, starting from the Hebrew picture of anger in the nose.",
              {"new": True}),
@@ -172,23 +169,19 @@ SHELVES = [
              "Between what someone did and what you are sure they meant.", {}),
             ("tuned", "Tuned", "The state",
              "You notice what you are tuned to, and your state does the tuning.", {}),
-            ("two-hundred-milliseconds", "200ms", "Essay",
-             "The pause before a reply. You can fake the words, but not the timing.", {}),
         ],
     },
     {
         "id": "loops", "mode": "pairs", "name": "Desire & loops", "short": "Loops",
-        "intro": "Why you do the thing you hate, and the way out. Sixteen pieces behind four doors.",
+        "intro": "Why you do the thing you hate, and the way out. Ten pieces behind three doors.",
         "cards": [
             ("the-loop", "The Loop", "Core theory",
              "The shame engine, the desire loop and the one structural exit.",
              {"lead": True, "also": [
                  ("uncooked", "Get Uncooked", "six patterns"),
-                 ("feedback-loops", "Feedback Loops", "drive and habit"),
                  ("loop-atlas", "Loop Atlas", "the index"),
                  ("combo-stern", "The Loop Breaker", "reference"),
                  ("combo-stern-loop-love", "Loop Breaker Portal", "the system"),
-                 ("Fake-Love", "The Counterfeit Loop", "through literature"),
              ]}),
             ("one-shape", "One Shape · Many Wells", "Unified guide",
              "A real need routed to a broken well, and the way back to the spring.",
@@ -196,12 +189,7 @@ SHELVES = [
                        ("be-filled", "The Living Spring", "real delight")]}),
             ("architecture-of-desire", "Architecture of Desire", "Synthesis",
              "Why what we want most satisfies least: wanting, liking and play.",
-             {"also": [("desire-master", "Desire Master", "freedom as training"),
-                       ("the-fixed-point", "The Fixed Point", "never enough"),
-                       ("the-seeking-machine", "The Seeking Machine", "restlessness"),
-                       ("everything-mid", "Everything's Mid", "friction")]}),
-            ("bait-constellation", "The Bait Constellation", "Field guide",
-             "Thirty-seven ways people fish for something, sorted by what they catch.", {}),
+             {"also": [("everything-mid", "Everything's Mid", "friction")]}),
         ],
     },
     {
@@ -212,10 +200,8 @@ SHELVES = [
              "Why you can't fall asleep, why eight hours can still leave you empty, and the older wisdom about stopping.",
              {"lead": True, "also": [
                  ("the-return-new", "Out of the Spiral", "the 2 a.m. mind"),
-                 ("still-awake", "Why You're Still Awake", "one night"),
                  ("anatomy-of-rest", "The Anatomy of Rest", "two kinds"),
                  ("the-watches-of-the-night", "The Watches of the Night", "21:00 to dawn"),
-                 ("the-weight-of-rest", "The Weight of Rest", "three strands"),
              ]}),
         ],
     },
@@ -421,7 +407,7 @@ def art_img(slug, art, sizes, eager=False):
 
 
 RELATED = {  # other shelves a piece belongs next to; drawn as badges on its card
-    "the-whole": ["loops"], "throughline": ["scripture"], "what-held-up": ["learning"], "the-thread": ["church"],
+    "the-whole": ["loops"], "throughline": ["scripture"], "the-thread": ["church"],
     "most-best-verses": ["where"], "faith": ["where"], "salvation": ["where"], "fear-of-god-ii": ["heart"],
     "judgment": ["church"], "ecclesia": ["church"], "given": ["calling"], "word-in-season": ["calling"],
     "one-accord": ["church"], "graded": ["learning"], "vine-and-branches": ["scripture"],
@@ -429,7 +415,7 @@ RELATED = {  # other shelves a piece belongs next to; drawn as badges on its car
     "father-inside-time": ["heart"], "firsthand": ["calling"], "same-fire": ["heart"],
     "called": ["scripture", "where"], "voice-and-calling": ["scripture", "heart"], "received": ["loops"],
     "hurt-for": ["where"], "pursue-or-wait": ["where"], "the-loop": ["heart"], "one-shape": ["scripture"],
-    "bait-constellation": ["heart"], "sleep-rest-peace": ["scripture"],
+    "sleep-rest-peace": ["scripture"],
 }
 
 
@@ -560,7 +546,6 @@ FRESH = [
     ("downcast", "2026-12-21", "New", "A crushed spirit, dry bones and a dim wick: what is mood, what is spirit, what is enemy, and how a head gets lifted."),
     ("father-inside-time", "2026-12-15", "Updated", "Guest session added: seven things the blood of Jesus does, and the blood that speaks a better word than Abel's."),
     ("unveiled", "2026-12-14", "New", "How to read the Bible with Jesus in the middle, fifteen common confusions about God, and where to start."),
-    ("what-held-up", "2026-12-04", "New", None),
     ("called", "2026-12-04", "New", None),
     ("received", "2026-11-29", "Updated", "Five short steps up top, and a five-part audio series."),
     ("hurt-for", "2026-11-11", "New", None),
