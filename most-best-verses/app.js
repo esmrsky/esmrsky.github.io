@@ -21,6 +21,9 @@
      and the English translations are shown only as labelled English, for comparison. */
   const RU = document.documentElement.getAttribute('data-lang') === 'ru';
   const L = (en, ru) => (RU ? ru : en);
+  /* The НРП numbers the Psalms the Russian way (Psalm 91 is Псалом 90), so a Psalm is asked for by its
+     Russian reference. Asking by the English one fetched a different psalm. */
+  const ruRef = v => (RU && v.refRu && /^Psalms? /.test(v.ref) ? v.refRu : v.ref);
   const RU_MODE = { light: 'светлое', warm: 'тёплое', dark: 'тёмное', shuffle: 'вперемешку' };
 
   // The drawer offers concrete typeface names; earlier builds stored generic
@@ -828,7 +831,7 @@
     const btn = elements.btnStoryDeeper;
     if (label) label.textContent = deep ? L('BACK', 'НАЗАД') : L('GO DEEPER', 'ГЛУБЖЕ');
     if (btn) {
-      btn.title = deep ? L('Back to the verse', 'Вернуться к стиху') : L('Study this verse', 'Изучить этот стих');
+      btn.title = deep ? L('Back to the verse', 'Вернуться к стиху') : L('Study this verse', 'Разобрать этот стих');
       btn.classList.toggle('is-back', deep);
       const icon = btn.querySelector('svg, i');
       if (icon) icon.setAttribute('data-lucide', deep ? 'chevron-left' : 'book-open');
@@ -937,10 +940,10 @@
     const mine = ++ruCtxSeq;
     box.innerHTML = '<span class="ctx-verse ctx-surrounding">Загружается отрывок…</span>';
     if (!window.EsmrskyScripture || !window.EsmrskyScripture.loadContext) {
-      box.innerHTML = '<span class="ctx-verse ctx-surrounding">Для отрывка нужен общий модуль Писания, а он не загрузился.</span>';
+      box.innerHTML = '<span class="ctx-verse ctx-surrounding">Отрывок не открылся: не загрузилась часть страницы, которая показывает Писание.</span>';
       return;
     }
-    window.EsmrskyScripture.loadContext(verse.ref, 'НРП', 3).then(html => {
+    window.EsmrskyScripture.loadContext(ruRef(verse), 'НРП', 3).then(html => {
       if (mine !== ruCtxSeq) return;
       const tmp = document.createElement('div');
       tmp.innerHTML = html;
@@ -953,10 +956,10 @@
           (on ? ' title="' + escapeHtml(verse.refRu || verse.ref) + ', НРП"' : '') + '>' +
           '<sup class="ctx-num">' + (num ? num.innerHTML : '') + '</sup>' + (t ? t.innerHTML : '') + '</span>');
       });
-      box.innerHTML = out.length ? out.join(' ') : '<span class="ctx-verse ctx-surrounding">Этот отрывок сейчас не удалось загрузить.</span>';
+      box.innerHTML = out.length ? out.join(' ') : '<span class="ctx-verse ctx-surrounding">Отрывок сейчас не загрузился.</span>';
     }).catch(() => {
       if (mine !== ruCtxSeq) return;
-      box.innerHTML = '<span class="ctx-verse ctx-surrounding">Этот отрывок сейчас не удалось загрузить.</span>';
+      box.innerHTML = '<span class="ctx-verse ctx-surrounding">Отрывок сейчас не загрузился.</span>';
     });
   }
 
@@ -986,7 +989,7 @@
           if (el) el.textContent = '«' + t + '»';
         }).catch(() => {
           const el = elements.readerTranslationsGrid.querySelector('[data-ru-verse="' + verse.id + '"]');
-          if (el) el.textContent = 'Текст сейчас не удалось загрузить.';
+          if (el) el.textContent = 'Текст сейчас не загрузился.';
         });
       }
       elements.readerTranslationsGrid.innerHTML = ruCard + trans.map(t => {
@@ -1151,7 +1154,7 @@
               <span class="lexicon-clean-name">${escapeHtml(cleanName)}</span>
               <span class="lexicon-dot">•</span>
               <span class="lexicon-phonetic">/${escapeHtml(cleanPron)}/</span>
-              <button class="lexicon-audio-btn" data-speak="${escapeHtml(cleanName)}" title="${L('Listen to pronunciation of ', 'Послушать произношение: ')}${escapeHtml(cleanName)}">
+              <button class="lexicon-audio-btn" data-speak="${escapeHtml(cleanName)}" title="${L('Listen to pronunciation of ', 'Послушать, как звучит: ')}${escapeHtml(cleanName)}">
                 <i data-lucide="volume-2" style="width: 14px; height: 14px;"></i>
               </button>
             </div>
@@ -1210,7 +1213,7 @@
           const hit = stems.find(x => w.startsWith(x.stem));
           if (!hit) return all;
           return pre + '<mark class="lexicon-word-tag" data-term-idx="' + hit.idx + '" title="' +
-            escapeHtml(hit.name) + ': нажми, чтобы увидеть корень и значение">' + word + '</mark>';
+            escapeHtml(hit.name) + ': нажми и увидишь корень и значение">' + word + '</mark>';
         });
       }
       box.innerHTML = '«' + html + '»';
@@ -1220,7 +1223,7 @@
     loadRuVerse(verse).then(t => {
       if (state.activeReaderVerseId === verse.id) paint(t);
     }).catch(() => {
-      if (state.activeReaderVerseId === verse.id) box.textContent = 'Текст стиха сейчас не удалось загрузить.';
+      if (state.activeReaderVerseId === verse.id) box.textContent = 'Текст стиха сейчас не загрузился.';
     });
   }
 
@@ -1253,7 +1256,7 @@
             <i data-lucide="${linkable ? 'link-2' : 'book-open'}" style="width: 13px; height: 13px;"></i>
             ${escapeHtml(RU ? (cr.refRu || cr.ref) : cr.ref)}
           </div>
-          <p class="cross-ref-text"${RU ? ` data-ru-ref="${escapeHtml(cr.ref)}"` : ''}>${RU ? 'Загружается…' : escapeHtml(cr.text)}</p>
+          <p class="cross-ref-text"${RU ? ` data-ru-ref="${escapeHtml(ruRef(cr))}"` : ''}>${RU ? 'Загружается…' : escapeHtml(cr.text)}</p>
         </div>
       `;}).join('');
       if (RU) fillRuCrossRefs(verse);
@@ -1269,8 +1272,8 @@
       window.EsmrskyScripture.loadVerse(ref, 'НРП').then(html => {
         if (state.activeReaderVerseId !== verse.id || !el.isConnected) return;
         const t = ruPlain(html);
-        el.textContent = (!t || RU_FAIL.test(t)) ? 'Текст сейчас не удалось загрузить.' : '«' + t + '»';
-      }).catch(() => { if (el.isConnected) el.textContent = 'Текст сейчас не удалось загрузить.'; });
+        el.textContent = (!t || RU_FAIL.test(t)) ? 'Текст сейчас не загрузился.' : '«' + t + '»';
+      }).catch(() => { if (el.isConnected) el.textContent = 'Текст сейчас не загрузился.'; });
     });
   }
 
@@ -1834,17 +1837,17 @@
     if (elements.readerFaceTitle) {
       elements.readerFaceTitle.textContent =
         (window.EsmrskyScripture && window.EsmrskyScripture.fullTitle)
-          ? window.EsmrskyScripture.fullTitle(verse.ref) : verse.ref;
+          ? window.EsmrskyScripture.fullTitle(ruRef(verse)) : ruRef(verse);
     }
     if (elements.readerFaceSub) {
       elements.readerFaceSub.textContent = (verse.dynamicContext && verse.dynamicContext.chapterTitle)
-        ? verse.dynamicContext.chapterTitle : L('The passage in its chapter', 'Отрывок в своей главе');
+        ? verse.dynamicContext.chapterTitle : L('The passage in its chapter', 'Этот отрывок в главе');
     }
     if (elements.readerFaceVer) elements.readerFaceVer.textContent = ver;
 
     if (!readerAvailable()) {
       elements.readerFaceBody.innerHTML =
-        '<p class="reader-face-state">' + L('The chapter needs the shared scripture client, which did not load.', 'Для главы нужен общий модуль Писания, а он не загрузился.') + '</p>';
+        '<p class="reader-face-state">' + L('The chapter needs the shared scripture client, which did not load.', 'Глава не открылась: не загрузилась часть страницы, которая показывает Писание.') + '</p>';
       return;
     }
 
@@ -1853,7 +1856,7 @@
        at once, and the slowest answer must not be the one that lands. */
     const mine = ++cube.seq;
     elements.readerFaceBody.innerHTML = '<p class="reader-face-state">' + L('Loading the chapter…', 'Загружается глава…') + '</p>';
-    window.EsmrskyScripture.loadContext(verse.ref, ver, cube.radius)
+    window.EsmrskyScripture.loadContext(ver === 'НРП' ? ruRef(verse) : verse.ref, ver, cube.radius)
       .then(html => {
         if (mine !== cube.seq) return;
         elements.readerFaceBody.innerHTML = html;
@@ -1863,7 +1866,7 @@
       .catch(() => {
         if (mine !== cube.seq) return;
         elements.readerFaceBody.innerHTML =
-          '<p class="reader-face-state">' + L('That chapter could not be fetched just now.', 'Эту главу сейчас не удалось загрузить.') + '</p>';
+          '<p class="reader-face-state">' + L('That chapter could not be fetched just now.', 'Глава сейчас не загрузилась.') + '</p>';
       });
   }
 
@@ -1978,7 +1981,7 @@
     if (verse.translations['НРП']) return Promise.resolve(verse.translations['НРП']);
     if (!ruPending.has(verse.id)) {
       const client = window.EsmrskyScripture;
-      const p = (client && client.loadVerse) ? client.loadVerse(verse.ref, 'НРП') : Promise.reject(new Error('no client'));
+      const p = (client && client.loadVerse) ? client.loadVerse(ruRef(verse), 'НРП') : Promise.reject(new Error('no client'));
       ruPending.set(verse.id, p.then(html => {
         const t = ruPlain(html);
         if (!t || RU_FAIL.test(t)) throw new Error(t || 'empty');
@@ -1999,7 +2002,7 @@
     if (verse.translations['НРП']) return splitPassage(verse.translations['НРП'], verse, form);
     if (verse.ruFailed) {
       verse.ruFailed = false;
-      return ['Текст стиха сейчас не удалось загрузить. Нажми справа, чтобы перейти дальше.'];
+      return ['Текст стиха сейчас не загрузился. Нажми справа, чтобы идти дальше.'];
     }
     if (!verse.ruWatched) {
       verse.ruWatched = true;
@@ -2988,7 +2991,7 @@
       elements.storyPassageRef.style.cursor = 'pointer';
       elements.storyPassageRef.setAttribute('role', 'button');
       elements.storyPassageRef.setAttribute('tabindex', '0');
-      elements.storyPassageRef.setAttribute('title', L('Read this passage in its chapter', 'Прочитать этот отрывок в главе'));
+      elements.storyPassageRef.setAttribute('title', L('Read this passage in its chapter', 'Прочитать в главе'));
       elements.storyPassageRef.addEventListener('click', (e) => { e.stopPropagation(); openCube(true); });
       elements.storyPassageRef.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openCube(true); }

@@ -2680,11 +2680,11 @@ const BIBLE_VERSES = [
         "ref": "2 Kings 4:1–7",
         "story": "Her creditors were coming for her two sons and she had one jar of oil. It filled every vessel she could borrow, paid the debt, and left her enough to live on."
       }
-    ],
-    "tptFootnotes": "9:10 The Greek word for 'supplies' is choregeo, which historically referred to a wealthy benefactor who lavishly funded a grand choir or theatrical festival out of sheer delight. God provides seed to the sower and bread for food with extravagant, uncalculating joy."
+    ]
   },
   {
     "id": 12,
+    "tptFootnotes": "9:10 The Greek word for 'supplies' is choregeo, which historically referred to a wealthy benefactor who lavishly funded a grand choir or theatrical festival out of sheer delight. God provides seed to the sower and bread for food with extravagant, uncalculating joy.",
     "ref": "2 Corinthians 9:10–11",
     "book": "2 Corinthians",
     "category": "provision-abundance",
@@ -3164,11 +3164,11 @@ const BIBLE_VERSES = [
         "ref": "Acts 10:9–48",
         "story": "Peter's vision of the sheet undid the boundary he had assumed, and he preached in a Gentile household. All creation turned out to mean all creation."
       }
-    ],
-    "tptFootnotes": "1:16 The Greek word for 'power' is dunamis, from which we get 'dynamite' and 'dynamic.' Paul states that the gospel of grace is not merely good advice—it is the very explosive, saving energy of the Almighty unleashed for everyone who believes."
+    ]
   },
   {
     "id": 14,
+    "tptFootnotes": "1:16 The Greek word for 'power' is dunamis, from which we get 'dynamite' and 'dynamic.' Paul states that the gospel of grace is not merely good advice—it is the very explosive, saving energy of the Almighty unleashed for everyone who believes.",
     "ref": "Romans 1:16",
     "book": "Romans",
     "category": "faith-prayer",
@@ -3404,11 +3404,11 @@ const BIBLE_VERSES = [
         "ref": "2 Kings 5:1–14",
         "story": "A captive girl told her mistress about a prophet in Samaria, and a Syrian commander was healed. The smallest voice in the house carried the message."
       }
-    ],
-    "tptFootnotes": "28:20 In the Aramaic text, 'I am with you always' is 'Behold, I am with you every single day until the culmination of the ages.' There is never a single millisecond where the believer is left unattended by Christ."
+    ]
   },
   {
     "id": 15,
+    "tptFootnotes": "28:20 In the Aramaic text, 'I am with you always' is 'Behold, I am with you every single day until the culmination of the ages.' There is never a single millisecond where the believer is left unattended by Christ.",
     "ref": "Matthew 28:19–20",
     "book": "Matthew",
     "category": "faith-prayer",
@@ -4381,8 +4381,7 @@ const BIBLE_VERSES = [
         "ref": "Acts 6:15, 7:54–60",
         "story": "Accused before the council, his face was like an angel's, and he died asking forgiveness for the men stoning him. It was not a peace the room supplied."
       }
-    ],
-    "tptFootnotes": "23:1 In Hebrew, 'Yahweh is my Shepherd, I shall not want' is Yahweh-Rohi. The phrase 'I shall not want' (lo echar) means lack has been permanently eradicated; in the Shepherd's pasture, there is no deficit of provision, rest, or favor."
+    ]
   },
   {
     "id": 19,
@@ -5836,8 +5835,7 @@ const BIBLE_VERSES = [
         "ref": "1 Samuel 17:32–50",
         "story": "David refused Saul's armour and went out with a sling, saying the battle belonged to the LORD. He was strong in something other than equipment."
       }
-    ],
-    "tptFootnotes": "1:4 The Greek word for 'chosen' is eklegomai, meaning to intentionally select out of infinite delight before the universe was formed. In the Aramaic text, 'in love He predestined us' conveys that God's loving delight was the sole motivating force behind our eternal adoption in Christ."
+    ]
   },
   {
     "id": 25,
@@ -6325,8 +6323,7 @@ const BIBLE_VERSES = [
         "ref": "John 11:38–44",
         "story": "Martha objected that there would be a stench after four days. The body that had begun to decay walked out at a word."
       }
-    ],
-    "tptFootnotes": "5:22 Notice that 'fruit' is singular (karpos) in the Greek, signifying that the nine virtues of love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control are a unified cluster produced by the indwelling Spirit, not independent human efforts."
+    ]
   },
   {
     "id": 27,
@@ -6814,8 +6811,7 @@ const BIBLE_VERSES = [
         "ref": "Mark 2:1–12",
         "story": "Jesus forgave his sins first, which offended the room, and then healed him to prove he could do the first. Both came from the same authority."
       }
-    ],
-    "tptFootnotes": "8:1 In the earliest and most reliable Greek manuscripts, the phrase ends at 'no condemnation for those who are in Christ Jesus.' The law of the Spirit of life has permanently emancipated us from the obsolete cycle of sin and death."
+    ]
   },
   {
     "id": 29,
@@ -7791,8 +7787,7 @@ const BIBLE_VERSES = [
         "ref": "Judges 6:11–16",
         "story": "The angel greeted a man hiding in a winepress as a mighty warrior and said the LORD was with him. The presence was announced before the courage existed."
       }
-    ],
-    "tptFootnotes": "4:7 The Greek word for 'guard' is phroureo, a military term for an elite Roman garrison stationed around a city to defend it from invasion. God's transcendent peace actively garrisons and guards the believer's heart and mind."
+    ]
   },
   {
     "id": 33,
@@ -8284,6 +8279,7 @@ const BIBLE_VERSES = [
   },
   {
     "id": 35,
+    "tptFootnotes": "5:22 Notice that 'fruit' is singular (karpos) in the Greek, signifying that the nine virtues of love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control are a unified cluster produced by the indwelling Spirit, not independent human efforts.",
     "ref": "Galatians 5:22–25",
     "book": "Galatians",
     "category": "joy-presence",
@@ -11696,8 +11692,7 @@ const BIBLE_VERSES = [
         "ref": "Acts 2:42–47",
         "story": "They devoted themselves to the apostles' teaching, the breaking of bread and prayer, day by day. What they asked for came out of where they stayed."
       }
-    ],
-    "tptFootnotes": "10:10 The Greek word for 'abundantly' is perissos, meaning superabundant, overflowing, beyond measure, and superior to anything previously conceived. Christ did not come to provide mere existence, but overflowing, indestructible zoe life."
+    ]
   },
   {
     "id": 49,
@@ -11937,9 +11932,9 @@ const BIBLE_VERSES = [
       {
         "era": "United Monarchy",
         "title": "Talking himself back to hope",
-        "character": "David in the caves",
+        "character": "The sons of Korah",
         "ref": "Psalm 42:5–6",
-        "story": "David asks his own soul why it is downcast and tells it to hope in God, from the land of the Jordan. He preaches to himself when he cannot feel it."
+        "story": "The singer asks his own soul why it is downcast and tells it to hope in God, from the land of the Jordan. He preaches to himself when he cannot feel it."
       }
     ]
   },
@@ -13653,6 +13648,7 @@ const BIBLE_VERSES = [
   },
   {
     "id": 57,
+    "tptFootnotes": "8:37 In Greek, 'more than conquerors' is hupernikomen, literally 'hyper-conquerors' or super-victors. We do not win through our own struggle; we step into a victory already decisively accomplished by Christ.",
     "ref": "Romans 8:37",
     "book": "Romans",
     "category": "courage-protection",
@@ -14381,8 +14377,7 @@ const BIBLE_VERSES = [
         "ref": "Acts 16:16–18",
         "story": "After days of being followed, Paul turned and addressed the spirit, and it left her that hour. The authority was exercised in a name."
       }
-    ],
-    "tptFootnotes": "40:31 The Hebrew word for 'wait' is qavah, meaning to intertwine and braid together like strands of rope. When we wait upon Yahweh, our human weakness is braided together with His indestructible divine power."
+    ]
   },
   {
     "id": 60,
@@ -17310,8 +17305,7 @@ const BIBLE_VERSES = [
         "ref": "Mark 5:25–34",
         "story": "Twelve years, all her money, and she had grown worse. She touched the cloak and was told to go in peace, freed from her suffering."
       }
-    ],
-    "tptFootnotes": "91:1 The 'secret place' (sether) of the Most High (Elyon) and the shadow of the Almighty (Shaddai) refers to intimate communion and absolute fortress security where no enemy arrow can penetrate."
+    ]
   },
   {
     "id": 72,
@@ -17543,10 +17537,10 @@ const BIBLE_VERSES = [
     "caseStudiesList": [
       {
         "era": "United Monarchy",
-        "title": "Sleeping in a cave with a spear-throwing king outside",
+        "title": "Safe in the camp of the king who was hunting him",
         "character": "David",
         "ref": "1 Samuel 26:7–12",
-        "story": "David walked into Saul's camp at night, took the spear and the water jug, and left, because a deep sleep from the LORD had fallen on them. He slept safe where he should not have."
+        "story": "David walked into Saul's camp at night, took the spear and the water jug, and left, because a deep sleep from the LORD had fallen on them. God kept him safe where he should not have been."
       },
       {
         "era": "Gospels",
@@ -17803,6 +17797,7 @@ const BIBLE_VERSES = [
   },
   {
     "id": 74,
+    "tptFootnotes": "4:7 The Greek word for 'guard' is phroureo, a military term for an elite Roman garrison stationed around a city to defend it from invasion. God's transcendent peace actively garrisons and guards the believer's heart and mind.",
     "ref": "Philippians 4:6–7",
     "book": "Philippians",
     "category": "peace-rest",
@@ -19511,6 +19506,7 @@ const BIBLE_VERSES = [
   },
   {
     "id": 81,
+    "tptFootnotes": "1:4 The Greek word for 'chosen' is eklegomai, meaning to intentionally select out of infinite delight before the universe was formed. In the Aramaic text, 'in love He predestined us' conveys that God's loving delight was the sole motivating force behind our eternal adoption in Christ.",
     "ref": "Ephesians 1:4–7",
     "book": "Ephesians",
     "category": "identity-grace",
@@ -20971,8 +20967,7 @@ const BIBLE_VERSES = [
         "ref": "2 Kings 5:13–14",
         "story": "He dipped seven times as instructed and his flesh was restored like that of a young boy. The old skin did not improve; it was replaced."
       }
-    ],
-    "tptFootnotes": "8:37 In Greek, 'more than conquerors' is hupernikomen, literally 'hyper-conquerors' or super-victors. We do not win through our own struggle; we step into a victory already decisively accomplished by Christ."
+    ]
   },
   {
     "id": 87,
@@ -21952,6 +21947,7 @@ const BIBLE_VERSES = [
   },
   {
     "id": 91,
+    "tptFootnotes": "23:1 In Hebrew, 'Yahweh is my Shepherd, I shall not want' is Yahweh-Rohi. The phrase 'I shall not want' (lo echar) means lack has been permanently eradicated; in the Shepherd's pasture, there is no deficit of provision, rest, or favor.",
     "ref": "Psalm 23:1",
     "book": "Psalms",
     "category": "provision-abundance",
